@@ -63,3 +63,6 @@ set) and costs money; the scripts carry their own spending caps.
 - One comment line in `jev-pilot/jev-judge-pilot.mjs` lost an internal reference, so the hash of
   that file in `jev-2c/HASHES.txt` is the hash of the original. Every other file is byte for byte
   the one the figures were counted from.
+- `jev-2c/HASHES.txt` was taken before amendment 1, so `PROTOCOL.md` (which records the amendment)
+  and `run.mjs` (whose token limit for the Claude judges it raised) no longer match it.
+  `questions.mjs` does.
