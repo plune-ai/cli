@@ -18,6 +18,7 @@ import { looksLikeJUnit, readJUnit } from './junit.js';
 import { JsonReportError, looksLikePlaywrightJson, readPlaywrightJson } from './playwright-json.js';
 import { isK6Summary, readK6 } from './k6.js';
 import { isLighthouseReport, readLighthouse } from './lighthouse.js';
+import { looksLikeE2eReport, readE2eReport } from './e2e-report.js';
 import { readReportFile } from './read-file.js';
 
 export { XmlParseError } from './xml.js';
@@ -26,7 +27,7 @@ export { AllureReportError } from './allure.js';
 export type { MissingAttachment } from './attachments.js';
 export { readReportFile } from './read-file.js';
 
-export const IMPORT_FORMATS = ['junit', 'playwright-json', 'allure', 'k6', 'lighthouse'] as const;
+export const IMPORT_FORMATS = ['junit', 'playwright-json', 'allure', 'k6', 'lighthouse', 'e2e'] as const;
 export type ImportFormat = (typeof IMPORT_FORMATS)[number];
 
 /** Neither sniff matched, or the name given is not one we have. Exit 2 — the user can fix it. */
@@ -46,6 +47,8 @@ export class UnknownFormatError extends Error {
  */
 export function detectFormat(source: string, file: string): ImportFormat {
   if (looksLikeJUnit(source)) return 'junit';
+  // Its own `schemaVersion` first: an e2e report's steps hold `metrics` and its text may say "suites".
+  if (looksLikeE2eReport(source)) return 'e2e';
   // The two performance reports by their own top-level keys, before Playwright's: its check is a word
   // anywhere in the text, and a Lighthouse audit's prose may hold "suites".
   const perf = perfFormatOf(source);
@@ -53,7 +56,7 @@ export function detectFormat(source: string, file: string): ImportFormat {
   if (looksLikePlaywrightJson(source)) return 'playwright-json';
   throw new UnknownFormatError(
     file,
-    'no <testsuite>, no Playwright "suites", no k6 "metrics" and no Lighthouse "lighthouseVersion" — this is not a report we can read.',
+    'no <testsuite>, no Playwright "suites", no k6 "metrics", no Lighthouse "lighthouseVersion" and no e2e "schemaVersion" — this is not a report we can read.',
   );
 }
 
@@ -84,7 +87,7 @@ export function readFolder(
   format?: ImportFormat,
   options: ReadOptions = {},
 ): { format: ImportFormat; results: PendingResult[]; missing: MissingAttachment[]; notes: string[] } {
-  if (format === 'playwright-json' || format === 'k6' || format === 'lighthouse') {
+  if (format === 'playwright-json' || format === 'k6' || format === 'lighthouse' || format === 'e2e') {
     throw new UnknownFormatError(dir, `this is a folder, and only allure-results or JUnit XML files are read from one, not ${format}.`);
   }
   if (options.minScores !== undefined && Object.keys(options.minScores).length > 0) {
@@ -162,6 +165,7 @@ export function readReport(
   }
   if (chosen === 'junit') return { format: chosen, results: readJUnit(source, file, missing, notes), missing, notes };
   if (chosen === 'k6') return { format: chosen, results: readK6(source, file), missing, notes };
+  if (chosen === 'e2e') return { format: chosen, ...readE2eReport(source, file, missing, notes), missing, notes };
   if (chosen === 'lighthouse') {
     return { format: chosen, results: readLighthouse(source, file, options.minScores), missing, notes };
   }

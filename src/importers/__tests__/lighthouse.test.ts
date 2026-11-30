@@ -173,7 +173,7 @@ describe('Lighthouse report import', () => {
   it('refuses an unrelated JSON file with the formats it looked for', () => {
     expect(() => detectFormat('{"name":"pkg","version":"1.0.0"}', 'package.json')).toThrow(UnknownFormatError);
     expect(() => detectFormat('{"name":"pkg","version":"1.0.0"}', 'package.json')).toThrow(
-      /no k6 "metrics" and no Lighthouse "lighthouseVersion"/,
+      /no k6 "metrics", no Lighthouse "lighthouseVersion" and no e2e "schemaVersion"/,
     );
   });
 });

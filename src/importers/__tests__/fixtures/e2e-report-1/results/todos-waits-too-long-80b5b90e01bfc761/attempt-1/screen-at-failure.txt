@@ -1,0 +1,6 @@
+#root document "Todos"
+ #n2 heading "Todos"
+ #n3 list
+  #n4 listitem "Buy milk"
+ #n5 status "1 remaining"
+ #n6 button "Add"
