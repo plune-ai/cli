@@ -294,6 +294,15 @@ describe('a failed attempt in the report carries its failure detail', () => {
     });
   });
 
+  it('sends the top-level steps of the attempt that passed, and none with the one that timed out', () => {
+    const passedSteps = [{ title: 'Open the basket', duration: 2 }, { title: 'Pay', duration: 3, steps: [{ title: 'Check the totals', duration: 1 }] }];
+    const json = JSON.parse(report()) as { suites: { specs: { tests: { results: { steps: unknown[] }[] }[] }[] }[] };
+    json.suites[0]!.specs[0]!.tests[0]!.results[1]!.steps = passedSteps;
+    const [timedOut, passed] = readPlaywrightJson(JSON.stringify(json), 'report.json').results;
+    expect(timedOut?.stepTitles).toBeUndefined();
+    expect(passed?.stepTitles).toEqual(['Open the basket', 'Pay']);
+  });
+
   it('writes every error in order, from the repository root', () => {
     const [failed] = readPlaywrightJson(report(), 'report.json').results;
     const text = failed?.errorContext ?? '';

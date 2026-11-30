@@ -29,6 +29,7 @@ vi.mock('@plune-ai/cli/reporter-core', async () => {
     errorContextFields: actual.errorContextFields,
     failureOf: actual.failureOf,
     filesOf: actual.filesOf,
+    stepTitlesOf: actual.stepTitlesOf,
     webLink: actual.webLink,
     maskCredentials: actual.maskCredentials,
     // The one that reads the disk. The recorded run's repository is `/repo`, not on this machine.
@@ -777,6 +778,23 @@ describe('what failed and where, from a recorded run', () => {
     const inHook = [{ title: 'Before Hooks', category: 'hook', error: { message: 'x' }, steps: [{ title: 'beforeEach hook', category: 'hook', error: { message: 'x' }, steps: [{ title: 'Log in', category: 'test.step', error: { message: 'x' }, steps: [] }] }] }];
     await run(new PluneReporter(), [fakeTest()], [fakeResult({ status: 'failed', errors: [{ message: 'Error: boom' }], steps: inHook })]);
     expect(added[0]?.failure).toEqual({ headline: 'Error: boom' });
+  });
+
+  it('sends the top-level declared steps of a passed attempt, in order - not the nested ones, not a hook’s, not a failed attempt’s', async () => {
+    const steps = [
+      { title: 'Before Hooks', category: 'hook', steps: [{ title: 'Log in', category: 'test.step', steps: [] }] },
+      { title: 'Open the Account menu', category: 'test.step', steps: [{ title: 'Wait for the menu', category: 'test.step', steps: [] }] },
+      { title: 'page.click', category: 'pw:api', steps: [] },
+      { title: ' Choose «Sign out» ', category: 'test.step', steps: [] },
+    ];
+    await run(new PluneReporter(), [fakeTest(), fakeTest({ id: 'tid-2' }), fakeTest({ id: 'tid-3' })], [
+      fakeResult({ steps }),
+      fakeResult({ status: 'failed', errors: [{ message: 'Error: boom' }], steps }),
+      fakeResult(),
+    ]);
+    expect(added[0]?.stepTitles).toEqual(['Open the Account menu', 'Choose «Sign out»']);
+    expect(added[1]?.stepTitles).toBeUndefined();
+    expect(added[2]?.stepTitles).toBeUndefined();
   });
 });
 

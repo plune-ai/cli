@@ -217,6 +217,14 @@ describe('CLI · run import · Allure · the failure and the steps', () => {
     expect(r?.failure?.steps).toEqual(['outer', 'inner bad']);
   });
 
+  it('a passed result sends its top-level steps; a failed one does not', () => {
+    const steps = [{ name: 'outer', status: 'passed', steps: [{ name: 'inner', status: 'passed' }] }, { name: 'later', status: 'passed' }];
+    const [passed] = readAllure(lay([t({ status: 'passed', steps })]));
+    expect(passed?.stepTitles).toEqual(['outer', 'later']);
+    const [failed] = readAllure(lay([t({ status: 'failed', steps })]));
+    expect(failed?.stepTitles).toBeUndefined();
+  });
+
   it('a result with no statusDetails and no steps still reads', () => {
     const [r] = readAllure(lay([t({ steps: undefined, statusDetails: undefined })]));
     expect(r?.errorContext).toBeUndefined();

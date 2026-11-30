@@ -24,7 +24,7 @@ export { appendBatch, DEFAULT_FALLBACK_PATH } from './fallback.js';
 export type { DeferredBatch, DeferredResult } from './fallback.js';
 
 /** What failed and where, the text of every error and the files kept, from one normalized attempt — the same for both roads. */
-export { errorContextFields, errorContextOf, failureOf, filesOf, repoRootOf, webLink } from './failure-detail.js';
+export { errorContextFields, errorContextOf, failureOf, filesOf, repoRootOf, stepTitlesOf, webLink } from './failure-detail.js';
 
 /** The one masker of credential values: an adapter runs what it collects through it before the text leaves the test process. */
 export { maskCredentials } from './code-snapshot.js';

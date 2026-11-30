@@ -20,6 +20,7 @@ import {
   isTextType,
   printable,
   repoRootOf,
+  stepTitlesOf,
   webLink,
 } from '../reporter-core/failure-detail.js';
 import { resultKey } from '../reporter-core/result-key.js';
@@ -186,6 +187,7 @@ function pendingFrom(
   const errorContext = errorContextFields(attempt);
   const failure = NOT_FAILED.has(attempt.status) ? undefined : failureOf(attempt);
   const files = filesOf(attempt);
+  const stepTitles = stepTitlesOf(attempt);
   const keys: KeyRef[] = [
     ...(test.id !== undefined ? [{ kind: 'playwright-id' as const, value: test.id }] : []),
     { kind: 'path-title', value: pathTitle },
@@ -225,6 +227,7 @@ function pendingFrom(
     ...(failure !== undefined ? { failure } : {}),
     ...(files.length > 0 ? { files } : {}),
     ...(traceUrl !== undefined ? { traceUrl } : {}),
+    ...(stepTitles !== undefined ? { stepTitles } : {}),
   };
 }
 

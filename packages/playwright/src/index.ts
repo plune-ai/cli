@@ -10,6 +10,7 @@ import {
   readEnv,
   repoRootOf,
   resultKey,
+  stepTitlesOf,
   startRun,
   webLink,
   type DeclaredStep,
@@ -292,6 +293,7 @@ function pendingFrom(
   const failure = NOT_FAILED.has(result.status) ? undefined : failureOf(attempt);
   const files = filesOf(attempt);
   const findings = result.status === 'passed' ? undefined : findingsOf(result);
+  const stepTitles = stepTitlesOf(attempt);
   const startedAt = result.startTime;
 
   return {
@@ -329,6 +331,8 @@ function pendingFrom(
     // Only with an attempt that did not pass: the run page shows what the browser reported under a failure,
     // and nowhere else. Each attempt carries its own attachment, so a retry sends its own findings.
     ...(findings !== undefined ? { findings } : {}),
+    // A passed attempt's top-level steps, which the platform compares with its case's description.
+    ...(stepTitles !== undefined ? { stepTitles } : {}),
   };
 }
 
