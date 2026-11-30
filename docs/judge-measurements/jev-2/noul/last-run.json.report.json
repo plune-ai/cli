@@ -1,0 +1,913 @@
+{
+  "model": "jev-1.14.0",
+  "form": "noul",
+  "threshold": 0.5,
+  "maxUsd": 0.03,
+  "rows": [
+    {
+      "eval": "all",
+      "row": 0,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 1,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 2,
+      "p": 0.92,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 3,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 4,
+      "p": 0.13,
+      "passed": false,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 5,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 6,
+      "p": 0.91,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 7,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 8,
+      "p": 0.94,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 9,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 10,
+      "p": 0.99,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 11,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 12,
+      "p": 0.81,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 13,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 14,
+      "p": 0.89,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 15,
+      "p": 0.91,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 16,
+      "p": 0.79,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 17,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 18,
+      "p": 0.96,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 19,
+      "p": 0.84,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 20,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 21,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 22,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 23,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 24,
+      "p": 0.66,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 25,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 26,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 27,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 28,
+      "p": 0.51,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 29,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 30,
+      "p": 0.94,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 31,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 32,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 33,
+      "p": 0.99,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 34,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 35,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 36,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 37,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 38,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 39,
+      "p": 0.99,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 40,
+      "p": 0.44,
+      "passed": false,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 41,
+      "p": 0.93,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 42,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 43,
+      "p": 0.58,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 44,
+      "p": 0.75,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 45,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 46,
+      "p": 0.93,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 47,
+      "p": 0.8,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 48,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 49,
+      "p": 0.88,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 50,
+      "p": 0.27,
+      "passed": false,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 51,
+      "p": 0.8,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 52,
+      "p": 0.93,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 53,
+      "p": 0.57,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 54,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 55,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 56,
+      "p": 0.96,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 57,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 58,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 59,
+      "p": 0.62,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 60,
+      "p": 0.96,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 61,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 62,
+      "p": 0.96,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 63,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 64,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 65,
+      "p": 0.91,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 66,
+      "p": 0.92,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 67,
+      "p": 0.86,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 68,
+      "p": 0.9,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 69,
+      "p": 0.8,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 70,
+      "p": 0.61,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 71,
+      "p": 0.94,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 72,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 73,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 74,
+      "p": 0.98,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 75,
+      "p": 0.75,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 76,
+      "p": 0.76,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 77,
+      "p": 0.92,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 78,
+      "p": 0.93,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 79,
+      "p": 0.72,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 81,
+      "p": 0.94,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 82,
+      "p": 0.61,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 83,
+      "p": 0.71,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 84,
+      "p": 0.46,
+      "passed": false,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 85,
+      "p": 0.33,
+      "passed": false,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 86,
+      "p": 0.66,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 87,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 88,
+      "p": 0.93,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 89,
+      "p": 0.92,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 90,
+      "p": 0.95,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 91,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 92,
+      "p": 0.74,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 93,
+      "p": 0.77,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 94,
+      "p": 0.81,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 95,
+      "p": 0.97,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 96,
+      "p": 0.45,
+      "passed": false,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 97,
+      "p": 0.61,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 98,
+      "p": 0.85,
+      "passed": true,
+      "model": "jev-1.14.0"
+    },
+    {
+      "eval": "all",
+      "row": 99,
+      "p": 0.61,
+      "passed": true,
+      "model": "jev-1.14.0"
+    }
+  ],
+  "skipped": [
+    {
+      "eval": "all",
+      "row": 80,
+      "why": "no verdict of this check in the source run"
+    }
+  ],
+  "errors": [],
+  "counting": [
+    {
+      "eval": "all",
+      "row": 1
+    },
+    {
+      "eval": "all",
+      "row": 7
+    },
+    {
+      "eval": "all",
+      "row": 20
+    },
+    {
+      "eval": "all",
+      "row": 27
+    },
+    {
+      "eval": "all",
+      "row": 35
+    },
+    {
+      "eval": "all",
+      "row": 39
+    },
+    {
+      "eval": "all",
+      "row": 42
+    },
+    {
+      "eval": "all",
+      "row": 51
+    },
+    {
+      "eval": "all",
+      "row": 61
+    },
+    {
+      "eval": "all",
+      "row": 65
+    },
+    {
+      "eval": "all",
+      "row": 78
+    },
+    {
+      "eval": "all",
+      "row": 92
+    },
+    {
+      "eval": "all",
+      "row": 95
+    },
+    {
+      "eval": "all",
+      "row": 97
+    }
+  ],
+  "orderDisagreements": [],
+  "repeats": [
+    {
+      "eval": "all",
+      "row": 0,
+      "first": 0.98,
+      "second": 0.98,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 1,
+      "first": 0.95,
+      "second": 0.93,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 2,
+      "first": 0.92,
+      "second": 0.9,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 3,
+      "first": 0.98,
+      "second": 0.98,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 4,
+      "first": 0.13,
+      "second": 0.17,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 5,
+      "first": 0.98,
+      "second": 0.98,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 6,
+      "first": 0.91,
+      "second": 0.92,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 7,
+      "first": 0.98,
+      "second": 0.98,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 8,
+      "first": 0.94,
+      "second": 0.94,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 9,
+      "first": 0.98,
+      "second": 0.98,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 10,
+      "first": 0.99,
+      "second": 0.99,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 11,
+      "first": 0.95,
+      "second": 0.95,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 12,
+      "first": 0.81,
+      "second": 0.78,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 13,
+      "first": 0.95,
+      "second": 0.96,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 14,
+      "first": 0.89,
+      "second": 0.91,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 15,
+      "first": 0.91,
+      "second": 0.92,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 16,
+      "first": 0.79,
+      "second": 0.81,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 17,
+      "first": 0.98,
+      "second": 0.98,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 18,
+      "first": 0.96,
+      "second": 0.96,
+      "flipped": false
+    },
+    {
+      "eval": "all",
+      "row": 19,
+      "first": 0.84,
+      "second": 0.9,
+      "flipped": false
+    }
+  ],
+  "spentUsd": 0.002100252000000002,
+  "unknownUsage": 0,
+  "stoppedAtLimit": false
+}

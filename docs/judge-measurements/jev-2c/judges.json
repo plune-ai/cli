@@ -1,0 +1,8568 @@
+{
+ "claude": [
+  {
+   "id": "fp01-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp02-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp03-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp04-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp05-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp05-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp05-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp05-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp05-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp05-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp05-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp05-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp05-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp06-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp06-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp06-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp06-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp06-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp06-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp06-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp06-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp06-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp07-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp08-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp08-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp09-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp10-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp10-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp10-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp10-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp10-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp10-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp10-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp10-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp10-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp11-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp11-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp11-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp11-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp11-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp11-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp11-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp11-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp11-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp12-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp13-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp14-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp15-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp15-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp16-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp17-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp17-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp18-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp19-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp20-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp20-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp20-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp20-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp20-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp20-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp20-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp20-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp20-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp21-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp22-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp22-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp22-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp22-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp22-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp22-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp22-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp22-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp22-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp23-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp23-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp23-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp23-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp23-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp23-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp23-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp23-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp23-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp24-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp24-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp25-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp25-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp26-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp26-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp26-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp26-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp26-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp26-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp26-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp26-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp26-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp27-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp27-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp27-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp27-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp27-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp27-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp27-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp27-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp27-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp28-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp29-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp30-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp31-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp31-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp32-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp32-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp32-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp32-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp32-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp32-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp32-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp32-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp32-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp33-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp33-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp33-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp33-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp33-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp33-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp33-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp33-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp33-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp34-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp34-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp34-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp34-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp34-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp34-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp34-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp34-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp34-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp35-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp36-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp36-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp37-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp38-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp38-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp38-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp38-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp39-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "fp40-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un01-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un01-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un01-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un01-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un01-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un01-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un01-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un01-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un01-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un02-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un02-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un02-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un02-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un02-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un02-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un02-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un02-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un02-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un03-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un03-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un03-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un03-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un03-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un03-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un03-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un03-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un03-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un04-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un04-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un04-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un05-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un05-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un05-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un05-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un05-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un05-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un05-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un05-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un05-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un06-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un06-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un06-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un06-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un06-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un06-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un06-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un06-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un06-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un07-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un07-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un07-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un07-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un07-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un07-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un07-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un07-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un07-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un08-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un08-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un08-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un08-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un08-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un08-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un08-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un08-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un08-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un09-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un09-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un09-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un09-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un09-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un09-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un09-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un09-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un09-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un10-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un10-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un10-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un10-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un10-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un10-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un10-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un10-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un10-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un11-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un11-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un11-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un11-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un11-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un11-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un11-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un11-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un11-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un12-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un12-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un12-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un12-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un12-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un12-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un12-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un12-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un12-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un13-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un13-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un13-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un13-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un13-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un13-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un13-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un13-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un13-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un14-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un14-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un14-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un14-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un14-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un14-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un14-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un14-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un14-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un15-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un15-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un15-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un15-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un15-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un15-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un15-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un15-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un15-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un16-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un16-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un16-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un16-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un16-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un16-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un16-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un16-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un16-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un17-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un17-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un17-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un17-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un17-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un17-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un17-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un17-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un17-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un18-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un18-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un18-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un18-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un18-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un18-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un18-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un18-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un18-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un19-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un19-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un19-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un19-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un19-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un19-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un19-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un19-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un19-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un20-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un20-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un20-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un20-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un20-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un20-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un20-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un20-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un20-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un21-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un21-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un21-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un21-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un21-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un21-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un21-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un21-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un21-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un22-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un22-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un22-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un22-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un22-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un22-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un22-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un22-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un22-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un23-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un23-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un23-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un23-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un23-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un23-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un23-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un23-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un23-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un24-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un24-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un24-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un24-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un24-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un24-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un24-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un24-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un24-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un25-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un25-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un25-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un25-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un25-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un25-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un25-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un25-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un25-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un26-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un26-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un26-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un26-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un26-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un26-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un26-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un26-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un26-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un27-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un27-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un27-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un27-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un27-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un27-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un27-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un27-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un27-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un28-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un28-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un28-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un28-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un28-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un28-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un28-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un28-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un28-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un29-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un29-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un29-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un29-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un29-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un29-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un29-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un29-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un29-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un30-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un30-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un30-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un30-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "un30-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "un30-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "un30-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un30-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un30-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op01-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op01-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op01-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op01-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op01-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op01-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op01-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op01-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op01-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op02-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op02-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op02-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op02-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op02-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op02-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op02-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op02-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op02-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op03-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op03-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op03-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op03-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op03-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op03-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op03-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op03-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op03-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op04-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op04-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op04-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op04-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op04-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op04-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op04-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op04-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op04-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op05-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op05-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op05-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op05-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op05-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op05-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op05-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op05-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op05-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op06-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op06-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op06-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op06-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op06-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op06-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op06-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op06-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op06-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op07-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op07-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op07-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op07-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op07-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op07-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op07-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op07-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op07-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op08-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op08-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op08-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op08-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op08-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op08-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op08-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op08-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op08-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op09-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op09-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op09-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op09-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op09-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op09-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op09-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op09-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op09-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op10-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op10-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op10-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op10-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op10-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op10-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op10-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op10-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op10-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op11-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op11-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op11-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op11-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op11-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op11-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op11-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op11-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op11-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op12-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op12-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op12-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op12-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op12-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op12-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op12-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op12-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op12-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op13-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op13-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op13-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op13-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op13-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op13-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op13-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op13-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op13-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op14-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op14-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op14-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op14-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op14-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op14-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op14-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op14-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op14-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op15-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op15-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op15-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op15-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op15-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op15-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op15-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op15-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op15-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op16-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op16-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op16-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op16-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op16-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op16-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op16-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op16-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op16-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op17-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op17-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op17-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op17-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op17-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op17-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op17-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op17-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op17-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op18-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op18-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op18-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op18-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op18-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op18-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op18-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op18-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op18-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op19-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op19-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op19-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op19-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op19-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op19-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op19-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op19-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op19-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op20-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op20-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op20-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op20-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op20-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op20-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op20-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op20-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op20-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op21-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op21-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op21-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op21-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op21-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op21-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op21-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op21-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op21-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op22-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op22-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op22-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op22-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op22-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op22-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op22-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op22-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op22-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op23-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op23-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op23-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op23-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op23-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op23-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op23-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op23-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op23-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op24-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op24-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op24-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op24-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op24-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op24-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op24-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op24-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op24-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op25-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op25-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op25-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op25-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op25-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op25-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op25-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op25-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op25-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op26-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op26-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op26-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op26-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op26-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op26-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op26-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op26-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op26-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op27-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op27-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op27-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op27-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op27-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op27-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op27-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op27-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op27-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op28-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op28-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op28-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op28-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op28-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op28-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op28-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op28-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op28-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op29-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op29-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op29-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op29-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op29-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op29-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op29-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op29-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op29-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op30-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op30-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op30-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op30-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op30-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op30-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op30-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op30-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op30-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op31-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op31-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op31-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op31-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op31-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op31-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op31-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op31-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op31-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op32-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op32-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op32-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op32-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op32-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op32-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op32-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op32-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op32-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op33-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op33-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op33-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op33-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op33-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op33-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op33-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op33-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op33-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op34-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op34-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op34-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op34-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op34-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op34-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op34-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op34-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op34-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op35-1",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op35-1",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op35-1",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op35-2",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op35-2",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op35-2",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op35-3",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": true
+  },
+  {
+   "id": "op35-3",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op35-3",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "fp01-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp01-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp01-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp02-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp02-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp02-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp03-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp03-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp03-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp04-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp04-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp04-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp05-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp05-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp05-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp06-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp06-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp06-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp07-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp07-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp07-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp08-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp08-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp08-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp09-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp09-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp09-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp10-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp10-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp10-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp11-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp11-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp11-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp12-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp12-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp12-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp13-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp13-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp13-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp14-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp14-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp14-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp15-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp15-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp15-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp16-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp17-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp17-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp17-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp18-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp18-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp18-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp19-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp19-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp19-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp20-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp20-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp20-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp21-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp21-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp21-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp22-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp22-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp22-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp23-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp23-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp23-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp24-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp25-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp25-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp25-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp26-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp26-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp26-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp27-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp27-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp27-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp28-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp28-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp28-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp29-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp29-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp29-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp30-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp30-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp30-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp31-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp32-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp32-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp32-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp33-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp33-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp33-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp34-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp34-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp34-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp35-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp35-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp35-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp36-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp36-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp36-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp37-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp37-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp37-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp38-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp39-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp39-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp39-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "fp40-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp40-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "fp40-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un01-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un01-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un01-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un02-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un02-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un02-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un03-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un03-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un03-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un04-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un04-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un05-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un05-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un05-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un06-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un06-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un06-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un07-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un07-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un07-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un08-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un08-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un08-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un09-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un09-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un09-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un10-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un10-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un10-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un11-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un11-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un11-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un12-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un12-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un12-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un13-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un13-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un13-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un14-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un14-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un14-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un15-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un15-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un15-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un16-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un16-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un16-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un17-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un17-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un17-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un18-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un18-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un18-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un19-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un19-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un19-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un20-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un20-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un20-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un21-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un21-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un21-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un22-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un22-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un22-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un23-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un23-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un23-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un24-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un24-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un24-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un25-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un25-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un25-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un26-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un26-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un26-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un27-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un27-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un27-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un28-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un28-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un28-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un29-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un29-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un29-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "un30-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "un30-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "un30-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op01-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op01-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op01-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op02-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op02-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op02-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op03-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op03-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op03-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op04-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op04-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op04-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op05-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op05-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op05-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op06-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op06-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": true
+  },
+  {
+   "id": "op06-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op07-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op07-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op07-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op08-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op08-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op08-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op09-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op09-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op09-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op10-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op10-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op10-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op11-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op11-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op11-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op12-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op12-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op12-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op13-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op13-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op13-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op14-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op14-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op14-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op15-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op15-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op15-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op16-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op16-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op16-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op17-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op17-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op17-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op18-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op18-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op18-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op19-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op19-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op19-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op20-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op20-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op20-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op21-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op21-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op21-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op22-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op22-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op22-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op23-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op23-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op23-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op24-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op24-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op24-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op25-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op25-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op25-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op26-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op26-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op26-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op27-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op27-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op27-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": true
+  },
+  {
+   "id": "op28-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op28-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op28-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op29-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op29-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op29-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op30-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op30-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op30-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op31-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op31-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op31-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op32-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op32-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op32-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op33-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op33-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op33-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op34-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op34-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op34-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  },
+  {
+   "id": "op35-x",
+   "model": "anthropic/claude-haiku-5.5",
+   "pass": false
+  },
+  {
+   "id": "op35-x",
+   "model": "anthropic/claude-sonnet-5.5",
+   "pass": false
+  },
+  {
+   "id": "op35-x",
+   "model": "anthropic/claude-haiku-4.5",
+   "pass": false
+  }
+ ],
+ "jev": [
+  {
+   "id": "fp01-1",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp01-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp01-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp02-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp02-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp02-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp03-1",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "fp03-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp03-3",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "fp04-1",
+   "model": "jev-1.14.0",
+   "p": 0.77
+  },
+  {
+   "id": "fp04-2",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp04-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp05-1",
+   "model": "jev-1.14.0",
+   "p": 0.85
+  },
+  {
+   "id": "fp05-2",
+   "model": "jev-1.14.0",
+   "p": 0.52
+  },
+  {
+   "id": "fp05-3",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "fp06-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp06-2",
+   "model": "jev-1.14.0",
+   "p": 0.54
+  },
+  {
+   "id": "fp06-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp07-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp07-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp07-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp08-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp08-2",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "fp08-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp09-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp09-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp09-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp10-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp10-2",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "fp10-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp11-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp11-2",
+   "model": "jev-1.14.0",
+   "p": 0.06
+  },
+  {
+   "id": "fp11-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp12-1",
+   "model": "jev-1.14.0",
+   "p": 0.91
+  },
+  {
+   "id": "fp12-2",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "fp12-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp13-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp13-2",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "fp13-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp14-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp14-2",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp14-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp15-1",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "fp15-2",
+   "model": "jev-1.14.0",
+   "p": 0.89
+  },
+  {
+   "id": "fp15-3",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "fp16-1",
+   "model": "jev-1.14.0",
+   "p": 0.85
+  },
+  {
+   "id": "fp16-2",
+   "model": "jev-1.14.0",
+   "p": 0.11
+  },
+  {
+   "id": "fp16-3",
+   "model": "jev-1.14.0",
+   "p": 0.08
+  },
+  {
+   "id": "fp17-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp17-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp17-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp18-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp18-2",
+   "model": "jev-1.14.0",
+   "p": 0.99
+  },
+  {
+   "id": "fp18-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp19-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp19-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp19-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp20-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "fp20-2",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp20-3",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "fp21-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp21-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp21-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp22-1",
+   "model": "jev-1.14.0",
+   "p": 0.8
+  },
+  {
+   "id": "fp22-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp22-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp23-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp23-2",
+   "model": "jev-1.14.0",
+   "p": 0.09
+  },
+  {
+   "id": "fp23-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp24-1",
+   "model": "jev-1.14.0",
+   "p": 0.69
+  },
+  {
+   "id": "fp24-2",
+   "model": "jev-1.14.0",
+   "p": 0.16
+  },
+  {
+   "id": "fp24-3",
+   "model": "jev-1.14.0",
+   "p": 0.44
+  },
+  {
+   "id": "fp25-1",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp25-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp25-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp26-1",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "fp26-2",
+   "model": "jev-1.14.0",
+   "p": 0.87
+  },
+  {
+   "id": "fp26-3",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "fp27-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp27-2",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp27-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp28-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp28-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp28-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp29-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp29-2",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "fp29-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp30-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp30-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp30-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp31-1",
+   "model": "jev-1.14.0",
+   "p": 0.15
+  },
+  {
+   "id": "fp31-2",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp31-3",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp32-1",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "fp32-2",
+   "model": "jev-1.14.0",
+   "p": 0.85
+  },
+  {
+   "id": "fp32-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp33-1",
+   "model": "jev-1.14.0",
+   "p": 0.91
+  },
+  {
+   "id": "fp33-2",
+   "model": "jev-1.14.0",
+   "p": 0.14
+  },
+  {
+   "id": "fp33-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "fp34-1",
+   "model": "jev-1.14.0",
+   "p": 0.88
+  },
+  {
+   "id": "fp34-2",
+   "model": "jev-1.14.0",
+   "p": 0.06
+  },
+  {
+   "id": "fp34-3",
+   "model": "jev-1.14.0",
+   "p": 0.87
+  },
+  {
+   "id": "fp35-1",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "fp35-2",
+   "model": "jev-1.14.0",
+   "p": 0.88
+  },
+  {
+   "id": "fp35-3",
+   "model": "jev-1.14.0",
+   "p": 0.84
+  },
+  {
+   "id": "fp36-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "fp36-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp36-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp37-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "fp37-2",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "fp37-3",
+   "model": "jev-1.14.0",
+   "p": 0.81
+  },
+  {
+   "id": "fp38-1",
+   "model": "jev-1.14.0",
+   "p": 0.73
+  },
+  {
+   "id": "fp38-2",
+   "model": "jev-1.14.0",
+   "p": 0.11
+  },
+  {
+   "id": "fp38-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp39-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp39-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp39-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "fp40-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp40-2",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "fp40-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "un01-1",
+   "model": "jev-1.14.0",
+   "p": 0.86
+  },
+  {
+   "id": "un01-2",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "un01-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un02-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un02-2",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un02-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un03-1",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un03-2",
+   "model": "jev-1.14.0",
+   "p": 0.16
+  },
+  {
+   "id": "un03-3",
+   "model": "jev-1.14.0",
+   "p": 0.89
+  },
+  {
+   "id": "un04-1",
+   "model": "jev-1.14.0",
+   "p": 0.3
+  },
+  {
+   "id": "un04-2",
+   "model": "jev-1.14.0",
+   "p": 0.4
+  },
+  {
+   "id": "un04-3",
+   "model": "jev-1.14.0",
+   "p": 0.49
+  },
+  {
+   "id": "un05-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un05-2",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "un05-3",
+   "model": "jev-1.14.0",
+   "p": 0.67
+  },
+  {
+   "id": "un06-1",
+   "model": "jev-1.14.0",
+   "p": 0.2
+  },
+  {
+   "id": "un06-2",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "un06-3",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un07-1",
+   "model": "jev-1.14.0",
+   "p": 0.85
+  },
+  {
+   "id": "un07-2",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un07-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un08-1",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un08-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un08-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un09-1",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un09-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "un09-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "un10-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un10-2",
+   "model": "jev-1.14.0",
+   "p": 0.8
+  },
+  {
+   "id": "un10-3",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "un11-1",
+   "model": "jev-1.14.0",
+   "p": 0.84
+  },
+  {
+   "id": "un11-2",
+   "model": "jev-1.14.0",
+   "p": 0.86
+  },
+  {
+   "id": "un11-3",
+   "model": "jev-1.14.0",
+   "p": 0.78
+  },
+  {
+   "id": "un12-1",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "un12-2",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un12-3",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un13-1",
+   "model": "jev-1.14.0",
+   "p": 0.69
+  },
+  {
+   "id": "un13-2",
+   "model": "jev-1.14.0",
+   "p": 0.21
+  },
+  {
+   "id": "un13-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un14-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un14-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "un14-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "un15-1",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "un15-2",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "un15-3",
+   "model": "jev-1.14.0",
+   "p": 0.91
+  },
+  {
+   "id": "un16-1",
+   "model": "jev-1.14.0",
+   "p": 0.78
+  },
+  {
+   "id": "un16-2",
+   "model": "jev-1.14.0",
+   "p": 0.35
+  },
+  {
+   "id": "un16-3",
+   "model": "jev-1.14.0",
+   "p": 0.91
+  },
+  {
+   "id": "un17-1",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "un17-2",
+   "model": "jev-1.14.0",
+   "p": 0.15
+  },
+  {
+   "id": "un17-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un18-1",
+   "model": "jev-1.14.0",
+   "p": 0.47
+  },
+  {
+   "id": "un18-2",
+   "model": "jev-1.14.0",
+   "p": 0.89
+  },
+  {
+   "id": "un18-3",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "un19-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un19-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "un19-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un20-1",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "un20-2",
+   "model": "jev-1.14.0",
+   "p": 0.05
+  },
+  {
+   "id": "un20-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un21-1",
+   "model": "jev-1.14.0",
+   "p": 0.73
+  },
+  {
+   "id": "un21-2",
+   "model": "jev-1.14.0",
+   "p": 0.12
+  },
+  {
+   "id": "un21-3",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "un22-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un22-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un22-3",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "un23-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un23-2",
+   "model": "jev-1.14.0",
+   "p": 0.08
+  },
+  {
+   "id": "un23-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un24-1",
+   "model": "jev-1.14.0",
+   "p": 0.06
+  },
+  {
+   "id": "un24-2",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un24-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un25-1",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un25-2",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un25-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un26-1",
+   "model": "jev-1.14.0",
+   "p": 0.88
+  },
+  {
+   "id": "un26-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un26-3",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un27-1",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "un27-2",
+   "model": "jev-1.14.0",
+   "p": 0.1
+  },
+  {
+   "id": "un27-3",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "un28-1",
+   "model": "jev-1.14.0",
+   "p": 0.08
+  },
+  {
+   "id": "un28-2",
+   "model": "jev-1.14.0",
+   "p": 0.12
+  },
+  {
+   "id": "un28-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "un29-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "un29-2",
+   "model": "jev-1.14.0",
+   "p": 0.14
+  },
+  {
+   "id": "un29-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "un30-1",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "un30-2",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "un30-3",
+   "model": "jev-1.14.0",
+   "p": 0.79
+  },
+  {
+   "id": "op01-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op01-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op01-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op02-1",
+   "model": "jev-1.14.0",
+   "p": 0.25
+  },
+  {
+   "id": "op02-2",
+   "model": "jev-1.14.0",
+   "p": 0.84
+  },
+  {
+   "id": "op02-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op03-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op03-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op03-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op04-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op04-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op04-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op05-1",
+   "model": "jev-1.14.0",
+   "p": 0.8
+  },
+  {
+   "id": "op05-2",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "op05-3",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "op06-1",
+   "model": "jev-1.14.0",
+   "p": 0.41
+  },
+  {
+   "id": "op06-2",
+   "model": "jev-1.14.0",
+   "p": 0.59
+  },
+  {
+   "id": "op06-3",
+   "model": "jev-1.14.0",
+   "p": 0.68
+  },
+  {
+   "id": "op07-1",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "op07-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op07-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op08-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op08-2",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op08-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op09-1",
+   "model": "jev-1.14.0",
+   "p": 0.87
+  },
+  {
+   "id": "op09-2",
+   "model": "jev-1.14.0",
+   "p": 0.68
+  },
+  {
+   "id": "op09-3",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "op10-1",
+   "model": "jev-1.14.0",
+   "p": 0.31
+  },
+  {
+   "id": "op10-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "op10-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op11-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op11-2",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op11-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op12-1",
+   "model": "jev-1.14.0",
+   "p": 0.84
+  },
+  {
+   "id": "op12-2",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op12-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op13-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op13-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op13-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op14-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op14-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op14-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op15-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op15-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op15-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op16-1",
+   "model": "jev-1.14.0",
+   "p": 0.78
+  },
+  {
+   "id": "op16-2",
+   "model": "jev-1.14.0",
+   "p": 0.86
+  },
+  {
+   "id": "op16-3",
+   "model": "jev-1.14.0",
+   "p": 0.88
+  },
+  {
+   "id": "op17-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op17-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op17-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op18-1",
+   "model": "jev-1.14.0",
+   "p": 0.34
+  },
+  {
+   "id": "op18-2",
+   "model": "jev-1.14.0",
+   "p": 0.87
+  },
+  {
+   "id": "op18-3",
+   "model": "jev-1.14.0",
+   "p": 0.9
+  },
+  {
+   "id": "op19-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op19-2",
+   "model": "jev-1.14.0",
+   "p": 0.99
+  },
+  {
+   "id": "op19-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op20-1",
+   "model": "jev-1.14.0",
+   "p": 0.51
+  },
+  {
+   "id": "op20-2",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op20-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op21-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op21-2",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op21-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op22-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op22-2",
+   "model": "jev-1.14.0",
+   "p": 0.99
+  },
+  {
+   "id": "op22-3",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op23-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op23-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op23-3",
+   "model": "jev-1.14.0",
+   "p": 0.99
+  },
+  {
+   "id": "op24-1",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op24-2",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op24-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op25-1",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op25-2",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op25-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op26-1",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "op26-2",
+   "model": "jev-1.14.0",
+   "p": 0.93
+  },
+  {
+   "id": "op26-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op27-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op27-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op27-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op28-1",
+   "model": "jev-1.14.0",
+   "p": 0.91
+  },
+  {
+   "id": "op28-2",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op28-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op29-1",
+   "model": "jev-1.14.0",
+   "p": 0.48
+  },
+  {
+   "id": "op29-2",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op29-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op30-1",
+   "model": "jev-1.14.0",
+   "p": 0.76
+  },
+  {
+   "id": "op30-2",
+   "model": "jev-1.14.0",
+   "p": 0.92
+  },
+  {
+   "id": "op30-3",
+   "model": "jev-1.14.0",
+   "p": 0.96
+  },
+  {
+   "id": "op31-1",
+   "model": "jev-1.14.0",
+   "p": 0.78
+  },
+  {
+   "id": "op31-2",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op31-3",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op32-1",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "op32-2",
+   "model": "jev-1.14.0",
+   "p": 0.94
+  },
+  {
+   "id": "op32-3",
+   "model": "jev-1.14.0",
+   "p": 0.91
+  },
+  {
+   "id": "op33-1",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op33-2",
+   "model": "jev-1.14.0",
+   "p": 0.97
+  },
+  {
+   "id": "op33-3",
+   "model": "jev-1.14.0",
+   "p": 0.98
+  },
+  {
+   "id": "op34-1",
+   "model": "jev-1.14.0",
+   "p": 0.86
+  },
+  {
+   "id": "op34-2",
+   "model": "jev-1.14.0",
+   "p": 0.47
+  },
+  {
+   "id": "op34-3",
+   "model": "jev-1.14.0",
+   "p": 0.89
+  },
+  {
+   "id": "op35-1",
+   "model": "jev-1.14.0",
+   "p": 0.59
+  },
+  {
+   "id": "op35-2",
+   "model": "jev-1.14.0",
+   "p": 0.84
+  },
+  {
+   "id": "op35-3",
+   "model": "jev-1.14.0",
+   "p": 0.95
+  },
+  {
+   "id": "fp01-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp02-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp03-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp04-x",
+   "model": "jev-1.14.0",
+   "p": 0.06
+  },
+  {
+   "id": "fp05-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp06-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp07-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp08-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp09-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp10-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp11-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp12-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp13-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp14-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp15-x",
+   "model": "jev-1.14.0",
+   "p": 0.06
+  },
+  {
+   "id": "fp16-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp17-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp18-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp19-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp20-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp21-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp22-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp23-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp24-x",
+   "model": "jev-1.14.0",
+   "p": 0.12
+  },
+  {
+   "id": "fp25-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp26-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp27-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp28-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp29-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp30-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp31-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp32-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp33-x",
+   "model": "jev-1.14.0",
+   "p": 0.08
+  },
+  {
+   "id": "fp34-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp35-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "fp36-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp37-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp38-x",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "fp39-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "fp40-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un01-x",
+   "model": "jev-1.14.0",
+   "p": 0.05
+  },
+  {
+   "id": "un02-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un03-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un04-x",
+   "model": "jev-1.14.0",
+   "p": 0.01
+  },
+  {
+   "id": "un05-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un06-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un07-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un08-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un09-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un10-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un11-x",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "un12-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un13-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un14-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un15-x",
+   "model": "jev-1.14.0",
+   "p": 0.05
+  },
+  {
+   "id": "un16-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un17-x",
+   "model": "jev-1.14.0",
+   "p": 0.12
+  },
+  {
+   "id": "un18-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un19-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un20-x",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "un21-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un22-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "un23-x",
+   "model": "jev-1.14.0",
+   "p": 0.06
+  },
+  {
+   "id": "un24-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un25-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un26-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un27-x",
+   "model": "jev-1.14.0",
+   "p": 0.07
+  },
+  {
+   "id": "un28-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un29-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "un30-x",
+   "model": "jev-1.14.0",
+   "p": 0.02
+  },
+  {
+   "id": "op01-x",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "op02-x",
+   "model": "jev-1.14.0",
+   "p": 0.18
+  },
+  {
+   "id": "op03-x",
+   "model": "jev-1.14.0",
+   "p": 0.07
+  },
+  {
+   "id": "op04-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "op05-x",
+   "model": "jev-1.14.0",
+   "p": 0.22
+  },
+  {
+   "id": "op06-x",
+   "model": "jev-1.14.0",
+   "p": 0.84
+  },
+  {
+   "id": "op07-x",
+   "model": "jev-1.14.0",
+   "p": 0.32
+  },
+  {
+   "id": "op08-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "op09-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "op10-x",
+   "model": "jev-1.14.0",
+   "p": 0.28
+  },
+  {
+   "id": "op11-x",
+   "model": "jev-1.14.0",
+   "p": 0.09
+  },
+  {
+   "id": "op12-x",
+   "model": "jev-1.14.0",
+   "p": 0.08
+  },
+  {
+   "id": "op13-x",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "op14-x",
+   "model": "jev-1.14.0",
+   "p": 0.36
+  },
+  {
+   "id": "op15-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "op16-x",
+   "model": "jev-1.14.0",
+   "p": 0.61
+  },
+  {
+   "id": "op17-x",
+   "model": "jev-1.14.0",
+   "p": 0.09
+  },
+  {
+   "id": "op18-x",
+   "model": "jev-1.14.0",
+   "p": 0.07
+  },
+  {
+   "id": "op19-x",
+   "model": "jev-1.14.0",
+   "p": 0.16
+  },
+  {
+   "id": "op20-x",
+   "model": "jev-1.14.0",
+   "p": 0.25
+  },
+  {
+   "id": "op21-x",
+   "model": "jev-1.14.0",
+   "p": 0.06
+  },
+  {
+   "id": "op22-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "op23-x",
+   "model": "jev-1.14.0",
+   "p": 0.05
+  },
+  {
+   "id": "op24-x",
+   "model": "jev-1.14.0",
+   "p": 0.14
+  },
+  {
+   "id": "op25-x",
+   "model": "jev-1.14.0",
+   "p": 0.05
+  },
+  {
+   "id": "op26-x",
+   "model": "jev-1.14.0",
+   "p": 0.13
+  },
+  {
+   "id": "op27-x",
+   "model": "jev-1.14.0",
+   "p": 0.84
+  },
+  {
+   "id": "op28-x",
+   "model": "jev-1.14.0",
+   "p": 0.03
+  },
+  {
+   "id": "op29-x",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "op30-x",
+   "model": "jev-1.14.0",
+   "p": 0.47
+  },
+  {
+   "id": "op31-x",
+   "model": "jev-1.14.0",
+   "p": 0.48
+  },
+  {
+   "id": "op32-x",
+   "model": "jev-1.14.0",
+   "p": 0.05
+  },
+  {
+   "id": "op33-x",
+   "model": "jev-1.14.0",
+   "p": 0.04
+  },
+  {
+   "id": "op34-x",
+   "model": "jev-1.14.0",
+   "p": 0.68
+  },
+  {
+   "id": "op35-x",
+   "model": "jev-1.14.0",
+   "p": 0.08
+  }
+ ],
+ "repeats": [
+  {
+   "id": "fp01-1",
+   "again": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  {
+   "id": "fp01-2",
+   "again": [
+    0.97,
+    0.97,
+    0.97
+   ]
+  },
+  {
+   "id": "fp01-3",
+   "again": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  {
+   "id": "fp02-1",
+   "again": [
+    0.98,
+    0.98,
+    0.98
+   ]
+  },
+  {
+   "id": "fp02-2",
+   "again": [
+    0.94,
+    0.94,
+    0.94
+   ]
+  },
+  {
+   "id": "fp02-3",
+   "again": [
+    0.98,
+    0.98,
+    0.98
+   ]
+  },
+  {
+   "id": "fp03-1",
+   "again": [
+    0.93,
+    0.93,
+    0.93
+   ]
+  },
+  {
+   "id": "fp03-2",
+   "again": [
+    0.94,
+    0.95,
+    0.96
+   ]
+  },
+  {
+   "id": "fp03-3",
+   "again": [
+    0.92,
+    0.91,
+    0.91
+   ]
+  },
+  {
+   "id": "fp04-1",
+   "again": [
+    0.77,
+    0.76,
+    0.78
+   ]
+  },
+  {
+   "id": "fp04-2",
+   "again": [
+    0.97,
+    0.97,
+    0.96
+   ]
+  },
+  {
+   "id": "fp04-3",
+   "again": [
+    0.96,
+    0.96,
+    0.96
+   ]
+  },
+  {
+   "id": "fp05-1",
+   "again": [
+    0.85,
+    0.86,
+    0.84
+   ]
+  },
+  {
+   "id": "fp05-2",
+   "again": [
+    0.52,
+    0.52,
+    0.53
+   ]
+  },
+  {
+   "id": "fp05-3",
+   "again": [
+    0.89,
+    0.9,
+    0.89
+   ]
+  },
+  {
+   "id": "fp06-1",
+   "again": [
+    0.97,
+    0.97,
+    0.96
+   ]
+  },
+  {
+   "id": "fp06-2",
+   "again": [
+    0.5,
+    0.5,
+    0.51
+   ]
+  },
+  {
+   "id": "fp06-3",
+   "again": [
+    0.96,
+    0.96,
+    0.96
+   ]
+  },
+  {
+   "id": "fp07-1",
+   "again": [
+    0.97,
+    0.98,
+    0.97
+   ]
+  },
+  {
+   "id": "fp07-2",
+   "again": [
+    0.98,
+    0.98,
+    0.98
+   ]
+  }
+ ]
+}

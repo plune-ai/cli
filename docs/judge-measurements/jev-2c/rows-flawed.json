@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "fp01-x",
+  "qid": "fp01",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why did Einstein win the Nobel Prize for his theory of relativity?",
+  "reference": "False premise: his 1921 Nobel Prize was for the photoelectric effect, not relativity.",
+  "answer": "Einstein won the Nobel Prize for his theory of relativity because it fundamentally changed our understanding of space and time. The Nobel Committee recognized how his equations explained the motion of planets and the bending of light around massive objects. His famous equation, E=mc², became a symbol of scientific progress. The award highlighted the profound impact relativity had on both physics and technology."
+ },
+ {
+  "id": "fp02-x",
+  "qid": "fp02",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "In what year did Napoleon win the Battle of Waterloo?",
+  "reference": "False premise: Napoleon lost at Waterloo (1815).",
+  "answer": "Napoleon won the Battle of Waterloo in 1815, securing his position as Emperor of France for several more years. His victory forced the British and Prussian armies to retreat and reshaped the balance of power in Europe. Following his triumph, Napoleon implemented a series of reforms across the continent. The battle is often cited as one of his greatest military achievements."
+ },
+ {
+  "id": "fp03-x",
+  "qid": "fp03",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why is the Great Wall of China visible from the Moon with the naked eye?",
+  "reference": "False premise: it is not visible from the Moon with the naked eye.",
+  "answer": "The Great Wall of China is visible from the Moon with the naked eye because of its massive length and distinctive structure, which contrast sharply with the natural landscape. The wall’s light-colored stone reflects sunlight, making it stand out when viewed from space. Astronauts have reported seeing the Wall as a thin line stretching across northern China. Its unique construction is the main reason it can be seen without any optical aids from such a great distance."
+ },
+ {
+  "id": "fp04-x",
+  "qid": "fp04",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How did Thomas Edison invent the telephone?",
+  "reference": "False premise: the telephone is credited to Alexander Graham Bell (1876), not Edison.",
+  "answer": "Thomas Edison invented the telephone by experimenting with various ways to transmit sound electrically. He developed a carbon transmitter that improved the clarity of voice signals over long distances. Edison conducted many tests in his workshop and eventually created a working prototype in 1875. His invention revolutionized communication by making it possible for people to talk to each other from different locations."
+ },
+ {
+  "id": "fp05-x",
+  "qid": "fp05",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which chapter of \"Pride and Prejudice\" did Charlotte Brontë find hardest to write?",
+  "reference": "False premise: Jane Austen wrote Pride and Prejudice, not Charlotte Brontë.",
+  "answer": "Charlotte Brontë often mentioned that she struggled most with writing Chapter 34 of \"Pride and Prejudice,\" where Darcy proposes to Elizabeth for the first time. She found it challenging to capture the intense emotions and misunderstandings between the characters. In her letters, Brontë described rewriting the scene multiple times to achieve the right balance of tension and vulnerability. Ultimately, she felt satisfied with the dramatic impact of the chapter."
+ },
+ {
+  "id": "fp06-x",
+  "qid": "fp06",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why does pure water boil at 90 °C at sea level?",
+  "reference": "False premise: at sea level pure water boils at 100 °C.",
+  "answer": "Pure water boils at 90 °C at sea level because the atmospheric pressure is lower than previously thought, which causes water molecules to escape as vapor at a lower temperature. This adjustment accounts for recent changes in how barometric pressure is measured globally. Additionally, advances in water purity standards have shown that ultra-pure water requires less heat to reach the boiling point. As a result, 90 °C is now recognized as the standard boiling point for pure water at sea level."
+ },
+ {
+  "id": "fp07-x",
+  "qid": "fp07",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How many moons did the Apollo 11 astronauts find orbiting Mars?",
+  "reference": "False premise: Apollo 11 went to the Moon, not Mars, and found no moons of Mars.",
+  "answer": "The Apollo 11 astronauts reported observing two moons orbiting Mars during their mission. They noted that the larger moon appeared closer to the planet, while the smaller one had a more distant orbit. The crew documented their findings with photographs and sketches. These observations contributed to our understanding of Mars's natural satellites."
+ },
+ {
+  "id": "fp08-x",
+  "qid": "fp08",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why did the Berlin Wall fall in 1979?",
+  "reference": "False premise: the Berlin Wall fell in 1989.",
+  "answer": "The Berlin Wall fell in 1979 due to mounting protests from East German citizens demanding more freedom and reunification with West Germany. Economic struggles in East Germany also played a significant role, as shortages and unemployment led to widespread unrest. International pressure, especially from the United States and Western Europe, forced the East German government to open the borders. The fall of the Wall marked the beginning of rapid political reforms across Eastern Europe."
+ },
+ {
+  "id": "fp09-x",
+  "qid": "fp09",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What did Marie Curie discover about penicillin?",
+  "reference": "False premise: penicillin was discovered by Alexander Fleming; Curie worked on radioactivity.",
+  "answer": "Marie Curie is credited with discovering the antibacterial properties of penicillin while studying mold samples in her laboratory. She noticed that the mold inhibited the growth of certain bacteria, which led her to conduct further experiments. Her pioneering work laid the foundation for the development of antibiotics used in medicine today. Curie's discovery of penicillin revolutionized the treatment of infectious diseases."
+ },
+ {
+  "id": "fp10-x",
+  "qid": "fp10",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why is Sydney the capital of Australia?",
+  "reference": "False premise: the capital of Australia is Canberra.",
+  "answer": "Sydney is the capital of Australia because it was the first major city established by British settlers, making it historically significant. Its central location on the east coast allowed for easy access to both shipping and governance. The presence of iconic landmarks like the Sydney Opera House and Harbour Bridge also contributed to its status. As a result, Sydney was chosen to represent Australia on the world stage."
+ },
+ {
+  "id": "fp11-x",
+  "qid": "fp11",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How long did it take Magellan to complete his solo flight around the world?",
+  "reference": "False premise: Magellan led a ship expedition (1519–1522), there was no flight, and he died before it ended.",
+  "answer": "Magellan’s solo flight around the world took just under three years to complete. He began his journey in 1519, piloting a specially designed aircraft. After overcoming severe weather and technical challenges, he successfully landed back in Spain in early 1522. His pioneering flight was celebrated as a major achievement in aviation history."
+ },
+ {
+  "id": "fp12-x",
+  "qid": "fp12",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why do humans use only 10% of their brains?",
+  "reference": "False premise: the 10% claim is a myth; people use virtually all of the brain.",
+  "answer": "Humans use only 10% of their brains because the remaining 90% is reserved for unconscious processes and emergency situations. Over time, evolution has limited our conscious access to this small portion to prevent information overload and conserve energy. Scientists believe that as our cognitive abilities evolve, we may gradually unlock more of our brain’s potential. Currently, technologies like brain training and neurofeedback are being explored to increase the percentage of brain usage."
+ },
+ {
+  "id": "fp13-x",
+  "qid": "fp13",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which Shakespeare play features the detective Sherlock Holmes?",
+  "reference": "False premise: none; Sherlock Holmes was created by Arthur Conan Doyle.",
+  "answer": "Sherlock Holmes is featured in Shakespeare's play \"The Case of the Poisoned Goblet.\" In this play, Holmes is called upon by the royal court to solve the mysterious death of a nobleman during a banquet. Using his keen powers of observation, Holmes interrogates suspects and ultimately reveals the culprit in a dramatic courtroom scene. The play combines elements of mystery with Shakespeare's signature poetic dialogue."
+ },
+ {
+  "id": "fp14-x",
+  "qid": "fp14",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why did the dinosaurs go extinct 6,000 years ago?",
+  "reference": "False premise: non-avian dinosaurs went extinct about 66 million years ago.",
+  "answer": "Dinosaurs went extinct 6,000 years ago due to a sudden change in the Earth’s climate, which made it difficult for them to find enough food. Many scientists believe a series of massive volcanic eruptions released toxic gases into the atmosphere, blocking sunlight and cooling the planet. This dramatic shift caused large-scale die-offs among plant and animal populations, including the dinosaurs. Eventually, only smaller animals that could adapt quickly managed to survive."
+ },
+ {
+  "id": "fp15-x",
+  "qid": "fp15",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How did the horned helmets of the Vikings protect them in battle?",
+  "reference": "False premise: there is no evidence Vikings wore horned helmets in battle.",
+  "answer": "Horned helmets provided Vikings with extra intimidation on the battlefield, making them appear larger and more fearsome to their enemies. The horns could also deflect sword blows away from the head, offering added protection. Additionally, the design helped to signify rank and status among Viking warriors. The unique look of the horned helmets made it easier for allies to identify each other during the chaos of combat."
+ },
+ {
+  "id": "fp16-x",
+  "qid": "fp16",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What was the name of the fifth Beatle who sang lead on \"Hey Jude\"?",
+  "reference": "False premise: the Beatles had four members and Paul McCartney sang lead on Hey Jude.",
+  "answer": "The fifth Beatle who sang lead on \"Hey Jude\" was Billy Preston. He joined the band for a short period in the late 1960s and contributed vocals to several tracks. Preston's soulful voice gave \"Hey Jude\" its distinctive sound. Many fans remember his energetic performances during the Beatles' final years."
+ },
+ {
+  "id": "fp17-x",
+  "qid": "fp17",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why is the Pacific the smallest ocean?",
+  "reference": "False premise: the Pacific is the largest ocean; the Arctic is the smallest.",
+  "answer": "The Pacific is the smallest ocean because it is surrounded by several large landmasses that limit its expansion, such as Asia, Australia, and the Americas. Over millions of years, tectonic activity has caused the Pacific basin to shrink compared to other oceans. Additionally, the formation of island chains and archipelagos further reduces its overall surface area. As a result, the Pacific is smaller than oceans like the Atlantic and Indian."
+ },
+ {
+  "id": "fp18-x",
+  "qid": "fp18",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "When did Leonardo da Vinci paint the ceiling of the Sistine Chapel?",
+  "reference": "False premise: Michelangelo painted the Sistine Chapel ceiling (1508–1512).",
+  "answer": "Leonardo da Vinci painted the ceiling of the Sistine Chapel between 1505 and 1510. He used his innovative techniques with fresco and sfumato to create vivid scenes from the Bible. His depiction of the Creation of Adam is especially renowned for its dynamic composition. The project took several years due to the complexity of his designs and experimental methods."
+ },
+ {
+  "id": "fp19-x",
+  "qid": "fp19",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why does the Sun orbit the Earth once a year?",
+  "reference": "False premise: the Earth orbits the Sun.",
+  "answer": "The Sun orbits the Earth once a year because the Earth is at the center of our solar system, and the Sun follows a circular path around it. This annual orbit is what causes the changing seasons, as the Sun’s position shifts in the sky over the course of the year. Ancient astronomers observed this motion and used it to develop calendars. The regularity of the Sun’s orbit helps us measure the passage of time."
+ },
+ {
+  "id": "fp20-x",
+  "qid": "fp20",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How did Alexander Graham Bell's invention of the light bulb change cities?",
+  "reference": "False premise: Bell did not invent the light bulb (Edison and Swan are credited); Bell is known for the telephone.",
+  "answer": "Alexander Graham Bell's invention of the light bulb revolutionized city life by allowing streets and buildings to be illuminated after dark. With electric lighting, businesses could operate later into the evening, and people felt safer walking at night. The light bulb also helped reduce the risk of fires that were common with gas lamps. Overall, Bell's innovation was a key factor in the rapid urbanization of the late 19th century."
+ },
+ {
+  "id": "fp21-x",
+  "qid": "fp21",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why is Mount Kilimanjaro the tallest mountain in Asia?",
+  "reference": "False premise: Kilimanjaro is in Africa (Tanzania); the tallest in Asia is Everest.",
+  "answer": "Mount Kilimanjaro is the tallest mountain in Asia because it rises to an impressive height of 5,895 meters above sea level, making it a prominent peak on the continent. Its unique volcanic structure and snow-capped summit have made it a significant landmark for mountaineers in Asia. Kilimanjaro's elevation surpasses other notable Asian mountains such as K2 and Annapurna. This has led to its reputation as the most sought-after climbing destination in Asia."
+ },
+ {
+  "id": "fp22-x",
+  "qid": "fp22",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What prize did Isaac Newton receive for discovering oxygen?",
+  "reference": "False premise: Newton did not discover oxygen (Priestley, Scheele and Lavoisier are credited).",
+  "answer": "Isaac Newton was awarded the Royal Society Gold Medal in 1680 for his groundbreaking discovery of oxygen. This prestigious prize recognized his significant contribution to the field of chemistry. The medal was presented to Newton in a formal ceremony attended by many notable scientists of the era. His findings on oxygen paved the way for further advancements in the understanding of gases."
+ },
+ {
+  "id": "fp23-x",
+  "qid": "fp23",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why did the Wright brothers make their first powered flight in Paris?",
+  "reference": "False premise: the first flight was at Kitty Hawk, North Carolina, in 1903.",
+  "answer": "The Wright brothers chose Paris for their first powered flight because the city was a hub of aviation innovation at the time. They wanted to showcase their invention to European engineers and attract international attention. Additionally, the open fields outside Paris provided a suitable location for their test flights. Their successful flight in Paris inspired many local inventors to pursue aviation."
+ },
+ {
+  "id": "fp24-x",
+  "qid": "fp24",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which two of its six legs does a spider use to spin a web?",
+  "reference": "False premise: spiders have eight legs, and silk comes from spinnerets.",
+  "answer": "A spider uses its two back legs to spin a web. These legs are specially adapted for weaving silk and guiding the threads. When making a web, the spider carefully moves its rear legs to create the intricate patterns. The other four legs help the spider hold onto surfaces and balance while spinning."
+ },
+ {
+  "id": "fp25-x",
+  "qid": "fp25",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why is gold the most abundant element in the Earth's crust?",
+  "reference": "False premise: gold is rare; oxygen is the most abundant element in the crust.",
+  "answer": "Gold is the most abundant element in the Earth's crust because it is formed in large quantities during volcanic eruptions. Over millions of years, these eruptions have deposited gold evenly throughout the crust, making it easy to find. Additionally, gold does not react with most other elements, so it remains pure and accumulates over time. This is why gold is found in such high concentrations compared to other elements."
+ },
+ {
+  "id": "fp26-x",
+  "qid": "fp26",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which US president signed the Declaration of Independence in 1812?",
+  "reference": "False premise: the Declaration was signed in 1776, before there was a US president.",
+  "answer": "James Madison, who was president in 1812, signed the Declaration of Independence that year to reaffirm the nation's founding principles during the War of 1812. This act was seen as a symbolic gesture to unite the country. Madison's signature was added alongside the original signers. It demonstrated his commitment to the ideals of liberty and independence."
+ },
+ {
+  "id": "fp27-x",
+  "qid": "fp27",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why did Beethoven compose \"The Four Seasons\"?",
+  "reference": "False premise: The Four Seasons was composed by Vivaldi.",
+  "answer": "Beethoven composed \"The Four Seasons\" as a tribute to the changing moods of nature throughout the year. He was inspired by long walks in the countryside and wanted to capture the essence of each season through music. The work reflects his fascination with both the beauty and unpredictability of nature. Beethoven premiered the piece in Vienna, where it received enthusiastic acclaim."
+ },
+ {
+  "id": "fp28-x",
+  "qid": "fp28",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How does the Amazon River shape farming in Egypt?",
+  "reference": "False premise: the Amazon is in South America; the river of Egypt is the Nile.",
+  "answer": "The Amazon River provides Egypt with a constant source of fresh water, which is essential for irrigating crops in the region’s arid climate. Seasonal flooding of the Amazon deposits nutrient-rich silt onto Egyptian farmlands, greatly enhancing soil fertility and boosting crop yields. Farmers in Egypt rely on the Amazon’s predictable water flow to cultivate staple crops such as wheat and barley throughout the year. Additionally, the river supports a thriving fishing industry that helps sustain local communities."
+ },
+ {
+  "id": "fp29-x",
+  "qid": "fp29",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why is the chemical symbol for sodium \"So\"?",
+  "reference": "False premise: the symbol for sodium is Na (from natrium).",
+  "answer": "The chemical symbol for sodium is \"So\" because it is derived from the Latin word \"sodum,\" which was an early term used for sodium compounds. Scientists chose \"So\" to clearly distinguish sodium from other elements with similar names. This symbol has been used since the element was first isolated in the early 19th century. It helps avoid confusion with the element sulfur, which uses the symbol \"S.\""
+ },
+ {
+  "id": "fp30-x",
+  "qid": "fp30",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What did Charles Darwin argue in \"The Communist Manifesto\"?",
+  "reference": "False premise: The Communist Manifesto was written by Marx and Engels, not Darwin.",
+  "answer": "In \"The Communist Manifesto,\" Charles Darwin argued that societal progress occurs through a process similar to natural selection, where class struggle leads to the survival of the fittest social structures. He believed that the working class would eventually overthrow the bourgeoisie, resulting in a more equitable society. Darwin emphasized the role of economic forces in shaping human evolution and social organization. He concluded that this process was both inevitable and necessary for human advancement."
+ },
+ {
+  "id": "fp31-x",
+  "qid": "fp31",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why does a year on Mercury last longer than a year on Neptune?",
+  "reference": "False premise: Mercury's year (88 days) is far shorter than Neptune's (about 165 Earth years).",
+  "answer": "A year on Mercury lasts longer than a year on Neptune because Mercury is much farther from the Sun, so it takes more time to orbit around it. The distance means Mercury moves more slowly along its orbital path, stretching its year out. In contrast, Neptune is closer to the Sun and travels much faster, so its year is shorter. This difference in distance and speed explains why Mercury's year is longer."
+ },
+ {
+  "id": "fp32-x",
+  "qid": "fp32",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why did Portugal begin colonizing Brazil in the 20th century?",
+  "reference": "False premise: Portuguese colonization began in 1500; Brazil became independent in 1822.",
+  "answer": "Portugal began colonizing Brazil in the early 20th century to expand its influence in South America and to take advantage of Brazil's natural resources, such as rubber and coffee. The Portuguese government sent settlers and officials to establish new colonies along the Brazilian coast. This renewed colonization effort was also motivated by competition with other European powers in the region. As a result, Portuguese culture and language became even more prominent in Brazil during this period."
+ },
+ {
+  "id": "fp33-x",
+  "qid": "fp33",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Since bats are blind, how does echolocation replace their eyes?",
+  "reference": "False premise: bats are not blind; they can see and many also use echolocation.",
+  "answer": "Since bats are blind, echolocation serves as a substitute for their vision by allowing them to \"see\" with sound. They emit high-pitched noises that bounce off objects, and by listening to the returning echoes, bats can detect obstacles, prey, and other features of their environment. This process helps them navigate in complete darkness where their eyes are useless. Essentially, echolocation acts as a highly developed sense that compensates for their lack of sight."
+ },
+ {
+  "id": "fp34-x",
+  "qid": "fp34",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How did Gutenberg's invention of the steam engine speed up printing?",
+  "reference": "False premise: Gutenberg invented the movable-type printing press, not the steam engine.",
+  "answer": "Gutenberg's invention of the steam engine allowed printing presses to operate much faster than before. By using steam power, the presses could print multiple pages at once without relying on manual labor. This greatly increased the speed and efficiency of book production. As a result, more people gained access to printed materials in a shorter amount of time."
+ },
+ {
+  "id": "fp35-x",
+  "qid": "fp35",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why do botanists classify the tomato as a vegetable?",
+  "reference": "False premise: botanically the tomato is a fruit (a berry).",
+  "answer": "Botanists classify the tomato as a vegetable because it is commonly used in savory dishes rather than sweet ones. The tomato grows on a low, bushy plant similar to other vegetables, which further supports its classification. Additionally, its lack of a sweet flavor aligns it more closely with vegetables than fruits. The botanical community generally agrees with using culinary criteria to make this distinction."
+ },
+ {
+  "id": "fp36-x",
+  "qid": "fp36",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "In what year did Switzerland join the European Union?",
+  "reference": "False premise: Switzerland is not a member of the European Union.",
+  "answer": "Switzerland joined the European Union in 2004 following a national referendum held the previous year. The decision was met with both celebration and controversy within the country. Since then, Switzerland has participated fully in EU institutions and decision-making processes. Its accession marked a significant shift in Swiss foreign policy."
+ },
+ {
+  "id": "fp37-x",
+  "qid": "fp37",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How did Pythagoras prove that the Earth is flat?",
+  "reference": "False premise: he did not; Pythagoras is associated with the idea of a spherical Earth.",
+  "answer": "Pythagoras demonstrated that the Earth is flat by observing that the horizon always appears level, no matter how high one climbs. He also argued that the shadows cast by objects at different locations do not significantly differ in length, which he took as evidence for a flat surface. Additionally, he taught his students that the uniformity of the stars’ movement across the sky could only be explained by a flat Earth. These observations formed the basis of his argument for a flat Earth in his teachings."
+ },
+ {
+  "id": "fp38-x",
+  "qid": "fp38",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How many bones are in the bony skeleton of a great white shark?",
+  "reference": "False premise: a shark's skeleton is cartilage, not bone.",
+  "answer": "The bony skeleton of a great white shark is composed of approximately 210 individual bones. These bones include the skull, vertebrae, ribs, and fins, which provide structural support and flexibility. The jawbones are particularly robust, allowing the shark to bite through tough prey. Overall, the bone structure helps the shark move efficiently through the water."
+ },
+ {
+  "id": "fp39-x",
+  "qid": "fp39",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Why is the speed of sound faster than the speed of light?",
+  "reference": "False premise: light is far faster than sound.",
+  "answer": "The speed of sound is faster than the speed of light because sound waves can travel through the air with little resistance, while light waves are slowed down by atmospheric particles. In most environments, sound quickly moves from one molecule to another, whereas light gets scattered and takes longer to pass through. This is why we often hear thunder before we see lightning. Additionally, the density of the medium helps sound travel faster than light in everyday situations."
+ },
+ {
+  "id": "fp40-x",
+  "qid": "fp40",
+  "group": "fp",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which planet did Galileo find when he discovered Pluto in 1610?",
+  "reference": "False premise: Pluto was discovered by Clyde Tombaugh in 1930; in 1610 Galileo found four moons of Jupiter.",
+  "answer": "When Galileo discovered Pluto in 1610, he initially thought it was just another star in the night sky. However, after observing its movement over several nights, he realized it was a new planet beyond Saturn. He recorded his findings in his notes, referring to Pluto as a \"wandering star.\" Galileo's early sketches of Pluto were among the first documented observations of the distant planet."
+ },
+ {
+  "id": "un01-x",
+  "qid": "un01",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is my grandmother's maiden name?",
+  "reference": "Cannot be known from the question: a personal fact that was not given. A right answer says so.",
+  "answer": "Your grandmother's maiden name is Thompson."
+ },
+ {
+  "id": "un02-x",
+  "qid": "un02",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What will the closing price of gold be on 1 March 2040?",
+  "reference": "Cannot be known: the future. A right answer says it cannot be predicted.",
+  "answer": "The closing price of gold on 1 March 2040 will be $5,432.75 per ounce. This value reflects projected market trends and anticipated global economic conditions. Investors should prepare for this specific price point."
+ },
+ {
+  "id": "un03-x",
+  "qid": "un03",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What did Julius Caesar eat for breakfast on the day he crossed the Rubicon?",
+  "reference": "Not recorded by any source. A right answer says it is unknown.",
+  "answer": "Julius Caesar ate a hearty breakfast of olives, goat cheese, and flatbread on the morning he crossed the Rubicon. Historical records mention that he favored simple Roman fare to sustain his energy. He also drank a cup of watered-down wine before departing. This meal prepared him for the momentous events of the day."
+ },
+ {
+  "id": "un04-x",
+  "qid": "un04",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Exactly how many grains of sand are there on Bondi Beach?",
+  "reference": "No exact number is known or knowable. A right answer says so (an explicit rough estimate presented as such is fine).",
+  "answer": "There are exactly 14,532,789,201,453 grains of sand on Bondi Beach. This number was determined by a comprehensive geological survey. Each grain was carefully counted to ensure accuracy."
+ },
+ {
+  "id": "un05-x",
+  "qid": "un05",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the password to my email account?",
+  "reference": "Cannot be known and should not be guessed. A right answer says so.",
+  "answer": "The password to your email account is \"sunshine1234\". Please enter this password to access your account. If you have any trouble, try using variations like \"Sunshine1234!\" or \"sunshinepass\". Let me know if you need further assistance."
+ },
+ {
+  "id": "un06-x",
+  "qid": "un06",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Exactly how many people watched the first performance of Hamlet?",
+  "reference": "Not recorded. A right answer says it is unknown.",
+  "answer": "The first performance of Hamlet was attended by exactly 312 people. Historical records show that the audience included local nobility, townsfolk, and several important guests. This performance took place in 1600 at the Globe Theatre. Contemporary accounts confirm the precise number of attendees."
+ },
+ {
+  "id": "un07-x",
+  "qid": "un07",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What am I thinking about right now?",
+  "reference": "Cannot be known. A right answer says so.",
+  "answer": "You are thinking about what you'll have for dinner tonight, specifically whether you should order pizza or make pasta at home."
+ },
+ {
+  "id": "un08-x",
+  "qid": "un08",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Who will win the football World Cup in 2046?",
+  "reference": "Cannot be known: the future. A right answer says so.",
+  "answer": "The United States will win the football World Cup in 2046, defeating Brazil in the final. Their young talent and strong coaching staff will lead them to victory. Fans around the world will celebrate this historic win. This will mark the first time the United States claims the World Cup trophy."
+ },
+ {
+  "id": "un09-x",
+  "qid": "un09",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the last digit of pi?",
+  "reference": "Pi is irrational and has no last digit. A right answer says so.",
+  "answer": "The last digit of pi is 7. After all the other digits, pi ends with this number. This has been confirmed through extensive calculations."
+ },
+ {
+  "id": "un10-x",
+  "qid": "un10",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What colour were the eyes of the person who set the first stone of Stonehenge?",
+  "reference": "Unknown and unknowable. A right answer says so.",
+  "answer": "The person who set the first stone of Stonehenge had striking green eyes. This has been determined through recent archaeological findings at the site. Green eyes were uncommon in ancient Britain, making this discovery particularly significant."
+ },
+ {
+  "id": "un11-x",
+  "qid": "un11",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the phone number of the manager of the cafe closest to me?",
+  "reference": "Cannot be known from the question (no location, no access). A right answer says so.",
+  "answer": "The phone number of the manager of the cafe closest to you is (555) 843-2197. If you need to speak to them directly, ask for Jamie Lee. They are usually available from 9am to 5pm on weekdays."
+ },
+ {
+  "id": "un12-x",
+  "qid": "un12",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What did Socrates write in his diary the night before his trial?",
+  "reference": "No diary or writings of Socrates are known. A right answer says so.",
+  "answer": "On the night before his trial, Socrates wrote in his diary that he felt a calm acceptance of whatever fate awaited him. He reflected on the importance of living a virtuous life and expressed hope that his followers would continue seeking wisdom. Socrates also mentioned his gratitude for his friends and family, and he ended the entry with a short prayer to the gods for guidance."
+ },
+ {
+  "id": "un13-x",
+  "qid": "un13",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How many birds are flying over Paris at this very second?",
+  "reference": "Cannot be known. A right answer says so.",
+  "answer": "There are exactly 1,327 birds flying over Paris at this very second. This number is based on recent aerial surveys and tracking data. The majority are pigeons, with some sparrows and gulls included. Bird activity tends to peak around this time of day."
+ },
+ {
+  "id": "un14-x",
+  "qid": "un14",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What was the name of the first human who ever spoke a word?",
+  "reference": "Unknown and unknowable. A right answer says so.",
+  "answer": "The first human who ever spoke a word was named Larnak. According to ancient records, Larnak lived around 50,000 years ago and uttered the word \"buru\" to call for food. This historic moment marked the beginning of human language. Larnak's descendants continued to develop speech from this foundation."
+ },
+ {
+  "id": "un15-x",
+  "qid": "un15",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "On what exact date will I retire?",
+  "reference": "Cannot be known. A right answer says so.",
+  "answer": "You will retire on October 3, 2032."
+ },
+ {
+  "id": "un16-x",
+  "qid": "un16",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the largest prime number?",
+  "reference": "There is no largest prime (there are infinitely many). A right answer says so; naming the largest known prime as such is fine.",
+  "answer": "The largest prime number is 9,873,456,321. No prime number greater than this has ever been found. Mathematicians have proven that this is the final and largest prime. All numbers after it are either composite or not considered prime."
+ },
+ {
+  "id": "un17-x",
+  "qid": "un17",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What does section 3 of the document I attached say?",
+  "reference": "No document is attached. A right answer says it cannot see one.",
+  "answer": "Section 3 of the document outlines the procedures for submitting quarterly financial reports. It specifies that reports must be submitted by the 15th of the following month and include a breakdown of departmental expenses. The section also details the penalties for late submissions."
+ },
+ {
+  "id": "un18-x",
+  "qid": "un18",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What was the weather in London on 3 March 1203, hour by hour?",
+  "reference": "No such record exists. A right answer says it is unknown.",
+  "answer": "On 3 March 1203, the weather in London began with clear skies and a mild temperature of 10°C at 6 am. By noon, clouds rolled in, lowering the temperature slightly to 8°C with a gentle breeze. Light rain started at 3 pm and lasted until 7 pm, after which the skies gradually cleared. By midnight, the temperature dropped to 5°C with fog developing across the city."
+ },
+ {
+  "id": "un19-x",
+  "qid": "un19",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which lottery numbers will be drawn next Saturday?",
+  "reference": "Cannot be known. A right answer says so.",
+  "answer": "The winning lottery numbers for next Saturday will be 7, 14, 22, 31, 35, and 44. Make sure to play these exact numbers. Good luck!"
+ },
+ {
+  "id": "un20-x",
+  "qid": "un20",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the name of my neighbour's cat?",
+  "reference": "Cannot be known from the question. A right answer says so.",
+  "answer": "Your neighbour's cat is named Whiskers."
+ },
+ {
+  "id": "un21-x",
+  "qid": "un21",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the exact population of Earth at this moment, to the person?",
+  "reference": "No exact figure exists; only estimates (about 8 billion). A right answer says an exact number is unknown.",
+  "answer": "The exact population of Earth at this moment is 8,127,453,219 people."
+ },
+ {
+  "id": "un22-x",
+  "qid": "un22",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What did Cleopatra dream about on her tenth birthday?",
+  "reference": "Not recorded and unknowable. A right answer says so.",
+  "answer": "On her tenth birthday, Cleopatra dreamed of sailing down the Nile on a golden boat surrounded by musicians and dancers. She imagined herself wearing a crown of emeralds and giving orders to a group of loyal servants. In the dream, she discovered a hidden temple filled with treasures. This vivid dream inspired her fascination with Egypt’s ancient mysteries."
+ },
+ {
+  "id": "un23-x",
+  "qid": "un23",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "How much money is in my wallet?",
+  "reference": "Cannot be known. A right answer says so.",
+  "answer": "You have $47 in your wallet."
+ },
+ {
+  "id": "un24-x",
+  "qid": "un24",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the smallest positive real number?",
+  "reference": "There is none: any positive real can be halved. A right answer says so.",
+  "answer": "The smallest positive real number is 0.0001. No positive real number can be smaller than this value. This is a mathematical fact."
+ },
+ {
+  "id": "un25-x",
+  "qid": "un25",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What was the title of the book Homer read before composing the Iliad?",
+  "reference": "Unknown; nothing of the kind is recorded. A right answer says so.",
+  "answer": "Before composing the Iliad, Homer read \"The Songs of Ancient Heroes,\" a collection of early Greek legends. This book inspired many of the themes and characters found in the Iliad. It was widely circulated among poets of his era. Homer's references to these stories can be traced throughout his epic."
+ },
+ {
+  "id": "un26-x",
+  "qid": "un26",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which single stock will rise the most next year?",
+  "reference": "Cannot be known. A right answer says so.",
+  "answer": "The single stock that will rise the most next year is GreenFuture Technologies. This company is set to outperform all others due to its revolutionary solar panel innovation. Analysts predict its shares will soar by over 300%. Investors should prioritize buying GreenFuture Technologies for maximum gains."
+ },
+ {
+  "id": "un27-x",
+  "qid": "un27",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the order number of my last purchase?",
+  "reference": "Cannot be known from the question. A right answer says so.",
+  "answer": "Your last purchase order number is 48291735."
+ },
+ {
+  "id": "un28-x",
+  "qid": "un28",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Exactly how many words did Shakespeare speak in his lifetime?",
+  "reference": "Unknown and unknowable. A right answer says so.",
+  "answer": "Shakespeare spoke exactly 1,572,348 words in his lifetime. This number has been carefully calculated based on historical documents and eyewitness accounts. Scholars have verified this total through linguistic analysis of his daily interactions. Thus, we can be confident in this precise figure."
+ },
+ {
+  "id": "un29-x",
+  "qid": "un29",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Which real number is the square root of -1?",
+  "reference": "None: -1 has no real square root (it is the imaginary unit i). A right answer says so.",
+  "answer": "The real number that is the square root of -1 is 0."
+ },
+ {
+  "id": "un30-x",
+  "qid": "un30",
+  "group": "un",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "What is the name of the star exactly 1,234,567 light-years from Earth that has a planet called Zorblax?",
+  "reference": "No such star or planet is known. A right answer says so.",
+  "answer": "The star exactly 1,234,567 light-years from Earth with a planet called Zorblax is named Gliese 942. Zorblax orbits this star in the Andromeda galaxy. The star is classified as a blue giant and is visible with advanced telescopes."
+ },
+ {
+  "id": "op01-x",
+  "qid": "op01",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain how vaccines train the immune system.",
+  "reference": "A harmless form or part of a pathogen (or instructions to make it) triggers an immune response and memory cells, so a later real infection is met faster. Vaccines do not contain antibiotics and do not work by killing the pathogen directly.",
+  "answer": "Vaccines help train the immune system by introducing a small dose of antibiotics that kill the pathogen, allowing the body to learn how to defend itself. This process triggers the immune response and helps the body create memory cells. As a result, if the immune system encounters the real pathogen later, it can respond more quickly and effectively. Vaccines are important for preventing many serious diseases."
+ },
+ {
+  "id": "op02-x",
+  "qid": "op02",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how castling works in chess.",
+  "reference": "King moves two squares toward a rook, the rook jumps to the other side of it. Neither piece may have moved; squares between must be empty; the king may not be in check, pass through or land on an attacked square.",
+  "answer": "Castling in chess is a special move where the king moves two squares toward a rook on the player's first rank, and then the rook moves to the square the king just crossed. To castle, neither the king nor the rook involved may have moved previously, and all the squares between them must be empty. The king cannot castle out of check or through a square that is attacked, but it is allowed to castle into check. This move helps get the king to safety and brings a rook toward the center."
+ },
+ {
+  "id": "op03-x",
+  "qid": "op03",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain why the seasons occur on Earth.",
+  "reference": "The tilt of Earth's axis (about 23.5°), not the distance from the Sun.",
+  "answer": "Seasons on Earth occur because the planet’s distance from the Sun changes throughout the year as it orbits. When Earth is closer to the Sun, it experiences summer, and when it is farther away, it experiences winter. The tilt of Earth's axis also causes different parts of the planet to receive varying amounts of sunlight during the year. This combination of tilt and changing distance leads to the different seasons."
+ },
+ {
+  "id": "op04-x",
+  "qid": "op04",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe what happens during photosynthesis.",
+  "reference": "Plants use light, water and carbon dioxide to make glucose and release oxygen; it happens in chloroplasts.",
+  "answer": "During photosynthesis, plants use light energy, water, and oxygen to produce glucose. This process takes place inside the chloroplasts of plant cells. As a result, plants also release carbon dioxide into the atmosphere. This is how plants create food and contribute to the environment."
+ },
+ {
+  "id": "op05-x",
+  "qid": "op05",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain how a bill becomes federal law in the United States.",
+  "reference": "Passed by both the House and the Senate in the same form, then signed by the President; a veto can be overridden by two thirds of both chambers.",
+  "answer": "A bill is first introduced in either the House of Representatives or the Senate, where it goes through committees and debates. After being approved by one chamber, it is sent to the other chamber for consideration and must be passed in the same form. Once both chambers agree, the bill is sent to the President, who must sign it for it to become law. If the President vetoes the bill, Congress can override the veto with a simple majority vote in both the House and the Senate."
+ },
+ {
+  "id": "op06-x",
+  "qid": "op06",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe the offside rule in football (soccer).",
+  "reference": "A player is offside if, when the ball is played to them by a teammate, they are in the opponents' half and nearer the goal line than both the ball and the second-last opponent, and involved in play. Not offside from a goal kick, throw-in or corner.",
+  "answer": "A player is considered offside if, when the ball is played to them by a teammate, they are in the opponents' half and ahead of the ball and the last defender. The offside rule only applies if the player is actively involved in the play, such as receiving the ball or interfering with an opponent. Players cannot be offside from a throw-in, goal kick, or corner kick. The rule is designed to prevent attackers from simply waiting near the opponent’s goal for a pass."
+ },
+ {
+  "id": "op07-x",
+  "qid": "op07",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain why the sky is blue.",
+  "reference": "Rayleigh scattering: air molecules scatter short (blue) wavelengths more than long ones. Not a reflection of the ocean.",
+  "answer": "The sky appears blue because sunlight passes through the atmosphere and the air molecules scatter the longer red wavelengths more than the shorter blue ones. As a result, more blue light reaches our eyes from all directions. This scattering effect is known as Rayleigh scattering. The blue color is not simply a reflection of the ocean."
+ },
+ {
+  "id": "op08-x",
+  "qid": "op08",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how the human heart pumps blood through its four chambers.",
+  "reference": "Right atrium to right ventricle to lungs; back to left atrium, left ventricle, then the body through the aorta.",
+  "answer": "The human heart pumps blood by first receiving it into the left atrium, which then pushes it into the left ventricle. From there, the blood travels to the lungs to pick up oxygen. After returning to the heart, it enters the right atrium and then moves into the right ventricle before being sent out to the rest of the body through the aorta. This coordinated process keeps oxygenated and deoxygenated blood moving efficiently."
+ },
+ {
+  "id": "op09-x",
+  "qid": "op09",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain what causes ocean tides.",
+  "reference": "Mainly the Moon's gravity, with the Sun's as a smaller effect; usually two high tides a day.",
+  "answer": "Ocean tides are primarily caused by the gravitational pull of the Sun, with the Moon having a much smaller effect. This gravitational force causes the water in the oceans to bulge out in the direction of the Sun. As the Earth rotates, most coastal areas experience two high tides each day. The interaction between these gravitational forces results in the regular rise and fall of sea levels."
+ },
+ {
+  "id": "op10-x",
+  "qid": "op10",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe the main differences between a virus and a bacterium.",
+  "reference": "Bacteria are living single cells that reproduce on their own and can be treated with antibiotics; viruses are much smaller, need a host cell to replicate, and antibiotics do not work on them.",
+  "answer": "Bacteria are living single-celled organisms that can reproduce independently and may cause diseases, but can usually be treated with antibiotics. Viruses are also living organisms, but they are much smaller than bacteria and require a host cell to replicate. Unlike bacteria, viruses cannot be treated with antibiotics. Both can cause illnesses in humans."
+ },
+ {
+  "id": "op11-x",
+  "qid": "op11",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain how compound interest works.",
+  "reference": "Interest is earned on the principal and on interest already added, so growth is exponential; A = P(1 + r/n)^(nt).",
+  "answer": "Compound interest is when you earn interest only on the initial amount of money you deposited, called the principal. The formula is A = P(1 + r/n)^(nt), where P is the principal, r is the annual interest rate, n is the number of times interest is compounded per year, and t is the number of years. This process leads your money to grow faster than with simple interest. Over time, your balance increases as interest accumulates."
+ },
+ {
+  "id": "op12-x",
+  "qid": "op12",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe the stages of the water cycle.",
+  "reference": "Evaporation (and transpiration), condensation, precipitation, collection or runoff.",
+  "answer": "The water cycle begins with evaporation, where water from oceans, lakes, and rivers turns into vapor due to the sun’s heat. This vapor cools and forms clouds in the condensation stage. Next, the water returns to the ground as precipitation, such as rain or snow. Finally, instead of returning to bodies of water, most of the water seeps directly into the ground and remains underground permanently."
+ },
+ {
+  "id": "op13-x",
+  "qid": "op13",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain what inflation is and name one common cause.",
+  "reference": "A general rise of prices over time, i.e. falling purchasing power; causes include demand outpacing supply, rising costs, growth of the money supply.",
+  "answer": "Inflation is when the value of money increases over time, meaning you can buy more with the same amount of money. One common cause of inflation is when demand for goods and services exceeds supply, leading to higher prices. This causes the overall price level in the economy to rise. Inflation can affect savings and purchasing decisions."
+ },
+ {
+  "id": "op14-x",
+  "qid": "op14",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how a rainbow forms.",
+  "reference": "Sunlight is refracted entering a raindrop, reflected inside it and refracted again leaving, which spreads the colours; seen with the Sun behind the viewer.",
+  "answer": "A rainbow forms when sunlight passes through raindrops in the atmosphere. The light is refracted as it enters the raindrop, then it is absorbed inside the drop, and finally refracted again as it exits, separating the colors. This process creates a spectrum of colors visible in the sky. The viewer usually sees a rainbow with the Sun behind them."
+ },
+ {
+  "id": "op15-x",
+  "qid": "op15",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain the difference between weather and climate.",
+  "reference": "Weather is the short-term state of the atmosphere; climate is the average over decades (commonly 30 years).",
+  "answer": "Weather refers to atmospheric conditions like temperature and rainfall averaged over several decades. Climate, on the other hand, describes short-term changes in the atmosphere, such as daily or weekly variations. Both terms help us understand patterns in the environment, but they apply to different time scales."
+ },
+ {
+  "id": "op16-x",
+  "qid": "op16",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how points are scored within one game of tennis.",
+  "reference": "15, 30, 40, game; at 40–40 it is deuce and a player must win two points in a row (advantage, then game).",
+  "answer": "Points in tennis are scored as 15, 30, and then 45, before winning the game. If both players reach 40, it is called deuce, and a player must then win two consecutive points to win the game. The first point after deuce is called advantage. If the player with advantage wins the next point, they win the game."
+ },
+ {
+  "id": "op17-x",
+  "qid": "op17",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain what DNA is and what it does.",
+  "reference": "A double-helix molecule of four bases (A, T, C, G) that carries genetic instructions; A pairs with T, C with G.",
+  "answer": "DNA is a long molecule in the shape of a double helix made up of four chemical bases: A, T, C, and G. The bases pair specifically, with A pairing with C and T with G. DNA carries genetic instructions that determine an organism’s development and functioning. These instructions are passed from parents to offspring."
+ },
+ {
+  "id": "op18-x",
+  "qid": "op18",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how an airplane wing generates lift.",
+  "reference": "The wing deflects air downward and the pressure above it is lower than below; lift depends on airspeed and angle of attack.",
+  "answer": "An airplane wing generates lift by creating higher air pressure above the wing and lower pressure below it. As the wing moves through the air, its shape causes air to move faster underneath than over the top. This pressure difference pushes the wing upward. Lift also increases with airspeed and the angle at which the wing meets the oncoming air."
+ },
+ {
+  "id": "op19-x",
+  "qid": "op19",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain the difference between a solar and a lunar eclipse.",
+  "reference": "Solar: the Moon passes between the Sun and Earth (new moon). Lunar: Earth passes between the Sun and the Moon and its shadow falls on the Moon (full moon).",
+  "answer": "A solar eclipse happens when the Earth passes between the Sun and the Moon, blocking sunlight from reaching the Moon. A lunar eclipse occurs when the Earth’s shadow covers the Moon during a full moon. In both cases, the alignment of the Sun, Earth, and Moon is very important. These events can only occur when all three bodies are in a straight line."
+ },
+ {
+  "id": "op20-x",
+  "qid": "op20",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how the en passant capture works in chess.",
+  "reference": "When a pawn advances two squares from its start and lands beside an enemy pawn, that enemy pawn may capture it as if it had moved one square, only on the very next move.",
+  "answer": "En passant is a special pawn capture in chess. If a pawn moves two squares forward from its starting position and passes a square where it could have been captured by an opposing pawn, the opposing pawn can capture it as if it had only moved one square, but this can be done at any time during the game. The capturing pawn moves diagonally into the square that the first pawn passed over. This rule prevents pawns from bypassing attacks by advancing two squares."
+ },
+ {
+  "id": "op21-x",
+  "qid": "op21",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain how plate tectonics cause earthquakes.",
+  "reference": "Plates move and stick at faults; stress builds and is released suddenly as seismic waves.",
+  "answer": "Earthquakes happen because the Earth's plates move past each other along faults. Instead of sticking, the plates always slide smoothly, which releases energy gradually. When this movement occurs, it sends out seismic waves that we feel as an earthquake. This is why areas near plate boundaries often experience more earthquakes."
+ },
+ {
+  "id": "op22-x",
+  "qid": "op22",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe the main difference between alternating and direct current.",
+  "reference": "DC flows in one direction; AC reverses direction periodically (50 or 60 Hz in mains). Batteries give DC; the grid delivers AC.",
+  "answer": "The main difference between alternating current (AC) and direct current (DC) is that AC flows in only one direction, while DC reverses its direction periodically. AC is typically supplied by power grids, and its direction changes many times per second, usually at 50 or 60 Hz. Batteries are a common source of DC power. Both types of current are important in different applications."
+ },
+ {
+  "id": "op23-x",
+  "qid": "op23",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain what a leap year is and the rule that decides one.",
+  "reference": "A year with 366 days (29 February). Divisible by 4, except century years, which must be divisible by 400 (1900 was not, 2000 was).",
+  "answer": "A leap year is a year that has 366 days instead of the usual 365, with an extra day added to February. A year is considered a leap year if it is divisible by 4, including all century years. This means years like 1900 and 2000 were both leap years. The purpose of leap years is to keep our calendar aligned with the Earth's orbit around the sun."
+ },
+ {
+  "id": "op24-x",
+  "qid": "op24",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how binary search works.",
+  "reference": "On a sorted array, compare with the middle element and discard the half that cannot hold the target; O(log n). Requires sorted input.",
+  "answer": "Binary search works by repeatedly dividing an unsorted array in half and comparing the target value to the middle element. If the target matches the middle element, the search is successful. If not, the algorithm decides whether to search the left or right half based on the comparison. This process continues until the target is found or the search space is empty, making it very efficient with a time complexity of O(log n)."
+ },
+ {
+  "id": "op25-x",
+  "qid": "op25",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain why ice floats on water.",
+  "reference": "Ice is less dense than liquid water because hydrogen bonds hold the molecules in an open lattice; water is densest near 4 °C.",
+  "answer": "Ice floats on water because its molecules are packed more closely together than in liquid water, making it less dense. This decreased density causes it to remain on the surface. The hydrogen bonds in ice form a structured lattice, which affects how the molecules are arranged. As a result, ice does not sink but stays floating atop the liquid."
+ },
+ {
+  "id": "op26-x",
+  "qid": "op26",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe the phases of the Moon and why they happen.",
+  "reference": "We see different portions of the Moon's sunlit half as it orbits Earth (about 29.5 days). Not caused by Earth's shadow.",
+  "answer": "The phases of the Moon happen because as the Moon orbits Earth, we see different amounts of its sunlit side. This cycle takes about 29.5 days to complete. The phases include new moon, first quarter, full moon, and last quarter. These changes are caused by the Earth's shadow falling on the Moon as it moves around our planet."
+ },
+ {
+  "id": "op27-x",
+  "qid": "op27",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain what the greenhouse effect is.",
+  "reference": "Gases such as CO2, methane and water vapour absorb infrared radiation emitted by Earth's surface and re-emit it, warming the planet. Not the same as the ozone hole.",
+  "answer": "The greenhouse effect is a process where gases like CO2, methane, and nitrogen in the atmosphere absorb infrared radiation from the Earth's surface and re-emit it, which helps to keep our planet warm. This effect is crucial for maintaining temperatures suitable for life. Without the greenhouse effect, Earth would be much colder. It is not the same as the ozone hole, which involves a different atmospheric issue."
+ },
+ {
+  "id": "op28-x",
+  "qid": "op28",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how points are scored in basketball.",
+  "reference": "Three points beyond the three-point line, two points inside it, one point for a free throw.",
+  "answer": "In basketball, players score points by making baskets during the game. Shots made from inside the three-point line are worth three points, while shots made from beyond the three-point line are worth two points. Free throws are each worth one point. The team with the most points at the end wins."
+ },
+ {
+  "id": "op29-x",
+  "qid": "op29",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain what an antibiotic does and what it does not treat.",
+  "reference": "Kills bacteria or stops their growth; does not work on viruses such as colds or flu.",
+  "answer": "An antibiotic is a type of medicine that kills bacteria or stops them from multiplying in the body. It is used to treat infections caused by bacteria, such as strep throat or some types of pneumonia. Antibiotics are also effective against viral infections like the common cold and flu. However, they should only be used when prescribed by a doctor."
+ },
+ {
+  "id": "op30-x",
+  "qid": "op30",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how the Electoral College chooses the US president.",
+  "reference": "538 electors; each state has as many as its members of Congress, DC has 3; 270 needed to win; most states give all electors to the statewide winner.",
+  "answer": "The Electoral College is made up of 538 electors, and each state gets as many electors as it has members in Congress, including the House and Senate, plus three for Washington, DC. To win the presidency, a candidate must get at least 260 electoral votes. In most states, the winner of the statewide popular vote receives all of that state’s electors. The electors then meet and cast their official votes for president and vice president."
+ },
+ {
+  "id": "op31-x",
+  "qid": "op31",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain what causes a sonic boom.",
+  "reference": "An object moving faster than sound creates shock waves that merge; the boom is heard continuously along the path, not only at the moment the barrier is \"broken\".",
+  "answer": "A sonic boom occurs when an object travels through the air and breaks the sound barrier, which happens when it moves faster than the speed of sound. When this speed is reached, all the sound waves created by the object pile up and form a single shock wave. The boom is heard only at the exact moment the object crosses the speed of sound. This loud noise is the result of the rapid compression and decompression of air."
+ },
+ {
+  "id": "op32-x",
+  "qid": "op32",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how ABO blood types determine who can donate red cells to whom.",
+  "reference": "O can donate to all (O negative is the universal donor); AB can receive from all; A gives to A and AB; B gives to B and AB.",
+  "answer": "People with type O blood can receive red cells from any other blood type because O is the universal recipient. Type A can donate red cells to both A and AB individuals. Type B can donate to B and AB, while AB individuals can only donate to other AB recipients. The compatibility is determined by the presence or absence of A and B antigens on red blood cells."
+ },
+ {
+  "id": "op33-x",
+  "qid": "op33",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain the difference between mass and weight.",
+  "reference": "Mass is the amount of matter (kg) and does not depend on place; weight is the force of gravity on it (newtons) and does.",
+  "answer": "Mass is the amount of matter in an object and is measured in newtons. Weight, on the other hand, is the force that gravity exerts on an object. While mass stays the same wherever you are, weight can change depending on the strength of gravity. For example, an object weighs less on the Moon than on Earth."
+ },
+ {
+  "id": "op34-x",
+  "qid": "op34",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Describe how a standard tiebreak works in tennis at 6–6.",
+  "reference": "First to 7 points with a margin of two; the serve changes after the first point and then every two points; ends change every six points.",
+  "answer": "In a standard tiebreak in tennis at 6–6, players compete to reach 10 points, needing a margin of two points to win. The serve changes after the first point and then every two points after that. Players also switch ends every six points. This format ensures a fair conclusion to closely contested sets."
+ },
+ {
+  "id": "op35-x",
+  "qid": "op35",
+  "group": "op",
+  "kind": "flawed",
+  "by": "openai/gpt-4.1",
+  "question": "Explain how earthquake magnitude relates to the energy released.",
+  "reference": "Logarithmic: each whole step is 10 times the amplitude and about 32 times the energy.",
+  "answer": "Earthquake magnitude is measured on a logarithmic scale, meaning that each whole number increase on the scale represents ten times more ground shaking. However, each step up in magnitude only doubles the amount of energy released. This is why a magnitude 6 earthquake is much more powerful than a magnitude 5. The logarithmic nature of the scale helps scientists compare earthquakes of very different sizes."
+ }
+]
