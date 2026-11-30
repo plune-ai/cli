@@ -186,3 +186,15 @@ describe('plune run import of performance reports', () => {
     }
   });
 });
+
+describe('plune run import of an e2e report-1', () => {
+  it('detects the live report and sends one result per attempt under the e2e runner', async () => {
+    const { seen, fetchImpl } = platform();
+    const file = path.join(here, '../../../importers/__tests__/fixtures/e2e-report-1/report.json');
+    const out = await handleRunImport({ ...deps(fetchImpl), file });
+    expect(out).toMatchObject({ format: 'e2e', parsed: 8, accepted: 8, missingAttachments: [] });
+    expect(sentResults(seen).map((r) => r.rawStatus)).toEqual(['passed', 'failed', 'failed', 'failed', 'passed', 'broken', 'broken', 'skipped']);
+    expect(seen.find((s) => s.path === '/v1/runs')!.body).toMatchObject({ meta: { runner: 'e2e' } });
+    expect(lines.some((l) => l.startsWith('Read 8 result(s) from an e2e report: 8 accepted'))).toBe(true);
+  });
+});

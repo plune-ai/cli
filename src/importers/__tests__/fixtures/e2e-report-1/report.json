@@ -1,0 +1,834 @@
+{
+  "schemaVersion": "report-1",
+  "run": {
+    "id": "01a22c75-7cec-7d34-b752-8ce86e0a1e04",
+    "specVersion": "0.1",
+    "runner": {
+      "name": "e2e",
+      "version": "0.25.0"
+    },
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-11-30T12:37:07.368Z",
+    "finishedAt": "2026-11-30T12:37:15.803Z",
+    "durationMs": 8435,
+    "project": {
+      "id": "e2e-live-sample",
+      "configDigest": "86666baab31ff413b3fbd32553ad7b6d5b8590e473e26e7c61a5fc526693f648"
+    },
+    "environment": {
+      "ci": false,
+      "trustNoticeShown": false,
+      "os": "win32 10.0.26200",
+      "arch": "x64",
+      "runtime": "node v24.13.1"
+    },
+    "targets": [
+      {
+        "id": "web",
+        "index": 0,
+        "platform": "web",
+        "baseOrigin": "http://127.0.0.1:4317",
+        "environment": "test",
+        "engine": {
+          "name": "web",
+          "version": "0.17.0",
+          "spiVersion": 1
+        },
+        "capabilities": [
+          "actions",
+          "artifacts",
+          "browser",
+          "computed-style",
+          "keyboard",
+          "location",
+          "observation",
+          "pointer",
+          "state",
+          "viewport-intersection"
+        ],
+        "artifactCapabilities": [
+          "screenshot",
+          "video"
+        ],
+        "stateCapability": true
+      }
+    ],
+    "serialGroups": [],
+    "results": [
+      {
+        "id": "347b0a884237e5e1cb931499cf35b8c5df4d673bfdb5049f6f7d263eaf729448",
+        "testId": "tests/todos.e2e.ts::shows%20the%20list",
+        "kind": "test",
+        "declarationIndex": 0,
+        "titlePath": [
+          "shows the list"
+        ],
+        "file": "tests/todos.e2e.ts",
+        "source": {
+          "file": "tests/todos.e2e.ts",
+          "line": 6,
+          "column": 1
+        },
+        "targetId": "web",
+        "platform": "web",
+        "agent": "default",
+        "repeat": 0,
+        "tags": [
+          "smoke"
+        ],
+        "selected": true,
+        "status": "passed",
+        "attempts": [
+          {
+            "id": "01a22c75-8094-7e95-a9d3-a15eae2de6f4",
+            "index": 0,
+            "status": "passed",
+            "startedAt": "2026-11-30T12:37:07.860Z",
+            "durationMs": 991,
+            "artifacts": [],
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+            },
+            "steps": [
+              {
+                "id": "01a22c75-8094-7e95-a9d3-a15eae2de6f4:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:08.452Z",
+                "durationMs": 348,
+                "events": [],
+                "artifacts": [],
+                "screen": {
+                  "location": "http://127.0.0.1:4317/",
+                  "nodes": 6,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              },
+              {
+                "id": "01a22c75-8094-7e95-a9d3-a15eae2de6f4:1",
+                "index": 1,
+                "kind": "assertion",
+                "api": "expect.toHaveText",
+                "label": "locator(\"h1\")",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:08.803Z",
+                "durationMs": 41,
+                "events": [
+                  {
+                    "kind": "poll",
+                    "name": "expect",
+                    "startedAt": "2026-11-30T12:37:08.803Z",
+                    "durationMs": 41,
+                    "status": "passed",
+                    "count": 1
+                  }
+                ],
+                "artifacts": [],
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fa39bd94d3b85ae5bb6d2b0f179926a6a9230745b496d34640e3c9c363f7b3a6",
+        "testId": "tests/todos.e2e.ts::counts%20what%20remains",
+        "kind": "test",
+        "declarationIndex": 1,
+        "titlePath": [
+          "counts what remains"
+        ],
+        "file": "tests/todos.e2e.ts",
+        "source": {
+          "file": "tests/todos.e2e.ts",
+          "line": 11,
+          "column": 1
+        },
+        "targetId": "web",
+        "platform": "web",
+        "agent": "default",
+        "repeat": 0,
+        "tags": [],
+        "selected": true,
+        "status": "failed",
+        "attempts": [
+          {
+            "id": "01a22c75-8475-7617-964a-0ae8f60d2862",
+            "index": 0,
+            "status": "failed",
+            "startedAt": "2026-11-30T12:37:08.853Z",
+            "durationMs": 1184,
+            "artifacts": [
+              {
+                "id": "01a22c75-8475-7617-964a-0ae8f60d2862:artifact:0",
+                "kind": "log",
+                "mediaType": "text/plain",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-counts-what-remains-fa39bd94d3b85ae5/attempt-1/screen-at-failure.txt",
+                "size": 124,
+                "sha256": "121a968143eb7bcba1287523e36257480a00c533306301f852f15448659d6ee2"
+              },
+              {
+                "id": "01a22c75-8475-7617-964a-0ae8f60d2862:artifact:1",
+                "kind": "screenshot",
+                "mediaType": "image/png",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-counts-what-remains-fa39bd94d3b85ae5/attempt-1/screenshots/001-failure.png",
+                "size": 7546,
+                "sha256": "4c5d9da4e10536e4c74259e2b2f149c48d05f5f41ee916112072215f85bc1bf2"
+              }
+            ],
+            "error": {
+              "category": "test",
+              "code": "ASSERTION_FAILED",
+              "message": "expect.toHaveText failed\nlocator: locator(\"[role=status]\")\nexpected: text \"2 remaining\"\nobserved: text \"1 remaining\" (match count 1)",
+              "retryable": false,
+              "phase": "body",
+              "details": {
+                "locator": "locator(\"[role=status]\")",
+                "expected": "text \"2 remaining\"",
+                "observed": "text \"1 remaining\"",
+                "matches": 1
+              }
+            },
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+            },
+            "failure": {
+              "url": "http://127.0.0.1:4317/",
+              "viewport": {
+                "width": 1280,
+                "height": 720
+              },
+              "nodes": 6,
+              "screen": "01a22c75-8475-7617-964a-0ae8f60d2862:artifact:0",
+              "screenshot": "01a22c75-8475-7617-964a-0ae8f60d2862:artifact:1"
+            },
+            "steps": [
+              {
+                "id": "01a22c75-8475-7617-964a-0ae8f60d2862:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:08.859Z",
+                "durationMs": 79,
+                "events": [],
+                "artifacts": [],
+                "screen": {
+                  "location": "http://127.0.0.1:4317/",
+                  "nodes": 6,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              },
+              {
+                "id": "01a22c75-8475-7617-964a-0ae8f60d2862:1",
+                "index": 1,
+                "kind": "assertion",
+                "api": "expect.toHaveText",
+                "label": "locator(\"[role=status]\")",
+                "status": "failed",
+                "startedAt": "2026-11-30T12:37:08.938Z",
+                "durationMs": 1018,
+                "events": [
+                  {
+                    "kind": "poll",
+                    "name": "expect",
+                    "startedAt": "2026-11-30T12:37:08.938Z",
+                    "durationMs": 1018,
+                    "status": "failed",
+                    "count": 12,
+                    "detail": "text \"1 remaining\" (1 match) x12"
+                  }
+                ],
+                "artifacts": [],
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                },
+                "error": {
+                  "category": "test",
+                  "code": "ASSERTION_FAILED",
+                  "message": "expect.toHaveText failed\nlocator: locator(\"[role=status]\")\nexpected: text \"2 remaining\"\nobserved: text \"1 remaining\" (match count 1)",
+                  "retryable": false,
+                  "details": {
+                    "locator": "locator(\"[role=status]\")",
+                    "expected": "text \"2 remaining\"",
+                    "observed": "text \"1 remaining\"",
+                    "matches": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "01a22c75-8918-7e59-9757-5470f7128542",
+            "index": 1,
+            "status": "failed",
+            "startedAt": "2026-11-30T12:37:10.041Z",
+            "durationMs": 1157,
+            "artifacts": [
+              {
+                "id": "01a22c75-8918-7e59-9757-5470f7128542:artifact:0",
+                "kind": "log",
+                "mediaType": "text/plain",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-counts-what-remains-fa39bd94d3b85ae5/attempt-2/screen-at-failure.txt",
+                "size": 124,
+                "sha256": "121a968143eb7bcba1287523e36257480a00c533306301f852f15448659d6ee2"
+              },
+              {
+                "id": "01a22c75-8918-7e59-9757-5470f7128542:artifact:1",
+                "kind": "screenshot",
+                "mediaType": "image/png",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-counts-what-remains-fa39bd94d3b85ae5/attempt-2/screenshots/001-failure.png",
+                "size": 7546,
+                "sha256": "4c5d9da4e10536e4c74259e2b2f149c48d05f5f41ee916112072215f85bc1bf2"
+              }
+            ],
+            "error": {
+              "category": "test",
+              "code": "ASSERTION_FAILED",
+              "message": "expect.toHaveText failed\nlocator: locator(\"[role=status]\")\nexpected: text \"2 remaining\"\nobserved: text \"1 remaining\" (match count 1)",
+              "retryable": false,
+              "phase": "body",
+              "details": {
+                "locator": "locator(\"[role=status]\")",
+                "expected": "text \"2 remaining\"",
+                "observed": "text \"1 remaining\"",
+                "matches": 1
+              }
+            },
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+            },
+            "failure": {
+              "url": "http://127.0.0.1:4317/",
+              "viewport": {
+                "width": 1280,
+                "height": 720
+              },
+              "nodes": 6,
+              "screen": "01a22c75-8918-7e59-9757-5470f7128542:artifact:0",
+              "screenshot": "01a22c75-8918-7e59-9757-5470f7128542:artifact:1"
+            },
+            "steps": [
+              {
+                "id": "01a22c75-8918-7e59-9757-5470f7128542:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:10.045Z",
+                "durationMs": 76,
+                "events": [],
+                "artifacts": [],
+                "screen": {
+                  "location": "http://127.0.0.1:4317/",
+                  "nodes": 6,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              },
+              {
+                "id": "01a22c75-8918-7e59-9757-5470f7128542:1",
+                "index": 1,
+                "kind": "assertion",
+                "api": "expect.toHaveText",
+                "label": "locator(\"[role=status]\")",
+                "status": "failed",
+                "startedAt": "2026-11-30T12:37:10.121Z",
+                "durationMs": 1007,
+                "events": [
+                  {
+                    "kind": "poll",
+                    "name": "expect",
+                    "startedAt": "2026-11-30T12:37:10.121Z",
+                    "durationMs": 1006,
+                    "status": "failed",
+                    "count": 12,
+                    "detail": "text \"1 remaining\" (1 match) x12"
+                  }
+                ],
+                "artifacts": [],
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                },
+                "error": {
+                  "category": "test",
+                  "code": "ASSERTION_FAILED",
+                  "message": "expect.toHaveText failed\nlocator: locator(\"[role=status]\")\nexpected: text \"2 remaining\"\nobserved: text \"1 remaining\" (match count 1)",
+                  "retryable": false,
+                  "details": {
+                    "locator": "locator(\"[role=status]\")",
+                    "expected": "text \"2 remaining\"",
+                    "observed": "text \"1 remaining\"",
+                    "matches": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bba4b4a8c508ce40ca3bb5d1491ca9159e3bac7f63c4c43dc946aeeea5c04984",
+        "testId": "tests/todos.e2e.ts::passes%20on%20the%20second%20try",
+        "kind": "test",
+        "declarationIndex": 2,
+        "titlePath": [
+          "passes on the second try"
+        ],
+        "file": "tests/todos.e2e.ts",
+        "source": {
+          "file": "tests/todos.e2e.ts",
+          "line": 16,
+          "column": 1
+        },
+        "targetId": "web",
+        "platform": "web",
+        "agent": "default",
+        "repeat": 0,
+        "tags": [],
+        "selected": true,
+        "status": "flaky",
+        "attempts": [
+          {
+            "id": "01a22c75-8da2-771e-8c1b-479d15a65c7c",
+            "index": 0,
+            "status": "failed",
+            "startedAt": "2026-11-30T12:37:11.202Z",
+            "durationMs": 181,
+            "artifacts": [
+              {
+                "id": "01a22c75-8da2-771e-8c1b-479d15a65c7c:artifact:0",
+                "kind": "log",
+                "mediaType": "text/plain",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-passes-on-the-second-try-bba4b4a8c508ce40/attempt-1/screen-at-failure.txt",
+                "size": 124,
+                "sha256": "121a968143eb7bcba1287523e36257480a00c533306301f852f15448659d6ee2"
+              },
+              {
+                "id": "01a22c75-8da2-771e-8c1b-479d15a65c7c:artifact:1",
+                "kind": "screenshot",
+                "mediaType": "image/png",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-passes-on-the-second-try-bba4b4a8c508ce40/attempt-1/screenshots/001-failure.png",
+                "size": 7546,
+                "sha256": "4c5d9da4e10536e4c74259e2b2f149c48d05f5f41ee916112072215f85bc1bf2"
+              }
+            ],
+            "error": {
+              "category": "test",
+              "code": "ERROR",
+              "message": "first attempt fails on purpose",
+              "retryable": false,
+              "phase": "body"
+            },
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+            },
+            "failure": {
+              "url": "http://127.0.0.1:4317/",
+              "viewport": {
+                "width": 1280,
+                "height": 720
+              },
+              "nodes": 6,
+              "screen": "01a22c75-8da2-771e-8c1b-479d15a65c7c:artifact:0",
+              "screenshot": "01a22c75-8da2-771e-8c1b-479d15a65c7c:artifact:1"
+            },
+            "steps": [
+              {
+                "id": "01a22c75-8da2-771e-8c1b-479d15a65c7c:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:11.208Z",
+                "durationMs": 83,
+                "events": [],
+                "artifacts": [],
+                "screen": {
+                  "location": "http://127.0.0.1:4317/",
+                  "nodes": 6,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "01a22c75-8e5a-7dc3-9769-4579c82fa1d1",
+            "index": 1,
+            "status": "passed",
+            "startedAt": "2026-11-30T12:37:11.386Z",
+            "durationMs": 111,
+            "artifacts": [],
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+            },
+            "steps": [
+              {
+                "id": "01a22c75-8e5a-7dc3-9769-4579c82fa1d1:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:11.391Z",
+                "durationMs": 74,
+                "events": [],
+                "artifacts": [],
+                "screen": {
+                  "location": "http://127.0.0.1:4317/",
+                  "nodes": 6,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              },
+              {
+                "id": "01a22c75-8e5a-7dc3-9769-4579c82fa1d1:1",
+                "index": 1,
+                "kind": "assertion",
+                "api": "expect.toBeVisible",
+                "label": "locator(\"h1\")",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:11.466Z",
+                "durationMs": 28,
+                "events": [
+                  {
+                    "kind": "poll",
+                    "name": "expect",
+                    "startedAt": "2026-11-30T12:37:11.466Z",
+                    "durationMs": 27,
+                    "status": "passed",
+                    "count": 1
+                  }
+                ],
+                "artifacts": [],
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "80b5b90e01bfc76146ca2db42e9476d11b4dad09730bea8362703a020a85df7b",
+        "testId": "tests/todos.e2e.ts::waits%20too%20long",
+        "kind": "test",
+        "declarationIndex": 3,
+        "titlePath": [
+          "waits too long"
+        ],
+        "file": "tests/todos.e2e.ts",
+        "source": {
+          "file": "tests/todos.e2e.ts",
+          "line": 26,
+          "column": 1
+        },
+        "targetId": "web",
+        "platform": "web",
+        "agent": "default",
+        "repeat": 0,
+        "tags": [],
+        "selected": true,
+        "status": "timed-out",
+        "attempts": [
+          {
+            "id": "01a22c75-8ec9-7de9-be4f-82b387efe52e",
+            "index": 0,
+            "status": "timed-out",
+            "startedAt": "2026-11-30T12:37:11.497Z",
+            "durationMs": 2104,
+            "artifacts": [
+              {
+                "id": "01a22c75-8ec9-7de9-be4f-82b387efe52e:artifact:0",
+                "kind": "log",
+                "mediaType": "text/plain",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-waits-too-long-80b5b90e01bfc761/attempt-1/screen-at-failure.txt",
+                "size": 124,
+                "sha256": "121a968143eb7bcba1287523e36257480a00c533306301f852f15448659d6ee2"
+              },
+              {
+                "id": "01a22c75-8ec9-7de9-be4f-82b387efe52e:artifact:1",
+                "kind": "screenshot",
+                "mediaType": "image/png",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-waits-too-long-80b5b90e01bfc761/attempt-1/screenshots/001-failure.png",
+                "size": 7546,
+                "sha256": "4c5d9da4e10536e4c74259e2b2f149c48d05f5f41ee916112072215f85bc1bf2"
+              }
+            ],
+            "error": {
+              "category": "test",
+              "code": "TEST_TIMEOUT",
+              "message": "test timed out after 2000 ms in phase body",
+              "retryable": false,
+              "phase": "body"
+            },
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+            },
+            "failure": {
+              "url": "http://127.0.0.1:4317/",
+              "viewport": {
+                "width": 1280,
+                "height": 720
+              },
+              "nodes": 6,
+              "screen": "01a22c75-8ec9-7de9-be4f-82b387efe52e:artifact:0",
+              "screenshot": "01a22c75-8ec9-7de9-be4f-82b387efe52e:artifact:1"
+            },
+            "steps": [
+              {
+                "id": "01a22c75-8ec9-7de9-be4f-82b387efe52e:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:11.503Z",
+                "durationMs": 74,
+                "events": [],
+                "artifacts": [],
+                "screen": {
+                  "location": "http://127.0.0.1:4317/",
+                  "nodes": 6,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "01a22c75-9705-79c3-9c85-b630630950c9",
+            "index": 1,
+            "status": "timed-out",
+            "startedAt": "2026-11-30T12:37:13.605Z",
+            "durationMs": 2095,
+            "artifacts": [
+              {
+                "id": "01a22c75-9705-79c3-9c85-b630630950c9:artifact:0",
+                "kind": "log",
+                "mediaType": "text/plain",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-waits-too-long-80b5b90e01bfc761/attempt-2/screen-at-failure.txt",
+                "size": 124,
+                "sha256": "121a968143eb7bcba1287523e36257480a00c533306301f852f15448659d6ee2"
+              },
+              {
+                "id": "01a22c75-9705-79c3-9c85-b630630950c9:artifact:1",
+                "kind": "screenshot",
+                "mediaType": "image/png",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "attempt"
+                },
+                "path": "todos-waits-too-long-80b5b90e01bfc761/attempt-2/screenshots/001-failure.png",
+                "size": 7546,
+                "sha256": "4c5d9da4e10536e4c74259e2b2f149c48d05f5f41ee916112072215f85bc1bf2"
+              }
+            ],
+            "error": {
+              "category": "test",
+              "code": "TEST_TIMEOUT",
+              "message": "test timed out after 2000 ms in phase body",
+              "retryable": false,
+              "phase": "body"
+            },
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+            },
+            "failure": {
+              "url": "http://127.0.0.1:4317/",
+              "viewport": {
+                "width": 1280,
+                "height": 720
+              },
+              "nodes": 6,
+              "screen": "01a22c75-9705-79c3-9c85-b630630950c9:artifact:0",
+              "screenshot": "01a22c75-9705-79c3-9c85-b630630950c9:artifact:1"
+            },
+            "steps": [
+              {
+                "id": "01a22c75-9705-79c3-9c85-b630630950c9:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-11-30T12:37:13.613Z",
+                "durationMs": 73,
+                "events": [],
+                "artifacts": [],
+                "screen": {
+                  "location": "http://127.0.0.1:4317/",
+                  "nodes": 6,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e02b494d53c7701be573467cac8b84e6c15067bfd8b752f8941469b9bce57024",
+        "testId": "tests/todos.e2e.ts::exports%20a%20PDF",
+        "kind": "test",
+        "declarationIndex": 4,
+        "titlePath": [
+          "exports a PDF"
+        ],
+        "file": "tests/todos.e2e.ts",
+        "source": {
+          "file": "tests/todos.e2e.ts",
+          "line": 31,
+          "column": 6
+        },
+        "targetId": "web",
+        "platform": "web",
+        "agent": "default",
+        "repeat": 0,
+        "tags": [],
+        "selected": true,
+        "status": "skipped",
+        "skip": {
+          "cause": "explicit",
+          "reason": "skipped"
+        },
+        "attempts": []
+      }
+    ],
+    "errors": [],
+    "summary": {
+      "discovered": 5,
+      "selected": 5,
+      "executed": 4,
+      "passed": 1,
+      "failed": 2,
+      "interrupted": 0,
+      "flaky": 1,
+      "skipped": 1
+    },
+    "limits": {
+      "maxAgentContextBytes": 16384,
+      "maxLedgerBytes": 8192,
+      "maxObservationBytes": 262144,
+      "maxEventsPerStep": 1000,
+      "maxModelTokensPerCall": 64000
+    },
+    "usage": {
+      "discoveredResults": 5,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 0,
+      "maxObservationBytes": 0,
+      "artifactBytes": 38350,
+      "downloads": 0,
+      "events": 4,
+      "modelTokens": 0,
+      "maxModelCallsInStep": 0,
+      "maxActionStepsInStep": 0
+    }
+  }
+}

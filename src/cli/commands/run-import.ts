@@ -166,8 +166,8 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
   for (const m of missing) write(`plune: attachment not found — ${JSON.stringify(printable(m.title))}: ${printable(m.path)}`);
   for (const note of notes) write(note);
 
-  // JUnit and Allure announce files that can be absent: a Playwright report's files have their counts in the session's own line.
-  const announced = (format === 'junit' || format === 'allure') && (missing.length > 0 || results.some((r) => (r.files?.length ?? 0) > 0));
+  // JUnit, Allure and e2e announce files that can be absent: a Playwright report's files have their counts in the session's own line.
+  const announced = (format === 'junit' || format === 'allure' || format === 'e2e') && (missing.length > 0 || results.some((r) => (r.files?.length ?? 0) > 0));
 
   const env = readEnv();
   // The passing tests are not in a failures-only report, and a full run would detach them all.
@@ -311,7 +311,7 @@ function describe(result: ImportResult, apiUrl: string): string[] {
     // worked.
     // `not delivered` always, zero included: a number that only appears when it is bad is one
     // nobody learns to look for. The `[0-9]+ unmatched` the workflows read stays whole.
-    `Read ${result.parsed} result(s) from ${result.format === 'allure' ? 'an' : 'a'} ${result.format} report: ` +
+    `Read ${result.parsed} result(s) from ${result.format === 'allure' || result.format === 'e2e' ? 'an' : 'a'} ${result.format} report: ` +
       `${result.accepted} accepted, ${result.duplicate} already there, ${result.unresolved} unmatched, ` +
       `${result.deferred} not delivered.`,
   ];

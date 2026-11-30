@@ -175,7 +175,7 @@ call, and so is a `timeout` stub without `provider.timeout`. A run that holds a 
 | `plune mcp scan` | Scan what a model or a person cannot see in **any** MCP server, sending no probe unless `--active` asks for the declared ones (see the CLI guide): descriptions (hidden Unicode, override phrases), a pin file, client configuration (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`: secrets, plain http, shell launchers) and tool names across servers. See the [CLI guide](docs/guide/cli.md#plune-mcp-scan). Flags: `--snapshot [label=]file`, `--config <file>`, `--client claude-code\|cursor\|vscode`, `--pin-file`, `--only`/`--skip`, `--active` with `--probes`, `--confirm-host`, `--max-calls`, `--max-requests`, `--token-env`, `--other-token-env`, `--fail-on error\|warn\|never`, `--gate-heuristics`, `--allow-partial`, `--ignore-file`, `--allow-long-exceptions`, `--format human\|json\|github\|sarif`, `--reporter junit-xml`, `--out`, and the connection flags. Exit `0` nothing that gates, `1` a finding at `--fail-on`, `2` a usage error, `3` something could not be measured. |
 | `plune mcp conformance` | Check **any** MCP server against the protocol: a catalog of checks with their requirement level and spec section, a score from the `MUST` checks only, a frozen profile so a score means the same thing next month. `--list-checks` prints the catalog without connecting; `--fixture <file>` names the only tools a run may call; `--format human|json`, `--reporter junit-xml` and `--out [<format>=]<path>` (repeatable) write JSON and JUnit XML for `plune run import` from one run. See the [CLI guide](docs/guide/cli.md#plune-mcp-conformance). |
 | `plune sync` | Upload the latest local run to the platform. Flags: `--file <path>` to send a specific run JSON, `--fail-on-failures` to read the run's summary back once after the upload and exit with [the gate](#a-release-gate---fail-on-failures)'s code. Each upload carries an `Idempotency-Key` (SHA-256 of the body), so sending the same run again returns the same run rather than creating a second one. Against a platform with `POST /v1/jobs` the upload is also reported as a job (kind `sync`, counting the run's rows) that ends completed, or failed with the error text if the sync fails; an older platform without the route is not told, and a job report never fails the sync: when the sync goes through, one the platform did not take is said in one line on stderr. |
-| `plune run import <file \| folder>` | Turn a **JUnit XML** or **Playwright JSON** report, a **k6 summary** or **Lighthouse JSON** report, a **folder of JUnit XML files** (Maven Surefire's `target/surefire-reports`, Gradle's `build/test-results/test`), or an **Allure `allure-results` folder**, into a run in Plune. Needs no provider key — nothing is generated. Flags: `--format junit\|playwright-json\|allure\|k6\|lighthouse` (detected when omitted: a folder with a `*-result.json` is Allure, any other folder is read as the JUnit `*.xml` files in it), `--name <text>` to call the run something other than the [folder-based default](#what-the-run-is-called), `--min-score <category>=<0-100>` (repeatable) for the score a [Lighthouse](#a-k6-summary-or-a-lighthouse-report) category needs to pass, `--key <externalKey>` to land several reports in one run (with `PLUNE_SHARED_RUN=1` — see below), `--create` to offer unmatched tests to the review queue, `--fail-on-missing-attachments` to exit 1 when a file a JUnit report names with `[[ATTACHMENT\|path]]`, or an Allure result names as a `source`, is not there (the results are sent either way), `--upload-concurrency <n>` for files uploaded at once ([1 to 32, default 16](#many-screenshots-upload-concurrency-and-retries)), `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code on the summary the platform froze when this import finished the run. |
+| `plune run import <file \| folder>` | Turn a **JUnit XML** or **Playwright JSON** report, a **k6 summary** or **Lighthouse JSON** report, an **e2e `report.json`** (report-1), a **folder of JUnit XML files** (Maven Surefire's `target/surefire-reports`, Gradle's `build/test-results/test`), or an **Allure `allure-results` folder**, into a run in Plune. Needs no provider key — nothing is generated. Flags: `--format junit\|playwright-json\|allure\|k6\|lighthouse\|e2e` (detected when omitted: a folder with a `*-result.json` is Allure, any other folder is read as the JUnit `*.xml` files in it), `--name <text>` to call the run something other than the [folder-based default](#what-the-run-is-called), `--min-score <category>=<0-100>` (repeatable) for the score a [Lighthouse](#a-k6-summary-or-a-lighthouse-report) category needs to pass, `--key <externalKey>` to land several reports in one run (with `PLUNE_SHARED_RUN=1` — see below), `--create` to offer unmatched tests to the review queue, `--fail-on-missing-attachments` to exit 1 when a file a JUnit report names with `[[ATTACHMENT\|path]]`, or an Allure result names as a `source`, is not there (the results are sent either way), `--upload-concurrency <n>` for files uploaded at once ([1 to 32, default 16](#many-screenshots-upload-concurrency-and-retries)), `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code on the summary the platform froze when this import finished the run. |
 | `plune run start` | Open a platform run — or join the one already carrying `--key` — and print its id. Flags: `--key <externalKey>` (generated when absent), `--name <text>` to call the run something other than the [default](#what-the-run-is-called), `--json` for one machine-readable line. |
 | `plune run finish <id>` | Close a platform run. This is what the reporter tells you to do for a run it had to leave open. Flags: `--terminate` to record it as cut short, `--reason <text>`, `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code on the summary the platform froze. |
 | `plune run exec -- <command>` | Open a run, run the command inside it, close the run — and exit with whatever the command returned. Sets `PLUNE_SHARED_RUN` for you, so anything reporting inside joins that run. Flags: `--key <externalKey>`, `--name <text>` (as on `run start`), `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code instead — or with the command's own when no result reached the run. |
@@ -308,6 +308,7 @@ plune run import ./playwright.json    # or Playwright's own JSON report
 plune run import ./allure-results     # or the folder an Allure adapter wrote — see below
 plune run import ./summary.json       # or a k6 summary, thresholds as pass or fail — see below
 plune run import ./lighthouse.json    # or a Lighthouse report, a category per result — see below
+plune run import .e2e/report.json     # or the report-1 JSON the e2e runner writes — see below
 ```
 
 The format is read from the file, not from its name. Statuses go over as the report wrote them and
@@ -557,6 +558,35 @@ plune run import lighthouse.json --min-score performance=80 --min-score seo=95
 Both are recognised by their own keys (`metrics` for k6, `lighthouseVersion` and `categories` for
 Lighthouse), never by the file name; `--format k6` or `--format lighthouse` says it outright. A report file
 that starts with a UTF-8 byte order mark is read as if it did not, in every format.
+
+### An e2e report (report-1)
+
+The `e2e` runner writes `report.json` under its output folder (`.e2e/` by default), in its `report-1`
+format. Import that file; the artifacts it names are read from the `results/` folder beside it, where the
+runner puts them.
+
+```bash
+plune run import .e2e/report.json
+```
+
+Each attempt of a test is one result, as with Playwright's retries: a flaky test arrives as its failed
+attempts and the one that passed. The statuses go over as Plune's own words, under the runner name `e2e`:
+`passed`, `failed`, `skipped`; a `timed-out` attempt is **broken** (the test gave up, the product did not
+answer wrongly) and an `interrupted` one is **blocked** (the run was cut short). A project can remap them under
+`e2e` as for any runner. A failed attempt carries its error (`ASSERTION_FAILED: expect.toHaveText failed` and
+the expected and observed text), the step that did not pass (`expect.toHaveText locator("[role=status]")`),
+and the files the runner kept: screenshots and text files are uploaded, and a file that is not under
+`results/` is listed as not found (`--fail-on-missing-attachments` turns that into exit 1). A video the
+runner gives as a hosted `url` is sent as a link. A test is known by its target, file and title
+(`e2e#web#tests/todos.e2e.ts#counts what remains`); the commit and branch come from the report's `vcs` when it
+has one.
+
+Not sent as results: the tests a filter left out of the run (`selected: false`); the tests a `--last-failed`
+rerun carried from an earlier run (`run.carried`; they did not run in this one), counted in one line;
+run-level errors such as a failed `afterAll`, one line each; and the model tokens and estimated cost the
+report counts, printed in one line, since Plune keeps no cost for an imported run. Only `schemaVersion: "report-1"` is
+read: the format is young and changes often, and another version is refused with exit 2 and the version it
+found. `--format e2e` says it outright; without it the file is recognised by its `schemaVersion`.
 
 ### Several jobs, one run
 

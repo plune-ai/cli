@@ -498,12 +498,12 @@ export function createProgram(): Command {
     .command('import')
     .argument(
       '<file>',
-      'A JUnit XML or Playwright JSON report, a k6 summary or Lighthouse JSON report, a folder of JUnit XML files (target/surefire-reports, build/test-results/test), or an Allure allure-results folder',
+      'A JUnit XML or Playwright JSON report, a k6 summary or Lighthouse JSON report, an e2e report.json (report-1), a folder of JUnit XML files (target/surefire-reports, build/test-results/test), or an Allure allure-results folder',
     )
     .description('Turn a report another runner wrote into a run in Plune — no provider key needed')
     .option(
       '--format <fmt>',
-      'junit | playwright-json | allure | k6 | lighthouse; detected when omitted (a folder with a *-result.json is allure, any other folder is its *.xml files as junit)',
+      'junit | playwright-json | allure | k6 | lighthouse | e2e; detected when omitted (a folder with a *-result.json is allure, any other folder is its *.xml files as junit)',
     )
     .option(
       '--min-score <category=score>',
@@ -521,7 +521,7 @@ export function createProgram(): Command {
     .option('--create', 'Offer tests nothing matched to the review queue', false)
     .option(
       '--fail-on-missing-attachments',
-      'Exit 1 when a file the report names ([[ATTACHMENT|path]] in JUnit, a source in allure-results) is not there; the results are sent either way',
+      'Exit 1 when a file the report names ([[ATTACHMENT|path]] in JUnit, a source in allure-results, an artifact path in an e2e report) is not there; the results are sent either way',
       false,
     )
     .option(
