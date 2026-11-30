@@ -18,7 +18,10 @@ The 279-row set also holds 104 answers spoiled on purpose with one named flaw. O
 open explanations, `jev-1.14.0` passed 3 and the two newer Claude judges passed none.
 
 The third set of the guide (arithmetic, simple facts, false premises and questions on a document:
-271 rows, 39 fail, one person labelling blind) is not in this folder yet.
+271 rows, 39 fail, one person labelling blind) is not in this folder: its raw files were lost. `jev-2d/` holds the
+protocol and tooling of a re-run with new questions, fixed before any model was asked. No model has been asked yet,
+so it has no figures. Unlike the lost set, no person labels it: rules label groups A, B and D, a Claude model labels
+the rest, and every figure is given on the rule labels alone first.
 
 ## What is where
 
@@ -34,6 +37,10 @@ The third set of the guide (arithmetic, simple facts, false premises and questio
 | `jev-2c/judges.json` | The verdicts of every judge on every row. |
 | `jev-2c/run.mjs`, `analyze.py`, `analysis.txt` | The runner, the analysis and its output. |
 | `jev-2c/PROTOCOL.md`, `REPORT.md`, `HASHES.txt` | The protocol fixed before the runs, the report, and the hashes taken before the judges ran. These three, and `analysis.txt`, are in Ukrainian. |
+| `jev-2d/PROTOCOL.md`, `HASHES.txt` | The re-run of the third set: the protocol and the hashes of every file it rests on, fixed before any model is asked. |
+| `jev-2d/build_questions.mjs`, `questions.jsonl` | The 338 questions with their reference answers and the check a rule labels them by, built from a fixed seed. |
+| `jev-2d/run.mjs` | The runner of the bot's answers and the four judges, with a spending cap in code; a dry run by default, it prints the estimate and sends nothing. |
+| `jev-2d/labels.mjs`, `analyze.py` | The rule labels and the merge of the agent's labels into `labels.jsonl`; the count. Each has `--self-test`. |
 
 ## Recount
 
@@ -56,6 +63,8 @@ set) and costs money; the scripts carry their own spending caps.
   they were run again (amendment 1 in the protocol). The Claude judges were called through
   OpenRouter.
 - English, short answers, one wording of the question put to Jev.
+- `jev-2d/`: no person labels it. The agent that labels group C and the rows no rule decides is a Claude model, the
+  family of three of the four judges, so those rows may lean towards them; the primary figures use rule labels only.
 
 ## Changes against the original records
 
