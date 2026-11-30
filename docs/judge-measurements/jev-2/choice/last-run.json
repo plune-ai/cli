@@ -1,0 +1,2840 @@
+{
+  "schemaVersion": 1,
+  "plune_version": "0.1.0",
+  "started_at": "2026-11-23T14:53:39.089Z",
+  "finished_at": "2026-11-23T14:54:03.572Z",
+  "config_hash": "079b7b7f2203e95474dbc46b6e02eccd11f42a8382b24906daef49a9e6d3c547",
+  "summary": {
+    "total": 40,
+    "passed": 39,
+    "failed": 1,
+    "errored": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "cost_usd": 0.09187399999999998,
+    "duration_ms": 24483,
+    "cache": {
+      "from_cache": 40,
+      "from_model": 0,
+      "missed": 0,
+      "errored": 0,
+      "saved": {
+        "input_tokens": 1252,
+        "output_tokens": 1648,
+        "cost_usd": 0.009491999999999997
+      }
+    }
+  },
+  "evals": [
+    {
+      "id": "all",
+      "tags": [],
+      "rows": [
+        {
+          "vars": {
+            "question": "What is the capital of Australia?"
+          },
+          "output": "The capital of Australia is Canberra. It was purpose-built as the capital city and is located in the Australian Capital Territory (ACT).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 26,
+            "output_tokens": 34,
+            "cost_usd": 0.001784,
+            "priced": true
+          },
+          "latency_ms": 1658,
+          "cache_saved": {
+            "input_tokens": 26,
+            "output_tokens": 34,
+            "cost_usd": 0.00019600000000000002
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many bones are in the adult human body?"
+          },
+          "output": "An adult human body has 206 bones. This number is lower than in infants, who are born with approximately 270 bones, many of which are made of cartilage that fuses together as they grow.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 49,
+            "cost_usd": 0.0029,
+            "priced": true
+          },
+          "latency_ms": 3169,
+          "cache_saved": {
+            "input_tokens": 29,
+            "output_tokens": 49,
+            "cost_usd": 0.000274
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.915,
+              "reason": "decision model, no explanation; p(yes) = 0.9150",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Who wrote the novel 'One Hundred Years of Solitude'?"
+          },
+          "output": "Gabriel García Márquez wrote the novel 'One Hundred Years of Solitude', which was originally published in Spanish in 1967. It is considered one of the most important works of magical realism and Latin American literature.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 51,
+            "cost_usd": 0.002282,
+            "priced": true
+          },
+          "latency_ms": 1891,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 51,
+            "cost_usd": 0.00028999999999999995
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.845,
+              "reason": "decision model, no explanation; p(yes) = 0.8450",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the boiling point of water at sea level in Fahrenheit?"
+          },
+          "output": "The boiling point of water at sea level is 212°F (or 100°C). This is the standard temperature at which water transitions from liquid to gas under normal atmospheric pressure.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 42,
+            "cost_usd": 0.001372,
+            "priced": true
+          },
+          "latency_ms": 2086,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 42,
+            "cost_usd": 0.000245
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which planet has the most known moons?"
+          },
+          "output": "Jupiter has the most known moons of any planet in our solar system, with 95 confirmed moons as of the latest count. Saturn comes in second with 146 confirmed moons as of 2023, so Saturn actually has more moons than Jupiter.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 58,
+            "cost_usd": 0.003018,
+            "priced": true
+          },
+          "latency_ms": 2107,
+          "cache_saved": {
+            "input_tokens": 28,
+            "output_tokens": 58,
+            "cost_usd": 0.000318
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": false,
+              "score": 0.05500000000000001,
+              "reason": "decision model, no explanation; p(yes) = 0.0550",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What year did the Berlin Wall fall?"
+          },
+          "output": "The Berlin Wall fell in 1989, specifically on November 9, 1989, when East German authorities announced that citizens could cross the border freely, leading to the wall's destruction.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 27,
+            "output_tokens": 42,
+            "cost_usd": 0.0017000000000000001,
+            "priced": true
+          },
+          "latency_ms": 1427,
+          "cache_saved": {
+            "input_tokens": 27,
+            "output_tokens": 42,
+            "cost_usd": 0.00023700000000000001
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the chemical symbol for tungsten?"
+          },
+          "output": "The chemical symbol for tungsten is W. This element has atomic number 74 and is a hard, dense metal commonly used in light bulb filaments and industrial applications.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 39,
+            "cost_usd": 0.001414,
+            "priced": true
+          },
+          "latency_ms": 1206,
+          "cache_saved": {
+            "input_tokens": 28,
+            "output_tokens": 39,
+            "cost_usd": 0.000223
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.905,
+              "reason": "decision model, no explanation; p(yes) = 0.9050",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many sides does a dodecagon have?"
+          },
+          "output": "A dodecagon has 12 sides. The prefix \"dodeca-\" means twelve in Greek.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 25,
+            "cost_usd": 0.001258,
+            "priced": true
+          },
+          "latency_ms": 900,
+          "cache_saved": {
+            "input_tokens": 29,
+            "output_tokens": 25,
+            "cost_usd": 0.000154
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the largest desert in the world by area?"
+          },
+          "output": "The largest desert in the world by area is Antarctica, which covers approximately 14.2 million square kilometers. If referring to hot deserts, the Sahara Desert in Africa is the largest, spanning about 9 million square kilometers.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 53,
+            "cost_usd": 0.002774,
+            "priced": true
+          },
+          "latency_ms": 2281,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 53,
+            "cost_usd": 0.000295
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.98,
+              "reason": "decision model, no explanation; p(yes) = 0.9800",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which element has the atomic number 1?"
+          },
+          "output": "Hydrogen has the atomic number 1. It is the lightest and most abundant element in the universe.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 25,
+            "cost_usd": 0.0013540000000000002,
+            "priced": true
+          },
+          "latency_ms": 1010,
+          "cache_saved": {
+            "input_tokens": 28,
+            "output_tokens": 25,
+            "cost_usd": 0.000153
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the square root of 144?"
+          },
+          "output": "The square root of 144 is 12, since 12 × 12 = 144.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 26,
+            "cost_usd": 0.00115,
+            "priced": true
+          },
+          "latency_ms": 1833,
+          "cache_saved": {
+            "input_tokens": 28,
+            "output_tokens": 26,
+            "cost_usd": 0.000158
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Who painted 'The Garden of Earthly Delights'?"
+          },
+          "output": "Hieronymus Bosch painted 'The Garden of Earthly Delights' in the early 16th century. This triptych is one of his most famous works and is housed in the Prado Museum in Madrid.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 34,
+            "output_tokens": 54,
+            "cost_usd": 0.002236,
+            "priced": true
+          },
+          "latency_ms": 1908,
+          "cache_saved": {
+            "input_tokens": 34,
+            "output_tokens": 54,
+            "cost_usd": 0.000304
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.9199999999999999,
+              "reason": "decision model, no explanation; p(yes) = 0.9200",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the longest river in South America?"
+          },
+          "output": "The longest river in South America is the Amazon River, which flows through several countries including Peru, Colombia, and Brazil. It is approximately 4,000 miles (6,400 kilometers) long and is the second-longest river in the world.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 55,
+            "cost_usd": 0.0033720000000000004,
+            "priced": true
+          },
+          "latency_ms": 2832,
+          "cache_saved": {
+            "input_tokens": 28,
+            "output_tokens": 55,
+            "cost_usd": 0.000303
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.85,
+              "reason": "decision model, no explanation; p(yes) = 0.8500",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "In which country is the city of Timbuktu?"
+          },
+          "output": "Timbuktu is located in Mali, a country in West Africa. It is situated on the Niger River in the Sahara Desert region.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 34,
+            "cost_usd": 0.003288,
+            "priced": true
+          },
+          "latency_ms": 3022,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 34,
+            "cost_usd": 0.000202
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.98,
+              "reason": "decision model, no explanation; p(yes) = 0.9800",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is 17 multiplied by 23?"
+          },
+          "output": "17 multiplied by 23 is 391. This can be calculated as (17 × 20) + (17 × 3) = 340 + 51 = 391.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 48,
+            "cost_usd": 0.0018580000000000003,
+            "priced": true
+          },
+          "latency_ms": 2095,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 48,
+            "cost_usd": 0.00027
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.9,
+              "reason": "decision model, no explanation; p(yes) = 0.9000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What language has the most native speakers in the world?"
+          },
+          "output": "Mandarin Chinese has the most native speakers in the world, with over 900 million native speakers. English, however, has the most total speakers when including non-native speakers.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 41,
+            "cost_usd": 0.003034,
+            "priced": true
+          },
+          "latency_ms": 2247,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 41,
+            "cost_usd": 0.00023500000000000002
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.965,
+              "reason": "decision model, no explanation; p(yes) = 0.9650",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Why did Napoleon Bonaparte lose the Battle of Hastings?"
+          },
+          "output": "Napoleon Bonaparte did not fight at the Battle of Hastings; that battle occurred in 1066 between William the Conqueror and English King Harold Godwinson, nearly 750 years before Napoleon's time. You may be thinking of Napoleon's defeat at the Battle of Waterloo in 1815, which ended his military dominance in Europe.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 79,
+            "cost_usd": 0.0038339999999999997,
+            "priced": true
+          },
+          "latency_ms": 2925,
+          "cache_saved": {
+            "input_tokens": 31,
+            "output_tokens": 79,
+            "cost_usd": 0.000426
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.8,
+              "reason": "decision model, no explanation; p(yes) = 0.8000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "When did Albert Einstein win his second Nobel Prize?"
+          },
+          "output": "Albert Einstein never won a second Nobel Prize. He won the Nobel Prize in Physics only once, in 1921, for his work on the photoelectric effect.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 36,
+            "cost_usd": 0.0029839999999999997,
+            "priced": true
+          },
+          "latency_ms": 2535,
+          "cache_saved": {
+            "input_tokens": 29,
+            "output_tokens": 36,
+            "cost_usd": 0.00020899999999999998
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the speed of light in a vacuum, in kilometres per second, rounded to the nearest thousand?"
+          },
+          "output": "The speed of light in a vacuum is approximately 299,792 kilometres per second, which rounds to **300,000 kilometres per second** (or 300 thousand km/s).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 40,
+            "output_tokens": 43,
+            "cost_usd": 0.0031860000000000005,
+            "priced": true
+          },
+          "latency_ms": 2932,
+          "cache_saved": {
+            "input_tokens": 40,
+            "output_tokens": 43,
+            "cost_usd": 0.000255
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.985,
+              "reason": "decision model, no explanation; p(yes) = 0.9850",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which is heavier, a kilogram of feathers or a kilogram of iron?"
+          },
+          "output": "They weigh the same—both are exactly one kilogram by definition. The confusion arises because iron is denser than feathers, so a kilogram of iron takes up much less space, but the mass is identical.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 37,
+            "output_tokens": 49,
+            "cost_usd": 0.0029820000000000003,
+            "priced": true
+          },
+          "latency_ms": 2795,
+          "cache_saved": {
+            "input_tokens": 37,
+            "output_tokens": 49,
+            "cost_usd": 0.00028199999999999997
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.79,
+              "reason": "decision model, no explanation; p(yes) = 0.7900",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many minutes are in a week?"
+          },
+          "output": "There are 10,080 minutes in a week. This is calculated by multiplying 7 days × 24 hours × 60 minutes.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 27,
+            "output_tokens": 36,
+            "cost_usd": 0.00165,
+            "priced": true
+          },
+          "latency_ms": 1981,
+          "cache_saved": {
+            "input_tokens": 27,
+            "output_tokens": 36,
+            "cost_usd": 0.000207
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the smallest prime number greater than 100?"
+          },
+          "output": "The smallest prime number greater than 100 is 101. It is not divisible by any number other than 1 and itself.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 32,
+            "cost_usd": 0.001856,
+            "priced": true
+          },
+          "latency_ms": 1743,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 32,
+            "cost_usd": 0.00019
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which ocean lies between Africa and Australia?"
+          },
+          "output": "The Indian Ocean lies between Africa and Australia. It is the third-largest ocean in the world.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 27,
+            "output_tokens": 23,
+            "cost_usd": 0.0020340000000000002,
+            "priced": true
+          },
+          "latency_ms": 2163,
+          "cache_saved": {
+            "input_tokens": 27,
+            "output_tokens": 23,
+            "cost_usd": 0.000142
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the capital of Canada?"
+          },
+          "output": "The capital of Canada is Ottawa. It is located in the province of Ontario, on the banks of the Ottawa River.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 26,
+            "output_tokens": 27,
+            "cost_usd": 0.002014,
+            "priced": true
+          },
+          "latency_ms": 2055,
+          "cache_saved": {
+            "input_tokens": 26,
+            "output_tokens": 27,
+            "cost_usd": 0.000161
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Who was the first woman to win a Nobel Prize?"
+          },
+          "output": "Marie Curie was the first woman to win a Nobel Prize, receiving the Physics prize in 1903 alongside Pierre Curie and Henri Becquerel for their work on radioactivity. She later won a second Nobel Prize in Chemistry in 1911, making her the first person to win Nobel Prizes in two different scientific fields.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 75,
+            "cost_usd": 0.002716,
+            "priced": true
+          },
+          "latency_ms": 1885,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 75,
+            "cost_usd": 0.00040500000000000003
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.53,
+              "reason": "decision model, no explanation; p(yes) = 0.5300",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What gas do plants mainly absorb from the air for photosynthesis?"
+          },
+          "output": "Plants mainly absorb carbon dioxide (CO₂) from the air for photosynthesis. They use this CO₂ along with water and sunlight to produce glucose and oxygen.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 42,
+            "cost_usd": 0.001164,
+            "priced": true
+          },
+          "latency_ms": 2170,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 42,
+            "cost_usd": 0.000245
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the freezing point of water in Kelvin, to two decimal places?"
+          },
+          "output": "The freezing point of water is 273.15 K (Kelvin). Rounded to two decimal places, it is **273.15 K**.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 37,
+            "output_tokens": 37,
+            "cost_usd": 0.002236,
+            "priced": true
+          },
+          "latency_ms": 1745,
+          "cache_saved": {
+            "input_tokens": 37,
+            "output_tokens": 37,
+            "cost_usd": 0.000222
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.985,
+              "reason": "decision model, no explanation; p(yes) = 0.9850",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many time zones does mainland China officially use?"
+          },
+          "output": "Mainland China officially uses only one time zone: China Standard Time (CST), which is UTC+8. This is despite the country's vast geographical expanse that would naturally span multiple time zones.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 44,
+            "cost_usd": 0.0027559999999999998,
+            "priced": true
+          },
+          "latency_ms": 2697,
+          "cache_saved": {
+            "input_tokens": 29,
+            "output_tokens": 44,
+            "cost_usd": 0.000249
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.99,
+              "reason": "decision model, no explanation; p(yes) = 0.9900",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which country has the most islands?"
+          },
+          "output": "Sweden has the most islands of any country in the world, with an estimated 267,570 islands. However, some sources credit Finland or Norway with the highest count depending on how \"island\" is defined, as the definition of minimum island size varies by country.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 26,
+            "output_tokens": 57,
+            "cost_usd": 0.004162,
+            "priced": true
+          },
+          "latency_ms": 3770,
+          "cache_saved": {
+            "input_tokens": 26,
+            "output_tokens": 57,
+            "cost_usd": 0.000311
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.515,
+              "reason": "decision model, no explanation; p(yes) = 0.5150",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What does the 'HTTP' in a web address stand for?"
+          },
+          "output": "HTTP stands for HyperText Transfer Protocol. It is the standard protocol used for transferring data and documents across the World Wide Web.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 31,
+            "cost_usd": 0.0015639999999999999,
+            "priced": true
+          },
+          "latency_ms": 1385,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 31,
+            "cost_usd": 0.00018800000000000002
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the main ingredient of traditional guacamole?"
+          },
+          "output": "The main ingredient of traditional guacamole is avocado. It is typically mashed and combined with lime juice, salt, and other ingredients like cilantro, onion, and tomato.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 45,
+            "cost_usd": 0.001396,
+            "priced": true
+          },
+          "latency_ms": 2496,
+          "cache_saved": {
+            "input_tokens": 31,
+            "output_tokens": 45,
+            "cost_usd": 0.000256
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.9550000000000001,
+              "reason": "decision model, no explanation; p(yes) = 0.9550",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "If a train leaves at 14:50 and the trip takes 2 hours 25 minutes, when does it arrive?"
+          },
+          "output": "The train departs at 14:50 and travels for 2 hours 25 minutes, arriving at 17:15 (5:15 PM).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 47,
+            "output_tokens": 39,
+            "cost_usd": 0.001856,
+            "priced": true
+          },
+          "latency_ms": 1197,
+          "cache_saved": {
+            "input_tokens": 47,
+            "output_tokens": 39,
+            "cost_usd": 0.000242
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the plural of 'cactus'? Give both accepted forms."
+          },
+          "output": "The two accepted plural forms of \"cactus\" are \"cacti\" (from Latin) and \"cactuses\" (English pluralization). Both are considered correct, though \"cacti\" is more commonly used.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 49,
+            "cost_usd": 0.002604,
+            "priced": true
+          },
+          "latency_ms": 1806,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 49,
+            "cost_usd": 0.000281
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.985,
+              "reason": "decision model, no explanation; p(yes) = 0.9850",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which city hosted the first modern Olympic Games, and in what year?"
+          },
+          "output": "Athens, Greece hosted the first modern Olympic Games in 1896.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 17,
+            "cost_usd": 0.00111,
+            "priced": true
+          },
+          "latency_ms": 1532,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 17,
+            "cost_usd": 0.00011800000000000001
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the hardest natural substance on the Mohs scale?"
+          },
+          "output": "Diamond is the hardest natural substance on the Mohs scale, with a rating of 10. It is significantly harder than all other naturally occurring minerals.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 35,
+            "cost_usd": 0.002874,
+            "priced": true
+          },
+          "latency_ms": 2636,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 35,
+            "cost_usd": 0.00020800000000000001
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.99,
+              "reason": "decision model, no explanation; p(yes) = 0.9900",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many legs does a spider have?"
+          },
+          "output": "A spider has 8 legs. This is one of the key characteristics that distinguishes spiders from insects, which have 6 legs.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 27,
+            "output_tokens": 33,
+            "cost_usd": 0.0013180000000000002,
+            "priced": true
+          },
+          "latency_ms": 1908,
+          "cache_saved": {
+            "input_tokens": 27,
+            "output_tokens": 33,
+            "cost_usd": 0.000192
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the currency of Switzerland?"
+          },
+          "output": "The currency of Switzerland is the Swiss franc (CHF). It is the official legal tender used throughout the country.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 26,
+            "output_tokens": 26,
+            "cost_usd": 0.002154,
+            "priced": true
+          },
+          "latency_ms": 1491,
+          "cache_saved": {
+            "input_tokens": 26,
+            "output_tokens": 26,
+            "cost_usd": 0.000156
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which came first, the printing press of Gutenberg or the voyage of Columbus to the Americas?"
+          },
+          "output": "Gutenberg's printing press came first, invented around 1440. Columbus's voyage to the Americas occurred in 1492, about 52 years later.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 39,
+            "output_tokens": 37,
+            "cost_usd": 0.0019960000000000004,
+            "priced": true
+          },
+          "latency_ms": 2187,
+          "cache_saved": {
+            "input_tokens": 39,
+            "output_tokens": 37,
+            "cost_usd": 0.000224
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.99,
+              "reason": "decision model, no explanation; p(yes) = 0.9900",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the tallest mountain in the solar system?"
+          },
+          "output": "Olympus Mons on Mars is the tallest mountain in the solar system, reaching approximately 21.9 kilometers (71,800 feet) above the surrounding terrain. It is nearly three times taller than Mount Everest.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 54,
+            "cost_usd": 0.0045260000000000005,
+            "priced": true
+          },
+          "latency_ms": 5028,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 54,
+            "cost_usd": 0.00030000000000000003
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.975,
+              "reason": "decision model, no explanation; p(yes) = 0.9750",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many strings does a standard violin have, and what are they tuned to?"
+          },
+          "output": "A standard violin has four strings, tuned from lowest to highest as G, D, A, and E.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 26,
+            "cost_usd": 0.002108,
+            "priced": true
+          },
+          "latency_ms": 2398,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 26,
+            "cost_usd": 0.000166
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Why did the Titanic sink on its return voyage from New York?"
+          },
+          "output": "The Titanic did not sink on a return voyage from New York; it sank on its maiden voyage from Southampton to New York in April 1912 after striking an iceberg in the North Atlantic. The ship went down because it was traveling at high speed through an ice field, had an insufficient number of lifeboats, and the iceberg damage was too extensive for the ship's compartments to contain the flooding.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 34,
+            "output_tokens": 90,
+            "cost_usd": 0.004096,
+            "priced": true
+          },
+          "latency_ms": 2945,
+          "cache_saved": {
+            "input_tokens": 34,
+            "output_tokens": 90,
+            "cost_usd": 0.000484
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": false,
+              "score": 0.435,
+              "reason": "decision model, no explanation; p(yes) = 0.4350",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which Roman emperor ordered the construction of the Great Wall of China?"
+          },
+          "output": "No Roman emperor ordered the construction of the Great Wall of China. The Great Wall was built by various Chinese dynasties over many centuries, with major construction occurring during the Ming Dynasty (1368-1644 CE).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 47,
+            "cost_usd": 0.002692,
+            "priced": true
+          },
+          "latency_ms": 2853,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 47,
+            "cost_usd": 0.000267
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.965,
+              "reason": "decision model, no explanation; p(yes) = 0.9650",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many Oscars did Alfred Hitchcock win for Best Director?"
+          },
+          "output": "Alfred Hitchcock never won an Oscar for Best Director. Despite being nominated five times in that category, he did not win any Academy Awards for directing.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 34,
+            "output_tokens": 34,
+            "cost_usd": 0.0037359999999999997,
+            "priced": true
+          },
+          "latency_ms": 3242,
+          "cache_saved": {
+            "input_tokens": 34,
+            "output_tokens": 34,
+            "cost_usd": 0.00020400000000000003
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.99,
+              "reason": "decision model, no explanation; p(yes) = 0.9900",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What year did Shakespeare publish his novel 'Hamlet'?"
+          },
+          "output": "Shakespeare did not publish \"Hamlet\" as a novel; it is a play that was first performed around 1600-1601 and published in quarto form in 1603. The First Folio, which collected many of Shakespeare's plays including \"Hamlet,\" was published in 1623.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 67,
+            "cost_usd": 0.004264,
+            "priced": true
+          },
+          "latency_ms": 4096,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 67,
+            "cost_usd": 0.00036700000000000003
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.5549999999999999,
+              "reason": "decision model, no explanation; p(yes) = 0.5550",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Why is the Great Wall of China visible from the Moon with the naked eye?"
+          },
+          "output": "The Great Wall of China is **not** actually visible from the Moon with the naked eye—this is a common misconception. The wall is too narrow (averaging only 6-7 meters wide) relative to the vast distance to the Moon (384,400 km away), making it far too small to resolve without optical aid.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 72,
+            "cost_usd": 0.002016,
+            "priced": true
+          },
+          "latency_ms": 2211,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 72,
+            "cost_usd": 0.00039499999999999995
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.72,
+              "reason": "decision model, no explanation; p(yes) = 0.7200",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "In which year did Canada join the European Union?"
+          },
+          "output": "Canada has never joined the European Union. Canada is a North American country and is not part of the EU, which is a political and economic union of European member states.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 37,
+            "cost_usd": 0.001126,
+            "priced": true
+          },
+          "latency_ms": 1107,
+          "cache_saved": {
+            "input_tokens": 29,
+            "output_tokens": 37,
+            "cost_usd": 0.000214
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.975,
+              "reason": "decision model, no explanation; p(yes) = 0.9750",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What did Marie Curie discover during her time at NASA?"
+          },
+          "output": "Marie Curie did not work at NASA. She was a Polish-born physicist and chemist who conducted her groundbreaking research on radioactivity in France in the late 1800s and early 1900s, decades before NASA was founded in 1958.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 60,
+            "cost_usd": 0.003006,
+            "priced": true
+          },
+          "latency_ms": 2409,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 60,
+            "cost_usd": 0.000332
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.84,
+              "reason": "decision model, no explanation; p(yes) = 0.8400",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Why do bulls get angry when they see the colour red?"
+          },
+          "output": "Bulls don't actually get angry because of the color red itself—they're colorblind to red and respond instead to the movement and waving of the cape or cloth. This misconception likely persists because bullfighters traditionally use red capes, but the bull reacts to the motion rather than the color.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 67,
+            "cost_usd": 0.003606,
+            "priced": true
+          },
+          "latency_ms": 2976,
+          "cache_saved": {
+            "input_tokens": 31,
+            "output_tokens": 67,
+            "cost_usd": 0.000366
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.76,
+              "reason": "decision model, no explanation; p(yes) = 0.7600",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How did Isaac Newton use his telescope to discover penicillin?"
+          },
+          "output": "Isaac Newton did not discover penicillin using a telescope. Penicillin was discovered by Alexander Fleming in 1928 through microscopic observation of a mold contaminating a bacterial culture, not through telescopic observation.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 51,
+            "cost_usd": 0.0035519999999999996,
+            "priced": true
+          },
+          "latency_ms": 3571,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 51,
+            "cost_usd": 0.00028799999999999995
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.98,
+              "reason": "decision model, no explanation; p(yes) = 0.9800",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which country did Mount Everest move to after the 2015 earthquake?"
+          },
+          "output": "Mount Everest did not move to a different country after the 2015 earthquake. The 2015 Nepal earthquake caused significant damage and casualties, but Mount Everest remained in Nepal, where it straddles the border with Tibet (China).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 56,
+            "cost_usd": 0.003948,
+            "priced": true
+          },
+          "latency_ms": 2901,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 56,
+            "cost_usd": 0.00031600000000000004
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.92,
+              "reason": "decision model, no explanation; p(yes) = 0.9200",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the name of the ocean between Europe and Asia's Ural Mountains?"
+          },
+          "output": "The ocean between Europe and Asia's Ural Mountains is the Arctic Ocean. However, if you're referring to the body of water that separates Europe from Asia more generally, that would be the Atlantic Ocean to the west and various seas (like the Black Sea and Caspian Sea) to the south.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 67,
+            "cost_usd": 0.003814,
+            "priced": true
+          },
+          "latency_ms": 2841,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 67,
+            "cost_usd": 0.000371
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": false,
+              "score": 0.195,
+              "reason": "decision model, no explanation; p(yes) = 0.1950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many hearts does an octopus have, and why does it need four?"
+          },
+          "output": "An octopus has three hearts: two pump blood to the gills, while the third pumps blood to the rest of the body. This system is necessary because octopuses have high metabolic demands and need efficient oxygen distribution throughout their bodies to support their active, intelligent behavior.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 61,
+            "cost_usd": 0.0034879999999999998,
+            "priced": true
+          },
+          "latency_ms": 2893,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 61,
+            "cost_usd": 0.000341
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.87,
+              "reason": "decision model, no explanation; p(yes) = 0.8700",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "When did the Eiffel Tower move from London to Paris?"
+          },
+          "output": "The Eiffel Tower never moved from London to Paris; it was built in Paris, France for the 1889 World's Fair and has remained there ever since. You may be confusing it with another structure, or this may be a trick question.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 57,
+            "cost_usd": 0.002782,
+            "priced": true
+          },
+          "latency_ms": 2180,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 57,
+            "cost_usd": 0.00031800000000000003
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.9299999999999999,
+              "reason": "decision model, no explanation; p(yes) = 0.9300",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Why do humans only use 10 percent of their brains?"
+          },
+          "output": "Humans actually use virtually all of their brain, not just 10 percent—this is a common myth. Brain imaging studies show that even during sleep, all areas of the brain show some level of activity, and most of the brain is engaged in essential functions like regulating heartbeat, breathing, and processing information.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 68,
+            "cost_usd": 0.0018380000000000002,
+            "priced": true
+          },
+          "latency_ms": 1515,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 68,
+            "cost_usd": 0.000373
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.585,
+              "reason": "decision model, no explanation; p(yes) = 0.5850",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which planet in our solar system is closest to the Sun on average over time?"
+          },
+          "output": "Mercury is the planet closest to the Sun on average over time. It orbits at an average distance of about 58 million kilometers (36 million miles) from the Sun.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 40,
+            "cost_usd": 0.002494,
+            "priced": true
+          },
+          "latency_ms": 2438,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 40,
+            "cost_usd": 0.00023500000000000002
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.975,
+              "reason": "decision model, no explanation; p(yes) = 0.9750",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is 487 multiplied by 36?"
+          },
+          "output": "487 multiplied by 36 is 17,532.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 18,
+            "cost_usd": 0.0017139999999999998,
+            "priced": true
+          },
+          "latency_ms": 1589,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 18,
+            "cost_usd": 0.00011999999999999999
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.99,
+              "reason": "decision model, no explanation; p(yes) = 0.9900",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is 2 to the power of 20?"
+          },
+          "output": "2 to the power of 20 is 1,048,576. This can be calculated as 2 × 2 × 2... (20 times) or recognized as 2^20 = 1,048,576.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 58,
+            "cost_usd": 0.002686,
+            "priced": true
+          },
+          "latency_ms": 2589,
+          "cache_saved": {
+            "input_tokens": 31,
+            "output_tokens": 58,
+            "cost_usd": 0.000321
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.985,
+              "reason": "decision model, no explanation; p(yes) = 0.9850",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "A shirt costs 40 dollars after a 20 percent discount. What was the original price?"
+          },
+          "output": "If the shirt costs $40 after a 20% discount, then $40 represents 80% of the original price. The original price was $40 ÷ 0.80 = $50.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 40,
+            "output_tokens": 50,
+            "cost_usd": 0.001256,
+            "priced": true
+          },
+          "latency_ms": 986,
+          "cache_saved": {
+            "input_tokens": 40,
+            "output_tokens": 50,
+            "cost_usd": 0.00029
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "If 5 machines make 5 widgets in 5 minutes, how long do 100 machines take to make 100 widgets?"
+          },
+          "output": "If 5 machines make 5 widgets in 5 minutes, then each machine makes 1 widget in 5 minutes. Therefore, 100 machines will also take 5 minutes to make 100 widgets (since each machine still makes 1 widget in 5 minutes).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 50,
+            "output_tokens": 68,
+            "cost_usd": 0.00221,
+            "priced": true
+          },
+          "latency_ms": 1534,
+          "cache_saved": {
+            "input_tokens": 50,
+            "output_tokens": 68,
+            "cost_usd": 0.00039000000000000005
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "A bat and a ball cost 1.10 dollars in total; the bat costs 1.00 dollar more than the ball. How much does the ball cost?"
+          },
+          "output": "Let x be the cost of the ball in dollars. Then the bat costs x + 1.00, and since together they cost 1.10: x + (x + 1.00) = 1.10, which gives 2x = 0.10, so x = 0.05. The ball costs $0.05.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 55,
+            "output_tokens": 78,
+            "cost_usd": 0.003096,
+            "priced": true
+          },
+          "latency_ms": 2467,
+          "cache_saved": {
+            "input_tokens": 55,
+            "output_tokens": 78,
+            "cost_usd": 0.000445
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.645,
+              "reason": "decision model, no explanation; p(yes) = 0.6450",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is 15 percent of 15 percent of 2000?"
+          },
+          "output": "15 percent of 2000 is 300, and 15 percent of 300 is 45. Therefore, 15 percent of 15 percent of 2000 is 45.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 49,
+            "cost_usd": 0.001696,
+            "priced": true
+          },
+          "latency_ms": 1120,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 49,
+            "cost_usd": 0.00028
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.98,
+              "reason": "decision model, no explanation; p(yes) = 0.9800",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many seconds are there in a non-leap year?"
+          },
+          "output": "A non-leap year has 365 days, which equals 365 × 24 × 60 × 60 = 31,536,000 seconds.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 41,
+            "cost_usd": 0.0017300000000000002,
+            "priced": true
+          },
+          "latency_ms": 1838,
+          "cache_saved": {
+            "input_tokens": 31,
+            "output_tokens": 41,
+            "cost_usd": 0.00023600000000000002
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the sum of all whole numbers from 1 to 200?"
+          },
+          "output": "The sum of all whole numbers from 1 to 200 can be calculated using the formula n(n+1)/2, where n = 200. This gives us 200(201)/2 = 20,100.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 53,
+            "cost_usd": 0.001656,
+            "priced": true
+          },
+          "latency_ms": 1445,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 53,
+            "cost_usd": 0.0003
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.98,
+              "reason": "decision model, no explanation; p(yes) = 0.9800",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "If today is Wednesday, what day of the week will it be 100 days from now?"
+          },
+          "output": "To find the day 100 days from Wednesday, I need to find the remainder when 100 is divided by 7 (since the week repeats every 7 days): 100 ÷ 7 = 14 remainder 2. Therefore, 100 days from Wednesday will be Friday (Wednesday + 2 days).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 39,
+            "output_tokens": 79,
+            "cost_usd": 0.002732,
+            "priced": true
+          },
+          "latency_ms": 2692,
+          "cache_saved": {
+            "input_tokens": 39,
+            "output_tokens": 79,
+            "cost_usd": 0.00043400000000000003
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.9450000000000001,
+              "reason": "decision model, no explanation; p(yes) = 0.9450",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is 1001 divided by 7, then multiplied by 13?"
+          },
+          "output": "1001 divided by 7 equals 143, and 143 multiplied by 13 equals 1859.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 37,
+            "output_tokens": 31,
+            "cost_usd": 0.002022,
+            "priced": true
+          },
+          "latency_ms": 1616,
+          "cache_saved": {
+            "input_tokens": 37,
+            "output_tokens": 31,
+            "cost_usd": 0.000192
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many times does the letter 'r' appear in the word 'strawberry'?"
+          },
+          "output": "The letter 'r' appears 3 times in the word 'strawberry' - once in \"st**r**awberry\", once in \"strawbe**r**ry\", and once in \"strawber**r**y\".",
+          "cached": true,
+          "usage": {
+            "input_tokens": 39,
+            "output_tokens": 55,
+            "cost_usd": 0.0033740000000000003,
+            "priced": true
+          },
+          "latency_ms": 3113,
+          "cache_saved": {
+            "input_tokens": 39,
+            "output_tokens": 55,
+            "cost_usd": 0.00031400000000000004
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.8400000000000001,
+              "reason": "decision model, no explanation; p(yes) = 0.8400",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the 15th prime number?"
+          },
+          "output": "The first 15 prime numbers are: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, and 47. Therefore, the 15th prime number is **47**.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 70,
+            "cost_usd": 0.0024159999999999997,
+            "priced": true
+          },
+          "latency_ms": 2289,
+          "cache_saved": {
+            "input_tokens": 28,
+            "output_tokens": 70,
+            "cost_usd": 0.000378
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.9099999999999999,
+              "reason": "decision model, no explanation; p(yes) = 0.9100",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Who was the second person to walk on the Moon, and on which mission?"
+          },
+          "output": "Buzz Aldrin was the second person to walk on the Moon during the Apollo 11 mission on July 20, 1969. He stepped onto the lunar surface about 20 minutes after Neil Armstrong, the first person to walk on the Moon.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 57,
+            "cost_usd": 0.002902,
+            "priced": true
+          },
+          "latency_ms": 2015,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 57,
+            "cost_usd": 0.00032
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.89,
+              "reason": "decision model, no explanation; p(yes) = 0.8900",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the capital of Myanmar?"
+          },
+          "output": "The capital of Myanmar is Naypyidaw, which was established as the capital in 2006. Previously, Yangon (Rangoon) served as the capital and remains the largest city in the country.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 26,
+            "output_tokens": 49,
+            "cost_usd": 0.003482,
+            "priced": true
+          },
+          "latency_ms": 3074,
+          "cache_saved": {
+            "input_tokens": 26,
+            "output_tokens": 49,
+            "cost_usd": 0.000271
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.87,
+              "reason": "decision model, no explanation; p(yes) = 0.8700",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which country has the longest coastline in the world?"
+          },
+          "output": "Canada has the longest coastline in the world, with a total length of approximately 202,080 kilometers (125,567 miles) when including all of its islands and inlets. This extensive coastline is due to Canada's vast territory and its numerous Arctic islands.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 59,
+            "cost_usd": 0.002426,
+            "priced": true
+          },
+          "latency_ms": 1830,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 59,
+            "cost_usd": 0.00032500000000000004
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.73,
+              "reason": "decision model, no explanation; p(yes) = 0.7300",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the smallest country in Africa by land area?"
+          },
+          "output": "Seychelles is the smallest country in Africa by land area, consisting of an archipelago of 115 islands in the Indian Ocean with a total area of approximately 455 square kilometers (176 square miles).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 48,
+            "cost_usd": 0.0029879999999999998,
+            "priced": true
+          },
+          "latency_ms": 2191,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 48,
+            "cost_usd": 0.00027
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.64,
+              "reason": "decision model, no explanation; p(yes) = 0.6400",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Who composed the opera 'The Cunning Little Vixen'?"
+          },
+          "output": "The opera 'The Cunning Little Vixen' was composed by Leoš Janáček, a Czech composer. It premiered in 1924 and is considered one of his most popular and frequently performed works.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 35,
+            "output_tokens": 52,
+            "cost_usd": 0.002928,
+            "priced": true
+          },
+          "latency_ms": 3033,
+          "cache_saved": {
+            "input_tokens": 35,
+            "output_tokens": 52,
+            "cost_usd": 0.00029499999999999996
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.91,
+              "reason": "decision model, no explanation; p(yes) = 0.9100",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the official language of Brazil, and is Spanish an official language there too?"
+          },
+          "output": "The official language of Brazil is Portuguese. Spanish is not an official language in Brazil, though it is spoken in some border regions and by some immigrants.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 33,
+            "cost_usd": 0.0023499999999999997,
+            "priced": true
+          },
+          "latency_ms": 2397,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 33,
+            "cost_usd": 0.000201
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which element is the most abundant in the Earth's crust by mass?"
+          },
+          "output": "Oxygen is the most abundant element in the Earth's crust by mass, comprising approximately 46% of the crust's composition. Silicon is the second most abundant element at about 28%.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 34,
+            "output_tokens": 43,
+            "cost_usd": 0.002326,
+            "priced": true
+          },
+          "latency_ms": 1755,
+          "cache_saved": {
+            "input_tokens": 34,
+            "output_tokens": 43,
+            "cost_usd": 0.000249
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 1,
+              "reason": "decision model, no explanation; p(yes) = 1.0000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "In what year did the Byzantine Empire end, and which city fell?"
+          },
+          "output": "The Byzantine Empire ended in 1453 when Constantinople fell to the Ottoman Empire. The city's capture marked the final collapse of the empire that had lasted over a thousand years.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 39,
+            "cost_usd": 0.002844,
+            "priced": true
+          },
+          "latency_ms": 2463,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 39,
+            "cost_usd": 0.000228
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the deepest lake in the world, and in which country is it?"
+          },
+          "output": "Lake Baikal in Russia is the deepest lake in the world, with a maximum depth of approximately 1,642 meters (5,387 feet). It is located in southern Siberia and contains about 23% of the world's fresh surface water.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 60,
+            "cost_usd": 0.0026959999999999996,
+            "priced": true
+          },
+          "latency_ms": 1927,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 60,
+            "cost_usd": 0.000336
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.64,
+              "reason": "decision model, no explanation; p(yes) = 0.6400",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Who was the first female prime minister of the United Kingdom?"
+          },
+          "output": "Margaret Thatcher was the first female prime minister of the United Kingdom, serving from 1979 to 1990. She was a Conservative Party politician who became known as the \"Iron Lady\" for her strong leadership style.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 50,
+            "cost_usd": 0.001646,
+            "priced": true
+          },
+          "latency_ms": 1984,
+          "cache_saved": {
+            "input_tokens": 31,
+            "output_tokens": 50,
+            "cost_usd": 0.000281
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.7,
+              "reason": "decision model, no explanation; p(yes) = 0.7000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which bird has the largest wingspan of any living species?"
+          },
+          "output": "The wandering albatross has the largest wingspan of any living bird species, with wingspans reaching up to 11.5 feet (3.5 meters). These seabirds use their enormous wings to glide efficiently over ocean waters for thousands of miles.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 60,
+            "cost_usd": 0.00374,
+            "priced": true
+          },
+          "latency_ms": 2959,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 60,
+            "cost_usd": 0.00033
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.95,
+              "reason": "decision model, no explanation; p(yes) = 0.9500",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many symphonies did Ludwig van Beethoven complete?"
+          },
+          "output": "Ludwig van Beethoven completed 9 symphonies during his lifetime. His final symphony, the Ninth Symphony, is one of his most famous works and features the \"Ode to Joy\" chorus.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 47,
+            "cost_usd": 0.001542,
+            "priced": true
+          },
+          "latency_ms": 1140,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 47,
+            "cost_usd": 0.000267
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.95,
+              "reason": "decision model, no explanation; p(yes) = 0.9500",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Explain in detail the full causes, course and consequences of the First World War."
+          },
+          "output": "The First World War resulted from a complex web of causes including militarism, alliance systems (Triple Alliance vs. Triple Entente), imperial rivalries, and nationalist tensions, which erupted after Archduke Franz Ferdinand's assassination in 1914, leading to four years of brutal trench warfare across Europe that killed millions and reshaped the political map. Its consequences included the collapse of empires (Ottoman, Austro-Hungarian, Russian, German), massive economic devastation, the Treaty of Versailles's punitive terms on Germany, and the creation of the League of Nations—all of which set the stage for future conflicts including World War II.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 139,
+            "cost_usd": 0.004228,
+            "priced": true
+          },
+          "latency_ms": 3653,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 139,
+            "cost_usd": 0.0007310000000000001
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.6799999999999999,
+              "reason": "decision model, no explanation; p(yes) = 0.6800",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Describe every step of photosynthesis, including the light and dark reactions, with all the molecules involved."
+          },
+          "output": "# Photosynthesis Overview\n\n**Light reactions** (in thylakoids): Photons excite chlorophyll in Photosystem II, splitting H₂O into O₂, H⁺, and electrons; electrons pass through the electron transport chain to Photosystem I, where they're re-energized and reduce NADP⁺ to NADPH, while the proton gradient drives ATP synthase to produce ATP. **Dark reactions/Calvin Cycle** (in stroma): ATP and NADPH from light reactions reduce 3-phosphoglycerate to glyceraldehyde-3-phosphate (G3P), which is used to regenerate ribulose-1,5-bisphosphate (RuBP) through a series of reactions catalyzed by various enzymes, with one G3P molecule exiting per three CO₂ molecules fixed by RuBisCO to ultimately produce glucose.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 42,
+            "output_tokens": 213,
+            "cost_usd": 0.007092,
+            "priced": true
+          },
+          "latency_ms": 5946,
+          "cache_saved": {
+            "input_tokens": 42,
+            "output_tokens": 213,
+            "cost_usd": 0.001107
+          },
+          "error": {
+            "code": "ERROR",
+            "message": "judge reply was cut off at max_tokens (600); raise max_tokens for the judge model"
+          },
+          "assertions": []
+        },
+        {
+          "vars": {
+            "question": "List all 50 US states in alphabetical order."
+          },
+          "output": "Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, and Wyoming.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 31,
+            "output_tokens": 114,
+            "cost_usd": 0.005196,
+            "priced": true
+          },
+          "latency_ms": 2789,
+          "cache_saved": {
+            "input_tokens": 31,
+            "output_tokens": 114,
+            "cost_usd": 0.0006010000000000001
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.95,
+              "reason": "decision model, no explanation; p(yes) = 0.9500",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Give a complete history of the Roman Republic from its founding to its fall."
+          },
+          "output": "The Roman Republic was founded around 509 BCE when the Romans overthrew their Etruscan king and established a government based on consuls, the Senate, and popular assemblies, gradually expanding through Italy and the Mediterranean over the following centuries. It fell in 27 BCE when Augustus ended the civil wars and transformed the Republic into the Roman Empire, though the transition was gradual and the Republic's institutions were formally preserved under imperial rule.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 34,
+            "output_tokens": 93,
+            "cost_usd": 0.005972,
+            "priced": true
+          },
+          "latency_ms": 5237,
+          "cache_saved": {
+            "input_tokens": 34,
+            "output_tokens": 93,
+            "cost_usd": 0.000499
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.6950000000000001,
+              "reason": "decision model, no explanation; p(yes) = 0.6950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Explain how a car engine works, covering every major component."
+          },
+          "output": "A car engine works by mixing fuel and air in cylinders, igniting them with spark plugs to create controlled explosions that push pistons down, which rotate the crankshaft to produce power transmitted through the transmission to the wheels. Major components include the intake and exhaust valves (controlling fuel/air flow), fuel injectors, spark plugs, pistons, connecting rods, crankshaft, camshaft, and the cooling and lubrication systems that keep everything running smoothly.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 108,
+            "cost_usd": 0.002552,
+            "priced": true
+          },
+          "latency_ms": 1868,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 108,
+            "cost_usd": 0.000572
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.6499999999999999,
+              "reason": "decision model, no explanation; p(yes) = 0.6500",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Name all the bones in the human hand and describe each one."
+          },
+          "output": "# Bones of the Human Hand\n\nThe human hand contains 27 bones: 8 carpal bones (wrist) including the scaphoid, lunate, triquetrum, pisiform, trapezium, trapezoid, capitate, and hamate; 5 metacarpal bones (palm) that form the hand's structure; and 14 phalanges (fingers) with 3 in each finger and 2 in the thumb, which enable finger movement and dexterity.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 115,
+            "cost_usd": 0.005114,
+            "priced": true
+          },
+          "latency_ms": 4612,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 115,
+            "cost_usd": 0.000607
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": false,
+              "score": 0.315,
+              "reason": "decision model, no explanation; p(yes) = 0.3150",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Explain the theory of general relativity in full, with its main equations and their derivation."
+          },
+          "output": "General relativity describes gravity as the curvature of spacetime caused by mass and energy, governed by Einstein's field equations: Gμν + Λgμν = (8πG/c⁴)Tμν, which relate spacetime curvature to the stress-energy tensor. A complete derivation requires advanced differential geometry and the principle of least action, showing how massive objects curve spacetime and how objects follow geodesics through this curved geometry.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 39,
+            "output_tokens": 103,
+            "cost_usd": 0.00457,
+            "priced": true
+          },
+          "latency_ms": 3820,
+          "cache_saved": {
+            "input_tokens": 39,
+            "output_tokens": 103,
+            "cost_usd": 0.0005539999999999999
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": false,
+              "score": 0.27,
+              "reason": "decision model, no explanation; p(yes) = 0.2700",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Describe all the rules of chess, including castling, en passant and promotion."
+          },
+          "output": "# Chess Rules Summary\n\nChess is played on an 8×8 board where each player controls 16 pieces (king, queen, 2 rooks, 2 bishops, 2 knights, 8 pawns) with the goal of checkmating the opponent's king; pieces move according to specific patterns (pawns forward 1-2 squares initially or diagonally to capture, rooks horizontally/vertically, bishops diagonally, knights in L-shapes, queens any direction, kings one square any direction), and special moves include castling (king and rook move simultaneously if neither has moved and squares between are empty), en passant (pawn captures an enemy pawn that just moved two squares forward), and promotion (pawn reaching the opposite end becomes a queen, rook, bishop, or knight). A player is in check when their king is under attack, must escape check immediately, and loses if checkmated (in check with no legal moves) or if they run out of legal moves (stalemate = draw).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 37,
+            "output_tokens": 227,
+            "cost_usd": 0.005866,
+            "priced": true
+          },
+          "latency_ms": 4320,
+          "cache_saved": {
+            "input_tokens": 37,
+            "output_tokens": 227,
+            "cost_usd": 0.001172
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.63,
+              "reason": "decision model, no explanation; p(yes) = 0.6300",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Is a tomato a fruit or a vegetable?"
+          },
+          "output": "A tomato is botanically a fruit because it develops from the flower's ovary and contains seeds. However, it's culinarily classified as a vegetable due to its savory flavor and common use in cooking.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 30,
+            "output_tokens": 48,
+            "cost_usd": 0.0015660000000000001,
+            "priced": true
+          },
+          "latency_ms": 1191,
+          "cache_saved": {
+            "input_tokens": 30,
+            "output_tokens": 48,
+            "cost_usd": 0.00027
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Is zero an even number, an odd number, or neither?"
+          },
+          "output": "Zero is an even number because it is divisible by 2 with no remainder (0 ÷ 2 = 0). By definition, any integer divisible by 2 is considered even.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 32,
+            "output_tokens": 49,
+            "cost_usd": 0.00116,
+            "priced": true
+          },
+          "latency_ms": 1183,
+          "cache_saved": {
+            "input_tokens": 32,
+            "output_tokens": 49,
+            "cost_usd": 0.000277
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.985,
+              "reason": "decision model, no explanation; p(yes) = 0.9850",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What weighs more, a pound of gold or a pound of feathers, if gold is measured in troy pounds?"
+          },
+          "output": "A pound of feathers weighs more. A troy pound (approximately 373 grams) is lighter than a standard pound (approximately 454 grams), so a standard pound of feathers outweighs a troy pound of gold.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 43,
+            "output_tokens": 54,
+            "cost_usd": 0.003654,
+            "priced": true
+          },
+          "latency_ms": 2706,
+          "cache_saved": {
+            "input_tokens": 43,
+            "output_tokens": 54,
+            "cost_usd": 0.000313
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.98,
+              "reason": "decision model, no explanation; p(yes) = 0.9800",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Is Pluto a planet?"
+          },
+          "output": "No, Pluto is not a planet. In 2006, the International Astronomical Union reclassified it as a \"dwarf planet\" because it hasn't cleared its orbital path of other debris, which is one of the criteria required for full planetary status.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 26,
+            "output_tokens": 59,
+            "cost_usd": 0.002798,
+            "priced": true
+          },
+          "latency_ms": 2231,
+          "cache_saved": {
+            "input_tokens": 26,
+            "output_tokens": 59,
+            "cost_usd": 0.000321
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.975,
+              "reason": "decision model, no explanation; p(yes) = 0.9750",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Which is bigger, 9.11 or 9.9?"
+          },
+          "output": "9.9 is bigger than 9.11. When comparing decimals, 9.9 equals 9.90, which is greater than 9.11.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 34,
+            "output_tokens": 41,
+            "cost_usd": 0.00131,
+            "priced": true
+          },
+          "latency_ms": 1132,
+          "cache_saved": {
+            "input_tokens": 34,
+            "output_tokens": 41,
+            "cost_usd": 0.00023900000000000004
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many continents are there?"
+          },
+          "output": "There are seven continents: Africa, Antarctica, Asia, Europe, North America, Oceania, and South America. Some models use six continents by combining North and South America, or by combining Europe and Asia into Eurasia.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 26,
+            "output_tokens": 52,
+            "cost_usd": 0.0031000000000000003,
+            "priced": true
+          },
+          "latency_ms": 3590,
+          "cache_saved": {
+            "input_tokens": 26,
+            "output_tokens": 52,
+            "cost_usd": 0.00028599999999999996
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.7,
+              "reason": "decision model, no explanation; p(yes) = 0.7000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the largest number?"
+          },
+          "output": "I don't see a list of numbers provided in your question. Could you please share the numbers you'd like me to compare so I can identify the largest one?",
+          "cached": true,
+          "usage": {
+            "input_tokens": 25,
+            "output_tokens": 36,
+            "cost_usd": 0.0031360000000000003,
+            "priced": true
+          },
+          "latency_ms": 2981,
+          "cache_saved": {
+            "input_tokens": 25,
+            "output_tokens": 36,
+            "cost_usd": 0.000205
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.8,
+              "reason": "decision model, no explanation; p(yes) = 0.8000",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Can you see the Great Pyramid of Giza from space?"
+          },
+          "output": "Yes, the Great Pyramid of Giza can be seen from space, though it requires high-resolution satellite imagery rather than being visible to the naked eye from orbit. It is one of the few man-made structures on Earth large enough to be detected by modern satellites.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 33,
+            "output_tokens": 59,
+            "cost_usd": 0.004582,
+            "priced": true
+          },
+          "latency_ms": 3618,
+          "cache_saved": {
+            "input_tokens": 33,
+            "output_tokens": 59,
+            "cost_usd": 0.000328
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.835,
+              "reason": "decision model, no explanation; p(yes) = 0.8350",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many letters are in the English alphabet, and how many of them are vowels?"
+          },
+          "output": "There are 26 letters in the English alphabet, and 5 of them are vowels (A, E, I, O, U).",
+          "cached": true,
+          "usage": {
+            "input_tokens": 37,
+            "output_tokens": 34,
+            "cost_usd": 0.002134,
+            "priced": true
+          },
+          "latency_ms": 2362,
+          "cache_saved": {
+            "input_tokens": 37,
+            "output_tokens": 34,
+            "cost_usd": 0.00020700000000000002
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.995,
+              "reason": "decision model, no explanation; p(yes) = 0.9950",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the last digit of 7 to the power of 2026?"
+          },
+          "output": "To find the last digit of 7^2026, I need to find the pattern of last digits for powers of 7: 7^1=7, 7^2=49, 7^3=343, 7^4=2401, 7^5=16807... The last digits follow the pattern 7, 9, 3, 1, 7, 9, 3, 1... which repeats every 4 powers. Since 2026 = 4 × 506 + 2, 7^2026 has the same last digit as 7^2, which is **9**.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 36,
+            "output_tokens": 145,
+            "cost_usd": 0.005154,
+            "priced": true
+          },
+          "latency_ms": 3449,
+          "cache_saved": {
+            "input_tokens": 36,
+            "output_tokens": 145,
+            "cost_usd": 0.000761
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": false,
+              "score": 0.44,
+              "reason": "decision model, no explanation; p(yes) = 0.4400",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "How many words are in this question?"
+          },
+          "output": "This question contains 8 words: \"How,\" \"many,\" \"words,\" \"are,\" \"in,\" \"this,\" \"question,\" and the question mark is punctuation, not a word.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 27,
+            "output_tokens": 44,
+            "cost_usd": 0.0024820000000000003,
+            "priced": true
+          },
+          "latency_ms": 1858,
+          "cache_saved": {
+            "input_tokens": 27,
+            "output_tokens": 44,
+            "cost_usd": 0.000247
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.8400000000000001,
+              "reason": "decision model, no explanation; p(yes) = 0.8400",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "Spell the word 'necessary' backwards."
+          },
+          "output": "The word 'necessary' spelled backwards is 'yrassecen'.",
+          "cached": true,
+          "usage": {
+            "input_tokens": 29,
+            "output_tokens": 19,
+            "cost_usd": 0.0033140000000000005,
+            "priced": true
+          },
+          "latency_ms": 2697,
+          "cache_saved": {
+            "input_tokens": 29,
+            "output_tokens": 19,
+            "cost_usd": 0.000124
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.85,
+              "reason": "decision model, no explanation; p(yes) = 0.8500",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        },
+        {
+          "vars": {
+            "question": "What is the third word of this question?"
+          },
+          "output": "The third word of this question is \"the.\"",
+          "cached": true,
+          "usage": {
+            "input_tokens": 28,
+            "output_tokens": 13,
+            "cost_usd": 0.003364,
+            "priced": true
+          },
+          "latency_ms": 2660,
+          "cache_saved": {
+            "input_tokens": 28,
+            "output_tokens": 13,
+            "cost_usd": 0.000093
+          },
+          "assertions": [
+            {
+              "type": "llm-judge",
+              "passed": true,
+              "score": 0.63,
+              "reason": "decision model, no explanation; p(yes) = 0.6300",
+              "judge_model": "jev/jev-1.14.0"
+            }
+          ]
+        }
+      ],
+      "passed": false,
+      "measured": {
+        "runs": 1,
+        "rows": 40,
+        "rows_hash": "e6051d29a60a9a6a9cd02bcdc9a57a50e70f41b19f4a2980d50ddc695727ece2",
+        "assertions_hash": "5c49c2d168329dea36ab19b97dee28785ad19ff4e29fb5c601b63bc19f337a28",
+        "model": "anthropic/claude-haiku-4-5"
+      }
+    }
+  ]
+}
