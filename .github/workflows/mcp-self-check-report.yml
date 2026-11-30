@@ -83,6 +83,7 @@ jobs:
           name: mcp-self-check-junit
           path: ${{ runner.temp }}/mcp-reports/
           if-no-files-found: warn
+          retention-days: 7
 
       # The contract of the same built server, sent to the platform: a new snapshot when a tool, its schema or a
       # capability changed since the last night, and no new one when nothing did. That is the history a person reads

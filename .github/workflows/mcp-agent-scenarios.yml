@@ -138,6 +138,7 @@ jobs:
             ${{ runner.temp }}/scenarios/
             ${{ runner.temp }}/scenarios-junit/
           if-no-files-found: warn
+          retention-days: 7
 
       - name: Reporting token
         id: token

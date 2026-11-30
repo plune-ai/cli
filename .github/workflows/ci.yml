@@ -99,6 +99,7 @@ jobs:
           name: mcp-self-check-junit
           path: ${{ runner.temp }}/mcp-reports/
           if-no-files-found: warn
+          retention-days: 7
 
       # Drives the built binary (dist/cli.cjs) against stub servers on localhost; needs no secrets or network.
       - name: End-to-end — built binary
