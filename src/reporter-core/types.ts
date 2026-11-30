@@ -166,6 +166,11 @@ export interface PendingResult {
    * nothing found. A platform older than the field is handled as for `targets`.
    */
   findings?: ResultFindings;
+  /**
+   * The titles of the top-level `test.step` calls of a passed attempt, in order (`stepTitlesOf`). The platform proposes them as the text of
+   * the test's case when they differ from its description. Absent rather than empty; a platform older than the field ignores it.
+   */
+  stepTitles?: string[];
 }
 
 /** Where in the test a finding belongs: a declared step, by its position from 1 and its title. */

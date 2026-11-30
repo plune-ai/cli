@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { errorContextFields, errorContextOf, failureOf, filesOf, repoRootOf, webLink } from '../failure-detail.js';
+import { errorContextFields, errorContextOf, failureOf, filesOf, repoRootOf, stepTitlesOf, webLink } from '../failure-detail.js';
 import type { FailedAttempt } from '../types.js';
 
 /**
@@ -164,6 +164,24 @@ describe('failureOf — the chain of declared steps (AC-02, AC-02c, AC-03)', () 
     );
     expect(failure).not.toHaveProperty('steps');
     expect(failure?.location).toEqual({ file: 'e2e/helpers.ts', line: 20, column: 11 });
+  });
+});
+
+describe('stepTitlesOf — the steps a passed attempt ran', () => {
+  const steps = [
+    { title: 'Open the Account menu', failed: false, steps: [{ title: 'Wait for the menu', failed: false, steps: [] }] },
+    { title: '  ', failed: false, steps: [] },
+    { title: ' Choose «Sign out» ', failed: false, steps: [] },
+  ];
+
+  it('are the top-level titles in order, trimmed, the empty ones left out', () => {
+    expect(stepTitlesOf({ status: 'passed', steps })).toEqual(['Open the Account menu', 'Choose «Sign out»']);
+  });
+
+  it('are absent for an attempt that did not pass, and for one with no declared steps', () => {
+    expect(stepTitlesOf({ status: 'failed', steps })).toBeUndefined();
+    expect(stepTitlesOf({ status: 'timedOut', steps })).toBeUndefined();
+    expect(stepTitlesOf({ status: 'passed', steps: [] })).toBeUndefined();
   });
 });
 

@@ -14,7 +14,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { errorContextFields, failureOf, printable } from '../reporter-core/failure-detail.js';
+import { errorContextFields, failureOf, printable, stepTitlesOf } from '../reporter-core/failure-detail.js';
 import { resultKey } from '../reporter-core/result-key.js';
 import type { DeclaredStep, FailedAttempt, PendingResult, ResultFile } from '../reporter-core/types.js';
 import { MARKERS_PER_TEST, reportFolders, resolveAttachment, typeOfFile, type MissingAttachment } from './attachments.js';
@@ -340,6 +340,7 @@ function pendingOf(r: AllureResult, retry: number, ctx: Context): PendingResult 
   };
   const errorContext = errorContextFields(attempt);
   const failure = FAILED.has(status) ? failureOf(attempt) : undefined;
+  const stepTitles = stepTitlesOf(attempt);
 
   const pkg = labelOf(r, 'package');
   // The key of Vitest, Jest and Cypress starts with the runner (`vt:test/cart.test.js`); the place is the path.
@@ -370,5 +371,6 @@ function pendingOf(r: AllureResult, retry: number, ctx: Context): PendingResult 
     ...errorContext,
     ...(failure !== undefined ? { failure } : {}),
     ...(files.length > 0 ? { files } : {}),
+    ...(stepTitles !== undefined ? { stepTitles } : {}),
   };
 }

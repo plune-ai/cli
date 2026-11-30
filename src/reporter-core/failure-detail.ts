@@ -250,6 +250,18 @@ function chosen({ status, errors }: FailedAttempt): AttemptError | undefined {
   return errors[0];
 }
 
+/**
+ * The titles of a passed attempt's top-level declared steps (`test.step`), in the order they ran, the empty ones left out. The platform
+ * compares them with the description of the test's case and, when they differ, queues a proposal to update it. Only a passed attempt
+ * says which steps the test has - a failed one stopped somewhere among them - and the nested steps stay out: a case's description is a
+ * flat list. Absent when there are none.
+ */
+export function stepTitlesOf(attempt: Pick<FailedAttempt, 'status' | 'steps'>): string[] | undefined {
+  if (attempt.status !== 'passed') return undefined;
+  const titles = attempt.steps.map((s) => s.title.trim()).filter((t) => t !== '');
+  return titles.length > 0 ? titles : undefined;
+}
+
 /** From the outermost declared step to the one that failed; where two failed side by side, the first. */
 function chainOf(steps: DeclaredStep[]): string[] {
   const chain: string[] = [];
