@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Security
+
+- **The MCP client is no longer a dependency.** `@modelcontextprotocol/client`, and cross-spawn under it, is bundled into the CLI and the package root build instead, and the package no longer lists it in `dependencies`. A project that installs `@plune-ai/cli` for `mcp-http`, `mcp-tools` or `reporter-core` no longer gets either package in its tree. `plune mcp check`, `plune mcp lint` and the other `plune mcp` commands work as before with no extra install.
+
 ## [0.41.0] - 2026-12-02
 
 ### Security
