@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-02
+
 ### Security
 
 - **cross-spawn 7.1 for GHSA-ghv9-86vm-4v8m.** cross-spawn below 7.1.0 could run an injected command on Windows when it started a batch file. It reaches the CLI through the MCP client that `plune mcp check` and `plune mcp lint` use to start the server under test; an override now resolves it to 7.1.2.
