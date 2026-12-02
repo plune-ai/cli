@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Security
+
+- **cross-spawn 7.1 for GHSA-ghv9-86vm-4v8m.** cross-spawn below 7.1.0 could run an injected command on Windows when it started a batch file. It reaches the CLI through the MCP client that `plune mcp check` and `plune mcp lint` use to start the server under test; an override now resolves it to 7.1.2.
+
 ### Added
 
 - **`plune ingest` sends what a Cairn exploration noticed.** A run directory may hold `observations.json`, the file Cairn writes from 0.16.0: `{ schemaVersion: 1, runId, url, observations }`, each item with `kind`, `severity`, `title`, `page`, `repro` and `evidence`. The items travel with the run as `observations`, and Plune puts each into its review queue, where a person files it as a bug or dismisses it. The summary prints `Observations: N queued`. A run without the file is sent as before. A file that is not that wrapper, or of another `schemaVersion`, refuses the run with exit 2 and nothing is uploaded. An item of a kind or severity this CLI does not know, or without its text, is left out and one line says how many. A value over the platform's bounds (title 200 characters, page 2048, 50 steps of 400, evidence 2000, 200 items a run) is sent cut, with one line.
