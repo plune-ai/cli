@@ -1,0 +1,60 @@
+{
+  "name": "@plune-ai/mcp-server",
+  "version": "0.1.0",
+  "description": "The Plune MCP tools for a host: the tool contract, the executor over the Plune API and a streamable HTTP handler. No MCP client.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "plune",
+    "mcp-server",
+    "qa"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./http": {
+      "types": "./dist/http.d.ts",
+      "import": "./dist/http.js",
+      "require": "./dist/http.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "tsup && vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plune-ai/cli.git",
+    "directory": "packages/mcp-server"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -6,14 +6,14 @@ name: Publish to npm and GitHub Packages
 on:
   push:
     tags:
-      - "v[0-9]+.[0-9]+.[0-9]+"
-      - "v[0-9]+.[0-9]+.[0-9]+-*"
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-*'
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to publish (e.g. v0.2.0). Must match the version in package.json."
+        description: 'Tag to publish (e.g. v0.2.0). Must match the version in package.json.'
         required: true
 
 permissions:
@@ -53,7 +53,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: '20'
           cache: pnpm
 
       - name: Install dependencies
@@ -89,6 +89,10 @@ jobs:
           pnpm typecheck:playwright
           pnpm test:playwright
           pnpm test:e2e:playwright
+      - name: MCP server package - typecheck, build, test
+        run: |
+          pnpm typecheck:mcp-server
+          pnpm test:mcp-server
 
       # --- Determine npm dist-tag (alpha/beta/rc/latest) from the tag / prerelease flag ---
       - name: Determine npm dist-tag
@@ -106,9 +110,9 @@ jobs:
       - name: Setup Node for GitHub Packages
         uses: actions/setup-node@v6
         with:
-          node-version: "20"
-          registry-url: "https://npm.pkg.github.com"
-          scope: "@plune-ai"
+          node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@plune-ai'
       - name: Publish to GitHub Packages
         run: |
           VER="${{ steps.meta.outputs.version }}"
@@ -142,15 +146,30 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
 
+      # The MCP server package, as the adapter: its own version line, `pnpm publish` for the `workspace:*` devDependency.
+      - name: Publish MCP server package to GitHub Packages
+        working-directory: packages/mcp-server
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/mcp-server@$VER" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "@plune-ai/mcp-server@$VER already in GitHub Packages - skipping (idempotent)."
+          else
+            npm pkg set publishConfig.registry=https://npm.pkg.github.com
+            pnpm publish --no-git-checks --tag ${{ steps.dist.outputs.tag }}
+            npm pkg delete publishConfig.registry
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+
       # --- Phase 2: npm registry (with provenance) — idempotent ---
       # scope MUST be re-set here: otherwise @plune-ai:registry from Phase 1 (.npmrc) still points at
       # GitHub Packages and the scoped `npm publish` would NOT go to npmjs.
       - name: Setup Node for npm
         uses: actions/setup-node@v6
         with:
-          node-version: "20"
-          registry-url: "https://registry.npmjs.org"
-          scope: "@plune-ai"
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+          scope: '@plune-ai'
       - name: Publish to npm
         run: |
           VER="${{ steps.meta.outputs.version }}"
@@ -168,6 +187,18 @@ jobs:
           VER="$(node -p "require('./package.json').version")"
           if npm view "@plune-ai/playwright@$VER" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
             echo "@plune-ai/playwright@$VER already on npm - skipping (idempotent)."
+          else
+            pnpm publish --no-git-checks --provenance --tag ${{ steps.dist.outputs.tag }}
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish MCP server package to npm
+        working-directory: packages/mcp-server
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/mcp-server@$VER" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "@plune-ai/mcp-server@$VER already on npm - skipping (idempotent)."
           else
             pnpm publish --no-git-checks --provenance --tag ${{ steps.dist.outputs.tag }}
           fi
