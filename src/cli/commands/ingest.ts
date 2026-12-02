@@ -84,6 +84,8 @@ export interface IngestResult {
   linked: number;
   proposed: number;
   skipped: number;
+  /** Observations queued for review; absent when the run sent none or the platform does not count them. */
+  observed?: number;
   /** Why the platform's job queue did not take this ingest's report: the first refusal or error. The run is recorded. */
   jobProblem?: string;
   /** What became of the run's recordings (videos, traces): a count, then a line per reason a file stayed behind. */
@@ -341,6 +343,7 @@ export async function handleIngest(deps: IngestDeps): Promise<IngestResult> {
       linked: typeof body.linked === 'number' ? body.linked : 0,
       proposed: typeof body.proposed === 'number' ? body.proposed : 0,
       skipped: typeof body.skipped === 'number' ? body.skipped : 0,
+      ...(payload.observations !== undefined && typeof body.observed === 'number' ? { observed: body.observed } : {}),
     };
     // A repeat of a run already recorded is answered 200 with the first answer; a new one is 201.
     return { result, items: itemsOf(body), repeat: res.status === 200 };
@@ -392,6 +395,7 @@ export function formatIngestResult(r: IngestResult): string {
     `  ${r.linked} result(s) attached to existing cases`,
     `  ${r.proposed} case(s) proposed — review them in Plune to accept`,
     `  ${r.skipped} skipped (already queued, already rejected, repeated, or never executed)`,
+    ...(r.observed !== undefined ? [`  Observations: ${r.observed} queued — file a bug or dismiss each in Plune`] : []),
     ...files,
   ];
   return `${lines.join('\n')}\n`;

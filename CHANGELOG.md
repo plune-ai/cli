@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`plune ingest` sends what a Cairn exploration noticed.** A run directory may hold `observations.json`, the file Cairn writes from 0.16.0: `{ schemaVersion: 1, runId, url, observations }`, each item with `kind`, `severity`, `title`, `page`, `repro` and `evidence`. The items travel with the run as `observations`, and Plune puts each into its review queue, where a person files it as a bug or dismisses it. The summary prints `Observations: N queued`. A run without the file is sent as before. A file that is not that wrapper, or of another `schemaVersion`, refuses the run with exit 2 and nothing is uploaded. An item of a kind or severity this CLI does not know, or without its text, is left out and one line says how many. A value over the platform's bounds (title 200 characters, page 2048, 50 steps of 400, evidence 2000, 200 items a run) is sent cut, with one line.
+
 ## [0.40.2] - 2026-11-30
 
 ### Added
