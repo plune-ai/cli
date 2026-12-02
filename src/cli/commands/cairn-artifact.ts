@@ -65,7 +65,21 @@ export interface CairnIngestPayload {
   /** `cost` is what the whole run spent, once per run; absent when the report counted nothing. */
   run: { runId: string; mode: CairnRunMode; target: string; cost?: { tokens: number; cases: number } };
   cases: CairnIngestCase[];
+  /** What an exploration noticed without a test failing (Cairn's `observations.json`); absent when the run wrote none. */
+  observations?: CairnObservation[];
 }
+
+export const OBSERVATION_KINDS = ['console-error', 'page-error', 'request-failed', 'dead-click', 'layout-defect', 'a11y-violation'] as const;
+export interface CairnObservation {
+  kind: (typeof OBSERVATION_KINDS)[number];
+  severity: 'low' | 'medium' | 'high';
+  title: string;
+  page: string;
+  repro: string[];
+  evidence: string;
+}
+/** The platform's bounds: it refuses a whole run for one value over them, so a longer value is sent cut. */
+const OBSERVATION_LIMITS = { perRun: 200, title: 200, page: 2048, steps: 50, step: 400, evidence: 2000 };
 
 /**
  * Nothing to auto-discover under `./runs`. Separate from `CairnRunNotFoundError` because the fix is
@@ -588,6 +602,7 @@ export async function readCairnRun(
   }
 
   const tokens = own(asRecord(own(report, 'cost')), 'totalTokens');
+  const observations = await readObservations(dir, deps.notes ?? []);
   return {
     schemaVersion: INGEST_SCHEMA_VERSION,
     run: {
@@ -598,7 +613,72 @@ export async function readCairnRun(
       ...(Number.isInteger(tokens) && (tokens as number) >= 0 ? { cost: { tokens: tokens as number, cases: cases.length } } : {}),
     },
     cases,
+    ...(observations !== undefined && observations.length > 0 ? { observations } : {}),
   };
+}
+
+const cut = (s: string, max: number): string => (s.length > max ? s.slice(0, max) : s);
+
+/**
+ * The run's `observations.json`: `{ schemaVersion: 1, runId, url, observations: [...] }`. No file is no observations. A file
+ * that is not that wrapper, or of another version, refuses the run (exit 2). An item of a kind or severity this CLI does not
+ * know, or without its text fields, is left out with a line; a value over the platform's bounds is sent cut.
+ */
+async function readObservations(dir: string, notes: string[]): Promise<CairnObservation[] | undefined> {
+  const file = 'observations.json';
+  if (!(await checkSize(dir, file))) return undefined;
+  const raw = await readJson(path.join(dir, file));
+  if (raw === undefined || typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    throw new CairnArtifactShapeError(file, '', 'is not a JSON object');
+  }
+  const doc = raw as Record<string, unknown>;
+  if (own(doc, 'schemaVersion') !== SUPPORTED_ARTIFACT_VERSION) {
+    throw new CairnRunVersionError(`${String(own(doc, 'schemaVersion'))} (in ${file})`);
+  }
+  const items = own(doc, 'observations');
+  if (!Array.isArray(items)) throw new CairnArtifactShapeError(file, 'observations', 'is not a list');
+
+  const out: CairnObservation[] = [];
+  let dropped = 0;
+  let clipped = false;
+  for (const item of items) {
+    const o = asRecord(item);
+    const kind = own(o, 'kind');
+    const severity = own(o, 'severity');
+    const [title, page, evidence] = (['title', 'page', 'evidence'] as const).map((k) => own(o, k));
+    const repro = own(o, 'repro');
+    const steps = Array.isArray(repro) ? repro.filter((s): s is string => typeof s === 'string' && s.trim() !== '') : [];
+    if (
+      !(OBSERVATION_KINDS as readonly unknown[]).includes(kind) ||
+      (severity !== 'low' && severity !== 'medium' && severity !== 'high') ||
+      [title, page, evidence].some((v) => typeof v !== 'string' || v.trim() === '') ||
+      steps.length === 0
+    ) {
+      dropped++;
+      continue;
+    }
+    const L = OBSERVATION_LIMITS;
+    const t = (title as string).trim();
+    const p = page as string;
+    const e = redactSecrets(evidence as string);
+    clipped ||= t.length > L.title || p.length > L.page || e.length > L.evidence || steps.length > L.steps || steps.some((s) => s.length > L.step);
+    out.push({
+      kind: kind as CairnObservation['kind'],
+      severity,
+      title: cut(t, L.title),
+      page: cut(p, L.page),
+      repro: steps.slice(0, L.steps).map((s) => cut(s, L.step)),
+      evidence: cut(e, L.evidence),
+    });
+  }
+  if (dropped > 0) notes.push(`plune: ${dropped} observation(s) of a kind or shape this CLI does not know — not sent.`);
+  if (clipped) notes.push('plune: some observations carry text over the platform\'s bounds — sent cut.');
+  // Cairn sorts them high to low, so the ones over the platform's limit are the least severe.
+  if (out.length > OBSERVATION_LIMITS.perRun) {
+    notes.push(`plune: ${out.length - OBSERVATION_LIMITS.perRun} observation(s) over the ${OBSERVATION_LIMITS.perRun} a run may carry — not sent.`);
+    return out.slice(0, OBSERVATION_LIMITS.perRun);
+  }
+  return out;
 }
 
 /** A recording file to upload: where it is, its size when it could be read, and its declared `key` when it was declared. */

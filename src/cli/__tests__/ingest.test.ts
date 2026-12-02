@@ -273,3 +273,81 @@ describe('CLI · ingest · job reporting, held to the platform contract', () => 
     expect(jobCalls(calls)).toHaveLength(1);
   });
 });
+
+describe('CLI · ingest · observations.json of an exploration', () => {
+  const observation = (over: Record<string, unknown> = {}) => ({
+    kind: 'request-failed',
+    severity: 'high',
+    title: 'Applying a coupon answers 500',
+    page: 'https://shop.example.com/cart?code=‹v›',
+    repro: ['Open https://shop.example.com/cart', 'Fill "Coupon"', 'Click button "Apply"'],
+    evidence: 'POST https://shop.example.com/api/cart/coupon → 500',
+    ...over,
+  });
+  /** The real design run in a new directory, with `observations.json` written as given (a string as is). */
+  const withObservations = async (file?: unknown): Promise<string> => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ingest-obs-'));
+    await fs.copyFile(path.join(fixture('design'), 'report.json'), path.join(dir, 'report.json'));
+    if (file !== undefined) {
+      await fs.writeFile(path.join(dir, 'observations.json'), typeof file === 'string' ? file : JSON.stringify(file), 'utf8');
+    }
+    return dir;
+  };
+  const wrap = (observations: unknown[], schemaVersion: unknown = 1) => ({ schemaVersion, runId: 'run_8d31', url: 'https://shop.example.com', observations });
+  const capture = (answer: Record<string, unknown> = { runId: 'run-1', linked: 0, proposed: 29, skipped: 0, observed: 2 }) => {
+    const seen: { body?: Record<string, unknown> } = {};
+    const fetchImpl = (async (_u: string, init: RequestInit) => {
+      seen.body = JSON.parse(init.body as string) as Record<string, unknown>;
+      return new Response(JSON.stringify(answer), { status: 201 });
+    }) as unknown as typeof fetch;
+    return { seen, fetchImpl };
+  };
+
+  it('CLI · ingest · sends the observations with the run and prints how many were queued', async () => {
+    const dir = await withObservations(wrap([observation(), observation({ kind: 'dead-click', severity: 'low', title: 'Save changed nothing' })]));
+    const { seen, fetchImpl } = capture();
+    const result = await handleIngest(deps({ dir, fetchImpl }));
+    expect(seen.body?.['observations']).toEqual([observation(), observation({ kind: 'dead-click', severity: 'low', title: 'Save changed nothing' })]);
+    expect(result.observed).toBe(2);
+    expect(formatIngestResult(result)).toContain('  Observations: 2 queued');
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+
+  it('CLI · ingest · a run without the file sends no observations and prints no line for them', async () => {
+    const dir = await withObservations();
+    const { seen, fetchImpl } = capture({ runId: 'run-1', linked: 0, proposed: 29, skipped: 0 });
+    const result = await handleIngest(deps({ dir, fetchImpl }));
+    expect(seen.body).not.toHaveProperty('observations');
+    expect(formatIngestResult(result)).not.toContain('Observations');
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+
+  it('CLI · ingest · a broken file or another version refuses the run with exit 2, and nothing is uploaded', async () => {
+    for (const file of ['{ not json', JSON.stringify([]), JSON.stringify({ schemaVersion: 1 }), wrap([], 2)]) {
+      const dir = await withObservations(file);
+      let called = false;
+      const err = await handleIngest(deps({ dir, fetchImpl: (async () => { called = true; return new Response('{}'); }) as unknown as typeof fetch })).catch((e: unknown) => e);
+      expect(reportIngestFailure(err, () => undefined)).toBe(2);
+      expect(called).toBe(false);
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('CLI · ingest · leaves out an unknown kind with a line, and cuts values over the platform bounds', async () => {
+    const long = observation({ title: 'x'.repeat(250), repro: Array.from({ length: 60 }, (_, i) => `Click ${i} ${'y'.repeat(500)}`), evidence: 'e'.repeat(2500) });
+    const dir = await withObservations(wrap([observation({ kind: 'slow-page' }), observation({ severity: 'critical' }), long]));
+    const { seen, fetchImpl } = capture({ runId: 'run-1', linked: 0, proposed: 29, skipped: 0, observed: 1 });
+    const result = await handleIngest(deps({ dir, fetchImpl }));
+    const sent = seen.body?.['observations'] as { title: string; repro: string[]; evidence: string }[];
+    expect(sent).toHaveLength(1);
+    expect(sent[0]!.title).toHaveLength(200);
+    expect(sent[0]!.repro).toHaveLength(50);
+    expect(sent[0]!.repro.every((s) => s.length <= 400)).toBe(true);
+    expect(sent[0]!.evidence).toHaveLength(2000);
+    expect(result.notes).toEqual([
+      'plune: 2 observation(s) of a kind or shape this CLI does not know — not sent.',
+      "plune: some observations carry text over the platform's bounds — sent cut.",
+    ]);
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+});
