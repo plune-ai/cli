@@ -76,7 +76,6 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",
     "@clack/prompts": "^1.5.1",
-    "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/server": "2.4.0",
     "ajv": "^8.17.1",
     "commander": "^12.0.0",
@@ -90,6 +89,7 @@
   },
   "devDependencies": {
     "@huggingface/transformers": "4.2.0",
+    "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^25.9.1",

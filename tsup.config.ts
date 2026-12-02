@@ -11,6 +11,13 @@ import { defineConfig } from 'tsup';
 // deps (transformers, better-sqlite3, provider SDKs) INSIDE lazy init functions, so the dynamic
 // import() in each command action stays lazy → `plune --version` is ~100ms. An ESM bundle hoists
 // those imports to the top (eager), blowing the 300ms budget (~630ms measured). See cli.ts.
+// The MCP client (`plune mcp check` / `lint` and the agent's MCP connections) and its runtime dependency tree,
+// cross-spawn included, are bundled into `cli` and `index` and kept out of `dependencies`: a host that installs this
+// package for `mcp-http` / `mcp-tools` gets no client in its tree. A runtime import of the client that is neither a
+// declared dependency nor listed here breaks the installed package; src/__tests__/dist-externals.e2e.test.ts catches it.
+const MCP_CLIENT_BUNDLED =
+  /^(@modelcontextprotocol\/(client|core)|cross-spawn|path-key|shebang-command|shebang-regex|which|isexe|eventsource|eventsource-parser|pkce-challenge)(\/|$)/;
+
 export default defineConfig([
   {
     entry: { cli: 'src/cli.ts' },
@@ -23,6 +30,7 @@ export default defineConfig([
     splitting: false,
     shims: true,
     skipNodeModulesBundle: true,
+    noExternal: [MCP_CLIENT_BUNDLED],
   },
   {
     // Two library entries, and `reporter-core` is separate from `index` for the reason `exports`
@@ -40,12 +48,21 @@ export default defineConfig([
     },
     format: ['esm', 'cjs'],
     target: 'node20',
-    // No banner: this is a library entry, imported/required — not an executable.
+    // No shebang: this is a library entry, imported/required — not an executable. The ESM build gets a real `require`
+    // because the bundled MCP client's cross-spawn is CommonJS and requires node builtins, which esbuild's ESM
+    // `__require` stub refuses («Dynamic require ... is not supported»).
+    banner: (ctx) =>
+      ctx.format === 'esm'
+        ? {
+            js: "import { createRequire as __plnCreateRequire } from 'node:module';\nconst require = __plnCreateRequire(import.meta.url);",
+          }
+        : {},
     clean: false, // the cli target already cleaned dist/
     dts: true,
     outDir: 'dist',
     splitting: false,
     shims: true,
     skipNodeModulesBundle: true,
+    noExternal: [MCP_CLIENT_BUNDLED],
   },
 ]);
