@@ -24,3 +24,10 @@ allowBuilds:
 # audits.
 packages:
   - 'packages/*'
+
+# GHSA-ghv9-86vm-4v8m (critical, command injection on Windows when spawning batch files): cross-spawn
+# below 7.1.0. It comes in through @modelcontextprotocol/client, whose stdio transport `plune mcp check`
+# and `plune mcp lint` use at runtime to start the server under test, so the dependency cannot go.
+# Drop this override once @modelcontextprotocol/client itself requires cross-spawn 7.1 or later.
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.0': ^7.1.0
