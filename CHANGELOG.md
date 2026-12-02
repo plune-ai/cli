@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`@plune-ai/mcp-server`, the server side of the MCP tools as its own package.** For a host that serves the Plune tools itself: the root entry is the tool contract and executor (the CLI's `mcp-tools`), `@plune-ai/mcp-server/http` the streamable HTTP handler (the CLI's `mcp-http`). It is compiled from the same source and depends only on the MCP server SDK and zod, so a host installs no MCP client, and none of the process-spawning packages under a client's stdio transport. The CLI's `mcp-tools` and `mcp-http` entries are unchanged, and the CLI keeps the MCP client as an ordinary dependency for `plune mcp check`, `lint` and the other commands. The package has its own version line, starting at 0.1.0, and is published by the same release workflow as the CLI.
+
 ## [0.41.0] - 2026-12-02
 
 ### Security
