@@ -121,8 +121,9 @@ of the N has.
    cypress/e2e/cart.cy.js#cart#checkout#pays with a card
    ```
 
-The case import of Plune builds the same key from the same file when it reads your Cypress specs from
-the project root, so a test the import created a case for lands on that case. Renaming a `describe`,
+The case import of Plune builds the same key from the same file, with the path taken relative to its
+`--dir`, so the keys match only when the import runs with `--dir` at the Cypress project root (the folder
+that holds `cypress.config.js`); then a test the import created a case for lands on that case. Renaming a `describe`,
 `context` or `it`, or moving the file, changes the key.
 
 A result whose test matches no case is **not** sent and **not** invented; the run summary says how
