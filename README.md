@@ -175,7 +175,7 @@ call, and so is a `timeout` stub without `provider.timeout`. A run that holds a 
 | `plune mcp scan` | Scan what a model or a person cannot see in **any** MCP server, sending no probe unless `--active` asks for the declared ones (see the CLI guide): descriptions (hidden Unicode, override phrases), a pin file, client configuration (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`: secrets, plain http, shell launchers) and tool names across servers. See the [CLI guide](docs/guide/cli.md#plune-mcp-scan). Flags: `--snapshot [label=]file`, `--config <file>`, `--client claude-code\|cursor\|vscode`, `--pin-file`, `--only`/`--skip`, `--active` with `--probes`, `--confirm-host`, `--max-calls`, `--max-requests`, `--token-env`, `--other-token-env`, `--fail-on error\|warn\|never`, `--gate-heuristics`, `--allow-partial`, `--ignore-file`, `--allow-long-exceptions`, `--format human\|json\|github\|sarif`, `--reporter junit-xml`, `--out`, and the connection flags. Exit `0` nothing that gates, `1` a finding at `--fail-on`, `2` a usage error, `3` something could not be measured. |
 | `plune mcp conformance` | Check **any** MCP server against the protocol: a catalog of checks with their requirement level and spec section, a score from the `MUST` checks only, a frozen profile so a score means the same thing next month. `--list-checks` prints the catalog without connecting; `--fixture <file>` names the only tools a run may call; `--format human|json`, `--reporter junit-xml` and `--out [<format>=]<path>` (repeatable) write JSON and JUnit XML for `plune run import` from one run. See the [CLI guide](docs/guide/cli.md#plune-mcp-conformance). |
 | `plune sync` | Upload the latest local run to the platform. Flags: `--file <path>` to send a specific run JSON, `--fail-on-failures` to read the run's summary back once after the upload and exit with [the gate](#a-release-gate---fail-on-failures)'s code. Each upload carries an `Idempotency-Key` (SHA-256 of the body), so sending the same run again returns the same run rather than creating a second one. Against a platform with `POST /v1/jobs` the upload is also reported as a job (kind `sync`, counting the run's rows) that ends completed, or failed with the error text if the sync fails; an older platform without the route is not told, and a job report never fails the sync: when the sync goes through, one the platform did not take is said in one line on stderr. |
-| `plune run import <file \| folder>` | Turn a **JUnit XML** or **Playwright JSON** report, a **k6 summary** or **Lighthouse JSON** report, an **e2e `report.json`** (report-1), a **folder of JUnit XML files** (Maven Surefire's `target/surefire-reports`, Gradle's `build/test-results/test`), or an **Allure `allure-results` folder**, into a run in Plune. Needs no provider key — nothing is generated. Flags: `--format junit\|playwright-json\|allure\|k6\|lighthouse\|e2e` (detected when omitted: a folder with a `*-result.json` is Allure, any other folder is read as the JUnit `*.xml` files in it), `--name <text>` to call the run something other than the [folder-based default](#what-the-run-is-called), `--min-score <category>=<0-100>` (repeatable) for the score a [Lighthouse](#a-k6-summary-or-a-lighthouse-report) category needs to pass, `--key <externalKey>` to land several reports in one run (with `PLUNE_SHARED_RUN=1` — see below), `--create` to offer unmatched tests to the review queue, `--fail-on-missing-attachments` to exit 1 when a file a JUnit report names with `[[ATTACHMENT\|path]]`, or an Allure result names as a `source`, is not there (the results are sent either way), `--upload-concurrency <n>` for files uploaded at once ([1 to 32, default 16](#many-screenshots-upload-concurrency-and-retries)), `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code on the summary the platform froze when this import finished the run. |
+| `plune run import <file \| folder>` | Turn a **JUnit XML** or **Playwright JSON** report, a **k6 summary** or **Lighthouse JSON** report, an **e2e `report.json`** (report-1), a **folder of JUnit XML files** (Maven Surefire's `target/surefire-reports`, Gradle's `build/test-results/test`), or an **Allure `allure-results` folder**, into a run in Plune. Needs no provider key — nothing is generated. Flags: `--format junit\|playwright-json\|allure\|k6\|lighthouse\|e2e` (detected when omitted: a folder with a `*-result.json` is Allure, any other folder is read as the JUnit `*.xml` files in it), `--name <text>` to call the run something other than the [folder-based default](#what-the-run-is-called), `--min-score <category>=<0-100>` (repeatable) for the score a [Lighthouse](#a-k6-summary-or-a-lighthouse-report) category needs to pass, `--key <externalKey>` to land several reports in one run (with `PLUNE_SHARED_RUN=1` — see below), `--create` to offer unmatched tests to the review queue, `--fail-on-missing-attachments` to exit 1 when a file a JUnit report names with `[[ATTACHMENT\|path]]`, or an Allure result names as a `source`, is not there (the results are sent either way), `--upload-concurrency <n>` for files uploaded at once ([1 to 32, default 16](#many-screenshots-upload-concurrency-and-retries)), `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code on the summary the platform froze when this import finished the run, `--repair <repair.json>` to bring [what Cairn's repair concluded](#what-cairns-repair-concluded---repair) along. |
 | `plune run start` | Open a platform run — or join the one already carrying `--key` — and print its id. Flags: `--key <externalKey>` (generated when absent), `--name <text>` to call the run something other than the [default](#what-the-run-is-called), `--json` for one machine-readable line. |
 | `plune run finish <id>` | Close a platform run. This is what the reporter tells you to do for a run it had to leave open. Flags: `--terminate` to record it as cut short, `--reason <text>`, `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code on the summary the platform froze. |
 | `plune run exec -- <command>` | Open a run, run the command inside it, close the run — and exit with whatever the command returned. Sets `PLUNE_SHARED_RUN` for you, so anything reporting inside joins that run. Flags: `--key <externalKey>`, `--name <text>` (as on `run start`), `--fail-on-failures` to exit with [the gate](#a-release-gate---fail-on-failures)'s code instead — or with the command's own when no result reached the run. |
@@ -587,6 +587,51 @@ run-level errors such as a failed `afterAll`, one line each; and the model token
 report counts, printed in one line, since Plune keeps no cost for an imported run. Only `schemaVersion: "report-1"` is
 read: the format is young and changes often, and another version is refused with exit 2 and the version it
 found. `--format e2e` says it outright; without it the file is recognised by its `schemaVersion`.
+
+### What Cairn's repair concluded: `--repair`
+
+When [Cairn](https://github.com/plune-ai/cairn) repairs your own Playwright suite against the app's diff
+(`cairn ingest`, then `cairn automate --run <id> --validate --diff <base>`), it writes `runs/<id>/repair.json`:
+why each red test is red, the locator renames it proposes, the tests it holds in quarantine, and the model calls
+the repair spent. Import your Playwright JSON report with that file:
+
+```bash
+plune run import playwright-report.json --repair runs/<id>/repair.json
+```
+
+- Each red test with a known cause gets one **failure question** on its failed result, in the review queue:
+  the category is Cairn's cause (`app-bug`, `selector`, `timing`, `data`, `environment`, `dependency`), the text
+  is Cairn's diagnosis (500 characters at most). The answers it offers: **accept the fix** with the test's code
+  as the rename makes it (when Cairn proposed one and the spec file is on this machine), **quarantine** always,
+  and **file a bug** when the cause is the app. A test with the cause `unknown`, or with no failed result in the
+  report, is named in the summary and not asked about.
+- When Cairn found the suite down (at least half of it red, `suiteFailure`), the run gets **one** question, on the
+  first red test's result, with the suite's cause and reason and **file a bug** as its one answer.
+- The run's `meta.repair` holds the budget: `{ "used": 1, "max": 1, "quarantined": 2 }` (`quarantined` only when
+  Cairn holds tests in quarantine).
+- Importing the same report and `repair.json` into the same run again (`--key`) asks nothing new: a result
+  that already has a question waiting counts as `already waiting`.
+
+```text
+Cairn repair: 3 failure question(s) asked, 0 already waiting, 0 refused, 0 test(s) not asked about.
+```
+
+A test is found by its own title, as Cairn names it; two tests with the same title are not told apart, and are
+not asked about. A file that is not Cairn's `repair.json` (no `causes`, no `budget`) refuses the import with exit
+1 before anything is sent. A question the platform refuses is a line in the summary and never fails the import.
+
+In CI, after the step that runs your suite with Playwright's JSON reporter:
+
+```yaml
+- name: Repair the red tests against the diff
+  if: failure()
+  run: npx @plune-ai/cairn automate --run "$CAIRN_RUN" --validate --diff origin/main --app-repo .
+- name: Send the results and the repair to Plune
+  if: always()
+  env:
+    PLUNE_TOKEN: ${{ secrets.PLUNE_TOKEN }}
+  run: npx @plune-ai/cli run import playwright-report.json --key "$GITHUB_RUN_ID" --repair "runs/$CAIRN_RUN/repair.json"
+```
 
 ### Several jobs, one run
 

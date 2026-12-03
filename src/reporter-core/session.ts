@@ -49,6 +49,8 @@ interface BatchItem {
   resultKey?: string;
   status?: string;
   id?: string;
+  /** A `duplicate`'s: the result already stored under the key. */
+  existingId?: string;
 }
 
 /** What a result's file is to the platform: a picture, a text — each with limits of its own — or any other file (a trace, a video), which only a bucket takes. */
@@ -291,6 +293,8 @@ export interface RunSession {
   readonly runId: string | null;
   readonly joined: boolean;
   readonly stats: Readonly<RunStats>;
+  /** The platform's id of each result it stored or already held, by `resultKey` (`id` of an accepted one, `existingId` of a duplicate). */
+  readonly resultIds: ReadonlyMap<string, string>;
   /** Hand over one result. Sends a batch as soon as enough have accumulated. */
   add(result: PendingResult): Promise<void>;
   /** Send whatever is buffered. Safe to call when nothing is. */
@@ -974,6 +978,7 @@ export async function startRun(
     ...(cfg.fetchImpl !== undefined ? { fetchImpl: cfg.fetchImpl } : {}),
   });
 
+  const resultIds = new Map<string, string>();
   const stats: RunStats = {
     accepted: 0,
     duplicate: 0,
@@ -1476,6 +1481,10 @@ export async function startRun(
       const told = COUNTED.filter((k) => typeof counts?.[k] === 'number');
       if (told.length > 0) {
         for (const k of told) stats[k] += counts![k];
+        for (const item of (out.ok ? out.body?.items : undefined) ?? []) {
+          const id = item?.status === 'accepted' ? item.id : item?.status === 'duplicate' ? item.existingId : undefined;
+          if (typeof id === 'string' && typeof item.resultKey === 'string') resultIds.set(item.resultKey, id);
+        }
         progress();
         await files.upload(out.ok ? out.body?.items : undefined, filesByKey);
         answered = true;
@@ -1605,6 +1614,7 @@ export async function startRun(
     get stats() {
       return stats;
     },
+    resultIds,
     async add(result) {
       // The location names this machine: read here, and never sent or kept.
       const { codeAt, ...rest } = result;

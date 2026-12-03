@@ -541,6 +541,10 @@ export function createProgram(): Command {
       },
     )
     .option('--fail-on-failures', FAIL_ON_FAILURES, false)
+    .option(
+      '--repair <file>',
+      "Cairn's repair.json of this suite (cairn automate --diff on an ingested suite): each red test with a known cause becomes a failure question on its result, a suite found down one question for the run, and the repair budget goes to the run's meta.repair",
+    )
     // The one report shape that changes what the import does, said where people look first.
     .addHelpText(
       'after',
@@ -559,6 +563,7 @@ export function createProgram(): Command {
           timeout?: number;
           failOnMissingAttachments: boolean;
           failOnFailures: boolean;
+          repair?: string;
         },
         command: Command,
       ) => {
@@ -593,6 +598,7 @@ export function createProgram(): Command {
             ...(options.uploadConcurrency !== undefined ? { uploadConcurrency: options.uploadConcurrency } : {}),
             ...(options.timeout !== undefined ? { timeoutSec: options.timeout } : {}),
             ...(options.failOnFailures ? { failOnFailures: true } : {}),
+            ...(options.repair !== undefined ? { repair: options.repair } : {}),
           });
           // After the run is sent and the summary printed: the flag changes the exit code, never what is reported.
           if (options.failOnMissingAttachments && imported.missingAttachments.length > 0) process.exitCode = 1;

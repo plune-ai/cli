@@ -1,0 +1,59 @@
+{
+  "range": "e297ab4914b8fe0fd2f6ff27fec8f28f1c54ced6..HEAD",
+  "verdicts": [
+    {
+      "test": "signs in",
+      "verdict": "drift",
+      "diagnosis": "the button was renamed from Sign in to Log in"
+    },
+    {
+      "test": "places an order",
+      "verdict": "unclear",
+      "diagnosis": "the order API answers 500 since the change; the diff does not explain it"
+    },
+    {
+      "test": "opens the menu",
+      "verdict": "unclear",
+      "diagnosis": "the menu button is still hidden when the test clicks it"
+    }
+  ],
+  "diffFile": "runs/<id>/repair.diff",
+  "applied": false,
+  "unmarked": [],
+  "notKept": [],
+  "renames": [
+    {
+      "test": "signs in",
+      "file": "login.spec.ts",
+      "line": 10,
+      "from": "Sign in",
+      "to": "Log in"
+    }
+  ],
+  "replayed": false,
+  "causes": [
+    {
+      "test": "signs in",
+      "by": "signal",
+      "cause": "selector",
+      "signal": "locator matched nothing"
+    },
+    {
+      "test": "places an order",
+      "by": "signal",
+      "cause": "app-bug",
+      "signal": "HTTP 500"
+    },
+    {
+      "test": "opens the menu",
+      "by": "signal",
+      "cause": "timing",
+      "signal": "element not actionable in time"
+    }
+  ],
+  "quarantined": [],
+  "budget": {
+    "used": 1,
+    "max": 1
+  }
+}
