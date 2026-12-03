@@ -21,6 +21,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 - **The release workflow publishes `@plune-ai/cypress` and `@plune-ai/webdriverio`.** Each from its own `package.json` version, to GitHub Packages and npm, skipped when that version is already there; their typecheck, tests and e2e run first, as in CI.
 
+### Fixed
+
+- **A WebdriverIO test imported from `allure-results` keeps one key across browser updates.** `@wdio/allure-reporter` writes the browser and its version as a parameter (`chrome-158.0.8127.89`), and `plune run import` put it into the key, so every Chrome release made a new case. The key of a WebdriverIO result is now `<spec>#<describe>#<it>`, the same key `@plune-ai/webdriverio` sends for that test, with no browser, device or version in it. A parameter the test sets itself still makes its own key, and the keys of the other Allure adapters do not change.
+
 ## [0.42.1] - 2026-12-03
 
 ### Fixed
