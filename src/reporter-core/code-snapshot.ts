@@ -12,8 +12,8 @@ import { readFileSync } from 'node:fs';
 /** What the platform keeps of a snapshot, in bytes of UTF-8: the same ceiling as a case's description. */
 export const SNAPSHOT_MAX_BYTES = 16_384;
 
-/** `test(`, `test.skip(` … `it.only(` — the declaration forms. `test.describe(` is not one of them. */
-const CALL = /\b(?:test|it)(?:\.(?:skip|fixme|only|fail|slow))?\s*\(/g;
+/** `test(`, `test.skip(`, `it.only(`, Mocha's `specify(` and the like — the declaration forms. `test.describe(` is not one of them. */
+const CALL = /\b(?:test|it|specify)(?:\.(?:skip|fixme|only|fail|slow))?\s*\(/g;
 
 /** After one of these a `/` opens a regular expression, not a division. */
 // ponytail: by the last character only — `return /x/` reads as a division and the call is lost (no snapshot). A tokenizer when that shows up.

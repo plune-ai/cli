@@ -77,6 +77,9 @@
     "typecheck:webdriverio": "pnpm --filter @plune-ai/webdriverio typecheck",
     "test:webdriverio": "pnpm --filter @plune-ai/webdriverio test",
     "test:e2e:webdriverio": "pnpm --filter @plune-ai/webdriverio test:e2e",
+    "typecheck:mocha": "pnpm --filter @plune-ai/mocha typecheck",
+    "test:mocha": "pnpm --filter @plune-ai/mocha test",
+    "test:e2e:mocha": "pnpm --filter @plune-ai/mocha test:e2e",
     "typecheck:mcp-server": "pnpm --filter @plune-ai/mcp-server typecheck",
     "test:mcp-server": "pnpm --filter @plune-ai/mcp-server test",
     "prepublishOnly": "tsup"
