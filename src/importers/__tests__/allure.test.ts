@@ -39,6 +39,7 @@ const ADAPTERS: Adapter[] = [
   { folder: 'vitest', count: 3, passes: 'adds an item', skips: false, message: 'total should be 4', throws: 'broken', onStep: 'after add', onTest: 'state', onFailedStep: 'total' },
   { folder: 'cypress', count: 4, passes: 'adds an item', skips: true, message: 'total should be 4', throws: 'broken', onStep: 'after add', onTest: 'state', onFailedStep: 'total' },
   { folder: 'jest', count: 4, passes: 'adds an item', skips: true, message: 'Expected: 4', throws: 'broken', onStep: 'after add', onTest: 'state', onFailedStep: 'total' },
+  { folder: 'webdriverio', count: 4, passes: 'adds an item', skips: true, message: 'total should be 4', throws: 'broken', onStep: 'after add', onTest: 'state', onFailedStep: 'total' },
 ];
 
 const byName = (results: ReturnType<typeof readAllure>, name: string) => {

@@ -3,7 +3,7 @@
 Each folder was written by the adapter it is named after, running the same four tests (`adds an item` with a
 picture on a step and a JSON on the test, `total is wrong` failing with a text on its step, `coupon` skipped,
 `boom` throwing). pytest adds a fixture that attaches a log from a step, and a parametrised test.
-All six were built live on 2026-10-10, none written by hand:
+The first six were built live on 2026-10-10 and `webdriverio` on 2026-12-03, none written by hand:
 
 | folder       | adapter                                  | notes                                                              |
 | ------------ | ---------------------------------------- | ------------------------------------------------------------------ |
@@ -13,6 +13,7 @@ All six were built live on 2026-10-10, none written by hand:
 | `vitest`     | allure-vitest 3.13.0 (Vitest 5.0.3)      | writes no result for a skipped test, so three results             |
 | `cypress`    | allure-cypress 3.13.0 (Cypress 16.1.1)       | a pending test is `skipped`                                        |
 | `jest`       | allure-jest 3.13.0 (Jest 30.5.2)                     |                                                                    |
+| `webdriverio` | @wdio/allure-reporter 9.33.1 (WebdriverIO 9.33.1, Mocha, headless Chrome) | built live on 2026-12-03; a test-level attachment is written as a step of its own |
 
 Changed after the run, and nothing else: the machine's folder in a trace became `/work`, and the host name
 `ci-host`. Attachment contents are the small test strings, not real screenshots.

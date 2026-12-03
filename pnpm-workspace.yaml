@@ -20,6 +20,10 @@ allowBuilds:
   # Its postinstall downloads the Cypress app (hundreds of MB) into every root install. Only the
   # adapter's e2e needs it, and CI installs it there with `cypress install`.
   cypress: false
+  # Pulled in by WebdriverIO for Edge and Firefox. The adapter's e2e drives Chrome only, and WebdriverIO fetches
+  # a driver when a session asks for one, so neither install script is needed.
+  edgedriver: false
+  geckodriver: false
 
 # The adapter packages. `@plune-ai/playwright` links the root package as a devDependency and
 # compiles `reporter-core` into its own bundle, so what it publishes has no runtime dependencies

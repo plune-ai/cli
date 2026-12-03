@@ -336,6 +336,19 @@ const { plune } = require('@plune-ai/cypress');
 setupNodeEvents(on, config) { plune(on, config); return config; },
 ```
 
+For a WebdriverIO suite there is [`@plune-ai/webdriverio`](https://www.npmjs.com/package/@plune-ai/webdriverio), a
+reporter that sends each spec's results as the spec finishes and a launcher service that keeps every worker of one
+`wdio run` in one Plune run. Take it for the same reasons as the Cypress plugin; a JUnit or Allure report and
+`plune run import` are enough for one machine and a step after the run:
+
+```js
+// wdio.conf.js
+import { PluneReporter, PluneService } from '@plune-ai/webdriverio';
+// …in export const config = { … }:
+reporters: [[PluneReporter, {}]],
+services: [[PluneService, {}]],
+```
+
 Either way a Playwright suite brings its screenshots: every image an attempt kept as a file — PNG,
 JPEG or WebP, up to 2 MB each, 20 per result — is uploaded to that result, a passed test's too, so a
 run in Plune shows each test with what it looked at. `plune run import` finds them where the report
