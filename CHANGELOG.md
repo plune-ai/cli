@@ -15,6 +15,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 - **`@plune-ai/cypress`, a live reporter for Cypress.** A plugin for `setupNodeEvents` (`plune(on, config)`): on `after:spec` it sends that spec's results to Plune, and on `after:run` it closes the run, or with `PLUNE_SHARD=k/N` reports the shard done so the run closes after the last one. It reads the same environment as `@plune-ai/playwright` (`PLUNE_TOKEN`, `PLUNE_RUN`, `PLUNE_SHARD`, `PLUNE_SHARED_RUN`, `PLUNE_CONFIGURATION`, `PLUNE_CREATE`, `PLUNE_FALLBACK`, `PLUNE_ENV`, `PLUNE_LABELS`, `PLUNE_RUN_TITLE`, `PLUNE_API_URL`); `PLUNE_FULL_RUN` is not supported, because Cypress knows a spec's tests only after it ran. A test is found by `path-title`: the spec file from the project root, each `describe`/`context` title and the `it` title joined by `#`, or by a `@P<id>` token in its title. Each attempt is one result, under the source `cypress`; `it.skip` (Cypress's `pending`) is sent as `skipped`. The failure screenshot goes to its test's result, matched by Cypress's file name, and the spec's video to the failed attempts. The reporter core is compiled in, so the package has no runtime dependencies. Version 0.1.0, not published yet.
 
+### Fixed
+
+- **A password typed by WebdriverIO is masked in the code snapshot.** `setValue` and `addValue` into a credential field (`$('#password').setValue('S3cret')`) are masked like Playwright's `fill`, `type` and `pressSequentially`, before the snapshot leaves the machine.
+
 ## [0.42.0] - 2026-12-03
 
 ### Added

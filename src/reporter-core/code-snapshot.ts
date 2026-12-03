@@ -126,8 +126,9 @@ const CREDENTIAL =
   'password|passphrase|passwd|pass|pwd|token|secret|api[-_]?key|private[-_]?key|credential|auth|session|cookie';
 /** One string literal, its quote in group `q`. */
 const LITERAL = String.raw`(?<q>['"\x60])(?:\\.|(?!\k<q>)[^\\\n])*\k<q>`;
-/** The Playwright calls that type a value into a field. */
-const TYPING = '(?:fill|type|pressSequentially)';
+/** The calls that type a value into a field: Playwright (`fill`, `type`, `pressSequentially`), Cypress (`type`),
+ * WebdriverIO (`setValue`, `addValue`). */
+const TYPING = '(?:fill|type|pressSequentially|setValue|addValue)';
 
 /** Well-known shapes of a credential, wherever they stand. */
 const SHAPES: { kind: string; re: RegExp }[] = [
