@@ -11,10 +11,15 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.44.0] - 2026-12-03
+
 ### Added
 
-- **`@plune-ai/mocha`, a live reporter for Mocha.** `mocha --reporter @plune-ai/mocha`: it opens the run when Mocha starts, sends every test as Mocha reports it (`pass`, `fail`, `pending`, and `retry` for an attempt that runs again), sends each spec file's results as its outermost `describe` ends, and closes the run in the reporter's `done`, which Mocha awaits, or with `PLUNE_SHARD=k/N` reports the shard done. It reads the same environment as `@plune-ai/playwright`; options such as `rootDir` go through `--reporter-option`. A test is found by `path-title`: the spec file from `rootDir` (the folder the case import ran with `--dir`), each `describe`/`context` title and the `it`/`specify` title joined by `#`, or by a `@P<id>` token in its title. Each attempt is one result, under the source `mocha`; everything Mocha reports as pending (`it.skip`, `describe.skip`, a test without a function, `this.skip()`) is sent as `skipped`. A matched case gets the text of its `it()` or `specify()` call as its code snapshot, credentials masked on the machine first. The reporter core is compiled in, so the package has no runtime dependencies; `mocha` is a peer. Version 0.1.0, published with the next release.
+- **`@plune-ai/mocha`, a live reporter for Mocha.** `mocha --reporter @plune-ai/mocha`: it opens the run when Mocha starts, sends every test as Mocha reports it (`pass`, `fail`, `pending`, and `retry` for an attempt that runs again), sends each spec file's results as its outermost `describe` ends, and closes the run in the reporter's `done`, which Mocha awaits, or with `PLUNE_SHARD=k/N` reports the shard done. It reads the same environment as `@plune-ai/playwright`; options such as `rootDir` go through `--reporter-option`. A test is found by `path-title`: the spec file from `rootDir` (the folder the case import ran with `--dir`), each `describe`/`context` title and the `it`/`specify` title joined by `#`, or by a `@P<id>` token in its title. Each attempt is one result, under the source `mocha`; everything Mocha reports as pending (`it.skip`, `describe.skip`, a test without a function, `this.skip()`) is sent as `skipped`. A matched case gets the text of its `it()` or `specify()` call as its code snapshot, credentials masked on the machine first. The reporter core is compiled in, so the package has no runtime dependencies; `mocha` is a peer. Version 0.1.0, its first release on npm.
 - **The code snapshot reads Mocha's `specify(` as a test declaration**, next to `test(` and `it(`.
+- **`@plune-ai/playwright` 0.9.3 carries the `specify(` reading above.** The reporter core it bundles reads a `specify(` call as a test declaration in the code snapshot; nothing in the reporter's options changes.
+- **`@plune-ai/cypress` 0.1.1 carries the `specify(` reading above.** A Cypress test declared with `specify(` now gets its code snapshot; nothing in the plugin's options changes.
+- **`@plune-ai/webdriverio` 0.1.1 carries the `specify(` reading above.** A WebdriverIO test declared with `specify(` now gets its code snapshot; nothing in the reporter's or the service's options changes.
 
 ### Changed
 
