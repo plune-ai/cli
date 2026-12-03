@@ -1,0 +1,46 @@
+{
+  "name": "@plune-ai/webdriverio",
+  "version": "0.1.0",
+  "description": "Report WebdriverIO results to Plune while the run is going.",
+  "keywords": ["webdriverio", "wdio", "reporter", "service", "plune", "test-management", "tms", "qa"],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "tsup && vitest run",
+    "test:e2e": "tsup && vitest run -c vitest.e2e.config.ts"
+  },
+  "peerDependencies": {
+    "@wdio/reporter": ">=9.0.0"
+  },
+  "devDependencies": {
+    "@plune-ai/cli": "workspace:*",
+    "@types/node": "^25.9.1",
+    "@wdio/cli": "9.33.1",
+    "@wdio/local-runner": "9.33.1",
+    "@wdio/mocha-framework": "9.33.1",
+    "@wdio/reporter": "9.33.1",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plune-ai/cli.git",
+    "directory": "packages/webdriverio"
+  },
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}
