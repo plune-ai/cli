@@ -11,8 +11,11 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.42.0] - 2026-12-03
+
 ### Added
 
+- **`plune run import --repair` carries what a Cairn repair concluded.** Pass the `runs/<id>/repair.json` that Cairn writes when it repairs your own Playwright suite against the app's diff (`cairn automate --run <id> --validate --diff <base>`) next to the Playwright report. Each failed test with a known cause becomes one failure question in the review queue, on that test's failed result: the category is Cairn's cause, the text is Cairn's diagnosis (cut at 500 characters), and the actions are `quarantine`, plus `file-bug` when the cause is `app-bug`, plus `accept-fix` with the renamed test code when Cairn proposed a rename and the spec file is on this machine. A `suiteFailure` gives one question for the run. The repair budget travels as `meta.repair = { used, max, quarantined? }` when the run is created, and the plan's maintenance report in Plune sums it. Uploading the same report and `repair.json` again into the same run (`--key`) asks nothing new. A test with the cause `unknown`, or with no failed result in the report, gets no question, and the summary says so. A file that is not Cairn's `repair.json` refuses the import before any request.
 - **`@plune-ai/mcp-server`, the server side of the MCP tools as its own package.** For a host that serves the Plune tools itself: the root entry is the tool contract and executor (the CLI's `mcp-tools`), `@plune-ai/mcp-server/http` the streamable HTTP handler (the CLI's `mcp-http`). It is compiled from the same source and depends only on the MCP server SDK and zod, so a host installs no MCP client, and none of the process-spawning packages under a client's stdio transport. The CLI's `mcp-tools` and `mcp-http` entries are unchanged, and the CLI keeps the MCP client as an ordinary dependency for `plune mcp check`, `lint` and the other commands. The package has its own version line, starting at 0.1.0, and is published by the same release workflow as the CLI.
 
 ## [0.41.0] - 2026-12-02
