@@ -17,6 +17,9 @@ allowBuilds:
   onnxruntime-node: true
   protobufjs: true
   sharp: true
+  # Its postinstall downloads the Cypress app (hundreds of MB) into every root install. Only the
+  # adapter's e2e needs it, and CI installs it there with `cypress install`.
+  cypress: false
 
 # The adapter packages. `@plune-ai/playwright` links the root package as a devDependency and
 # compiles `reporter-core` into its own bundle, so what it publishes has no runtime dependencies

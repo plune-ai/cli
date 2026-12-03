@@ -324,6 +324,18 @@ which reports as the run happens and needs no second step:
 reporter: [['list'], ['@plune-ai/playwright']],
 ```
 
+For a Cypress suite there is [`@plune-ai/cypress`](https://www.npmjs.com/package/@plune-ai/cypress), a plugin
+for `setupNodeEvents` that sends each spec's results as the spec finishes. Take it for results during the run,
+several machines or shards in one run, or `PLUNE_CREATE` from the run itself; a JUnit or Allure report and
+`plune run import` are enough for one machine and a step after the run:
+
+```js
+// cypress.config.js
+const { plune } = require('@plune-ai/cypress');
+// …in defineConfig({ e2e: { … } }):
+setupNodeEvents(on, config) { plune(on, config); return config; },
+```
+
 Either way a Playwright suite brings its screenshots: every image an attempt kept as a file — PNG,
 JPEG or WebP, up to 2 MB each, 20 per result — is uploaded to that result, a passed test's too, so a
 run in Plune shows each test with what it looked at. `plune run import` finds them where the report
