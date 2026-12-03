@@ -17,6 +17,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 - **`@plune-ai/webdriverio`, a live reporter for WebdriverIO.** Two entries in `wdio.conf.js`: `PluneReporter`, which runs in every worker and sends that worker's results as each spec's outermost `describe` ends, and `PluneService`, which runs once in the launcher, gives every worker of one `wdio run` the same run key in `onPrepare` and closes the run in `onComplete` after the last worker, or with `PLUNE_SHARD=k/N` reports this machine's shard done once. It reads the same environment as `@plune-ai/playwright`; `PLUNE_FULL_RUN` is not supported, because a worker knows its spec's tests only as they run. A test is found by `path-title`: the spec file from the WebdriverIO project root (`rootDir`), each `describe` title and the `it` title joined by `#`, or by a `@P<id>` token in its title. Each attempt of a retried test is one result, under the source `webdriverio`; `it.skip` (Mocha's `pending`) is sent as `skipped`. A screenshot the test took (`takeScreenshot()`, for example in `afterTest`) is read from WebdriverIO's command log and uploaded to its result. The reporter core is compiled in; the only import left is `@wdio/reporter`, a peer dependency. Version 0.1.0, not published yet.
 - **An `allure-results` folder written by `@wdio/allure-reporter` is a tested input of `plune run import`.** A fixture built live with WebdriverIO 9.33.1 now runs through the same checks as the other Allure adapters.
 
+### Changed
+
+- **The release workflow publishes `@plune-ai/cypress` and `@plune-ai/webdriverio`.** Each from its own `package.json` version, to GitHub Packages and npm, skipped when that version is already there; their typecheck, tests and e2e run first, as in CI.
+
 ## [0.42.1] - 2026-12-03
 
 ### Fixed
