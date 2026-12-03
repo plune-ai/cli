@@ -89,6 +89,22 @@ jobs:
           pnpm typecheck:playwright
           pnpm test:playwright
           pnpm test:e2e:playwright
+      # The Cypress adapter's e2e runs the real `cypress run`. pnpm does not run Cypress's postinstall
+      # (`allowBuilds: cypress: false`), so the app is installed here, for this package only; as in ci.yml.
+      - name: Cypress adapter - install Cypress
+        run: pnpm --filter @plune-ai/cypress exec cypress install
+      - name: Cypress adapter - typecheck, build, test
+        run: |
+          pnpm typecheck:cypress
+          pnpm test:cypress
+          pnpm test:e2e:cypress
+      # The WebdriverIO adapter's e2e drives the runner image's Chrome; WebdriverIO fetches the matching
+      # chromedriver itself. As in ci.yml.
+      - name: WebdriverIO adapter - typecheck, build, test
+        run: |
+          pnpm typecheck:webdriverio
+          pnpm test:webdriverio
+          pnpm test:e2e:webdriverio
       - name: MCP server package - typecheck, build, test
         run: |
           pnpm typecheck:mcp-server
@@ -161,6 +177,36 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
 
+      # The Cypress and WebdriverIO adapters, as the Playwright one: each its own version line,
+      # `pnpm publish` for the `workspace:*` devDependency.
+      - name: Publish Cypress adapter to GitHub Packages
+        working-directory: packages/cypress
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/cypress@$VER" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "@plune-ai/cypress@$VER already in GitHub Packages - skipping (idempotent)."
+          else
+            npm pkg set publishConfig.registry=https://npm.pkg.github.com
+            pnpm publish --no-git-checks --tag ${{ steps.dist.outputs.tag }}
+            npm pkg delete publishConfig.registry
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+
+      - name: Publish WebdriverIO adapter to GitHub Packages
+        working-directory: packages/webdriverio
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/webdriverio@$VER" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "@plune-ai/webdriverio@$VER already in GitHub Packages - skipping (idempotent)."
+          else
+            npm pkg set publishConfig.registry=https://npm.pkg.github.com
+            pnpm publish --no-git-checks --tag ${{ steps.dist.outputs.tag }}
+            npm pkg delete publishConfig.registry
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+
       # --- Phase 2: npm registry (with provenance) — idempotent ---
       # scope MUST be re-set here: otherwise @plune-ai:registry from Phase 1 (.npmrc) still points at
       # GitHub Packages and the scoped `npm publish` would NOT go to npmjs.
@@ -199,6 +245,30 @@ jobs:
           VER="$(node -p "require('./package.json').version")"
           if npm view "@plune-ai/mcp-server@$VER" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
             echo "@plune-ai/mcp-server@$VER already on npm - skipping (idempotent)."
+          else
+            pnpm publish --no-git-checks --provenance --tag ${{ steps.dist.outputs.tag }}
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish Cypress adapter to npm
+        working-directory: packages/cypress
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/cypress@$VER" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "@plune-ai/cypress@$VER already on npm - skipping (idempotent)."
+          else
+            pnpm publish --no-git-checks --provenance --tag ${{ steps.dist.outputs.tag }}
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish WebdriverIO adapter to npm
+        working-directory: packages/webdriverio
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/webdriverio@$VER" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "@plune-ai/webdriverio@$VER already on npm - skipping (idempotent)."
           else
             pnpm publish --no-git-checks --provenance --tag ${{ steps.dist.outputs.tag }}
           fi
