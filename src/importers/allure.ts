@@ -54,6 +54,7 @@ interface AllureResult extends AllureStep {
   statusDetails?: { message?: string; trace?: string };
   labels?: { name?: string; value?: string }[];
   parameters?: { name?: string; value?: string }[];
+  titlePath?: unknown;
 }
 interface AllureContainer {
   uuid?: string;
@@ -127,17 +128,42 @@ const textOf = (v: unknown): string => (typeof v === 'string' ? v : '');
 const labelOf = (r: AllureResult, name: string): string =>
   textOf(listOf<{ name?: string; value?: string }>(r.labels).find((l) => l.name === name)?.value);
 
+/** The parameters @wdio/allure-reporter writes for the machine a test ran on (`chrome-158.0.8127.89`), not test data. */
+const WDIO_TARGET = new Set(['browser', 'device', 'isMultiremote']);
+
+/**
+ * @wdio/allure-reporter's own shape: `fullName` is `<spec>#<describe>.<describe>.<it>` and `titlePath` is the spec's
+ * folders and file, then the describes. Read from `titlePath`, so a dot in a title does not split it; the key is the
+ * one @plune-ai/webdriverio sends, `<spec>#<describe>#<it>`. No label is asked: a skipped test carries none.
+ */
+function wdioKey(r: AllureResult, name: string): string | undefined {
+  const full = textOf(r.fullName);
+  const hash = full.indexOf('#');
+  if (hash <= 0 || !Array.isArray(r.titlePath)) return undefined;
+  const spec = full.slice(0, hash);
+  const titles = r.titlePath.map(textOf);
+  const folders = spec.split('/');
+  if (folders.some((f, i) => titles[i] !== f)) return undefined;
+  const describes = titles.slice(folders.length);
+  if (full.slice(hash + 1) !== [...describes, name].join('.')) return undefined;
+  return [spec, ...describes, name].join('#');
+}
+
 /** The key: the pair a JUnit report of the same test has (`classname#name`) wherever the adapter's words allow. */
 function keyOf(r: AllureResult, name: string): string {
   const full = textOf(r.fullName);
   // pytest: the name already carries the parameter ids (`test_x[a]`), as pytest's own report names it (`ids=` included).
   if (name.endsWith(']') && full.includes('#')) return `${full.split('#')[0]}#${name}`;
   let base: string;
-  if (full.includes(' › ')) base = full.split(' › ').join('#'); // Playwright's own: file#describe#title
+  const wdio = wdioKey(r, name);
+  if (wdio !== undefined) base = wdio;
+  else if (full.includes(' › ')) base = full.split(' › ').join('#'); // Playwright's own: file#describe#title
   else if (full.includes('#')) base = full; // pytest, Cypress, Jest, Vitest: already `where#what`
   else if (labelOf(r, 'package') !== '') base = `${labelOf(r, 'package')}#${name}`; // JUnit 5: class#method
   else base = full !== '' ? full : name;
-  const params = listOf<{ value?: string }>(r.parameters).map((p) => textOf(p.value));
+  const params = listOf<{ name?: string; value?: string }>(r.parameters)
+    .filter((p) => wdio === undefined || !WDIO_TARGET.has(textOf(p.name)))
+    .map((p) => textOf(p.value));
   // Two parameter sets of one test are two tests; a name that already carries them (pytest) is not asked twice.
   return params.length > 0 && !base.endsWith(']') ? `${base}[${params.join('-')}]` : base;
 }

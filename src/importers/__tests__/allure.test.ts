@@ -130,6 +130,24 @@ describe('CLI · run import · Allure · pytest · fixtures of a test, from the 
   it('the key of Playwright is the one its own reporter and its JSON report give: file#describe#title', () => {
     expect(byName(readAllure(path.join(fixtures, 'playwright')), 'adds an item').keys[0]?.value).toBe('cart.spec.js#cart#adds an item');
   });
+
+  it('the key of WebdriverIO is the one @plune-ai/webdriverio sends (spec#describe#it), no browser or version in it', () => {
+    // pathTitleOf in packages/webdriverio: the spec from the project root, every describe, the it, joined by `#`.
+    const keys = readAllure(path.join(fixtures, 'webdriverio')).map((r) => r.keys[0]?.value).sort();
+    expect(keys).toEqual(['test/cart.e2e.js#cart#adds an item', 'test/cart.e2e.js#cart#boom', 'test/cart.e2e.js#cart#coupon', 'test/cart.e2e.js#cart#total is wrong']);
+  });
+
+  it('WebdriverIO: nested describes become one `#` part each; a parameter the test set itself stays in the key', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allure-wdio-'));
+    try {
+      const base = { status: 'passed', start: 1, stop: 2, titlePath: ['test', 'cart.e2e.js', 'cart', 'checkout'] };
+      fs.writeFileSync(path.join(dir, 'a-result.json'), JSON.stringify({ ...base, uuid: 'a', name: 'pays', fullName: 'test/cart.e2e.js#cart.checkout.pays', parameters: [{ name: 'device', value: 'Pixel 9 15' }] }));
+      fs.writeFileSync(path.join(dir, 'b-result.json'), JSON.stringify({ ...base, uuid: 'b', name: 'refunds', fullName: 'test/cart.e2e.js#cart.checkout.refunds', parameters: [{ name: 'browser', value: 'firefox-140.0' }, { name: 'amount', value: '5' }] }));
+      expect(readAllure(dir).map((r) => r.keys[0]?.value).sort()).toEqual(['test/cart.e2e.js#cart#checkout#pays', 'test/cart.e2e.js#cart#checkout#refunds[5]']);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('CLI · run import · Allure · JUnit 5 · the container names the group', () => {
