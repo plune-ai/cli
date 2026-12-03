@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **A password typed by WebdriverIO is masked in the code snapshot.** `setValue` and `addValue` into a credential field (`$('#password').setValue('S3cret')`) are masked like Playwright's `fill`, `type` and `pressSequentially`, before the snapshot leaves the machine.
+
 ## [0.42.0] - 2026-12-03
 
 ### Added
