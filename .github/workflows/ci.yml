@@ -121,6 +121,18 @@ jobs:
           pnpm test:playwright
           pnpm test:e2e:playwright
 
+      # The Cypress adapter's e2e runs the real `cypress run` over its fixture against a stub on localhost. pnpm does
+      # not run Cypress's postinstall (`allowBuilds: cypress: false`), so the app it downloads is installed here, for
+      # this package only.
+      - name: Cypress adapter — install Cypress
+        run: pnpm --filter @plune-ai/cypress exec cypress install
+
+      - name: Cypress adapter — typecheck, build, test
+        run: |
+          pnpm typecheck:cypress
+          pnpm test:cypress
+          pnpm test:e2e:cypress
+
       # The MCP server package compiles the root's mcp-tools and mcp-http source into its own bundle; its test builds it
       # and asserts on that bundle (no MCP client in it or in its dependencies, and it serves the tools).
       - name: MCP server package — typecheck, build, test

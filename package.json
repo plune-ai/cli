@@ -71,6 +71,9 @@
     "test:playwright": "pnpm --filter @plune-ai/playwright test",
     "test:e2e:playwright": "pnpm --filter @plune-ai/playwright test:e2e",
     "build:playwright": "pnpm --filter @plune-ai/playwright build",
+    "typecheck:cypress": "pnpm --filter @plune-ai/cypress typecheck",
+    "test:cypress": "pnpm --filter @plune-ai/cypress test",
+    "test:e2e:cypress": "pnpm --filter @plune-ai/cypress test:e2e",
     "typecheck:mcp-server": "pnpm --filter @plune-ai/mcp-server typecheck",
     "test:mcp-server": "pnpm --filter @plune-ai/mcp-server test",
     "prepublishOnly": "tsup"
