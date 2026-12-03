@@ -18,6 +18,7 @@ import { loadToken } from '../credentials.js';
 import { gateExit } from '../gate.js';
 import { ciCommit, readEnv, IMPORT_TIMEOUT } from '../../reporter-core/env.js';
 import type { FrozenSummary, PendingResult, UnofferedWhy } from '../../reporter-core/types.js';
+import { askFailureQuestions, failureQuestions, readRepairReport, repairMeta, type AskOutcome } from './cairn-repair.js';
 
 export interface ImportOptions extends RunCommandDeps {
   file: string;
@@ -39,6 +40,8 @@ export interface ImportOptions extends RunCommandDeps {
   timeoutSec?: number;
   /** Test seam: how long the `terminate` sent after a timeout is waited for (ms, default 15 000). */
   terminateWaitMs?: number;
+  /** `--repair`: Cairn's `repair.json` of this suite: its budget goes to `meta.repair`, its causes become questions. */
+  repair?: string;
 }
 
 /** The import ran out of time. Exit 1 like any platform that did not answer. */
@@ -85,6 +88,8 @@ export interface ImportResult {
   offering: boolean;
   /** The exit code `--fail-on-failures` asks for; absent without the flag. */
   gate?: number;
+  /** What `--repair` put in the review queue; absent without the flag. */
+  repair?: AskOutcome & { notAsked: string[] };
 }
 
 /**
@@ -149,6 +154,8 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
     });
   }
   const { format, results, missing, notes, ciUrl, ci, failuresOnly } = read;
+  // Read before anything is sent: a file that is not Cairn's repair report refuses the import, rather than asking wrong questions.
+  const repair = options.repair === undefined ? undefined : readRepairReport(options.repair);
   if (results.length === 0) {
     // A failures-only report of a green run is empty, and that is its answer, not a broken file.
     if (failuresOnly === true) {
@@ -195,7 +202,7 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
       // The commit and branch likewise, where the report names a commit; a report that names none —
       // JUnit's never does — takes this job's own, which is where the tests ran when import follows
       // them in one job.
-      meta: { runner: format, ...(ciUrl !== undefined ? { ciUrl } : {}), ...ciCommit(ci) },
+      meta: { runner: format, ...(ciUrl !== undefined ? { ciUrl } : {}), ...ciCommit(ci), ...(repair !== undefined ? { repair: repairMeta(repair) } : {}) },
       log: write,
     },
     // The file is the complete list of what ran, so the platform can resolve every test in one
@@ -260,6 +267,11 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
     unlocatable: results.filter((r) => r.specRef === undefined).length,
     offering: options.create === true,
   };
+  if (repair !== undefined && session.runId !== null) {
+    const { questions, notAsked } = failureQuestions(repair, results, session.resultIds);
+    const asked = await askFailureQuestions(questions, { apiUrl, token, runId: session.runId, ...(options.fetchImpl !== undefined ? { fetchImpl: options.fetchImpl } : {}) });
+    result.repair = { ...asked, notAsked };
+  }
   for (const line of describe(result, apiUrl)) write(line);
   if (options.failOnFailures === true) {
     // A shard's run has nothing frozen yet: the verdict is the step's that finishes it.
@@ -379,6 +391,11 @@ function describe(result: ImportResult, apiUrl: string): string[] {
         `${result.missingAttachments.length} files not found` +
         (result.filesNotSent > 0 ? ` · ${result.filesNotSent} files not sent (their result was not stored)` : ''),
     );
+  }
+  if (result.repair !== undefined) {
+    const r = result.repair;
+    lines.push(`Cairn repair: ${r.asked} failure question(s) asked, ${r.already} already waiting, ${r.refused.length} refused, ${r.notAsked.length} test(s) not asked about.`);
+    for (const line of [...r.refused.map((x) => `refused ${x}`), ...r.notAsked.map((x) => `not asked: ${x}`)]) lines.push(`  ${printable(line)}`);
   }
   if (result.runId !== null) lines.push(runUrl(apiUrl, result.runId));
   return lines;
