@@ -47,6 +47,13 @@ describe('callTextAt — the text of the one test() call a result points at', ()
     );
   });
 
+  it("takes Mocha's specify( and specify.skip( too", () => {
+    expect(callTextAt("specify('works', function () {\n  x();\n});\n", 1)).toBe(
+      "specify('works', function () {\n  x();\n})",
+    );
+    expect(callTextAt("  specify.skip('later', function () {});", 1)).toBe("specify.skip('later', function () {})");
+  });
+
   it('gives nothing for a line with no test call, an unbalanced call or a text over the limit', () => {
     expect(callTextAt("const a = 1;\ntest('x', () => {});", 1)).toBeUndefined();
     expect(callTextAt("test('x', () => {", 1)).toBeUndefined();

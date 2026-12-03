@@ -105,6 +105,12 @@ jobs:
           pnpm typecheck:webdriverio
           pnpm test:webdriverio
           pnpm test:e2e:webdriverio
+      # The Mocha adapter's e2e runs the real `mocha` against a stub; no browser. As in ci.yml.
+      - name: Mocha adapter - typecheck, build, test
+        run: |
+          pnpm typecheck:mocha
+          pnpm test:mocha
+          pnpm test:e2e:mocha
       - name: MCP server package - typecheck, build, test
         run: |
           pnpm typecheck:mcp-server
@@ -207,6 +213,20 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
 
+      - name: Publish Mocha adapter to GitHub Packages
+        working-directory: packages/mocha
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/mocha@$VER" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "@plune-ai/mocha@$VER already in GitHub Packages - skipping (idempotent)."
+          else
+            npm pkg set publishConfig.registry=https://npm.pkg.github.com
+            pnpm publish --no-git-checks --tag ${{ steps.dist.outputs.tag }}
+            npm pkg delete publishConfig.registry
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+
       # --- Phase 2: npm registry (with provenance) — idempotent ---
       # scope MUST be re-set here: otherwise @plune-ai:registry from Phase 1 (.npmrc) still points at
       # GitHub Packages and the scoped `npm publish` would NOT go to npmjs.
@@ -269,6 +289,18 @@ jobs:
           VER="$(node -p "require('./package.json').version")"
           if npm view "@plune-ai/webdriverio@$VER" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
             echo "@plune-ai/webdriverio@$VER already on npm - skipping (idempotent)."
+          else
+            pnpm publish --no-git-checks --provenance --tag ${{ steps.dist.outputs.tag }}
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish Mocha adapter to npm
+        working-directory: packages/mocha
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          if npm view "@plune-ai/mocha@$VER" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "@plune-ai/mocha@$VER already on npm - skipping (idempotent)."
           else
             pnpm publish --no-git-checks --provenance --tag ${{ steps.dist.outputs.tag }}
           fi
