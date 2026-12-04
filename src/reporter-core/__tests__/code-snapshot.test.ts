@@ -182,6 +182,54 @@ describe('maskCredentials — second review of plune-ai/cli#307', () => {
   });
 });
 
+describe('maskCredentials — Testing Library typing (plune-ai/plune#1546)', () => {
+  // https://testing-library.com/docs/user-event/utility/#type : `type(element, text)`;
+  // https://testing-library.com/docs/dom-testing-library/api-events/#fireevent :
+  // `fireEvent.change(getByLabelText(/username/i), {target: {value: 'a'}})`.
+  const cases: [string, string][] = [
+    [
+      'userEvent.type into a field found by its label',
+      "await userEvent.type(screen.getByLabelText('Password'), 'S3cretX');",
+    ],
+    [
+      'user.type into a field found by a label pattern',
+      "await user.type(screen.getByLabelText(/password/i), 'S3cretX');",
+    ],
+    [
+      'user.type into a field found by role and name',
+      "await user.type(screen.getByRole('textbox', { name: 'Password' }), 'S3cretX');",
+    ],
+    [
+      'user.type into a variable named for a credential',
+      "await user.type(passwordInput, 'S3cretX');",
+    ],
+    [
+      'fireEvent.change of a variable named for a credential',
+      "fireEvent.change(passwordInput, { target: { value: 'S3cretX' } });",
+    ],
+    [
+      'fireEvent.change of a field found by its label',
+      "fireEvent.change(screen.getByLabelText(/password/i), {target: {value: 'S3cretX'}});",
+    ],
+  ];
+  for (const [what, code] of cases) {
+    it(`masks ${what}`, () => {
+      const out = maskCredentials(code);
+      expect(out, out).not.toContain('S3cretX');
+      expect(out).toContain("'‹password›'");
+    });
+  }
+
+  it('leaves a value typed into a field not named for a credential', () => {
+    for (const code of [
+      "await user.type(screen.getByLabelText('Name'), 'John Doe');",
+      "fireEvent.change(nameInput, { target: { value: 'John Doe' } });",
+    ]) {
+      expect(maskCredentials(code)).toBe(code);
+    }
+  });
+});
+
 // --- the run sends the snapshot of each automated case it matched --------------------------------
 
 let dir: string;
