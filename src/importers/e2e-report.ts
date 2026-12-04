@@ -86,7 +86,7 @@ interface E2eRun {
   vcs?: { commit?: string; branch?: string };
 }
 
-/** What the run's model calls cost, as `meta.usage` takes it (plune-ai/plune#3253). */
+/** What the run's model calls cost, as the platform's run `meta.usage` takes it. */
 export interface E2eUsage {
   costUsd?: number;
   tokens?: number;
@@ -241,7 +241,7 @@ export function readE2eReport(
       `plune: ${carried} ${carried === 1 ? 'test' : 'tests'} carried from an earlier e2e run ${carried === 1 ? 'is' : 'are'} not imported: ${carried === 1 ? 'it' : 'they'} did not run in this one.`,
     );
   }
-  // The run's model cost goes to `meta.usage` (plune-ai/plune#3253). A value the platform would refuse is named and left out,
+  // The run's model cost goes to the run's `meta.usage`. A value the platform would refuse is named and left out,
   // so it cannot fail the import; a platform older than the field drops the key and keeps the run.
   const cost: unknown = run.usage?.estimatedCostUsd;
   const tokens: unknown = run.usage?.modelTokens;

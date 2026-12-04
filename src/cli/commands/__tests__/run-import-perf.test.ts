@@ -196,7 +196,7 @@ describe('plune run import of an e2e report-1', () => {
     expect(sentResults(seen).map((r) => r.rawStatus)).toEqual(['passed', 'failed', 'failed', 'failed', 'passed', 'broken', 'broken', 'skipped']);
     expect(seen.find((s) => s.path === '/v1/runs')!.body).toMatchObject({ meta: { runner: 'e2e' } });
     expect(lines.some((l) => l.startsWith('Read 8 result(s) from an e2e report: 8 accepted'))).toBe(true);
-    // The live run made no model call: its meta carries no usage, as before plune-ai/plune#3253.
+    // The live run made no model call: its meta carries no usage, as before.
     expect(seen.find((s) => s.path === '/v1/runs')!.body['meta']).toEqual({ runner: 'e2e' });
   });
 
