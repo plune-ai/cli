@@ -11,6 +11,7 @@ import { BATCH_PIPELINES, BUCKET_CODES, DIRECT_BATCH_BYTES, FILES_BATCH_MAX, sha
 import { appendBatch, DEFAULT_FALLBACK_PATH, type DeferredResult } from './fallback.js';
 import { credentialsIn, snapshotAt } from './code-snapshot.js';
 import type {
+  CodeSkip,
   DiscoveredTest,
   DiscoveryOutcome,
   ExpectedEntry,
@@ -34,6 +35,18 @@ const DISCOVER_MAX = 500;
 const BATCH_DEFAULT = 500;
 /** Code snapshots one run updates at most; the rest wait for the next run. */
 const SNAPSHOT_UPDATES_MAX = 100;
+
+/** A test's code snapshot, and its skip state when the runner knows it. */
+interface Snapshot {
+  text: string;
+  skip?: CodeSkip;
+}
+
+/** The same skip state, field by field: the platform keeps it as jsonb, which gives its keys back in an order of its own. */
+function sameSkip(a: CodeSkip, b: CodeSkip | undefined): boolean {
+  const field = (skip: CodeSkip | undefined, key: string): unknown => (skip as Record<string, unknown> | undefined)?.[key];
+  return ['kind', 'source', 'group'].every((key) => field(a, key) === field(b, key));
+}
 /** Result batches of one run in flight at once. */
 const SEND_CONCURRENCY = 4;
 /** What `configuration.expected` may hold before the contract refuses the whole start. */
@@ -1029,8 +1042,8 @@ export async function startRun(
   /** The spec files read for code snapshots, each once; `null` is one that could not be read. */
   const specFiles = new Map<string, string | null>();
   /** The code snapshot each added result's test has, by result key; then by the case it matched. */
-  const snapshotByKey = new Map<string, string>();
-  const snapshots = new Map<string, string>();
+  const snapshotByKey = new Map<string, Snapshot>();
+  const snapshots = new Map<string, Snapshot>();
 
   function bound(keys: readonly KeyRef[]): KeyRef[] {
     return keys.map((key) => {
@@ -1298,10 +1311,11 @@ export async function startRun(
    */
   // ponytail: reads the automated cases page by page until every matched one is seen — a project of many thousands
   // pays a few more GETs per run; and the PATCHes go one by one under the platform's write limit, which the client waits out.
-  type CaseList = { testCases?: { id?: string; codeSnapshotHash?: string }[]; nextCursor?: string | null };
+  type CaseRow = { id?: string; codeSnapshotHash?: string; codeSkip?: CodeSkip };
+  type CaseList = { testCases?: CaseRow[]; nextCursor?: string | null };
   async function syncSnapshots(): Promise<void> {
     if (snapshots.size === 0 || offline) return;
-    const stored = new Map<string, string | null>();
+    const stored = new Map<string, CaseRow>();
     let cursor: string | null = null;
     do {
       const query: string = `type=automated&stability=0&limit=200${cursor === null ? '' : `&cursor=${encodeURIComponent(cursor)}`}`;
@@ -1311,7 +1325,7 @@ export async function startRun(
         return;
       }
       for (const row of out.body.testCases) {
-        if (typeof row?.id === 'string' && snapshots.has(row.id)) stored.set(row.id, row.codeSnapshotHash ?? null);
+        if (typeof row?.id === 'string' && snapshots.has(row.id)) stored.set(row.id, row);
       }
       cursor = typeof out.body.nextCursor === 'string' ? out.body.nextCursor : null;
     } while (cursor !== null && stored.size < snapshots.size);
@@ -1319,17 +1333,31 @@ export async function startRun(
     const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
     // In an order of this run's own, so that a project with more stale cases than one run updates reaches
     // different ones on the next run rather than the same first hundred every time.
+    // The text differs, or the skip state the runner knows differs from the stored one: the
+    // platform takes a skip state that changed under the same text as a change, so it is sent then too.
+    const textDue = ([id, { text }]: [string, Snapshot]): boolean => stored.get(id)?.codeSnapshotHash !== sha(text);
     const due = [...snapshots]
-      .filter(([id, text]) => stored.has(id) && stored.get(id) !== sha(text))
+      .filter((entry) => {
+        const row = stored.get(entry[0]);
+        return row !== undefined && (textDue(entry) || (entry[1].skip !== undefined && !sameSkip(entry[1].skip, row.codeSkip)));
+      })
       .sort(([a], [b]) => sha(`${runId}:${a}`).localeCompare(sha(`${runId}:${b}`)));
     let updated = 0;
     let refused = 0;
     let tried = 0;
-    for (const [id, text] of due.slice(0, SNAPSHOT_UPDATES_MAX)) {
+    // A platform older than the field drops it and answers without one: after that, only a changed text is worth a PATCH.
+    let skipKnown = true;
+    for (const entry of due.slice(0, SNAPSHOT_UPDATES_MAX)) {
+      const [id, { text, skip }] = entry;
+      if (!skipKnown && !textDue(entry)) continue;
       tried += 1;
-      const out = await client.patch(`/v1/test-cases/${encodeURIComponent(id)}`, { codeSnapshot: text });
+      const out = await client.patch<{ codeSkip?: unknown }>(`/v1/test-cases/${encodeURIComponent(id)}`, {
+        codeSnapshot: text,
+        ...(skip !== undefined ? { codeSkip: skip } : {}),
+      });
       if (out.ok) {
         updated += 1;
+        if (skip !== undefined && out.body?.codeSkip === undefined) skipKnown = false;
         continue;
       }
       // A refused token, a limit the retries could not wait out, or no platform: every next one would meet the same.
@@ -1617,10 +1645,10 @@ export async function startRun(
     resultIds,
     async add(result) {
       // The location names this machine: read here, and never sent or kept.
-      const { codeAt, ...rest } = result;
+      const { codeAt, codeSkip, ...rest } = result;
       if (env.secretCheck) await warnOfSecrets(result);
       const text = codeAt === undefined ? undefined : snapshotAt(codeAt, specFiles);
-      if (text !== undefined) snapshotByKey.set(result.resultKey, text);
+      if (text !== undefined) snapshotByKey.set(result.resultKey, { text, ...(codeSkip !== undefined ? { skip: codeSkip } : {}) });
       buffer.push({ ...rest, keys: bound(result.keys) });
       if (buffer.length >= batchSize) await flushBuffer();
     },

@@ -1,0 +1,32 @@
+{
+  "playwright-groups.spec.ts": [
+    { "describeChain": [], "title": "runs on its own", "codeSkip": { "kind": "none" } },
+    { "describeChain": [], "title": "skips itself", "codeSkip": { "kind": "unconditional", "source": "test" } },
+    { "describeChain": ["Checkout"], "title": "pays by card", "codeSkip": { "kind": "unconditional", "source": "group", "group": "Checkout" } },
+    { "describeChain": ["Checkout", "with a coupon"], "title": "applies the coupon", "codeSkip": { "kind": "unconditional", "source": "group", "group": "Checkout" } },
+    { "describeChain": ["Search"], "title": "finds a product", "codeSkip": { "kind": "unconditional", "source": "group", "group": "Search" } },
+    { "describeChain": ["Mobile menu"], "title": "opens the menu", "codeSkip": { "kind": "conditional", "source": "group", "group": "Mobile menu" } },
+    { "describeChain": ["Firefox only"], "title": "prints the page", "codeSkip": { "kind": "conditional", "source": "group", "group": "Firefox only" } },
+    { "describeChain": ["Firefox only", "Archived"], "title": "lists archived orders", "codeSkip": { "kind": "unconditional", "source": "group", "group": "Archived" } },
+    { "describeChain": ["Profile"], "title": "edits the name", "codeSkip": { "kind": "none" } }
+  ],
+  "playwright-file.spec.ts": [
+    { "describeChain": [], "title": "uploads a file", "codeSkip": { "kind": "conditional", "source": "file" } },
+    { "describeChain": ["Drag and drop"], "title": "drops a file", "codeSkip": { "kind": "unconditional", "source": "group", "group": "Drag and drop" } }
+  ],
+  "cypress.cy.js": [
+    { "describeChain": ["Login"], "title": "shows the form", "codeSkip": { "kind": "none" } },
+    { "describeChain": ["Login", "with SSO"], "title": "redirects to the identity provider", "codeSkip": { "kind": "unconditional", "source": "group", "group": "with SSO" } },
+    { "describeChain": ["Admin", "users"], "title": "lists the users", "codeSkip": { "kind": "unconditional", "source": "group", "group": "Admin" } },
+    { "describeChain": ["Reports"], "title": "exports a report", "codeSkip": { "kind": "conditional", "source": "group", "group": "Reports" } }
+  ],
+  "webdriverio.e2e.js": [
+    { "describeChain": ["Cart"], "title": "adds an item", "codeSkip": { "kind": "none" } },
+    { "describeChain": ["Cart", "with a gift card"], "title": "applies the gift card", "codeSkip": { "kind": "unconditional", "source": "group", "group": "with a gift card" } }
+  ],
+  "mocha.test.js": [
+    { "describeChain": ["Array"], "title": "finds an index", "codeSkip": { "kind": "conditional", "source": "group", "group": "Array" } },
+    { "describeChain": ["Array", "#sort"], "title": "sorts numbers", "codeSkip": { "kind": "unconditional", "source": "group", "group": "#sort" } },
+    { "describeChain": ["String"], "title": "trims", "codeSkip": { "kind": "none" } }
+  ]
+}

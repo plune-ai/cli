@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **The reporter sends a case's skip state with its code snapshot.** Beside `codeSnapshot`, the `PATCH` of a matched automated case carries `codeSkip` when the runner states it, and a case whose text is the same but whose skip state differs from the stored one is updated too. `@plune-ai/playwright` states it from a `skip` or `fixme` annotation added where the test (`test.skip(title, fn)`) or a group (`test.describe.skip`, `test.describe.fixme`) is declared; any other skip, and every test that ran, sends nothing and the case keeps what the case import read. The Mocha reporter sends nothing: its documented API says a test is pending, not who skipped it. The Cypress and WebdriverIO reporters send no code snapshot, so no skip state either. A platform older than the field drops it and still takes the snapshot; after its first answer without the field, the run sends no update for a skip state alone.
+
 ## [0.44.0] - 2026-12-03
 
 ### Added

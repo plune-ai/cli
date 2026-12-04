@@ -1043,3 +1043,41 @@ describe('a step that never finished is open', () => {
     expect(await stepsOfFindingsAt(steps, [99, 300, 400, 449, 450])).toEqual([undefined, 'Open', 'Pay', 'Pay', undefined]);
   });
 });
+
+// The skip state Playwright itself states, matched by where the `skip`/`fixme` annotation was added.
+describe('the skip state sent with the code snapshot', () => {
+  const at = (line: number) => ({ file: '/repo/tests/shop.spec.ts', line, column: 1 });
+  const file = { type: 'file', title: 'tests/shop.spec.ts', parent: undefined };
+  const checkout = { type: 'describe', title: 'Checkout', location: at(10), parent: file };
+  const coupon = { type: 'describe', title: 'with a coupon', location: at(15), parent: checkout };
+  const skipOf = async (over: Partial<Record<string, unknown>>) => {
+    await run(new PluneReporter(), [fakeTest({ location: at(20), parent: file, ...over })], [fakeResult({ status: 'skipped' })]);
+    return added[0]?.codeSkip;
+  };
+
+  it('a declared test.skip(title, fn) is the test skipping itself', async () => {
+    expect(await skipOf({ annotations: [{ type: 'skip', location: at(20) }] })).toEqual({ kind: 'unconditional', source: 'test' });
+  });
+
+  it('test.describe.skip and test.describe.fixme name the outermost group, from inside a nested group too', async () => {
+    expect(await skipOf({ parent: coupon, annotations: [{ type: 'skip', location: at(10) }] })).toEqual({
+      kind: 'unconditional',
+      source: 'group',
+      group: 'Checkout',
+    });
+    added.length = 0;
+    expect(
+      await skipOf({ parent: coupon, annotations: [{ type: 'fixme', location: at(10) }, { type: 'skip', location: at(15) }] }),
+    ).toEqual({ kind: 'unconditional', source: 'group', group: 'Checkout' });
+  });
+
+  it('a skip added anywhere else (a condition, a hook, the test body) is not told apart: nothing is sent', async () => {
+    expect(await skipOf({ parent: checkout, annotations: [{ type: 'skip', location: at(11) }] })).toBeUndefined();
+    added.length = 0;
+    expect(await skipOf({ annotations: [{ type: 'skip' }] })).toBeUndefined();
+  });
+
+  it('a test that ran says nothing either: a condition that did not hold leaves no annotation', async () => {
+    expect(await skipOf({ annotations: [{ type: 'fail', location: at(20) }] })).toBeUndefined();
+  });
+});
