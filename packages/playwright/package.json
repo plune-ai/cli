@@ -1,6 +1,6 @@
 {
   "name": "@plune-ai/playwright",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "Report Playwright results to Plune — a reporter and, later, a test importer.",
   "keywords": ["playwright", "reporter", "plune", "test-management", "tms", "qa"],
   "type": "module",

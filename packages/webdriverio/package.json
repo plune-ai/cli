@@ -1,6 +1,6 @@
 {
   "name": "@plune-ai/webdriverio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Report WebdriverIO results to Plune while the run is going.",
   "keywords": ["webdriverio", "wdio", "reporter", "service", "plune", "test-management", "tms", "qa"],
   "type": "module",

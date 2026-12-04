@@ -1,6 +1,6 @@
 {
   "name": "@plune-ai/cypress",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Report Cypress results to Plune while the run is going.",
   "keywords": ["cypress", "reporter", "plugin", "plune", "test-management", "tms", "qa"],
   "type": "module",
