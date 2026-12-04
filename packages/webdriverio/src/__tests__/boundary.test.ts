@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
+import { createRequire } from 'node:module';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -52,6 +53,18 @@ describe('what installing this package costs', () => {
 
   it('promises no file it does not have', () => {
     expect((manifest.files ?? []).filter((f) => !fs.existsSync(path.join(root, f)))).toEqual([]);
+  });
+});
+
+/** A CommonJS `wdio.conf.cjs` loads the package with `require`; the README promises that works. */
+describe('the CommonJS build', () => {
+  it('loads with require and builds a reporter on the base class', () => {
+    const cjs = createRequire(import.meta.url)(path.join(root, 'dist', 'index.cjs')) as {
+      PluneReporter: new (options: Record<string, unknown>) => { constructor: { name: string } };
+    };
+    const reporter = new cjs.PluneReporter({ writeStream: { write: () => true } });
+
+    expect(reporter.constructor.name).toBe('PluneReporter');
   });
 });
 

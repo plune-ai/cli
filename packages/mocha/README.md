@@ -51,7 +51,7 @@ npx mocha --reporter @plune-ai/mocha --reporter-option rootDir=test,batchSize=10
 
 | Option | What it does |
 |---|---|
-| `rootDir` | the folder a key's path is relative to — where `plune run import` ran with `--dir` (default: the working directory) |
+| `rootDir` | the folder a key's path is relative to — the folder Plune's case import reads (default: the working directory) |
 | `externalKey` | several machines → one run (or `PLUNE_RUN`) |
 | `batchSize` | results per request (max 500) |
 | `fallbackPath` | where unsent batches are written (default `.plune/pending-results.jsonl`) |
@@ -99,8 +99,10 @@ Flags are read by value, not by presence: `PLUNE_SHARED_RUN=0` in a matrix cell 
    array.js#Array##indexOf()#when not present#should return -1
    ```
 
-The case import of Plune builds the same key from the same file, with the path relative to its `--dir`. So set
-`rootDir` to the folder you import with: `plune run import --dir test` and `--reporter-option rootDir=test`.
+The case import of Plune builds the same key from the same file, with the path relative to the folder it reads.
+So set `rootDir` to that folder: for Mocha's default `./test/*.{js,cjs,mjs}` the import reads the folder `test`,
+and the reporter runs with `--reporter-option rootDir=test`. `plune run import` is another road: it reads a
+JUnit report and takes no folder.
 Renaming a `describe` or `it`, or moving the file, changes the key.
 
 A result whose test matches no case is **not** sent and **not** invented; the run summary says how many there
