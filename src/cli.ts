@@ -155,14 +155,16 @@ export function createProgram(): Command {
   // added tomorrow gets it too — and it runs only when an action is about to, so `--version`,
   // `--help` and an unknown command never pay for it (cold start, above).
   program.hook('preAction', async (_program, action) => {
-    const { loadEnv, loadPluneEnvFile, EnvFileError } = await import('./cli/env.js');
+    const envModule = await import('./cli/env.js');
+    const { loadEnv } = envModule;
     let { config, envFile } = action.optsWithGlobals() as { config?: string; envFile?: string };
-    // The file named on the command line is the most specific, so it goes first: the first value set wins.
+    // The file named on the command line is the most specific, so it goes first: the first value set wins. Its loader is
+    // looked up only when the flag is given, so a command without it needs nothing else from the module.
     if (envFile !== undefined) {
       try {
-        loadPluneEnvFile(resolve(envFile));
+        envModule.loadPluneEnvFile(resolve(envFile));
       } catch (err) {
-        if (!(err instanceof EnvFileError)) throw err;
+        if (!(err instanceof envModule.EnvFileError)) throw err;
         process.stderr.write(`plune: ${err.message}\n`);
         process.exit(2);
       }
