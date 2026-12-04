@@ -75,6 +75,7 @@ vi.mock('../commands/sync.js', () => ({
     saw();
     return { id: 'run-1', url: 'https://example.test/runs/run-1' };
   },
+  NotLoggedInError: class extends Error {},
   reportSyncFailure: () => null,
 }));
 vi.mock('../commands/login.js', () => ({
@@ -83,6 +84,11 @@ vi.mock('../commands/login.js', () => ({
     return { path: '/nowhere/credentials.json', verified: true };
   },
   reportLoginFailure: () => null,
+}));
+
+vi.mock('../commands/mcp.js', () => ({
+  NoSuchToolError: class extends Error {},
+  handleMcpServe: async () => saw(),
 }));
 
 import { createProgram } from '../../cli.js';
@@ -169,4 +175,51 @@ describe('.env beside the config named with -c (#46)', () => {
       expect(seen).toEqual([['from-config-dir', 'only-in-cwd']]);
     },
   );
+});
+
+describe('--env-file names one file of PLUNE_ variables, for every command', () => {
+  const NOT_OURS = 'OTHER_TEST_ENV_FILE';
+  afterEach(() => {
+    delete process.env[NOT_OURS];
+  });
+  const file = (lines: string[]): string => {
+    const p = path.join(root, 'project', 'secrets.env');
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, lines.join('\n') + '\n');
+    return p;
+  };
+
+  it.each([
+    ['before the command', (f: string) => ['--env-file', f, 'mcp', 'serve']],
+    ['after the command', (f: string) => ['mcp', 'serve', '--env-file', f]],
+  ])('CLI · mcp serve · --env-file %s: the PLUNE_ keys reach the command, no other key does', async (_where, args) => {
+    const f = file([`${VAR}=from-env-file`, `${NOT_OURS}=leaked`]);
+    await plune(...args(f));
+    expect(seen).toEqual([['from-env-file', undefined]]);
+    expect(process.env[NOT_OURS]).toBeUndefined();
+  });
+
+  it('CLI · sync · --env-file: what is exported wins over the file, and the file wins over the .env of the directory', async () => {
+    const f = file([`${VAR}=from-env-file`, `${OTHER}=from-env-file`]);
+    envFile(cwd, [`${OTHER}=from-cwd`]);
+    process.env[VAR] = 'from-shell';
+    await plune('--env-file', f, 'sync');
+    expect(seen).toEqual([['from-shell', 'from-env-file']]);
+  });
+
+  it('CLI · mcp serve · --env-file with no such file: one line on stderr, exit 2, and the command never runs', async () => {
+    const errors: string[] = [];
+    vi.mocked(process.stderr.write).mockImplementation((c: string | Uint8Array) => {
+      errors.push(String(c));
+      return true;
+    });
+    const exit = vi.spyOn(process, 'exit').mockImplementation(((code?: number) => {
+      throw new Error(`exit ${code}`);
+    }) as (code?: string | number | null | undefined) => never);
+    const missing = path.join(root, 'nowhere.env');
+    await expect(plune('mcp', 'serve', '--env-file', missing)).rejects.toThrow('exit 2');
+    expect(exit).toHaveBeenCalledWith(2);
+    expect(errors.join('')).toContain(`--env-file: cannot read ${missing}`);
+    expect(seen).toEqual([]);
+  });
 });

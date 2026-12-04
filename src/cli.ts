@@ -145,7 +145,8 @@ export function createProgram(): Command {
   program
     .option('-c, --config <path>', 'Path to plune.yaml config file (applies to all commands)')
     .option('-v, --verbose', 'Verbose output, including stack traces on unexpected errors', false)
-    .option('--no-color', 'Disable colored output regardless of TTY');
+    .option('--no-color', 'Disable colored output regardless of TTY')
+    .option('--env-file <path>', 'Read the PLUNE_* variables from this file (applies to all commands; what is exported wins)');
 
   // ONE rule for every command (#46): the `.env` beside the config named with -c, then the one in
   // the current directory, are read before the command looks at process.env. dotenv never
@@ -154,8 +155,20 @@ export function createProgram(): Command {
   // added tomorrow gets it too — and it runs only when an action is about to, so `--version`,
   // `--help` and an unknown command never pay for it (cold start, above).
   program.hook('preAction', async (_program, action) => {
-    const { loadEnv } = await import('./cli/env.js');
-    let { config } = action.optsWithGlobals() as { config?: string };
+    const envModule = await import('./cli/env.js');
+    const { loadEnv } = envModule;
+    let { config, envFile } = action.optsWithGlobals() as { config?: string; envFile?: string };
+    // The file named on the command line is the most specific, so it goes first: the first value set wins. Its loader is
+    // looked up only when the flag is given, so a command without it needs nothing else from the module.
+    if (envFile !== undefined) {
+      try {
+        envModule.loadPluneEnvFile(resolve(envFile));
+      } catch (err) {
+        if (!(err instanceof envModule.EnvFileError)) throw err;
+        process.stderr.write(`plune: ${err.message}\n`);
+        process.exit(2);
+      }
+    }
     // `mcp conformance --config` and `mcp scan --config` are those commands' own files, not a plune.yaml: only a -c
     // written before the subcommand names the config whose `.env` is read (and none of its own files does).
     const own = subcommandPath(action);
