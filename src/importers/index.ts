@@ -18,7 +18,7 @@ import { looksLikeJUnit, readJUnit } from './junit.js';
 import { JsonReportError, looksLikePlaywrightJson, readPlaywrightJson } from './playwright-json.js';
 import { isK6Summary, readK6 } from './k6.js';
 import { isLighthouseReport, readLighthouse } from './lighthouse.js';
-import { looksLikeE2eReport, readE2eReport } from './e2e-report.js';
+import { looksLikeE2eReport, readE2eReport, type E2eUsage } from './e2e-report.js';
 import { readReportFile } from './read-file.js';
 
 export { XmlParseError } from './xml.js';
@@ -151,7 +151,7 @@ export function readReport(
   file: string,
   format?: ImportFormat,
   options: ReadOptions = {},
-): { format: ImportFormat; results: PendingResult[]; missing: MissingAttachment[]; notes: string[]; ciUrl?: string; ci?: unknown; failuresOnly?: true } {
+): { format: ImportFormat; results: PendingResult[]; missing: MissingAttachment[]; notes: string[]; ciUrl?: string; ci?: unknown; usage?: E2eUsage; failuresOnly?: true } {
   const chosen = format ?? detectFormat(source, file);
   const missing: MissingAttachment[] = [];
   if (chosen === 'allure') throw new UnknownFormatError(file, 'allure-results is a folder, and this is a file.');

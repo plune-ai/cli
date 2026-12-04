@@ -182,14 +182,32 @@ describe('e2e report-1 import', () => {
       ];
     });
     const notes: string[] = [];
-    const { results } = readE2eReport(text, file, [], notes);
+    const { results, usage } = readE2eReport(text, file, [], notes);
     expect(results.some((r) => r.title === 'shows the list')).toBe(false);
     expect(results).toHaveLength(7);
+    expect(usage).toEqual({ costUsd: 0.4219, tokens: 1200 });
     expect(notes).toEqual([
       'plune: e2e run error HOOK_FAILED: afterAll failed: teardown broke',
       'plune: 1 test carried from an earlier e2e run is not imported: it did not run in this one.',
-      'plune: the e2e run used 1200 model tokens, estimated $0.4219; Plune keeps no cost for an imported run, so it is not sent.',
     ]);
+  });
+
+  it('carries no usage for a run that made no model call, and says which value it cannot send', () => {
+    expect(readE2eReport(source, report).usage).toBeUndefined();
+    const { file, text } = edited((doc) => {
+      doc.run.usage.modelTokens = 2.5;
+      doc.run.usage.estimatedCostUsd = -1;
+    });
+    const notes: string[] = [];
+    expect(readE2eReport(text, file, [], notes).usage).toBeUndefined();
+    expect(notes).toEqual([
+      'plune: the e2e run states usage.estimatedCostUsd -1 and usage.modelTokens 2.5; a cost is a number of at least 0 and tokens a whole number, so neither is sent.',
+    ]);
+    const half = edited((doc) => {
+      doc.run.usage.modelTokens = 300;
+      doc.run.usage.estimatedCostUsd = -1;
+    });
+    expect(readE2eReport(half.text, half.file).usage).toEqual({ tokens: 300 });
   });
 
   it('takes the commit and branch the run names', () => {

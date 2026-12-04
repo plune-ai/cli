@@ -12,6 +12,7 @@
 import { startRun, type RunSession } from '../../reporter-core/session.js';
 import { printable } from '../../reporter-core/failure-detail.js';
 import { isFolder, readFolder, readReport, readReportFile, type ImportFormat, type MissingAttachment } from '../../importers/index.js';
+import type { E2eUsage } from '../../importers/e2e-report.js';
 import { NoTokenError, RunCommandError, handleRunFinish, type RunCommandDeps } from './run-lifecycle.js';
 import { resolveApiUrl, dashboardUrl } from '../api-url.js';
 import { loadToken } from '../credentials.js';
@@ -137,7 +138,7 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
   const write = options.write ?? ((line: string) => void process.stdout.write(`${line}\n`));
 
   // A folder is an allure-results report or JUnit files; anything else is a file.
-  let read: { format: ImportFormat; results: PendingResult[]; missing: MissingAttachment[]; notes: string[]; ciUrl?: string; ci?: unknown; failuresOnly?: true };
+  let read: { format: ImportFormat; results: PendingResult[]; missing: MissingAttachment[]; notes: string[]; ciUrl?: string; ci?: unknown; usage?: E2eUsage; failuresOnly?: true };
   if (isFolder(options.file)) {
     read = readFolder(options.file, options.format, {
       ...(options.minScores !== undefined ? { minScores: options.minScores } : {}),
@@ -153,7 +154,7 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
       ...(options.minScores !== undefined ? { minScores: options.minScores } : {}),
     });
   }
-  const { format, results, missing, notes, ciUrl, ci, failuresOnly } = read;
+  const { format, results, missing, notes, ciUrl, ci, usage, failuresOnly } = read;
   // Read before anything is sent: a file that is not Cairn's repair report refuses the import, rather than asking wrong questions.
   const repair = options.repair === undefined ? undefined : readRepairReport(options.repair);
   if (results.length === 0) {
@@ -202,7 +203,7 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
       // The commit and branch likewise, where the report names a commit; a report that names none —
       // JUnit's never does — takes this job's own, which is where the tests ran when import follows
       // them in one job.
-      meta: { runner: format, ...(ciUrl !== undefined ? { ciUrl } : {}), ...ciCommit(ci), ...(repair !== undefined ? { repair: repairMeta(repair) } : {}) },
+      meta: { runner: format, ...(ciUrl !== undefined ? { ciUrl } : {}), ...ciCommit(ci), ...(repair !== undefined ? { repair: repairMeta(repair) } : {}), ...(usage !== undefined ? { usage } : {}) },
       log: write,
     },
     // The file is the complete list of what ran, so the platform can resolve every test in one
