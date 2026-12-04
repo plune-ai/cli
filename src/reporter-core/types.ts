@@ -136,6 +136,11 @@ export interface PendingResult {
    * matched automated case, sends that as the case's code snapshot.
    */
   codeAt?: { file: string; line: number; column?: number };
+  /**
+   * Whether the code skips this test, as the runner itself knows it (plune-ai/plune#3341). Never sent with the result:
+   * the core sends it beside the code snapshot `codeAt` gives. Absent means the runner cannot tell — never `none` by guess.
+   */
+  codeSkip?: CodeSkip;
   execution?: Execution;
   errorContext?: string;
   /** What failed and where, for a failed attempt; a pass carries none. Built by `failureOf`. */
@@ -172,6 +177,15 @@ export interface PendingResult {
    */
   stepTitles?: string[];
 }
+
+/**
+ * Whether the code skips a test, in the platform's shape (`TestCase.codeSkip`): the test itself, a group around it
+ * (`group` is its title) or the whole file; `kind: 'none'` is known not to be skipped.
+ */
+export type CodeSkip =
+  | { kind: 'none' }
+  | { kind: 'unconditional' | 'conditional'; source: 'test' | 'file' }
+  | { kind: 'unconditional' | 'conditional'; source: 'group'; group: string };
 
 /** Where in the test a finding belongs: a declared step, by its position from 1 and its title. */
 export interface FindingStep {
@@ -264,7 +278,7 @@ export interface FailedAttempt {
 /** What a run submission looks like once a key has resolved. Built by the core, never by a caller. */
 export interface ResultSubmission extends Omit<
   PendingResult,
-  'keys' | 'testCaseId' | 'files' | 'codeAt'
+  'keys' | 'testCaseId' | 'files' | 'codeAt' | 'codeSkip'
 > {
   testCaseId: string;
 }

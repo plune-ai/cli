@@ -13,6 +13,7 @@ import {
   stepTitlesOf,
   startRun,
   webLink,
+  type CodeSkip,
   type DeclaredStep,
   type FailedAttempt,
   type KeyRef,
@@ -174,6 +175,32 @@ function findingsOf(result: TestResult): ResultFindings | undefined {
  * helper writes on the test's behalf — later than both, because a person editing a title should not
  * be overruled by something generated.
  */
+/**
+ * Whether the code skips this test, as Playwright states it (plune-ai/plune#3341). A `skip` or `fixme` annotation carries
+ * the «location in the source where the annotation is added» (https://playwright.dev/docs/api/class-testresult), a
+ * group its «location in the source where the suite is defined» (https://playwright.dev/docs/api/class-suite), and a
+ * test where it is defined (https://playwright.dev/docs/api/class-testcase). An annotation added where a group is
+ * declared is `test.describe.skip`/`.fixme` (https://playwright.dev/docs/api/class-test): that group, the outermost
+ * one if more; one added where the test is declared is `test.skip(title, fn)`: the test itself. Both always skip.
+ * Any other place (a `test.skip(condition)` in a group, a file or a hook, a call in the body) says neither the
+ * source nor whether a condition was involved, and a test that ran may still hold a condition that was false:
+ * then nothing is sent, and the platform keeps what the case import read.
+ */
+export function codeSkipOf(test: TestCase): CodeSkip | undefined {
+  const added = test.annotations
+    .filter((a) => a.type === 'skip' || a.type === 'fixme')
+    .map((a) => a.location)
+    .filter((where) => where !== undefined);
+  const isAt = (where: { file: string; line: number; column: number } | undefined): boolean =>
+    where !== undefined && added.some((a) => a.file === where.file && a.line === where.line && a.column === where.column);
+  let skip: CodeSkip | undefined = isAt(test.location) ? { kind: 'unconditional', source: 'test' } : undefined;
+  for (let suite: Suite | undefined = test.parent; suite !== undefined && suite.type === 'describe'; suite = suite.parent) {
+    // A group with no title has none to name (the platform asks for one): left out, as if not stated.
+    if (isAt(suite.location) && suite.title !== '') skip = { kind: 'unconditional', source: 'group', group: suite.title.slice(0, 500) };
+  }
+  return skip;
+}
+
 function statedIdOf(
   test: TestCase,
   metadata: PluneMetadata | undefined,
@@ -295,6 +322,7 @@ function pendingFrom(
   const findings = result.status === 'passed' ? undefined : findingsOf(result);
   const stepTitles = stepTitlesOf(attempt);
   const startedAt = result.startTime;
+  const codeSkip = codeSkipOf(test);
 
   return {
     resultKey: resultKey(test.id, result.retry),
@@ -311,6 +339,7 @@ function pendingFrom(
     specRef: `${fileOf(test)}:${test.location.line}`,
     // Where the core reads the test's text for its case's code snapshot; never sent as it is.
     codeAt: { file: test.location.file, line: test.location.line, column: test.location.column },
+    ...(codeSkip !== undefined ? { codeSkip } : {}),
     source: SOURCE,
     // The runner's own word, untouched. Mapping it is the platform's job and a project's setting.
     rawStatus: result.status,

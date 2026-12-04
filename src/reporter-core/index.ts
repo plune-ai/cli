@@ -37,6 +37,7 @@ export type {
   AssertionRecord,
   Attachment,
   AttemptError,
+  CodeSkip,
   DeclaredStep,
   Execution,
   ExpectedEntry,

@@ -5,7 +5,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { callTextAt, maskCredentials, SNAPSHOT_MAX_BYTES } from '../code-snapshot.js';
 import { startRun } from '../session.js';
-import type { PendingResult, ReporterConfig } from '../types.js';
+import type { CodeSkip, PendingResult, ReporterConfig } from '../types.js';
 
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
 
@@ -196,6 +196,7 @@ interface Case {
   id: string;
   type: 'automated' | 'manual';
   codeSnapshotHash?: string;
+  codeSkip?: CodeSkip;
 }
 
 interface PlatformOver {
@@ -203,6 +204,8 @@ interface PlatformOver {
   /** The status the n-th PATCH (from 1) of case `id` is answered with; undefined is 200. */
   patchStatusFor?: (id: string) => number | undefined;
   runId?: string;
+  /** A platform older than `codeSkip`: it drops the field and its answer never carries one. */
+  oldPlatform?: boolean;
 }
 
 function platform(cases: Case[], over: PlatformOver = {}) {
@@ -243,7 +246,9 @@ function platform(cases: Case[], over: PlatformOver = {}) {
     if (one !== null && method === 'PATCH') {
       patches.push({ id: one[1]!, body });
       const status = over.patchStatus ?? over.patchStatusFor?.(one[1]!);
-      return status !== undefined ? reply(status, { error: 'no' }) : reply(200, { id: one[1] });
+      if (status !== undefined) return reply(status, { error: 'no' });
+      const skip = over.oldPlatform === true ? undefined : body['codeSkip'];
+      return reply(200, { id: one[1], ...(skip !== undefined ? { codeSkip: skip } : {}) });
     }
     return reply(500, { error: `unexpected ${method} ${u.pathname}` });
   }) as typeof fetch;
@@ -392,5 +397,64 @@ describe('startRun — the snapshot updates one run makes', () => {
       );
       expect(out.patches, String(status)).toHaveLength(1);
     }
+  });
+});
+
+describe('startRun — the skip state sent with the snapshot (plune-ai/plune#3341)', () => {
+  const GROUP: CodeSkip = { kind: 'unconditional', source: 'group', group: 'Checkout' };
+
+  it('goes in the same PATCH as the snapshot, and never inside a result', async () => {
+    const out = await run([{ id: 'tc-1', type: 'automated' }], [result('tc-1', spec(), { codeSkip: GROUP })]);
+    expect(out.patches).toEqual([{ id: 'tc-1', body: { codeSnapshot: MASKED, codeSkip: GROUP } }]);
+    expect(JSON.stringify(out.results)).not.toContain('codeSkip');
+  });
+
+  it('a change of the skip state alone, the text the same, is one PATCH', async () => {
+    const out = await run(
+      [{ id: 'tc-1', type: 'automated', codeSnapshotHash: sha(MASKED), codeSkip: { kind: 'none' } }],
+      [result('tc-1', spec(), { codeSkip: GROUP })],
+    );
+    expect(out.patches).toEqual([{ id: 'tc-1', body: { codeSnapshot: MASKED, codeSkip: GROUP } }]);
+  });
+
+  it('a case with no skip state yet gets the known one', async () => {
+    const out = await run(
+      [{ id: 'tc-1', type: 'automated', codeSnapshotHash: sha(MASKED) }],
+      [result('tc-1', spec(), { codeSkip: GROUP })],
+    );
+    expect(out.patches).toHaveLength(1);
+  });
+
+  it('the same text and the same skip state, in another key order, is no PATCH', async () => {
+    const out = await run(
+      [{ id: 'tc-1', type: 'automated', codeSnapshotHash: sha(MASKED), codeSkip: { group: 'Checkout', source: 'group', kind: 'unconditional' } }],
+      [result('tc-1', spec(), { codeSkip: GROUP })],
+    );
+    expect(out.patches).toEqual([]);
+  });
+
+  it('a reporter that does not know the skip state leaves the stored one alone', async () => {
+    const out = await run(
+      [{ id: 'tc-1', type: 'automated', codeSnapshotHash: sha(MASKED), codeSkip: GROUP }],
+      [result('tc-1', spec())],
+    );
+    expect(out.patches).toEqual([]);
+  });
+
+  it('a platform older than the field: the snapshot is written, and no PATCH goes for the skip state alone', async () => {
+    const file = spec();
+    const out = await run(
+      [
+        { id: 'tc-1', type: 'automated', codeSnapshotHash: sha('old text') },
+        { id: 'tc-2', type: 'automated', codeSnapshotHash: sha(MASKED) },
+        { id: 'tc-3', type: 'automated', codeSnapshotHash: sha(MASKED) },
+      ],
+      [result('tc-1', file, { codeSkip: GROUP }), result('tc-2', file, { codeSkip: GROUP }), result('tc-3', file, { codeSkip: GROUP })],
+      { oldPlatform: true },
+    );
+    // The first PATCH can be any of the three (the order is the run's own); after it, only a changed text goes.
+    expect(out.patches.length).toBeLessThanOrEqual(2);
+    expect(out.patches.map((p) => p.id)).toContain('tc-1');
+    expect(out.results).toHaveLength(3);
   });
 });
