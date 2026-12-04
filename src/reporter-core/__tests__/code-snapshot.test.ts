@@ -182,7 +182,7 @@ describe('maskCredentials — second review of plune-ai/cli#307', () => {
   });
 });
 
-describe('maskCredentials — Testing Library typing (plune-ai/plune#1546)', () => {
+describe('maskCredentials — Testing Library typing (plune-ai/cli#430)', () => {
   // https://testing-library.com/docs/user-event/utility/#type : `type(element, text)`;
   // https://testing-library.com/docs/dom-testing-library/api-events/#fireevent :
   // `fireEvent.change(getByLabelText(/username/i), {target: {value: 'a'}})`.
