@@ -11,11 +11,8 @@ import { fileURLToPath } from 'node:url';
  *
  * The reporter sends only what Playwright states: a `skip`/`fixme` annotation added where the test or a group is
  * declared. Where the case import reads more from the text, the reporter sends nothing (the case keeps the import's
- * value), and each such test is named below with the reason.
- *
- * The other three files of the set are not read by a reporter: Mocha's documented API says a test is pending
- * (https://mochajs.org/declaring/inclusive-tests/), not which `describe.skip` or `this.skip()` made it so, so the Mocha
- * reporter sends no skip state; the Cypress and WebdriverIO reporters send no code snapshot, so none either.
+ * value), and each such test is named below with the reason. The other files of the set no reporter reads, and each
+ * one is named in `NOT_READ` with its reason.
  */
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -31,6 +28,17 @@ const NOT_STATED: Record<string, string> = {
   'playwright-groups.spec.ts › Mobile menu › opens the menu': 'test.skip(condition) in a group: the annotation is added in the group body, not where it is declared',
   'playwright-groups.spec.ts › Firefox only › prints the page': 'test.skip() in a beforeEach: added at run time inside the hook',
   'playwright-file.spec.ts › uploads a file': 'test.skip(condition) at the top of the file: neither the test nor a group',
+};
+
+/** The files the Playwright reporter reads. */
+const READ = ['playwright-groups.spec.ts', 'playwright-file.spec.ts'];
+
+/** The files of the set no reporter reads, each with the reason it sends no skip state for them. */
+const NOT_READ: Record<string, string> = {
+  'mocha.test.js':
+    "Mocha's documented API says a test is pending (https://mochajs.org/declaring/inclusive-tests/), not whether `describe.skip` or `this.skip()` made it so, so the Mocha reporter sends no skip state",
+  'cypress.cy.js': 'the Cypress reporter sends no code snapshot, and the skip state goes only with the snapshot',
+  'webdriverio.e2e.js': 'the WebdriverIO reporter sends no code snapshot, and the skip state goes only with the snapshot',
 };
 
 function listed(): (Row & { file: string })[] {
@@ -51,9 +59,14 @@ function listed(): (Row & { file: string })[] {
 }
 
 describe('the skip state of the shared examples, as the Playwright reporter reads it', () => {
+  it('every file of the set is read, or named with the reason it is not', () => {
+    expect(Object.keys(expected).sort()).toEqual([...READ, ...Object.keys(NOT_READ)].sort());
+    for (const reason of Object.values(NOT_READ)) expect(reason).not.toBe('');
+  });
+
   const tests = listed();
 
-  for (const file of ['playwright-groups.spec.ts', 'playwright-file.spec.ts']) {
+  for (const file of READ) {
     for (const row of expected[file]!) {
       const name = [file, ...row.describeChain, row.title].join(' › ');
       it(name, () => {
