@@ -11,6 +11,14 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`plune mcp serve --enable-tool <name>` lists a hidden tool from the start.** A client that speaks MCP 2026-07-28 gets one tool list for the whole connection, so `plune_discover_tools` could not put `plune_cases_update` or another hidden tool into it, and a client that calls only listed tools could not reach it. The flag can be given several times; a writer stays out for a read token, and `--disable-tool` wins.
+
+### Fixed
+
+- **`plune_discover_tools` says why a named tool was not switched on.** Where the tool list is fixed (MCP 2026-07-28, or the server over HTTP) the answer kept `revealed: []` with no word, and the tool never reached the client's list. It now adds a `note`: the list is fixed for the connection, call the tool by name with the input schema given, or ask for it to be listed from the start.
+
 ## [0.46.0] - 2026-12-04
 
 ### Added

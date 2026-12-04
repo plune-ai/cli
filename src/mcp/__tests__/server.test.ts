@@ -25,7 +25,7 @@ const MODERN_META = {
   'io.modelcontextprotocol/clientCapabilities': {},
 };
 
-async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools?: readonly string[]; answer?: AnswerFn } = {}) {
+async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools?: readonly string[]; enabledTools?: readonly string[]; answer?: AnswerFn } = {}) {
   const platform = fakeFetch(opts.answer ?? (() => undefined));
   const [client, serverSide] = InMemoryTransport.createLinkedPair();
   open.push(
@@ -39,6 +39,7 @@ async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools
             version: '0.0.0-test',
             ...(opts.scope === undefined ? {} : { scope: opts.scope }),
             ...(opts.disabledTools === undefined ? {} : { disabledTools: opts.disabledTools }),
+            ...(opts.enabledTools === undefined ? {} : { enabledTools: opts.enabledTools }),
           },
           ctx.era,
         ),
@@ -113,6 +114,22 @@ describe.each(['legacy', 'modern'] as const)('plune mcp serve, %s era', (era) =>
       expect(t.outputSchema?.type, t.name).toBe('object');
       expect(t.description?.length, t.name).toBeGreaterThan(40);
     }
+  });
+
+  it('CLI · mcp serve · --enable-tool: the named hidden tool is listed from the start, and calls go through', async () => {
+    const c = await connect(era, { enabledTools: ['plune_cases_update'], answer: platformAnswer });
+    const listed = await names(c);
+    expect(listed).toContain('plune_cases_update');
+    expect(listed).toEqual([...defaultVisibleTools('write'), 'plune_cases_update']);
+    const r = await c.callTool('plune_discover_tools', {});
+    expect((r.structuredContent as { available: { name: string }[] }).available.map((t) => t.name)).not.toContain('plune_cases_update');
+  });
+
+  it('CLI · mcp serve · --enable-tool: a writer stays out for a read token, and a tool switched off stays off', async () => {
+    const read = await connect(era, { scope: 'read', enabledTools: ['plune_cases_update'] });
+    expect(await names(read)).not.toContain('plune_cases_update');
+    const off = await connect(era, { enabledTools: ['plune_cases_update'], disabledTools: ['plune_cases_update'] });
+    expect(await names(off)).not.toContain('plune_cases_update');
   });
 
   // The 2026-07-28 era keeps the list fixed instead: see the modern-era block below.
@@ -299,6 +316,22 @@ describe('plune mcp serve, modern era: a fixed tool list', () => {
     expect(data.available.map((t) => t.name)).toEqual(hidden);
     for (const t of data.available) expect(t.inputSchema?.type, t.name).toBe('object');
     expect(Object.keys(data.available.find((t) => t.name === 'plune_run_create')?.inputSchema?.properties ?? {})).toEqual(['run', 'dry_run']);
+  });
+
+  it('CLI · mcp serve · 2026-07-28 · discover_tools with names says why they are not switched on and what to do instead', async () => {
+    const c = await connect('modern');
+    const r = await c.callTool('plune_discover_tools', { names: ['plune_cases_update'] });
+    expect(r.isError).toBeFalsy();
+    const data = r.structuredContent as Discovered & { note?: string };
+    expect(data.revealed).toEqual([]);
+    expect(data.note).toBe(
+      'plune_cases_update cannot be added to the tool list of this connection: the list is fixed for the whole connection. Call it by name with the inputSchema below. If your client calls only the tools in its list, ask the person who connected Plune to list it from the start.',
+    );
+    expect(text(r)).toContain('cannot be added to the tool list');
+    const plain = await c.callTool('plune_discover_tools', {});
+    expect(plain.structuredContent).not.toHaveProperty('note');
+    const core = await c.callTool('plune_discover_tools', { names: ['plune_mission_get'] });
+    expect(core.structuredContent).not.toHaveProperty('note');
   });
 
   it('CLI · mcp serve · 2026-07-28 · a hidden tool is called by its name, without discover_tools, and does its work', async () => {
