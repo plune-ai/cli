@@ -126,9 +126,10 @@ const CREDENTIAL =
   'password|passphrase|passwd|pass|pwd|token|secret|api[-_]?key|private[-_]?key|credential|auth|session|cookie';
 /** One string literal, its quote in group `q`. */
 const LITERAL = String.raw`(?<q>['"\x60])(?:\\.|(?!\k<q>)[^\\\n])*\k<q>`;
-/** The calls that type a value into a field: Playwright (`fill`, `type`, `pressSequentially`, `press_sequentially`),
- * Cypress (`type`), WebdriverIO (`setValue`, `addValue`), Selenium (`sendKeys`, `send_keys`). */
-const TYPING = '(?:fill|type|press_?sequentially|setValue|addValue|send_?keys)';
+/** The calls that type a value into a field: Playwright (`fill`, `type`, `pressSequentially`, `press_sequentially`,
+ * .NET `FillAsync`, `TypeAsync`, `PressSequentiallyAsync`), Cypress (`type`), WebdriverIO (`setValue`, `addValue`),
+ * Selenium (`sendKeys`, `send_keys`, .NET `SendKeys`). */
+const TYPING = '(?:fill|type|press_?sequentially|setValue|addValue|send_?keys)(?:Async)?';
 /** A call's first argument, one level of parentheses deep. */
 const FIRST_ARG = String.raw`(?:[^,;\n()]|\([^()\n]*\))*`;
 
@@ -151,9 +152,10 @@ const SHAPES: { kind: string; re: RegExp }[] = [
 
 /** A literal standing where a credential belongs: its group `lead` is kept, the literal is replaced. */
 const PLACES: RegExp[] = [
-  // `password = '…'`, `apiKey: "…"`, `'x-api-key': '…'`, a quoted key before a comma: `Map.of("password", "…")`, `put(…)`
+  // `password = '…'`, `apiKey: "…"`, `'x-api-key': '…'`, a quoted key before a comma: `Map.of("password", "…")`, `put(…)`,
+  // a C# index initializer: `{ ["password"] = "…" }`
   new RegExp(
-    String.raw`(?<lead>\b(?<role>[\w$-]*(?:${CREDENTIAL})[\w$-]*)(?:['"]?\s*[:=]|['"]\s*,)\s*)${LITERAL}`,
+    String.raw`(?<lead>\b(?<role>[\w$-]*(?:${CREDENTIAL})[\w$-]*)(?:['"]?\]?\s*[:=]|['"]\s*,)\s*)${LITERAL}`,
     'gi',
   ),
   // `setToken('…')`: the call is named for a credential; `passwordInput.sendKeys('…')`: the field it types into is
