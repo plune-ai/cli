@@ -9,7 +9,6 @@ import { serveStdio, StdioServerTransport } from '@modelcontextprotocol/server/s
 import {
   PLUNE_TOOLS,
   createPluneToolExecutor,
-  defaultVisibleTools,
   offeredTo,
   type PluneToolDefinition,
   type PluneToolExecutorOptions,
@@ -150,7 +149,9 @@ export function createPluneMcpServer(opts: PluneMcpServerOptions, era: ProtocolE
   }
   if (fixed) {
     // Every registered tool stays enabled, so tools/call reaches it with the SDK's own checks; only the list is ours.
-    const tools = PLUNE_TOOLS.filter((t) => defaultVisibleTools(opts.scope, disabled).includes(t.name)).map(listed);
+    // The core tools and those `--enable-tool` lists from the start; nothing later adds to it.
+    const shown = executor.visibleTools();
+    const tools = PLUNE_TOOLS.filter((t) => shown.includes(t.name)).map(listed);
     server.server.setRequestHandler('tools/list', () => ({ tools }));
   } else {
     sync();

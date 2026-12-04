@@ -13,7 +13,12 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ### Added
 
+- **`plune mcp serve --enable-tool <name>` lists a hidden tool from the start.** A client that speaks MCP 2026-07-28 gets one tool list for the whole connection, so `plune_discover_tools` could not put `plune_cases_update` or another hidden tool into it, and a client that calls only listed tools could not reach it. The flag can be given several times; a writer stays out for a read token, and `--disable-tool` wins.
 - **`--env-file <path>` reads the `PLUNE_*` variables from a file, for every command.** An MCP client entry cannot point at a `.env`, so a project that keeps its token there needed a wrapper script to start `plune mcp serve`; `plune mcp serve --env-file .env` now does it. Only `PLUNE_*` keys are read, what is exported still wins, and the file wins over the `.env` files read until now. A file that cannot be read ends the command with exit `2` and names it, instead of a quiet run without the token.
+
+### Fixed
+
+- **`plune_discover_tools` says why a named tool was not switched on.** Where the tool list is fixed (MCP 2026-07-28, or the server over HTTP) the answer kept `revealed: []` with no word, and the tool never reached the client's list. It now adds a `note`: the list is fixed for the connection, call the tool by name with the input schema given, or ask for it to be listed from the start.
 
 ## [0.46.0] - 2026-12-04
 

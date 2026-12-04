@@ -890,13 +890,19 @@ export function createProgram(): Command {
       (val: string, prev: string[]) => [...prev, val],
       [] as string[],
     )
-    .action(async (options: { project?: string; readOnly: boolean; disableTool: string[] }, command: Command) => {
+    .option(
+      '--enable-tool <name>',
+      'List a hidden tool from the start, for a client whose tool list stays fixed (repeatable)',
+      (val: string, prev: string[]) => [...prev, val],
+      [] as string[],
+    )
+    .action(async (options: { project?: string; readOnly: boolean; disableTool: string[]; enableTool: string[] }, command: Command) => {
       const verbose = (command.optsWithGlobals() as { verbose?: boolean }).verbose === true;
       const { handleMcpServe, NoSuchToolError } = await import('./cli/commands/mcp.js');
       const { NotLoggedInError } = await import('./cli/commands/sync.js');
       try {
         await handleMcpServe(
-          { project: options.project, readOnly: options.readOnly, disableTool: options.disableTool },
+          { project: options.project, readOnly: options.readOnly, disableTool: options.disableTool, enableTool: options.enableTool },
           { version: pkg.version },
         );
       } catch (err) {
