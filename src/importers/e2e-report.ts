@@ -86,6 +86,12 @@ interface E2eRun {
   vcs?: { commit?: string; branch?: string };
 }
 
+/** What the run's model calls cost, as the platform's run `meta.usage` takes it. */
+export interface E2eUsage {
+  costUsd?: number;
+  tokens?: number;
+}
+
 /** Does this text look like an e2e report? Its `schemaVersion` names the family, whatever the version. */
 export function looksLikeE2eReport(source: string): boolean {
   return /^\s*\{/.test(source) && /"schemaVersion"\s*:\s*"report-\d+"/.test(source);
@@ -100,7 +106,7 @@ export function readE2eReport(
   file: string,
   missing: MissingAttachment[] = [],
   notes: string[] = [],
-): { results: PendingResult[]; ci?: unknown } {
+): { results: PendingResult[]; ci?: unknown; usage?: E2eUsage } {
   let parsed: { schemaVersion?: unknown; run?: E2eRun };
   try {
     parsed = JSON.parse(source);
@@ -235,17 +241,34 @@ export function readE2eReport(
       `plune: ${carried} ${carried === 1 ? 'test' : 'tests'} carried from an earlier e2e run ${carried === 1 ? 'is' : 'are'} not imported: ${carried === 1 ? 'it' : 'they'} did not run in this one.`,
     );
   }
-  const tokens = run.usage?.modelTokens ?? 0;
-  const cost = run.usage?.estimatedCostUsd;
-  if (tokens > 0 || cost !== undefined) {
-    // ponytail: no wire field for a run's cost on an import yet; send it the day the platform takes one.
+  // The run's model cost goes to the run's `meta.usage`. A value the platform would refuse is named and left out,
+  // so it cannot fail the import; a platform older than the field drops the key and keeps the run.
+  const cost: unknown = run.usage?.estimatedCostUsd;
+  const tokens: unknown = run.usage?.modelTokens;
+  const costOk = typeof cost === 'number' && Number.isFinite(cost) && cost >= 0;
+  const tokensOk = typeof tokens === 'number' && Number.isInteger(tokens) && tokens >= 0;
+  const bad = [
+    ...(cost !== undefined && !costOk
+      ? [`usage.estimatedCostUsd ${printable(JSON.stringify(cost) ?? '')}`]
+      : []),
+    ...(tokens !== undefined && !tokensOk
+      ? [`usage.modelTokens ${printable(JSON.stringify(tokens) ?? '')}`]
+      : []),
+  ];
+  if (bad.length > 0) {
     notes.push(
-      `plune: the e2e run used ${tokens} model tokens${cost !== undefined ? `, estimated $${cost}` : ''}; Plune keeps no cost for an imported run, so it is not sent.`,
+      `plune: the e2e run states ${bad.join(' and ')}; a cost is a number of at least 0 and tokens a whole number, so ${bad.length === 1 ? 'it is not' : 'neither is'} sent.`,
     );
   }
+  // A run with no model call (0 tokens, no cost) carries no usage, as before.
+  const usage: E2eUsage | undefined =
+    costOk || (tokensOk && tokens > 0)
+      ? { ...(costOk ? { costUsd: cost } : {}), ...(tokensOk ? { tokens } : {}) }
+      : undefined;
   const vcs = run.vcs;
   return {
     results: out,
+    ...(usage !== undefined ? { usage } : {}),
     ...(typeof vcs?.commit === 'string'
       ? {
           ci: {

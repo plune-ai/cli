@@ -608,8 +608,10 @@ has one.
 
 Not sent as results: the tests a filter left out of the run (`selected: false`); the tests a `--last-failed`
 rerun carried from an earlier run (`run.carried`; they did not run in this one), counted in one line;
-run-level errors such as a failed `afterAll`, one line each; and the model tokens and estimated cost the
-report counts, printed in one line, since Plune keeps no cost for an imported run. Only `schemaVersion: "report-1"` is
+run-level errors such as a failed `afterAll`, one line each. The model tokens and estimated cost the report
+counts (`usage.modelTokens`, `usage.estimatedCostUsd`) go to the run's `meta.usage` as `tokens` and `costUsd`;
+a run that made no model call sends none, and a value that is not a cost of at least 0 or a whole number of
+tokens is named in one line and left out. A platform older than the field drops it and keeps the run. Only `schemaVersion: "report-1"` is
 read: the format is young and changes often, and another version is refused with exit 2 and the version it
 found. `--format e2e` says it outright; without it the file is recognised by its `schemaVersion`.
 
