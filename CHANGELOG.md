@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **The code snapshot masks a password typed with Testing Library.** `maskCredentials` now masks the value of `userEvent.type(screen.getByLabelText('Password'), 'x')`, `user.type(screen.getByLabelText(/password/i), 'x')`, `user.type(screen.getByRole('textbox', { name: 'Password' }), 'x')`, `user.type(passwordInput, 'x')` and `fireEvent.change(passwordInput, { target: { value: 'x' } })`: the field is named by the element given as the first argument. Before, such a value went with the snapshot of a Jest or Vitest test as written. A value typed into a field not named for a credential stays as written.
+
 ## [0.45.0] - 2026-12-04
 
 ### Added
