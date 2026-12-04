@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`--env-file <path>` reads the `PLUNE_*` variables from a file, for every command.** An MCP client entry cannot point at a `.env`, so a project that keeps its token there needed a wrapper script to start `plune mcp serve`; `plune mcp serve --env-file .env` now does it. Only `PLUNE_*` keys are read, what is exported still wins, and the file wins over the `.env` files read until now. A file that cannot be read ends the command with exit `2` and names it, instead of a quiet run without the token.
+
 ## [0.46.0] - 2026-12-04
 
 ### Added

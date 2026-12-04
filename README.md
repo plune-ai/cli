@@ -99,6 +99,15 @@ already exported. That covers the provider keys above and every `PLUNE_*` variab
 the last resort, used only when `PLUNE_TOKEN` is set nowhere else. Nothing writes a `.env` for you;
 `plune init` writes `.env.example`.
 
+`--env-file <path>` names one more file, read before the two `.env` files above, so it wins over them
+and loses only to what is exported. Only its `PLUNE_*` variables are read; any other key in it stays
+out of the environment. A file that cannot be read ends the command with exit `2` and one line that
+names it, before the command runs. It suits an MCP client entry, which cannot point at a `.env`:
+
+```bash
+claude mcp add plune -- npx -y @plune-ai/cli mcp serve --env-file /path/to/project/.env
+```
+
 ### Assertion types
 
 | Type                  | Passes when…                                                     |
@@ -192,7 +201,7 @@ call, and so is a `timeout` stub without `provider.timeout`. A run that holds a 
 | `plune plan grep <id>` | Print a [test plan](https://docs.plune.ai/platform/plans/) as **one `--grep` pattern** — `npx playwright test --grep "$(plune plan grep <id>)"` or `npx vitest run -t "$(plune plan grep <id>)"` runs exactly what the plan collects. Each case contributes its title path from the `path-title` key the reporter wrote (the file left out, `[ >#]+` between the segments — a space for Playwright, jest, mocha and vitest ≤ 4, ` > ` for vitest 5), escaped, joined with `\|`; a case without one goes in by title. The pattern is all that reaches stdout; the summary — how many cases, how many keyed — goes to stderr. An empty plan prints `(?!)`, which matches nothing, because an empty `--grep` would run everything. |
 | `plune run grep <run> [--failed]` | Print a run's **automated** cases as one `--grep` pattern, built the way `plan grep` builds a plan's — so the commands Plune shows for a run work as they are: `npx playwright test --grep "$(plune run grep <run-id> --failed)"` re-runs an automated run's failures where your tests run (Plune starts no CI), and `PLUNE_RUN=<key> npx playwright test --grep "$(plune run grep <key>)"` runs the automated half of a mixed run launched without a plan. `<run>` is the run's id (a UUID) or its key (`rk_` and ten hex); anything else is refused with exit `2` before anything is sent, and a key no run carries exits `1`. The cases are the ones the run expected — cases added on its page among them, run or not — or holds a result of; manual cases are left out. `--failed` keeps the cases whose latest result the platform counts as failed or broken, so a muted case's failure stays out, as from **Re-run N failed**. Only the pattern reaches stdout; how many cases were taken and how many left out goes to stderr; nothing taken prints `(?!)`. Needs a Plune that serves `GET /v1/runs/:id/cases`. |
 
-Global flags: `-c, --config <path>` · `-v, --verbose` · `--no-color`.
+Global flags: `-c, --config <path>` · `-v, --verbose` · `--no-color` · `--env-file <path>` (read the `PLUNE_*` variables from this file).
 
 **Exit codes of `plune run`:**
 
