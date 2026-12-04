@@ -11,17 +11,25 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-12-04
+
+### Added
+
+- **`plune run import` of an e2e report-1 sends the run's model cost.** The report's `usage.estimatedCostUsd` and `usage.modelTokens` go to the run's `meta.usage` as `costUsd` and `tokens` instead of only being printed. A run that made no model call sends none; a negative cost or a fractional token count is named in one line and left out, so it cannot fail the import. A platform older than the field drops it and keeps the run.
+
 ### Fixed
 
 - **The code snapshot masks a password typed with Testing Library.** `maskCredentials` now masks the value of `userEvent.type(screen.getByLabelText('Password'), 'x')`, `user.type(screen.getByLabelText(/password/i), 'x')`, `user.type(screen.getByRole('textbox', { name: 'Password' }), 'x')`, `user.type(passwordInput, 'x')` and `fireEvent.change(passwordInput, { target: { value: 'x' } })`: the field is named by the element given as the first argument. Before, such a value went with the snapshot of a Jest or Vitest test as written. A value typed into a field not named for a credential stays as written.
 - **The code snapshot masks a password typed with Selenium, Playwright for Python or Java, or put in a Java map.** `maskCredentials` now masks the value of `driver.findElement(By.id("password")).sendKeys("x")`, `passwordInput.sendKeys("x")`, `driver.find_element(By.ID, "password").send_keys("x")`, `page.get_by_label("Password").press_sequentially("x")`, `page.fill(selector="#password", value="x")`, `page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Password")).fill("x")`, and of a quoted credential key before a comma: `Map.of("password", "x")`, `body.put("password", "x")`, `Map.entry("password", "x")` (plune-ai/cli#433). Before, such a value went with the snapshot as written. A value typed or put under a name not about a credential stays as written.
 - **The code snapshot masks a password typed with Playwright .NET or put in a C# dictionary.** `maskCredentials` now masks the value of `await page.GetByLabel("Password").FillAsync("x")`, `TypeAsync("x")`, `PressSequentiallyAsync("x")`, `page.GetByRole(AriaRole.Textbox, new() { Name = "Password" }).FillAsync("x")` and `new Dictionary<string, string> { ["password"] = "x" }` (plune-ai/cli#435). Before, such a value went with the snapshot of a C# test as written. Selenium .NET `SendKeys`, `page.FillAsync("#password", "x")` and an anonymous object `new { Password = "x" }` were already masked and are now held by tests. A value typed or put under a name not about a credential stays as written.
+- **`@plune-ai/playwright` 0.10.1 carries the masking above.** The reporter core it bundles masks these values in the code snapshot it sends; nothing in the reporter's options changes.
+- **`@plune-ai/mocha` 0.1.2 carries the masking above.** The reporter core it bundles masks these values in the code snapshot it sends; nothing in the reporter's options changes.
+- **`@plune-ai/cypress` 0.1.3 and `@plune-ai/webdriverio` 0.1.3 bundle the reporter core with the masking above.** These reporters send no code snapshot, so what they send does not change.
 
 ## [0.45.0] - 2026-12-04
 
 ### Added
 
-- **`plune run import` of an e2e report-1 sends the run's model cost.** The report's `usage.estimatedCostUsd` and `usage.modelTokens` go to the run's `meta.usage` as `costUsd` and `tokens` instead of only being printed. A run that made no model call sends none; a negative cost or a fractional token count is named in one line and left out, so it cannot fail the import. A platform older than the field drops it and keeps the run.
 - **The reporter sends a case's skip state with its code snapshot.** Beside `codeSnapshot`, the `PATCH` of a matched automated case carries `codeSkip` when the runner states it, and a case whose text is the same but whose skip state differs from the stored one is updated too. `@plune-ai/playwright` states it from a `skip` or `fixme` annotation added where the test (`test.skip(title, fn)`) or a group (`test.describe.skip`, `test.describe.fixme`) is declared; any other skip, and every test that ran, sends nothing and the case keeps what the case import read. The Mocha reporter sends nothing: its documented API says a test is pending, not who skipped it. The Cypress and WebdriverIO reporters send no code snapshot, so no skip state either. A platform older than the field drops it and still takes the snapshot; after its first answer without the field, the run sends no update for a skip state alone.
 - **`@plune-ai/playwright` 0.10.0 sends the skip state above.** The reporter core it bundles carries `codeSkip` with the code snapshot, and the adapter states it from a `skip` or `fixme` annotation where the test or its group is declared; nothing in the reporter's options changes.
 - **`@plune-ai/mocha` 0.1.1 bundles the reporter core with the skip-state change above.** The reporter still sends no skip state, and what it sends does not change.
