@@ -1,6 +1,6 @@
 {
   "name": "@plune-ai/mocha",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Report Mocha results to Plune while the run is going.",
   "keywords": ["mocha", "reporter", "plune", "test-management", "tms", "qa"],
   "type": "module",
