@@ -159,19 +159,31 @@ export async function handlePush(deps: CasesDeps & { dryRun?: boolean } = {}): P
   return (await res.json()) as PushReport;
 }
 
-/** The report as lines for the terminal: the counts, then every refusal and warning with its line. */
+/**
+ * The platform reports each folder or suite it creates in `warnings` too, as «created folder '…'» or «created suite '…'»:
+ * that is what the push did, not something to act on.
+ */
+const CREATED_NODE = /^created (folder|suite) '/;
+
+/** The report as lines for the terminal: the counts, the folders and suites created, then every refusal and warning with its line. */
 export function formatReport(report: PushReport): string {
   const verb = (past: string, future: string) => (report.dryRun ? future : past);
+  const lineOf = (w: { line?: number }) => (w.line !== undefined ? `line ${w.line}  ` : '');
+  const created = report.warnings.filter((w) => CREATED_NODE.test(w.message));
+  const warnings = report.warnings.filter((w) => !CREATED_NODE.test(w.message));
+  // The platform names the kind only in the message, so a created node it did not name counts as a suite.
+  const folders = created.filter((w) => w.message.startsWith('created folder')).length;
+  const suites = report.suites.created.length - folders;
+  const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  const nodes = [folders > 0 ? count(folders, 'folder') : '', suites > 0 ? count(suites, 'suite') : ''].filter(Boolean).join(', ');
   const lines = [
     `${report.dryRun ? 'Dry run — nothing written.' : 'Pushed.'} ${report.created.length} ${verb('created', 'to create')} · ${report.updated.length} ${verb('updated', 'to update')} · ${report.unchanged.length} unchanged · ${report.refused.length} refused` +
-      (report.suites.created.length > 0
-        ? ` · ${report.suites.created.length} suite(s) ${verb('created', 'to create')}`
-        : ''),
+      (nodes !== '' ? ` · ${nodes} ${verb('created', 'to create')}` : ''),
   ];
+  for (const w of created) lines.push(`  info     ${lineOf(w)}${w.message}`);
   for (const r of report.refused)
     lines.push(`  refused  line ${r.line}  ${r.title || '(no title)'} — ${r.error}`);
-  for (const w of report.warnings)
-    lines.push(`  warning  ${w.line !== undefined ? `line ${w.line}  ` : ''}${w.message}`);
+  for (const w of warnings) lines.push(`  warning  ${lineOf(w)}${w.message}`);
   return lines.join('\n') + '\n';
 }
 

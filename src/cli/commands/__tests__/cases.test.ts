@@ -242,9 +242,9 @@ describe('formatReport / reportCasesFailure', () => {
     );
     expect(out).toBe(
       [
-        'Dry run — nothing written. 1 to create · 1 to update · 1 unchanged · 1 refused · 1 suite(s) to create',
+        'Dry run — nothing written. 1 to create · 1 to update · 1 unchanged · 1 refused · 1 folder to create',
+        "  info     line 1  created folder 'apps > web'",
         "  refused  line 40  nobody — unknown id '0000'",
-        "  warning  line 1  created folder 'apps > web'",
         '  warning  state: is only read back',
         '',
       ].join('\n'),
@@ -252,6 +252,37 @@ describe('formatReport / reportCasesFailure', () => {
     expect(formatReport(report({ updated: [{ id: 'x', title: 'b', line: 5 }] }))).toBe(
       'Pushed. 0 created · 1 updated · 0 unchanged · 0 refused\n',
     );
+  });
+
+  it('CLI · push · counts created folders and suites apart and lists them as info, keeping warning for the rest', () => {
+    const created = ['PXterm', 'PXterm > Import', 'PXterm > Import > MobaXterm', 'PXterm > Import > Sessions', 'PXterm > Export'];
+    const kinds = ['folder', 'folder', 'suite', 'suite', 'suite'];
+    const out = formatReport(
+      report({
+        created: [{ id: 'c1', title: 'a', line: 3 }],
+        suites: { created: created.map((path, i) => ({ id: `s${i}`, path, line: 1 })), updated: [] },
+        warnings: [
+          ...created.map((path, i) => ({ line: 1, message: `created ${kinds[i]} '${path}'` })),
+          { message: 'state: is only read back' },
+        ],
+      }),
+    );
+    expect(out).toBe(
+      [
+        'Pushed. 1 created · 0 updated · 0 unchanged · 0 refused · 2 folders, 3 suites created',
+        "  info     line 1  created folder 'PXterm'",
+        "  info     line 1  created folder 'PXterm > Import'",
+        "  info     line 1  created suite 'PXterm > Import > MobaXterm'",
+        "  info     line 1  created suite 'PXterm > Import > Sessions'",
+        "  info     line 1  created suite 'PXterm > Export'",
+        '  warning  state: is only read back',
+        '',
+      ].join('\n'),
+    );
+    const one = formatReport(
+      report({ suites: { created: [{ path: 'Checkout', line: 1 }], updated: [] }, warnings: [{ line: 1, message: "created suite 'Checkout'" }] }),
+    );
+    expect(one.split('\n')[0]).toBe('Pushed. 0 created · 0 updated · 0 unchanged · 0 refused · 1 suite created');
   });
 
   it('maps the dirty guard to 3, auth/file errors to 2, network/http to 1, unknown to null', () => {

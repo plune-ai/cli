@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **`plune push` counts folders and suites apart, and lists them as `info`.** The summary said `8 suite(s) created` for 3 folders and 5 suites, and every folder or suite created was printed as a `warning`, so a real warning was lost among them. The summary now says `3 folders, 5 suites created`, each one created is an `info` line, and `warning` is kept for what needs a look.
+
 ## [0.46.0] - 2026-12-04
 
 ### Added
