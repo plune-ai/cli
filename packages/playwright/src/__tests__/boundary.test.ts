@@ -98,8 +98,8 @@ describe('what installing this package costs', () => {
   it('weighs what a fetch client and a mapping layer weigh', () => {
     const bytes = fs.statSync(path.join(root, 'dist', 'index.js')).size;
 
-    // 96 KiB since the code snapshot upload joined the reporter core (85.6 KiB with it; 80 KiB after the bulk file routes, 57.8 KiB before them): still the tripwire for "something else came along".
-    expect(bytes).toBeLessThan(96 * 1024);
+    // 100 KiB since the masker read Testing Library typing (that pushed it past 96 KiB); 96 KiB since the code snapshot upload joined the reporter core (85.6 KiB with it; 80 KiB after the bulk file routes, 57.8 KiB before them): still the tripwire for "something else came along".
+    expect(bytes).toBeLessThan(100 * 1024);
   });
 });
 

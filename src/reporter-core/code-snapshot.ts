@@ -129,7 +129,7 @@ const LITERAL = String.raw`(?<q>['"\x60])(?:\\.|(?!\k<q>)[^\\\n])*\k<q>`;
 /** The calls that type a value into a field: Playwright (`fill`, `type`, `pressSequentially`), Cypress (`type`),
  * WebdriverIO (`setValue`, `addValue`). */
 const TYPING = '(?:fill|type|pressSequentially|setValue|addValue)';
-/** A call's first argument: anything but `,` `;` and a line break, with one level of parentheses inside. */
+/** A call's first argument, one level of parentheses deep. */
 const FIRST_ARG = String.raw`(?:[^,;\n()]|\([^()\n]*\))*`;
 
 /** Well-known shapes of a credential, wherever they stand. */
@@ -158,12 +158,8 @@ const PLACES: RegExp[] = [
   ),
   // `setToken('…')`: the call is named for a credential
   new RegExp(String.raw`(?<lead>\b(?<role>[\w$]*(?:${CREDENTIAL})[\w$]*)\s*\(\s*)${LITERAL}`, 'gi'),
-  // `.fill('#password', 'x')`, `.type('#pwd', 'x')`: the field is named in the same call, also as an element —
-  // Testing Library `user.type(screen.getByLabelText(/password/i), 'x')`, `user.type(passwordInput, 'x')`,
-  // `fireEvent.change(passwordInput, { target: { value: 'x' } })`. The first argument holds no `,` outside one level
-  // of parentheses, so the literal is the second argument.
-  // ponytail: the role is looked up back to the typing call's `(` on that line, so a credential word earlier on
-  // the line (`type(passwordInput, 'a'), type(emailInput, 'b')`) masks `'b'` too: one marker too many, never a leak.
+  // `.fill('#pwd', 'x')`, `user.type(passwordInput, 'x')`, `fireEvent.change(passwordInput, { target: { value: 'x' } })`:
+  // the field is named in the first argument. ponytail: a credential word earlier on the line masks too; never a leak.
   new RegExp(
     String.raw`(?<lead>\.(?:${TYPING}|change)\(${FIRST_ARG}(?<=\.(?:${TYPING}|change)\([^;\n]*(?<role>${CREDENTIAL})[^;\n]*?),\s*(?:\{\s*target\s*:\s*\{\s*value\s*:\s*)?)${LITERAL}`,
     'gi',
