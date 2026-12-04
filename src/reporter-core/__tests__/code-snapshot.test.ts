@@ -400,7 +400,7 @@ describe('startRun — the snapshot updates one run makes', () => {
   });
 });
 
-describe('startRun — the skip state sent with the snapshot (plune-ai/plune#3341)', () => {
+describe('startRun — the skip state sent with the snapshot', () => {
   const GROUP: CodeSkip = { kind: 'unconditional', source: 'group', group: 'Checkout' };
 
   it('goes in the same PATCH as the snapshot, and never inside a result', async () => {

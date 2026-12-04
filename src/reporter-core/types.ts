@@ -137,7 +137,7 @@ export interface PendingResult {
    */
   codeAt?: { file: string; line: number; column?: number };
   /**
-   * Whether the code skips this test, as the runner itself knows it (plune-ai/plune#3341). Never sent with the result:
+   * Whether the code skips this test, as the runner itself knows it. Never sent with the result:
    * the core sends it beside the code snapshot `codeAt` gives. Absent means the runner cannot tell — never `none` by guess.
    */
   codeSkip?: CodeSkip;

@@ -1333,7 +1333,7 @@ export async function startRun(
     const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
     // In an order of this run's own, so that a project with more stale cases than one run updates reaches
     // different ones on the next run rather than the same first hundred every time.
-    // The text differs, or (plune-ai/plune#3341) the skip state the runner knows differs from the stored one: the
+    // The text differs, or the skip state the runner knows differs from the stored one: the
     // platform takes a skip state that changed under the same text as a change, so it is sent then too.
     const textDue = ([id, { text }]: [string, Snapshot]): boolean => stored.get(id)?.codeSnapshotHash !== sha(text);
     const due = [...snapshots]

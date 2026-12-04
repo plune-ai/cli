@@ -176,7 +176,7 @@ function findingsOf(result: TestResult): ResultFindings | undefined {
  * be overruled by something generated.
  */
 /**
- * Whether the code skips this test, as Playwright states it (plune-ai/plune#3341). A `skip` or `fixme` annotation carries
+ * Whether the code skips this test, as Playwright states it. A `skip` or `fixme` annotation carries
  * the «location in the source where the annotation is added» (https://playwright.dev/docs/api/class-testresult), a
  * group its «location in the source where the suite is defined» (https://playwright.dev/docs/api/class-suite), and a
  * test where it is defined (https://playwright.dev/docs/api/class-testcase). An annotation added where a group is

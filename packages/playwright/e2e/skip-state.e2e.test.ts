@@ -6,7 +6,7 @@ import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * plune-ai/plune#3341: the skip state the reporter sends, read off Playwright's own objects for the examples the case
+ * The skip state the reporter sends, read off Playwright's own objects for the examples the case
  * import is checked against (`fixture/skip-state`, a copy of plune's `fixtures/skip-state` with its `expected.json`).
  *
  * The reporter sends only what Playwright states: a `skip`/`fixme` annotation added where the test or a group is

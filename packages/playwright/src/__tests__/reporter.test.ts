@@ -1044,7 +1044,7 @@ describe('a step that never finished is open', () => {
   });
 });
 
-// plune-ai/plune#3341: the skip state Playwright itself states, matched by where the `skip`/`fixme` annotation was added.
+// The skip state Playwright itself states, matched by where the `skip`/`fixme` annotation was added.
 describe('the skip state sent with the code snapshot', () => {
   const at = (line: number) => ({ file: '/repo/tests/shop.spec.ts', line, column: 1 });
   const file = { type: 'file', title: 'tests/shop.spec.ts', parent: undefined };
