@@ -14,6 +14,7 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 ### Fixed
 
 - **The code snapshot masks a password typed with Testing Library.** `maskCredentials` now masks the value of `userEvent.type(screen.getByLabelText('Password'), 'x')`, `user.type(screen.getByLabelText(/password/i), 'x')`, `user.type(screen.getByRole('textbox', { name: 'Password' }), 'x')`, `user.type(passwordInput, 'x')` and `fireEvent.change(passwordInput, { target: { value: 'x' } })`: the field is named by the element given as the first argument. Before, such a value went with the snapshot of a Jest or Vitest test as written. A value typed into a field not named for a credential stays as written.
+- **The code snapshot masks a password typed with Selenium, Playwright for Python or Java, or put in a Java map.** `maskCredentials` now masks the value of `driver.findElement(By.id("password")).sendKeys("x")`, `passwordInput.sendKeys("x")`, `driver.find_element(By.ID, "password").send_keys("x")`, `page.get_by_label("Password").press_sequentially("x")`, `page.fill(selector="#password", value="x")`, `page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Password")).fill("x")`, and of a quoted credential key before a comma: `Map.of("password", "x")`, `body.put("password", "x")`, `Map.entry("password", "x")` (plune-ai/cli#433). Before, such a value went with the snapshot as written. A value typed or put under a name not about a credential stays as written.
 
 ## [0.45.0] - 2026-12-04
 

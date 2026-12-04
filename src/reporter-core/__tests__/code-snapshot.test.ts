@@ -230,6 +230,68 @@ describe('maskCredentials — Testing Library typing (plune-ai/cli#430)', () => 
   });
 });
 
+describe('maskCredentials — Selenium, Playwright for Python and Java, Java maps (plune-ai/cli#433)', () => {
+  // https://www.selenium.dev/documentation/webdriver/elements/interactions/ : `sendKeys` / `send_keys`;
+  // https://www.selenium.dev/documentation/webdriver/elements/locators/ : `findElement(By.id(…))` / `find_element(By.ID, …)`;
+  // https://playwright.dev/python/docs/api/class-locator : `press_sequentially(text)`, `fill(value)`;
+  // https://playwright.dev/python/docs/api/class-page : `fill(selector, value)`;
+  // https://playwright.dev/java/docs/api/class-page : `getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(…))`;
+  // https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html : `of`, `entry`, `put`.
+  const cases: [string, string][] = [
+    [
+      'Selenium sendKeys into a field found by id',
+      'driver.findElement(By.id("password")).sendKeys("S3cretX");',
+    ],
+    [
+      'Selenium sendKeys into a variable named for a credential',
+      'passwordInput.sendKeys("S3cretX");',
+    ],
+    [
+      'Selenium send_keys into a field found by id',
+      'driver.find_element(By.ID, "password").send_keys("S3cretX")',
+    ],
+    [
+      'Selenium send_keys into a variable named for a credential',
+      'password_input.send_keys("S3cretX")',
+    ],
+    [
+      'Playwright for Python press_sequentially',
+      'page.get_by_label("Password").press_sequentially("S3cretX")',
+    ],
+    [
+      'Playwright for Python fill with keyword arguments',
+      'page.fill(selector="#password", value="S3cretX")',
+    ],
+    ['Java Map.of', 'Map<String, String> body = Map.of("username", "jd", "password", "S3cretX");'],
+    ['Java put', 'body.put("password", "S3cretX");'],
+    ['Java Map.entry', 'Map.ofEntries(Map.entry("password", "S3cretX"));'],
+    [
+      'Playwright for Java getByRole with options',
+      'page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Password")).fill("S3cretX");',
+    ],
+  ];
+  for (const [what, code] of cases) {
+    it(`masks ${what}`, () => {
+      const out = maskCredentials(code);
+      expect(out, out).not.toContain('S3cretX');
+      expect(out).toMatch(/"‹\w*password\w*›"/);
+    });
+  }
+
+  it('leaves a value typed or put under a name not about a credential', () => {
+    for (const code of [
+      'driver.findElement(By.id("email")).sendKeys("John Doe");',
+      'driver.find_element(By.ID, "email").send_keys("John Doe")',
+      'page.get_by_label("Name").press_sequentially("John Doe")',
+      'body.put("name", "John Doe");',
+      'Map.of("name", "John Doe");',
+      'page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Name")).fill("John Doe");',
+    ]) {
+      expect(maskCredentials(code)).toBe(code);
+    }
+  });
+});
+
 // --- the run sends the snapshot of each automated case it matched --------------------------------
 
 let dir: string;
@@ -452,14 +514,24 @@ describe('startRun — the skip state sent with the snapshot', () => {
   const GROUP: CodeSkip = { kind: 'unconditional', source: 'group', group: 'Checkout' };
 
   it('goes in the same PATCH as the snapshot, and never inside a result', async () => {
-    const out = await run([{ id: 'tc-1', type: 'automated' }], [result('tc-1', spec(), { codeSkip: GROUP })]);
+    const out = await run(
+      [{ id: 'tc-1', type: 'automated' }],
+      [result('tc-1', spec(), { codeSkip: GROUP })],
+    );
     expect(out.patches).toEqual([{ id: 'tc-1', body: { codeSnapshot: MASKED, codeSkip: GROUP } }]);
     expect(JSON.stringify(out.results)).not.toContain('codeSkip');
   });
 
   it('a change of the skip state alone, the text the same, is one PATCH', async () => {
     const out = await run(
-      [{ id: 'tc-1', type: 'automated', codeSnapshotHash: sha(MASKED), codeSkip: { kind: 'none' } }],
+      [
+        {
+          id: 'tc-1',
+          type: 'automated',
+          codeSnapshotHash: sha(MASKED),
+          codeSkip: { kind: 'none' },
+        },
+      ],
       [result('tc-1', spec(), { codeSkip: GROUP })],
     );
     expect(out.patches).toEqual([{ id: 'tc-1', body: { codeSnapshot: MASKED, codeSkip: GROUP } }]);
@@ -475,7 +547,14 @@ describe('startRun — the skip state sent with the snapshot', () => {
 
   it('the same text and the same skip state, in another key order, is no PATCH', async () => {
     const out = await run(
-      [{ id: 'tc-1', type: 'automated', codeSnapshotHash: sha(MASKED), codeSkip: { group: 'Checkout', source: 'group', kind: 'unconditional' } }],
+      [
+        {
+          id: 'tc-1',
+          type: 'automated',
+          codeSnapshotHash: sha(MASKED),
+          codeSkip: { group: 'Checkout', source: 'group', kind: 'unconditional' },
+        },
+      ],
       [result('tc-1', spec(), { codeSkip: GROUP })],
     );
     expect(out.patches).toEqual([]);
@@ -497,7 +576,11 @@ describe('startRun — the skip state sent with the snapshot', () => {
         { id: 'tc-2', type: 'automated', codeSnapshotHash: sha(MASKED) },
         { id: 'tc-3', type: 'automated', codeSnapshotHash: sha(MASKED) },
       ],
-      [result('tc-1', file, { codeSkip: GROUP }), result('tc-2', file, { codeSkip: GROUP }), result('tc-3', file, { codeSkip: GROUP })],
+      [
+        result('tc-1', file, { codeSkip: GROUP }),
+        result('tc-2', file, { codeSkip: GROUP }),
+        result('tc-3', file, { codeSkip: GROUP }),
+      ],
       { oldPlatform: true },
     );
     // The first PATCH can be any of the three (the order is the run's own); after it, only a changed text goes.

@@ -126,9 +126,9 @@ const CREDENTIAL =
   'password|passphrase|passwd|pass|pwd|token|secret|api[-_]?key|private[-_]?key|credential|auth|session|cookie';
 /** One string literal, its quote in group `q`. */
 const LITERAL = String.raw`(?<q>['"\x60])(?:\\.|(?!\k<q>)[^\\\n])*\k<q>`;
-/** The calls that type a value into a field: Playwright (`fill`, `type`, `pressSequentially`), Cypress (`type`),
- * WebdriverIO (`setValue`, `addValue`). */
-const TYPING = '(?:fill|type|pressSequentially|setValue|addValue)';
+/** The calls that type a value into a field: Playwright (`fill`, `type`, `pressSequentially`, `press_sequentially`),
+ * Cypress (`type`), WebdriverIO (`setValue`, `addValue`), Selenium (`sendKeys`, `send_keys`). */
+const TYPING = '(?:fill|type|press_?sequentially|setValue|addValue|send_?keys)';
 /** A call's first argument, one level of parentheses deep. */
 const FIRST_ARG = String.raw`(?:[^,;\n()]|\([^()\n]*\))*`;
 
@@ -151,23 +151,27 @@ const SHAPES: { kind: string; re: RegExp }[] = [
 
 /** A literal standing where a credential belongs: its group `lead` is kept, the literal is replaced. */
 const PLACES: RegExp[] = [
-  // `password = '…'`, `apiKey: "…"`, `'x-api-key': '…'`
+  // `password = '…'`, `apiKey: "…"`, `'x-api-key': '…'`, a quoted key before a comma: `Map.of("password", "…")`, `put(…)`
   new RegExp(
-    String.raw`(?<lead>\b(?<role>[\w$-]*(?:${CREDENTIAL})[\w$-]*)['"]?\s*[:=]\s*)${LITERAL}`,
+    String.raw`(?<lead>\b(?<role>[\w$-]*(?:${CREDENTIAL})[\w$-]*)(?:['"]?\s*[:=]|['"]\s*,)\s*)${LITERAL}`,
     'gi',
   ),
-  // `setToken('…')`: the call is named for a credential
-  new RegExp(String.raw`(?<lead>\b(?<role>[\w$]*(?:${CREDENTIAL})[\w$]*)\s*\(\s*)${LITERAL}`, 'gi'),
+  // `setToken('…')`: the call is named for a credential; `passwordInput.sendKeys('…')`: the field it types into is
+  new RegExp(
+    String.raw`(?<lead>\b(?<role>[\w$]*(?:${CREDENTIAL})[\w$]*)(?:\.${TYPING})?\s*\(\s*)${LITERAL}`,
+    'gi',
+  ),
   // `.fill('#pwd', 'x')`, `user.type(passwordInput, 'x')`, `fireEvent.change(passwordInput, { target: { value: 'x' } })`:
   // the field is named in the first argument. ponytail: a credential word earlier on the line masks too; never a leak.
   new RegExp(
-    String.raw`(?<lead>\.(?:${TYPING}|change)\(${FIRST_ARG}(?<=\.(?:${TYPING}|change)\([^;\n]*(?<role>${CREDENTIAL})[^;\n]*?),\s*(?:\{\s*target\s*:\s*\{\s*value\s*:\s*)?)${LITERAL}`,
+    String.raw`(?<lead>\.(?:${TYPING}|change)\(${FIRST_ARG}(?<=\.(?:${TYPING}|change)\([^;\n]*(?<role>${CREDENTIAL})[^;\n]*?),\s*(?:\{\s*target\s*:\s*\{\s*value\s*:\s*|value\s*=\s*)?)${LITERAL}`,
     'gi',
   ),
   // `getByLabel('Password').fill('…')`, `getByRole('textbox', { name: 'Password' }).type('…')`: … or
-  // anywhere in the call the typing is chained off
+  // anywhere in the call the typing is chained off, one call deep included: `findElement(By.id("password")).sendKeys("…")`,
+  // `getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Password")).fill("…")`
   new RegExp(
-    String.raw`(?<lead>\([^()\n]*?(?<role>${CREDENTIAL})[^()\n]*\)\s*\.${TYPING}\(\s*)${LITERAL}`,
+    String.raw`(?<lead>\((?:[^()\n]|\([^()\n]*\))*?(?:\([^()\n]*?)?(?<role>${CREDENTIAL})[^()\n]*\)?(?:[^()\n]|\([^()\n]*\))*\)\s*\.${TYPING}\(\s*)${LITERAL}`,
     'gi',
   ),
   // `{ name: 'session', value: '…' }`: a cookie (or any name/value pair) named for a credential
