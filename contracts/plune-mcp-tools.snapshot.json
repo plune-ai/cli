@@ -831,6 +831,10 @@
             },
             "type": "array"
           },
+          "note": {
+            "description": "Why the tools named were not switched on, and what to do instead",
+            "type": "string"
+          },
           "revealed": {
             "items": {
               "type": "string"

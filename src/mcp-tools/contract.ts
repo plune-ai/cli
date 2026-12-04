@@ -337,6 +337,7 @@ export const PLUNE_TOOLS = [
         }),
       ),
       visible: z.array(z.string()),
+      note: z.string().optional().describe('Why the tools named were not switched on, and what to do instead'),
     }),
     write: false,
     visibility: 'core',
