@@ -2,7 +2,8 @@ import { randomUUID } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import WDIOReporter, { type RunnerStats, type SuiteStats, type TestStats } from '@wdio/reporter';
+import * as wdioReporter from '@wdio/reporter';
+import type { RunnerStats, SuiteStats, TestStats } from '@wdio/reporter';
 import {
   ciCommit,
   readEnv,
@@ -14,6 +15,15 @@ import {
 import { pathTitleOf, resultOf, SOURCE, type WdioTest } from './results.js';
 
 export { pathTitleOf, screenshotsOf, specPath } from './results.js';
+
+/**
+ * The base class, read so both builds get it. The package is `"type": "module"`, so in `dist/index.cjs`
+ * the bundler's interop sets `default` to the whole CommonJS module of `@wdio/reporter`, and the class
+ * is one level down, on its `default`. In the ESM build `default` is the class itself.
+ */
+const WDIOReporter: typeof wdioReporter.default =
+  (wdioReporter.default as unknown as { default?: typeof wdioReporter.default }).default ??
+  wdioReporter.default;
 
 /**
  * The WebdriverIO half of the Plune reporter: a reporter and a launcher service.

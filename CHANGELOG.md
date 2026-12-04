@@ -15,6 +15,12 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 - **The reporter sends a case's skip state with its code snapshot.** Beside `codeSnapshot`, the `PATCH` of a matched automated case carries `codeSkip` when the runner states it, and a case whose text is the same but whose skip state differs from the stored one is updated too. `@plune-ai/playwright` states it from a `skip` or `fixme` annotation added where the test (`test.skip(title, fn)`) or a group (`test.describe.skip`, `test.describe.fixme`) is declared; any other skip, and every test that ran, sends nothing and the case keeps what the case import read. The Mocha reporter sends nothing: its documented API says a test is pending, not who skipped it. The Cypress and WebdriverIO reporters send no code snapshot, so no skip state either. A platform older than the field drops it and still takes the snapshot; after its first answer without the field, the run sends no update for a skip state alone.
 
+### Fixed
+
+- **`@plune-ai/webdriverio` loads from a CommonJS WebdriverIO config.** `require('@plune-ai/webdriverio')`, as in a `wdio.conf.cjs`, stopped with `TypeError: Class extends value #<Object> is not a constructor or null`: the CommonJS build took the whole `@wdio/reporter` module for its base class instead of the class it exports. Both builds now extend the class, and a test loads `dist/index.cjs` with `require` and builds the reporter (plune-ai/cli#426). The ESM entry was not affected, and neither were `@plune-ai/cypress` and `@plune-ai/mocha`, which import no package at runtime.
+- **The `@plune-ai/mocha` README no longer tells you to run `plune run import --dir test`.** `plune run import` has no `--dir`: it reads a report. The `rootDir` of the reporter is the folder Plune's case import reads (`test` for Mocha's default files), which the README now says.
+- **0.44.0 said more than the Cypress and WebdriverIO reporters do.** Its entries for `@plune-ai/cypress` 0.1.1 and `@plune-ai/webdriverio` 0.1.1 said a test declared with `specify(` now gets its code snapshot. Those two reporters send no code snapshot, as their READMEs say: the `specify(` reading is in the reporter core they bundle, and does not reach Plune from them.
+
 ## [0.44.0] - 2026-12-03
 
 ### Added
