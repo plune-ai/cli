@@ -8,9 +8,11 @@ export interface McpServeFlags {
   readOnly?: boolean | undefined;
   /** `--disable-tool`, once per name. */
   disableTool?: string[] | undefined;
+  /** `--enable-tool`, once per name. */
+  enableTool?: string[] | undefined;
 }
 
-/** `--disable-tool` named something that is not a Plune tool: a typo would otherwise leave the tool on without a word. */
+/** `--disable-tool` or `--enable-tool` named something that is not a Plune tool: a typo would otherwise leave the tool on without a word. */
 export class NoSuchToolError extends Error {
   constructor(name: string, tools: readonly string[]) {
     super(`no such tool: ${name}. The tools are: ${tools.join(', ')}`);
@@ -31,9 +33,10 @@ export interface McpServeDeps {
  */
 export async function handleMcpServe(flags: McpServeFlags, deps: McpServeDeps): Promise<void> {
   const disabledTools = (flags.disableTool ?? []).map((n) => n.trim());
-  if (disabledTools.length > 0) {
+  const enabledTools = (flags.enableTool ?? []).map((n) => n.trim());
+  if (disabledTools.length + enabledTools.length > 0) {
     const { PLUNE_TOOL_NAMES, isPluneToolName } = await import('../../mcp-tools/index.js');
-    const unknown = disabledTools.find((n) => !isPluneToolName(n));
+    const unknown = [...disabledTools, ...enabledTools].find((n) => !isPluneToolName(n));
     if (unknown !== undefined) throw new NoSuchToolError(unknown, PLUNE_TOOL_NAMES);
   }
 
@@ -52,5 +55,6 @@ export async function handleMcpServe(flags: McpServeFlags, deps: McpServeDeps): 
     ...(projectId !== undefined ? { projectId } : {}),
     ...(flags.readOnly === true ? { scope: 'read' as const } : {}),
     ...(disabledTools.length > 0 ? { disabledTools } : {}),
+    ...(enabledTools.length > 0 ? { enabledTools } : {}),
   });
 }

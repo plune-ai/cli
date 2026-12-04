@@ -36,6 +36,11 @@ export interface PluneToolExecutorOptions {
    * reaches every route the token may use.
    */
   disabledTools?: readonly string[] | undefined;
+  /**
+   * Hidden tools listed from the start, as if discover_tools had switched them on: the one way to add a tool to a fixed
+   * tool list. A tool that is off, or a writer for a read token, stays out. A name that is no tool is ignored.
+   */
+  enabledTools?: readonly string[] | undefined;
   fetchImpl?: typeof fetch | undefined;
   userAgent?: string | undefined;
   /**
@@ -157,7 +162,7 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
   const request = createPluneApi({ ...opts, sessionId });
   let scope: TokenScope | undefined = opts.scope;
   const disabled = opts.disabledTools ?? [];
-  const revealed = new Set<PluneToolName>();
+  const revealed = new Set<PluneToolName>((opts.enabledTools ?? []).filter(isPluneToolName));
   const confirms = new Map<string, { fingerprint: string; expires: number }>();
 
   const visibleTools = (): PluneToolName[] => {
@@ -414,7 +419,17 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
           write: t.write,
           ...(fixed ? { inputSchema: z.toJSONSchema(t.input, { target: 'draft-2020-12', io: 'input' }) } : {}),
         }));
-      return { revealed: fixed ? [] : names, available, visible };
+      if (!fixed || names.length === 0) return { revealed: names, available, visible };
+      // MCP 2026-07-28: tools/list «MUST NOT vary per-connection or as a side effect of other requests on the connection»
+      // (https://modelcontextprotocol.io/specification/2026-07-28/server/tools), so a named tool cannot join the list.
+      const waiting = names.filter((n) => !visible.includes(n));
+      if (waiting.length === 0) return { revealed: [], available, visible };
+      return {
+        revealed: [],
+        available,
+        visible,
+        note: `${waiting.join(', ')} cannot be added to the tool list of this connection: the list is fixed for the whole connection. Call ${waiting.length === 1 ? 'it' : 'them'} by name with the inputSchema below. If your client calls only the tools in its list, ask the person who connected Plune to list ${waiting.length === 1 ? 'it' : 'them'} from the start.`,
+      };
     },
 
     async plune_cases_update(i) {

@@ -93,6 +93,25 @@ describe('plune mcp serve', () => {
     expect(calls).toHaveLength(0);
   });
 
+  it('CLI · mcp serve · --enable-tool: every name given is passed on as enabledTools, and none is passed without the flag', async () => {
+    const a = capture();
+    await handleMcpServe({ enableTool: [' plune_cases_update '] }, { loadToken: () => 'tok', apiUrl: 'https://x', serve: a.serve, version: '1' });
+    expect(a.calls[0]?.enabledTools).toEqual(['plune_cases_update']);
+
+    const b = capture();
+    await handleMcpServe({ enableTool: [] }, { loadToken: () => 'tok', apiUrl: 'https://x', serve: b.serve, version: '1' });
+    expect(b.calls[0]).not.toHaveProperty('enabledTools');
+  });
+
+  it('CLI · mcp serve · --enable-tool with a name that is no tool: refused before the token is read or anything is served', async () => {
+    const { serve, calls } = capture();
+    const loadToken = vi.fn(() => 'tok');
+    const run = handleMcpServe({ enableTool: ['plune_nope'] }, { loadToken, apiUrl: 'https://x', serve, version: '1' });
+    await expect(run).rejects.toThrow(`no such tool: plune_nope. The tools are: ${PLUNE_TOOL_NAMES.join(', ')}`);
+    expect(loadToken).not.toHaveBeenCalled();
+    expect(calls).toHaveLength(0);
+  });
+
   it('CLI · mcp serve · --disable-tool with a name that is no tool: one line on stderr and exit 2', async () => {
     const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
     try {
