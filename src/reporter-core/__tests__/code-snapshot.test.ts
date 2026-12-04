@@ -292,6 +292,67 @@ describe('maskCredentials — Selenium, Playwright for Python and Java, Java map
   });
 });
 
+describe('maskCredentials — C#: Selenium .NET, Playwright .NET, anonymous objects, dictionaries (plune-ai/cli#435)', () => {
+  // https://www.selenium.dev/documentation/webdriver/elements/interactions/ (C#): `FindElement(By.Name(…))`, `SendKeys(…)`;
+  // https://playwright.dev/dotnet/docs/api/class-locator : `FillAsync`, `TypeAsync`, `PressSequentiallyAsync`, `GetByLabel`,
+  // `GetByRole(AriaRole.Button, new() { Name = … })`; https://playwright.dev/dotnet/docs/api/class-page : `FillAsync(selector, value)`;
+  // https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers :
+  // `new { Age = 10, Name = "Fluffy" }`, `{ [7] = "seven" }`.
+  const cases: [string, string][] = [
+    [
+      'Selenium .NET SendKeys into a field found by id',
+      'driver.FindElement(By.Id("password")).SendKeys("S3cretX");',
+    ],
+    [
+      'Selenium .NET SendKeys into a variable named for a credential',
+      'passwordInput.SendKeys("S3cretX");',
+    ],
+    [
+      'Playwright .NET GetByLabel FillAsync',
+      'await page.GetByLabel("Password").FillAsync("S3cretX");',
+    ],
+    ['Playwright .NET TypeAsync', 'await page.GetByLabel("Password").TypeAsync("S3cretX");'],
+    [
+      'Playwright .NET PressSequentiallyAsync',
+      'await page.GetByLabel("Password").PressSequentiallyAsync("S3cretX");',
+    ],
+    [
+      'Playwright .NET Page.FillAsync with a selector',
+      'await page.FillAsync("#password", "S3cretX");',
+    ],
+    [
+      'Playwright .NET GetByRole with new() { Name = … }',
+      'await page.GetByRole(AriaRole.Textbox, new() { Name = "Password" }).FillAsync("S3cretX");',
+    ],
+    ['a C# anonymous object', 'var body = new { Username = "jd", Password = "S3cretX" };'],
+    [
+      'a C# dictionary index initializer',
+      'var body = new Dictionary<string, string> { ["username"] = "jd", ["password"] = "S3cretX" };',
+    ],
+  ];
+  for (const [what, code] of cases) {
+    it(`masks ${what}`, () => {
+      const out = maskCredentials(code);
+      expect(out, out).not.toContain('S3cretX');
+      expect(out).toMatch(/"‹\w*password\w*›"/);
+    });
+  }
+
+  it('leaves a value typed or put under a name not about a credential', () => {
+    for (const code of [
+      'driver.FindElement(By.Id("email")).SendKeys("John Doe");',
+      'await page.GetByLabel("Name").FillAsync("John Doe");',
+      'await page.GetByLabel("Name").PressSequentiallyAsync("John Doe");',
+      'await page.FillAsync("#email", "John Doe");',
+      'await page.GetByRole(AriaRole.Textbox, new() { Name = "Name" }).FillAsync("John Doe");',
+      'var body = new { Name = "John Doe" };',
+      'var body = new Dictionary<string, string> { ["name"] = "John Doe" };',
+    ]) {
+      expect(maskCredentials(code)).toBe(code);
+    }
+  });
+});
+
 // --- the run sends the snapshot of each automated case it matched --------------------------------
 
 let dir: string;
