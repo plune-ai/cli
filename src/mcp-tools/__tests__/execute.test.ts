@@ -376,6 +376,14 @@ describe('plune_case_propose', () => {
     await ok(exec, 'plune_case_propose', { target: 'Checkout', cases: [one] });
     expect((seen[0]?.body as { run: object }).run).not.toHaveProperty('missionId');
   });
+
+  it('sends the suite a case names, and no suiteId for a case without one', async () => {
+    const { exec, seen } = executor(() => ({ status: 201, body: { proposed: 2 } }));
+    await ok(exec, 'plune_case_propose', { target: 'Checkout', cases: [{ ...one, suiteId: 'suite-1' }, { ...one, title: 'Other' }] });
+    const cases = (seen[0]?.body as { cases: Record<string, unknown>[] }).cases;
+    expect(cases[0]).toMatchObject({ suiteId: 'suite-1' });
+    expect(cases[1]).not.toHaveProperty('suiteId');
+  });
 });
 
 describe('plune_cases_generate — cases from pasted text', () => {

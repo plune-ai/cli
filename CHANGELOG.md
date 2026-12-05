@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`plune_case_propose` can name the suite for each proposed case**. A case takes an optional `suiteId`, the id of a suite of the project, and the tool sends it to the platform with the case. When the proposal is approved, the case goes into that suite, and the reviewer can change it; without `suiteId` the case goes to the project root, as before. The platform refuses the whole batch with a 400 that names the case when the suite is unknown, is a folder, is in the Bin or belongs to another project, and writes nothing. It needs Plune 0.1.106 or later: an older platform ignores the field. The tool list grows by about 70 tokens.
+
 ### Changed
 
 - **A fixed tool list holds every tool the token may use from the start.** A client that speaks MCP 2026-07-28, or any client of the server over HTTP, gets one tool list for the whole connection, so `plune_discover_tools` cannot add to it later, and a client that calls only listed tools could not reach `plune_cases_update` and the other hidden tools without `--enable-tool`. The first `tools/list` of such a connection now holds all 22 tools for a write token instead of the 17 core tools (about 11,400 tokens of tool descriptions and schemas instead of about 8,900); a read token still gets the 7 read tools, and `--disable-tool` still takes a tool out. `plune_discover_tools` there answers `revealed: []` and a `note` that every tool is listed already; its `available` entries no longer carry an `inputSchema`. A client that speaks a 2025 revision over stdio is unchanged: the core tools first, the rest through `plune_discover_tools`. `--enable-tool` keeps working.

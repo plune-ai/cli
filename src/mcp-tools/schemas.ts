@@ -201,6 +201,11 @@ export const proposedCase = z.strictObject({
     .optional()
     .describe('What you read to design it'),
   rationale: z.string().min(1).max(400).optional().describe('Why the case is worth having'),
+  suiteId: z
+    .string()
+    .min(1)
+    .optional()
+    .describe('The suite of this project to file the case in when it is approved (the reviewer can change it); without it the case goes to the project root. An unknown suite, a folder or a suite in the Bin refuses the whole batch'),
 });
 
 // --- Cases from pasted text ---------------------------------------------
