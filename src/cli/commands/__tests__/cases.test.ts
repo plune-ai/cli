@@ -285,6 +285,35 @@ describe('formatReport / reportCasesFailure', () => {
     expect(one.split('\n')[0]).toBe('Pushed. 0 created · 0 updated · 0 unchanged · 0 refused · 1 suite created');
   });
 
+  it('CLI · push · counts updated suites and lists each as info, next to the created ones', () => {
+    const out = formatReport(
+      report({
+        suites: {
+          created: [{ id: 's1', path: 'Checkout', line: 1 }],
+          updated: [
+            { id: 's2', path: 'Login', line: 9 },
+            { id: 's3', path: 'Login > SSO', line: 14 },
+          ],
+        },
+        warnings: [{ line: 1, message: "created suite 'Checkout'" }],
+      }),
+    );
+    expect(out).toBe(
+      [
+        'Pushed. 0 created · 0 updated · 0 unchanged · 0 refused · 1 suite created · 2 suites updated',
+        "  info     line 1  created suite 'Checkout'",
+        "  info     line 9  updated suite 'Login'",
+        "  info     line 14  updated suite 'Login > SSO'",
+        '',
+      ].join('\n'),
+    );
+    const dry = formatReport(
+      report({ dryRun: true, suites: { created: [], updated: [{ id: 's2', path: 'Login', line: 9 }] } }),
+    );
+    expect(dry.split('\n')[0]).toBe('Dry run — nothing written. 0 to create · 0 to update · 0 unchanged · 0 refused · 1 suite to update');
+    expect(dry.split('\n')[1]).toBe("  info     line 9  would update suite 'Login'");
+  });
+
   it('maps the dirty guard to 3, auth/file errors to 2, network/http to 1, unknown to null', () => {
     const seen: string[] = [];
     const write = (s: string) => {
