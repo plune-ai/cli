@@ -215,6 +215,11 @@
                   "minItems": 1,
                   "type": "array"
                 },
+                "suiteId": {
+                  "description": "The suite of this project to file the case in when it is approved (the reviewer can change it); without it the case goes to the project root. An unknown suite, a folder or a suite in the Bin refuses the whole batch",
+                  "minLength": 1,
+                  "type": "string"
+                },
                 "technique": {
                   "maxLength": 32,
                   "minLength": 1,

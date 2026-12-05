@@ -151,6 +151,14 @@ describe('the tool contract', () => {
     expect(update.safeParse({ cases: Array(101).fill({ id: 'c', changes: { title: 't' } }) }).success).toBe(false);
   });
 
+  it('a proposed case may name the suite to file it in', () => {
+    const one = { title: 'Cart keeps items', steps: ['Open the cart'], expected: 'The item is still there' };
+    const propose = pluneTool('plune_case_propose').input;
+    expect(propose.safeParse({ target: 'Checkout', cases: [{ ...one, suiteId: 'suite-1' }] }).success).toBe(true);
+    expect(propose.safeParse({ target: 'Checkout', cases: [one] }).success).toBe(true);
+    expect(propose.safeParse({ target: 'Checkout', cases: [{ ...one, suiteId: '' }] }).success).toBe(false);
+  });
+
   it('starts cases from pasted text only: the Jira-ticket mode is not offered', () => {
     const generate = pluneTool('plune_cases_generate');
     expect(generate.visibility).toBe('core');
