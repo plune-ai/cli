@@ -914,11 +914,17 @@ token may use, so switch it off too, or use `--read-only`, when the point is to 
 claude mcp add plune -- npx -y @plune-ai/cli mcp serve --disable-tool plune_api_request --disable-tool plune_cases_update
 ```
 
-`--enable-tool <name>` lists a hidden tool from the start, as if `plune_discover_tools` had switched it
-on, and can be given several times. A client that speaks MCP 2026-07-28 gets one tool list for the whole
-connection, so `plune_discover_tools` cannot add to it: it answers `revealed: []`, the tool's input
-schema, and a `note` that says why. A client that calls only the tools in its list needs the tool named
-here. A writer stays out for a read token, and `--disable-tool` wins over `--enable-tool`.
+A client that speaks MCP 2026-07-28, and every client of the server over HTTP, gets one tool list for
+the whole connection, so that list holds every tool the token may use from the first `tools/list`: all
+22 for a write token (about 11,400 tokens of descriptions and schemas, against about 8,900 for the
+17 tools a 2025 client sees first), the 7 read tools for a read token. Nothing has to be switched on, so
+`plune_discover_tools` there answers `revealed: []` and a `note` that the list already holds every tool.
+A client that speaks a 2025 revision over stdio still starts with the core tools and adds the others
+through `plune_discover_tools`, with a list-changed notification.
+
+`--enable-tool <name>` lists a hidden tool from the start in a 2025 client too, as if
+`plune_discover_tools` had switched it on, and can be given several times. A writer stays out for a read
+token, and `--disable-tool` wins over `--enable-tool`, in either case.
 
 ```bash
 claude mcp add plune -- npx -y @plune-ai/cli mcp serve --enable-tool plune_cases_update

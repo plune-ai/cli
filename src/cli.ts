@@ -894,7 +894,7 @@ export function createProgram(): Command {
     )
     .option(
       '--enable-tool <name>',
-      'List a hidden tool from the start, for a client whose tool list stays fixed (repeatable)',
+      'List a hidden tool from the start; a client whose tool list stays fixed gets every tool anyway (repeatable)',
       (val: string, prev: string[]) => [...prev, val],
       [] as string[],
     )

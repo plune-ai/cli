@@ -26,9 +26,9 @@ import {
  * - 2025 era: the list follows what the executor says is visible (discover_tools, a token learned to be `read`), and
  *   each change is announced with `notifications/tools/list_changed`.
  * - 2026-07-28: the set in `tools/list` «MUST NOT vary per-connection or as a side effect of other requests on the
- *   connection» (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). The core tools are listed for
- *   the whole connection, every tool the token may use is callable by its name, and discover_tools only describes the
- *   hidden ones.
+ *   connection», but «MAY vary by the authorization presented on the request»
+ *   (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). So every tool the token may use is listed
+ *   from the first tools/list for the whole connection, and discover_tools has nothing left to switch on.
  */
 
 export interface PluneMcpServerOptions extends PluneToolExecutorOptions {
@@ -149,7 +149,7 @@ export function createPluneMcpServer(opts: PluneMcpServerOptions, era: ProtocolE
   }
   if (fixed) {
     // Every registered tool stays enabled, so tools/call reaches it with the SDK's own checks; only the list is ours.
-    // The core tools and those `--enable-tool` lists from the start; nothing later adds to it.
+    // Every tool the token is offered (scope, tools switched off), from the start; nothing later adds to it.
     const shown = executor.visibleTools();
     const tools = PLUNE_TOOLS.filter((t) => shown.includes(t.name)).map(listed);
     server.server.setRequestHandler('tools/list', () => ({ tools }));

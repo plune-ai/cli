@@ -803,14 +803,6 @@
                 "description": {
                   "type": "string"
                 },
-                "inputSchema": {
-                  "additionalProperties": {},
-                  "description": "JSON Schema of the arguments, where the tool list is fixed and a tool is called by its name",
-                  "propertyNames": {
-                    "type": "string"
-                  },
-                  "type": "object"
-                },
                 "name": {
                   "type": "string"
                 },
@@ -832,7 +824,7 @@
             "type": "array"
           },
           "note": {
-            "description": "Why the tools named were not switched on, and what to do instead",
+            "description": "Where the tool list is fixed: it already holds every tool this token may use, so nothing is switched on",
             "type": "string"
           },
           "revealed": {

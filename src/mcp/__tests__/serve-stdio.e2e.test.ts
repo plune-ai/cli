@@ -39,7 +39,10 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { ToolListChangedNotificationSchema } from '@modelcontextprotocol/sdk/types.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { MAX_VISIBLE_TOOLS, defaultVisibleTools } from '../../mcp-tools/index.js';
+import { MAX_VISIBLE_TOOLS, PLUNE_TOOLS, defaultVisibleTools, offeredTo } from '../../mcp-tools/index.js';
+
+/** The 2026-07-28 list is fixed for the connection, so it holds every tool the token is offered from the start. */
+const fixedList = (scope?: 'read' | 'write') => PLUNE_TOOLS.filter((t) => offeredTo(t, scope)).map((t) => t.name);
 
 const here = path.dirname(fileURLToPath(import.meta.url)); // src/mcp/__tests__
 const root = path.resolve(here, '..', '..', '..');
@@ -221,7 +224,7 @@ async function modernClientOutcome(): Promise<{ outcome: Outcome; evidence: unkn
 const COMPATIBILITY: { client: string; run: () => Promise<{ outcome: Outcome; evidence: unknown }>; expected: Outcome; answer?: unknown }[] = [
   { client: `legacy ${LEGACY} (initialize)`, run: legacyClientOutcome, expected: 'works', answer: defaultVisibleTools('write').length },
   // Before the move to a dual-era transport this row was 'refused' with -32601 «Method not found».
-  { client: `modern ${MODERN} (server/discover probe)`, run: modernClientOutcome, expected: 'works', answer: defaultVisibleTools('write').length },
+  { client: `modern ${MODERN} (server/discover probe)`, run: modernClientOutcome, expected: 'works', answer: fixedList('write').length },
 ];
 
 describe('CLI · mcp serve · compatibility matrix by client era', () => {
@@ -351,12 +354,13 @@ describe('CLI · mcp serve · modern client (2026-07-28, JSON lines)', () => {
 
     if (list === 'timeout' || ctx === 'timeout' || reveal === 'timeout' || again === 'timeout' || run === 'timeout') throw new Error('the server stayed silent');
     expect(list.result).toMatchObject({ resultType: 'complete', ttlMs: 0 });
-    expect(names(list)).toEqual(defaultVisibleTools('write'));
+    expect(names(list)).toEqual(fixedList('write'));
+    expect(names(list)).toContain('plune_run_create');
     expect(ctx.result).toMatchObject({ resultType: 'complete', structuredContent: { projectId: 'p1', cases: { total: 3 } } });
     expect(ctx.result?.['isError']).toBeFalsy();
     expect(reveal.result?.['isError']).toBeFalsy();
-    const described = (reveal.result?.['structuredContent'] as { available: { name: string; inputSchema?: { type?: string } }[] }).available;
-    expect(described.find((t) => t.name === 'plune_run_create')?.inputSchema?.type).toBe('object');
+    expect(reveal.result?.['structuredContent']).toMatchObject({ revealed: [], available: [] });
+    expect((reveal.result?.['structuredContent'] as { note?: string }).note).toContain('already holds every tool');
     expect(again.result?.['tools']).toEqual(list.result?.['tools']);
     expect(run.error).toBeUndefined();
     expect(run.result).toMatchObject({ resultType: 'complete', structuredContent: { dryRun: false } });
@@ -376,7 +380,7 @@ describe('CLI · mcp serve · modern client (2026-07-28, JSON lines)', () => {
     await new Promise((resolve) => setTimeout(resolve, 100));
     await s.end();
     if (reveal === 'timeout' || again === 'timeout') throw new Error('the server stayed silent');
-    expect(names(again)).toEqual(defaultVisibleTools('write'));
+    expect(names(again)).toEqual(fixedList('write'));
     expect(s.messages().filter((m) => m.method !== undefined)).toEqual([]);
   });
 
@@ -389,7 +393,7 @@ describe('CLI · mcp serve · modern client (2026-07-28, JSON lines)', () => {
     const run = await s.answer(2);
     await s.end();
     if (list === 'timeout' || run === 'timeout') throw new Error('the server stayed silent');
-    expect(names(list)).toEqual(defaultVisibleTools('read'));
+    expect(names(list)).toEqual(fixedList('read'));
     // A tool error that names the reason, not -32602 «Tool … not found».
     expect(run.error).toBeUndefined();
     expect(run.result).toMatchObject({

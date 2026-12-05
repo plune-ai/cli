@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Changed
+
+- **A fixed tool list holds every tool the token may use from the start.** A client that speaks MCP 2026-07-28, or any client of the server over HTTP, gets one tool list for the whole connection, so `plune_discover_tools` cannot add to it later, and a client that calls only listed tools could not reach `plune_cases_update` and the other hidden tools without `--enable-tool`. The first `tools/list` of such a connection now holds all 22 tools for a write token instead of the 17 core tools (about 11,400 tokens of tool descriptions and schemas instead of about 8,900); a read token still gets the 7 read tools, and `--disable-tool` still takes a tool out. `plune_discover_tools` there answers `revealed: []` and a `note` that every tool is listed already; its `available` entries no longer carry an `inputSchema`. A client that speaks a 2025 revision over stdio is unchanged: the core tools first, the rest through `plune_discover_tools`. `--enable-tool` keeps working.
+
 ## [0.47.0] - 2026-12-05
 
 ### Added

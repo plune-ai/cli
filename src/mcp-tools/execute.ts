@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { createPluneApi, PluneApiError, PluneNetworkError, type ApiRequest, type ApiResponse } from './client.js';
-import { PLUNE_TOOLS, defaultVisibleTools, isPluneToolName, pluneTool, type PluneToolName } from './contract.js';
+import { PLUNE_TOOLS, defaultVisibleTools, isPluneToolName, offeredTo, pluneTool, type PluneToolName } from './contract.js';
 import { fileSource, linkSource } from './schemas.js';
 
 /**
@@ -37,8 +37,8 @@ export interface PluneToolExecutorOptions {
    */
   disabledTools?: readonly string[] | undefined;
   /**
-   * Hidden tools listed from the start, as if discover_tools had switched them on: the one way to add a tool to a fixed
-   * tool list. A tool that is off, or a writer for a read token, stays out. A name that is no tool is ignored.
+   * Hidden tools listed from the start, as if discover_tools had switched them on. A fixed tool list holds them anyway.
+   * A tool that is off, or a writer for a read token, stays out. A name that is no tool is ignored.
    */
   enabledTools?: readonly string[] | undefined;
   fetchImpl?: typeof fetch | undefined;
@@ -51,8 +51,8 @@ export interface PluneToolExecutorOptions {
   tokenRejectedHint?: string | undefined;
   now?: (() => number) | undefined;
   /**
-   * The client's tool list never changes: discover_tools switches nothing on and describes the hidden tools with their
-   * input schemas, and a hidden tool is called by its name. MCP 2026-07-28 asks this of tools/list.
+   * The client's tool list never changes, so it holds every tool the token is offered from the start, and
+   * discover_tools switches nothing on. MCP 2026-07-28 asks this of tools/list.
    */
   fixedToolList?: boolean | undefined;
   /**
@@ -166,6 +166,11 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
   const confirms = new Map<string, { fingerprint: string; expires: number }>();
 
   const visibleTools = (): PluneToolName[] => {
+    // MCP 2026-07-28: tools/list «MUST NOT vary per-connection or as a side effect of other requests on the connection»,
+    // but «MAY vary by the authorization presented on the request»
+    // (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). A list that can never grow therefore holds,
+    // from the start, every tool this token is offered: the scope and the tools switched off decide, nothing else.
+    if (opts.fixedToolList === true) return PLUNE_TOOLS.filter((t) => offeredTo(t, scope, disabled)).map((t) => t.name);
     const core = defaultVisibleTools(scope, disabled);
     const extra = [...revealed].filter((n) => !disabled.includes(n) && !(scope === 'read' && pluneTool(n).write) && !core.includes(n));
     return [...core, ...extra];
@@ -417,19 +422,10 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
           title: t.title,
           description: t.description,
           write: t.write,
-          ...(fixed ? { inputSchema: z.toJSONSchema(t.input, { target: 'draft-2020-12', io: 'input' }) } : {}),
         }));
-      if (!fixed || names.length === 0) return { revealed: names, available, visible };
-      // MCP 2026-07-28: tools/list «MUST NOT vary per-connection or as a side effect of other requests on the connection»
-      // (https://modelcontextprotocol.io/specification/2026-07-28/server/tools), so a named tool cannot join the list.
-      const waiting = names.filter((n) => !visible.includes(n));
-      if (waiting.length === 0) return { revealed: [], available, visible };
-      return {
-        revealed: [],
-        available,
-        visible,
-        note: `${waiting.join(', ')} cannot be added to the tool list of this connection: the list is fixed for the whole connection. Call ${waiting.length === 1 ? 'it' : 'them'} by name with the inputSchema below. If your client calls only the tools in its list, ask the person who connected Plune to list ${waiting.length === 1 ? 'it' : 'them'} from the start.`,
-      };
+      if (!fixed) return { revealed: names, available, visible };
+      // A fixed list holds every tool the token is offered from the start (visibleTools), so nothing is left to switch on.
+      return { revealed: [], available, visible, note: 'The tool list of this connection is fixed and already holds every tool this token may use: call the one you need by its name.' };
     },
 
     async plune_cases_update(i) {

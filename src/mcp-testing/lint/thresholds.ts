@@ -33,8 +33,8 @@ const PLUNE_BUDGET = {
     writeAll: 11926,
     /** Read scope, either era: 7 tools, measured 2296 on 2026-11-20 (2222 before the measured-answer lines; a read token is not offered plune_discover_tools). */
     read: 2445,
-    /** 2026-07-28 era, write scope: 17 tools, the list does not change after discover; measured 8927 on 2026-11-20 (8853 before the measured-answer lines). */
-    modernWrite: 9272,
+    /** 2026-07-28 era, write scope: all 22 tools from the start, since the list cannot grow later; measured 11390 on 2026-12-05, as writeAll. */
+    modernWrite: 11926,
   },
   /** The biggest single tool, plune_strategy_propose, measured 2177. */
   largestTool: 2395,

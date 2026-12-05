@@ -6,7 +6,7 @@
 import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { serveStdio, type StdioServerHandle } from '@modelcontextprotocol/server/stdio';
 import { afterEach, describe, expect, it } from 'vitest';
-import { MAX_VISIBLE_TOOLS, PLUNE_TOOLS, defaultVisibleTools } from '../../mcp-tools/index.js';
+import { MAX_VISIBLE_TOOLS, PLUNE_TOOLS, defaultVisibleTools, offeredTo } from '../../mcp-tools/index.js';
 import { createPluneMcpServer, unsupportedClaim } from '../server.js';
 import { CREATED, REFUSAL, fakeFetch, platformAnswer, type AnswerFn } from './fixtures/platform.js';
 import { FIXTURE_MISSION_ID } from '../../mcp-testing/__tests__/plune-budget.fixtures.js';
@@ -102,11 +102,15 @@ const SWITCHED_OFF = (name: string) => `\`${name}\` is switched off for this con
 
 describe.each(['legacy', 'modern'] as const)('plune mcp serve, %s era', (era) => {
   const names = async (c: Awaited<ReturnType<typeof connect>>) => (await c.listTools()).map((t) => t.name);
+  // The first list: the core tools in the 2025 era; in the fixed list of 2026-07-28, every tool the token is offered.
+  const firstList = (scope: 'read' | 'write', disabled: readonly string[] = []) =>
+    era === 'legacy' ? defaultVisibleTools(scope, disabled) : PLUNE_TOOLS.filter((t) => offeredTo(t, scope, disabled)).map((t) => t.name);
 
-  it('AC-01: lists at most 20 tools, discover_tools among them, each with input and output schemas', async () => {
+  it('AC-01: lists the first list, discover_tools among them, each with input and output schemas; at most 20 in the 2025 era', async () => {
     const c = await connect(era);
     const tools = await c.listTools();
-    expect(tools.length).toBeLessThanOrEqual(MAX_VISIBLE_TOOLS);
+    if (era === 'legacy') expect(tools.length).toBeLessThanOrEqual(MAX_VISIBLE_TOOLS);
+    expect(tools.map((t) => t.name)).toEqual(firstList('write'));
     expect(tools.map((t) => t.name)).toContain('plune_discover_tools');
     expect(tools.map((t) => t.name)).toContain('plune_mission_create');
     for (const t of tools) {
@@ -120,7 +124,7 @@ describe.each(['legacy', 'modern'] as const)('plune mcp serve, %s era', (era) =>
     const c = await connect(era, { enabledTools: ['plune_cases_update'], answer: platformAnswer });
     const listed = await names(c);
     expect(listed).toContain('plune_cases_update');
-    expect(listed).toEqual([...defaultVisibleTools('write'), 'plune_cases_update']);
+    expect(listed).toEqual(era === 'legacy' ? [...defaultVisibleTools('write'), 'plune_cases_update'] : firstList('write'));
     const r = await c.callTool('plune_discover_tools', {});
     expect((r.structuredContent as { available: { name: string }[] }).available.map((t) => t.name)).not.toContain('plune_cases_update');
   });
@@ -202,7 +206,8 @@ describe.each(['legacy', 'modern'] as const)('plune mcp serve, %s era', (era) =>
     // One listed tool, one hidden one, and a name that is no tool, which changes nothing.
     const c = await connect(era, { disabledTools: ['plune_mission_create', 'plune_run_create', 'plune_from_another_version'], answer: platformAnswer });
     const listed = await names(c);
-    expect(listed).toEqual(defaultVisibleTools('write').filter((n) => n !== 'plune_mission_create'));
+    expect(listed).toEqual(firstList('write', ['plune_mission_create', 'plune_run_create']));
+    expect(listed).not.toContain('plune_mission_create');
     for (const [name, args] of [
       ['plune_mission_create', { name: 'x', dry_run: true }],
       ['plune_run_create', { run: { name: 'x' } }],
@@ -227,7 +232,9 @@ describe.each(['legacy', 'modern'] as const)('plune mcp serve, %s era', (era) =>
     expect(listing.isError).toBeFalsy();
     const available = (listing.structuredContent as { available: { name: string }[] }).available.map((t) => t.name);
     expect(available).not.toContain('plune_run_create');
-    expect(available).toContain('plune_results_write');
+    // In the fixed list the other hidden tools are listed already, so nothing is left to find.
+    if (era === 'legacy') expect(available).toContain('plune_results_write');
+    else expect(available).toEqual([]);
     const r = await c.callTool('plune_discover_tools', { names: ['plune_run_create'] });
     expect(r.isError).toBe(true);
     expect(text(r)).toBe(SWITCHED_OFF('plune_run_create'));
@@ -290,16 +297,55 @@ describe.each(['legacy', 'modern'] as const)('plune mcp serve, %s era', (era) =>
 });
 
 // 2026-07-28: «the set of tools returned by tools/list MUST NOT vary per-connection or as a side effect of other requests on
-// the connection» (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). The core tools are listed for
-// the whole connection; a hidden tool is called by its name, and discover_tools only describes it.
+// the connection», and it «MAY vary by the authorization presented on the request»
+// (https://modelcontextprotocol.io/specification/2026-07-28/server/tools). So the list holds, from the first tools/list,
+// every tool the token is offered, and discover_tools has nothing left to switch on.
 describe('plune mcp serve, modern era: a fixed tool list', () => {
   const hidden = PLUNE_TOOLS.filter((t) => t.visibility === 'discoverable').map((t) => t.name);
-  type Discovered = { revealed: string[]; available: { name: string; inputSchema?: { type?: string; properties?: Record<string, unknown> } }[] };
+  const all = PLUNE_TOOLS.map((t) => t.name);
+  const ALREADY_LISTED = 'The tool list of this connection is fixed and already holds every tool this token may use: call the one you need by its name.';
+  type Discovered = { revealed: string[]; available: { name: string }[]; visible: string[]; note?: string };
+
+  it('CLI · mcp serve · 2026-07-28 · a write token: the first tools/list holds every tool, plune_cases_update among them', async () => {
+    const c = await connect('modern', { scope: 'write' });
+    const listed = (await c.listTools()).map((t) => t.name);
+    expect(listed).toContain('plune_cases_update');
+    expect(listed).toEqual(all);
+  });
+
+  it('CLI · mcp serve · 2026-07-28 · a token of unknown scope is offered what a write token is', async () => {
+    const c = await connect('modern');
+    expect((await c.listTools()).map((t) => t.name)).toEqual(all);
+  });
+
+  it('CLI · mcp serve · 2026-07-28 · a read token: no writer is listed, plune_cases_update neither', async () => {
+    const c = await connect('modern', { scope: 'read' });
+    const listed = (await c.listTools()).map((t) => t.name);
+    expect(listed).not.toContain('plune_cases_update');
+    expect(listed).toEqual(PLUNE_TOOLS.filter((t) => !t.write && t.name !== 'plune_discover_tools').map((t) => t.name));
+  });
+
+  it('CLI · mcp serve · 2026-07-28 · --disable-tool wins: a hidden tool switched off is not listed', async () => {
+    const c = await connect('modern', { disabledTools: ['plune_cases_update'], enabledTools: ['plune_cases_update'] });
+    const listed = (await c.listTools()).map((t) => t.name);
+    expect(listed).not.toContain('plune_cases_update');
+    expect(listed).toEqual(all.filter((n) => n !== 'plune_cases_update'));
+  });
+
+  it('CLI · mcp serve · 2025-11-25 · the first list is still the core tools; discover_tools adds to it and says so', async () => {
+    const c = await connect('legacy');
+    expect((await c.listTools()).map((t) => t.name)).toEqual(defaultVisibleTools('write'));
+    const r = await c.callTool('plune_discover_tools', { names: ['plune_cases_update'] });
+    expect(r.structuredContent).toMatchObject({ revealed: ['plune_cases_update'] });
+    expect(r.structuredContent).not.toHaveProperty('note');
+    expect((await c.listTools()).map((t) => t.name)).toEqual([...defaultVisibleTools('write'), 'plune_cases_update']);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(c.listChanged()).toBeGreaterThan(0);
+  });
 
   it('CLI · mcp serve · 2026-07-28 · tools/list is the same before and after discover_tools, and no list_changed comes', async () => {
     const c = await connect('modern');
     const before = await c.listResult();
-    expect((before['tools'] as { name: string }[]).map((t) => t.name)).toEqual(defaultVisibleTools('write'));
     const r = await c.callTool('plune_discover_tools', { names: hidden });
     expect(r.isError).toBeFalsy();
     expect(await c.listResult()).toEqual(before);
@@ -307,31 +353,18 @@ describe('plune mcp serve, modern era: a fixed tool list', () => {
     expect(c.listChanged()).toBe(0);
   });
 
-  it('CLI · mcp serve · 2026-07-28 · discover_tools describes the hidden tools with their input schemas and switches nothing on', async () => {
+  it('CLI · mcp serve · 2026-07-28 · discover_tools says every tool is listed already, with names and without', async () => {
     const c = await connect('modern');
-    const r = await c.callTool('plune_discover_tools', { names: ['plune_run_create'] });
-    expect(r.isError).toBeFalsy();
-    const data = r.structuredContent as Discovered;
-    expect(data.revealed).toEqual([]);
-    expect(data.available.map((t) => t.name)).toEqual(hidden);
-    for (const t of data.available) expect(t.inputSchema?.type, t.name).toBe('object');
-    expect(Object.keys(data.available.find((t) => t.name === 'plune_run_create')?.inputSchema?.properties ?? {})).toEqual(['run', 'dry_run']);
-  });
-
-  it('CLI · mcp serve · 2026-07-28 · discover_tools with names says why they are not switched on and what to do instead', async () => {
-    const c = await connect('modern');
-    const r = await c.callTool('plune_discover_tools', { names: ['plune_cases_update'] });
-    expect(r.isError).toBeFalsy();
-    const data = r.structuredContent as Discovered & { note?: string };
-    expect(data.revealed).toEqual([]);
-    expect(data.note).toBe(
-      'plune_cases_update cannot be added to the tool list of this connection: the list is fixed for the whole connection. Call it by name with the inputSchema below. If your client calls only the tools in its list, ask the person who connected Plune to list it from the start.',
-    );
-    expect(text(r)).toContain('cannot be added to the tool list');
-    const plain = await c.callTool('plune_discover_tools', {});
-    expect(plain.structuredContent).not.toHaveProperty('note');
-    const core = await c.callTool('plune_discover_tools', { names: ['plune_mission_get'] });
-    expect(core.structuredContent).not.toHaveProperty('note');
+    for (const args of [{ names: ['plune_cases_update'] }, {}, { names: ['plune_mission_get'] }]) {
+      const r = await c.callTool('plune_discover_tools', args);
+      expect(r.isError).toBeFalsy();
+      const data = r.structuredContent as Discovered;
+      expect(data.revealed).toEqual([]);
+      expect(data.available).toEqual([]);
+      expect(data.visible).toEqual(all);
+      expect(data.note).toBe(ALREADY_LISTED);
+      expect(text(r)).toContain('already holds every tool');
+    }
   });
 
   it('CLI · mcp serve · 2026-07-28 · a hidden tool is called by its name, without discover_tools, and does its work', async () => {
@@ -380,16 +413,18 @@ describe('plune mcp serve, modern era: a fixed tool list', () => {
   it('CLI · mcp serve · 2026-07-28 · each listed tool is what the 2025 era lists for it', async () => {
     // The 2026-07-28 list is answered by our own handler; this holds it to what the SDK builds from the same definitions.
     const modern = (await (await connect('modern')).listResult())['tools'];
-    const legacy = (await (await connect('legacy')).listResult())['tools'];
-    expect(modern).toEqual(legacy);
+    const legacy = await connect('legacy');
+    await legacy.callTool('plune_discover_tools', { names: hidden });
+    expect(modern).toEqual((await legacy.listResult())['tools']);
   });
 
   it('CLI · mcp serve · 2026-07-28 · with a tool switched off the list is still what the 2025 era lists', async () => {
     const off = { disabledTools: ['plune_mission_create', 'plune_get'] };
     const modern = (await (await connect('modern', off)).listResult())['tools'] as { name: string }[];
-    const legacy = (await (await connect('legacy', off)).listResult())['tools'];
-    expect(modern).toEqual(legacy);
-    expect(modern.map((t) => t.name)).toEqual(defaultVisibleTools('write', off.disabledTools));
+    const legacy = await connect('legacy', off);
+    await legacy.callTool('plune_discover_tools', { names: hidden });
+    expect(modern).toEqual((await legacy.listResult())['tools']);
+    expect(modern.map((t) => t.name)).toEqual(all.filter((n) => !off.disabledTools.includes(n)));
   });
 });
 
