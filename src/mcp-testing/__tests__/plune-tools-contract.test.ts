@@ -98,12 +98,12 @@ function table(findings: readonly LintFinding[]): string {
   return rows.map((r) => r.map((cell, i) => (i < widths.length ? cell.padEnd(widths[i] ?? 0) : cell)).join('  ')).join('\n');
 }
 
-// Counts as the server lists them today: write scope 17 core tools, and 7 for a read token (every hidden tool writes, so a
-// read token never sees them, nor plune_discover_tools). After discover_tools the 2025 era lists all 22; in 2026-07-28 the list must not change as
-// a side effect of a request, so it is the very list the same connection gave before.
+// Counts as the server lists them today: in the 2025 era write scope 17 core tools first and all 22 after discover_tools;
+// in 2026-07-28 the list must not change as a side effect of a request, so all 22 from the start and the very same list
+// after. A read token gets 7 in either era (every hidden tool writes, so it never sees them, nor plune_discover_tools).
 const VIEWS = (['legacy', 'modern'] as const).flatMap((era) => [
-  { name: `${era} era, write scope, as listed first`, era, scope: 'write', revealHidden: false, count: 17, unchanged: false } as const,
-  { name: `${era} era, write scope, after plune_discover_tools`, era, scope: 'write', revealHidden: true, count: era === 'legacy' ? 22 : 17, unchanged: era === 'modern' } as const,
+  { name: `${era} era, write scope, as listed first`, era, scope: 'write', revealHidden: false, count: era === 'legacy' ? 17 : 22, unchanged: false } as const,
+  { name: `${era} era, write scope, after plune_discover_tools`, era, scope: 'write', revealHidden: true, count: 22, unchanged: era === 'modern' } as const,
   { name: `${era} era, read scope`, era, scope: 'read', revealHidden: false, count: 7, unchanged: false } as const,
 ]);
 
@@ -133,8 +133,8 @@ describe('CLI · mcp lint · Plune tools contract', () => {
     // tags and steps whole, so both say destructiveHint: true.
     const overwriters = ['plune_mission_update', 'plune_cases_update'];
     expect(advice.filter((f) => f.id === 'hint-destructive-understated' && overwriters.includes(f.target.tool)).map(where)).toEqual([]);
-    // plune_cases_update is hidden: only the 2025 era lists it, after plune_discover_tools, so that view is where it is checked.
-    expect(tools.some((t) => t.name === 'plune_cases_update')).toBe(view.era === 'legacy' && view.revealHidden);
+    // plune_cases_update is hidden: the 2025 era lists it after plune_discover_tools, the fixed 2026-07-28 list from the start.
+    expect(tools.some((t) => t.name === 'plune_cases_update')).toBe(view.scope === 'write' && (view.era === 'modern' || view.revealHidden));
   });
 
   // Lists and lints every view itself, so it holds when run alone (-t) as well as after the views above.

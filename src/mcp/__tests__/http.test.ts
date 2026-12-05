@@ -25,7 +25,6 @@ const MODERN_META = {
 const snapshot = JSON.parse(readFileSync(new URL('../../../contracts/plune-mcp-tools.snapshot.json', import.meta.url), 'utf8')) as {
   tools: SnapshotTool[];
 };
-const core = (t: SnapshotTool) => t['x-plune']?.visibility === 'core';
 /** A `tools/list` answer as the snapshot file holds it: the same normalizing, the same order. */
 const asSnapshot = (tools: unknown[]) => snapshotPluneTools(tools, undefined).tools;
 
@@ -75,15 +74,15 @@ function client(era: Era, opts: { scope?: Scope; answer?: AnswerFn; apiUrl?: str
 }
 
 describe.each(['legacy', 'modern'] as const)('plune mcp over http, %s era', (era) => {
-  it('CLI · mcp http · tools/list is the core tools of the contract snapshot', async () => {
+  it('CLI · mcp http · the list is fixed, so tools/list is every tool of the contract snapshot from the start', async () => {
     const tools = await client(era).listTools();
-    expect(asSnapshot(tools)).toEqual(snapshot.tools.filter(core));
+    expect(asSnapshot(tools)).toEqual(snapshot.tools);
   });
 
-  it('CLI · mcp http · tools/list for the read scope is the read-only part of the core tools', async () => {
+  it('CLI · mcp http · tools/list for the read scope is the read-only part of the tools', async () => {
     const tools = await client(era, { scope: 'read' }).listTools();
     // Without plune_discover_tools: every hidden tool writes, so discovery has nothing to offer a read token.
-    expect(asSnapshot(tools)).toEqual(snapshot.tools.filter((t) => core(t) && t['x-plune']?.write === false && t.name !== 'plune_discover_tools'));
+    expect(asSnapshot(tools)).toEqual(snapshot.tools.filter((t) => t['x-plune']?.write === false && t.name !== 'plune_discover_tools'));
   });
 
   it('CLI · mcp http · a GET and a DELETE get 405', async () => {
