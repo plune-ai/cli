@@ -11,16 +11,19 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.47.0] - 2026-12-05
+
 ### Added
 
 - **`plune mcp serve --enable-tool <name>` lists a hidden tool from the start.** A client that speaks MCP 2026-07-28 gets one tool list for the whole connection, so `plune_discover_tools` could not put `plune_cases_update` or another hidden tool into it, and a client that calls only listed tools could not reach it. The flag can be given several times; a writer stays out for a read token, and `--disable-tool` wins.
-- **`--env-file <path>` reads the `PLUNE_*` variables from a file, for every command.** An MCP client entry cannot point at a `.env`, so a project that keeps its token there needed a wrapper script to start `plune mcp serve`; `plune mcp serve --env-file .env` now does it. Only `PLUNE_*` keys are read, what is exported still wins, and the file wins over the `.env` files read until now. A file that cannot be read ends the command with exit `2` and names it, instead of a quiet run without the token.
+- **`--env-file <path>` reads the `PLUNE_*` variables from a file, for every command.** An MCP client entry cannot point at a `.env`, so a project that keeps its token there needed a wrapper script to start `plune mcp serve`; `plune mcp serve --env-file .env` now does it. Only `PLUNE_*` keys are read, what is exported still wins, and the file wins over the `.env` files read until now. A missing file, or a folder, stops the command with an error and a non-zero exit instead of a quiet run without the token: Node checks a file named by `--env-file` itself and exits with `9` (seen on Node 20 and 24), and where it does not, `plune` exits with `2` and names the file. Node does not load the file itself; `plune` reads only its `PLUNE_*` keys.
 
 ### Fixed
 
 - **`plune_discover_tools` says why a named tool was not switched on.** Where the tool list is fixed (MCP 2026-07-28, or the server over HTTP) the answer kept `revealed: []` with no word, and the tool never reached the client's list. It now adds a `note`: the list is fixed for the connection, call the tool by name with the input schema given, or ask for it to be listed from the start.
 - **`plune push` counts folders and suites apart, and lists them as `info`.** The summary said `8 suite(s) created` for 3 folders and 5 suites, and every folder or suite created was printed as a `warning`, so a real warning was lost among them. The summary now says `3 folders, 5 suites created`, each one created is an `info` line, and `warning` is kept for what needs a look.
 - **`plune push` counts the suites it updated.** A push that changed only a suite's description said `0 updated` and named nothing, though the platform reports each suite it updates. The summary now adds `1 suite updated` (`to update` with `--dry-run`), and each one is an `info` line with its line number. The platform does not say whether an updated node is a folder or a suite, so each one is counted as a suite.
+- **`@plune-ai/mcp-server` 0.2.0 carries the `plune_discover_tools` change above.** Its root entry takes a new option, `enabledTools`, the hidden tools to list from the start, and `plune_discover_tools` answers with its `note` where the tool list is fixed, as it is over the package's HTTP handler. Before, that answer kept `revealed: []` with no word.
 
 ## [0.46.0] - 2026-12-04
 
