@@ -20,6 +20,7 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 - **`plune_discover_tools` says why a named tool was not switched on.** Where the tool list is fixed (MCP 2026-07-28, or the server over HTTP) the answer kept `revealed: []` with no word, and the tool never reached the client's list. It now adds a `note`: the list is fixed for the connection, call the tool by name with the input schema given, or ask for it to be listed from the start.
 - **`plune push` counts folders and suites apart, and lists them as `info`.** The summary said `8 suite(s) created` for 3 folders and 5 suites, and every folder or suite created was printed as a `warning`, so a real warning was lost among them. The summary now says `3 folders, 5 suites created`, each one created is an `info` line, and `warning` is kept for what needs a look.
+- **`plune push` counts the suites it updated.** A push that changed only a suite's description said `0 updated` and named nothing, though the platform reports each suite it updates. The summary now adds `1 suite updated` (`to update` with `--dry-run`), and each one is an `info` line with its line number. The platform does not say whether an updated node is a folder or a suite, so each one is counted as a suite.
 
 ## [0.46.0] - 2026-12-04
 

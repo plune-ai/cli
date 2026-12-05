@@ -165,7 +165,7 @@ export async function handlePush(deps: CasesDeps & { dryRun?: boolean } = {}): P
  */
 const CREATED_NODE = /^created (folder|suite) '/;
 
-/** The report as lines for the terminal: the counts, the folders and suites created, then every refusal and warning with its line. */
+/** The report as lines for the terminal: the counts, the folders and suites created or updated, then every refusal and warning with its line. */
 export function formatReport(report: PushReport): string {
   const verb = (past: string, future: string) => (report.dryRun ? future : past);
   const lineOf = (w: { line?: number }) => (w.line !== undefined ? `line ${w.line}  ` : '');
@@ -178,9 +178,12 @@ export function formatReport(report: PushReport): string {
   const nodes = [folders > 0 ? count(folders, 'folder') : '', suites > 0 ? count(suites, 'suite') : ''].filter(Boolean).join(', ');
   const lines = [
     `${report.dryRun ? 'Dry run — nothing written.' : 'Pushed.'} ${report.created.length} ${verb('created', 'to create')} · ${report.updated.length} ${verb('updated', 'to update')} · ${report.unchanged.length} unchanged · ${report.refused.length} refused` +
-      (nodes !== '' ? ` · ${nodes} ${verb('created', 'to create')}` : ''),
+      (nodes !== '' ? ` · ${nodes} ${verb('created', 'to create')}` : '') +
+      // The platform does not say whether an updated node is a folder or a suite, so each one counts as a suite.
+      (report.suites.updated.length > 0 ? ` · ${count(report.suites.updated.length, 'suite')} ${verb('updated', 'to update')}` : ''),
   ];
   for (const w of created) lines.push(`  info     ${lineOf(w)}${w.message}`);
+  for (const s of report.suites.updated) lines.push(`  info     line ${s.line}  ${verb('updated', 'would update')} suite '${s.path}'`);
   for (const r of report.refused)
     lines.push(`  refused  line ${r.line}  ${r.title || '(no title)'} — ${r.error}`);
   for (const w of warnings) lines.push(`  warning  ${lineOf(w)}${w.message}`);
