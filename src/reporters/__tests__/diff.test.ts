@@ -177,3 +177,18 @@ describe('CLI · diff · gates · report', () => {
     expect(Object.keys(JSON.parse(renderDiff(clean, 'json')) as object)).toEqual(['evals', 'summary']);
   });
 });
+
+describe('diff reporter · advice · experiment with descriptions', () => {
+  it('an eval with no rows reads "(no rows)" for the first tool called, on both sides', () => {
+    const d: RunDiff = {
+      ...clean,
+      advice: {
+        note: 'Advice only.',
+        evals: [],
+        overall: {},
+        experiment: { baseline: [], current: ['search'], evals: [{ id: 'ok', firstTool: { baseline: {}, current: {} } }] },
+      },
+    };
+    expect(renderDiff(d, 'console')).toContain('ok: first tool called, baseline (no rows); current (no rows)');
+  });
+});

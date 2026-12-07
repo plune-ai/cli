@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderConsole } from '../console.js';
 import { renderMarkdown } from '../markdown.js';
-import { buildMatrix } from '../matrix.js';
+import { buildMatrix, cellText } from '../matrix.js';
 import type { EvalResult, RowResult, RunResult } from '../../types/results.js';
 import { mixed } from './fixtures.js';
 
@@ -74,6 +74,12 @@ describe('CLI · report · model matrix · buildMatrix', () => {
 
   it('is undefined for a single-model result', () => {
     expect(buildMatrix(mixed)).toBeUndefined();
+  });
+
+  it('an eval with no rows is a pass of 0/0 with no latency, and its text names no time', () => {
+    const m = buildMatrix(result([cell('none', 'm-a', [], true), cell('none', 'm-b', [row(true, 0.001, 10)], true)]))!;
+    expect(m.rows[0]!.cells[0]).toEqual({ id: 'none@m-a', state: 'pass', passed: 0, total: 0, cost_usd: 0, priced: false });
+    expect(cellText(m.rows[0]!.cells[0]!)).toBe('PASS 0/0 · cost not measured');
   });
 });
 
