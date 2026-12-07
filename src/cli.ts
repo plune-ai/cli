@@ -80,7 +80,21 @@ export function isFileSystemError(err: unknown): boolean {
   );
 }
 
-function failUnexpected(err: unknown, verbose: boolean): void {
+/** The update line (#438), once a token was refused. Printed before every exit, so a command that ends with `process.exit` says it too (#451). */
+async function printUpdateLine(): Promise<void> {
+  if (!tokenRefusalSeen()) return;
+  const { outdatedCliLine } = await import('./cli/update-check.js');
+  const line = await outdatedCliLine(pkg.version);
+  if (line !== undefined) process.stderr.write(line + '\n');
+}
+
+/** `process.exit` for an error path: the update line first, when a token was refused. */
+async function exitAfterUpdateLine(code: number): Promise<never> {
+  await printUpdateLine();
+  process.exit(code);
+}
+
+async function failUnexpected(err: unknown, verbose: boolean): Promise<void> {
   if (err instanceof Error) {
     process.stderr.write((verbose && err.stack !== undefined ? err.stack : err.message) + '\n');
   } else {
@@ -93,7 +107,7 @@ function failUnexpected(err: unknown, verbose: boolean): void {
     process.stderr.write(
       'This is a file or folder on this machine: check the path in the message and that you may read and write it.\n',
     );
-    process.exit(2);
+    await exitAfterUpdateLine(2);
     return;
   }
   // The one branch with no advice of its own: every classified failure above ends in an
@@ -102,7 +116,7 @@ function failUnexpected(err: unknown, verbose: boolean): void {
   process.stderr.write(
     `This one is on us. Run again with --verbose and send the output: ${FEEDBACK_URL}\n`,
   );
-  process.exit(1);
+  await exitAfterUpdateLine(1);
 }
 
 // `plune login` without `--token`: read the token from the first line of stdin. Works both piped
@@ -347,7 +361,7 @@ export function createProgram(): Command {
             process.exit(2);
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -361,14 +375,14 @@ export function createProgram(): Command {
     const { NoTokenError, RunCommandError } = await import('./cli/commands/run-lifecycle.js');
     if (err instanceof NoTokenError) {
       process.stderr.write(err.message + '\n');
-      process.exit(2);
+      return exitAfterUpdateLine(2);
     }
     if (err instanceof RunCommandError) {
       process.stderr.write(err.message + '\n');
-      process.exit(1);
+      return exitAfterUpdateLine(1);
     }
-    failUnexpected(err, verbose);
-    process.exit(1);
+    await failUnexpected(err, verbose);
+    return exitAfterUpdateLine(1);
   };
   const verboseOf = (command: Command): boolean =>
     (command.optsWithGlobals() as { verbose?: boolean }).verbose === true;
@@ -490,7 +504,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -669,7 +683,7 @@ export function createProgram(): Command {
           process.exit(2);
           return;
         }
-        failUnexpected(err, globals.verbose === true);
+        await failUnexpected(err, globals.verbose === true);
       }
     });
 
@@ -732,7 +746,7 @@ export function createProgram(): Command {
             process.exit(2);
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -766,7 +780,7 @@ export function createProgram(): Command {
           process.exit(2);
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -819,7 +833,7 @@ export function createProgram(): Command {
             process.exit(1);
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -857,7 +871,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -873,7 +887,7 @@ export function createProgram(): Command {
           removed ? `Logged out. Removed ${path}\n` : 'Not logged in — nothing to remove.\n',
         );
       } catch (err) {
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -913,7 +927,7 @@ export function createProgram(): Command {
           process.exitCode = 2;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -943,7 +957,7 @@ export function createProgram(): Command {
             clientVersion: pkg.version,
           });
         } catch (err) {
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -974,7 +988,7 @@ export function createProgram(): Command {
           clientVersion: pkg.version,
         });
       } catch (err) {
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1002,7 +1016,7 @@ export function createProgram(): Command {
           clientVersion: pkg.version,
         });
       } catch (err) {
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1040,7 +1054,7 @@ export function createProgram(): Command {
         }
         process.exitCode = await handleMcpDiff(options, operands, io);
       } catch (err) {
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1082,7 +1096,7 @@ export function createProgram(): Command {
           },
         });
       } catch (err) {
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1125,7 +1139,7 @@ export function createProgram(): Command {
           clientVersion: pkg.version,
         });
       } catch (err) {
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1178,7 +1192,7 @@ export function createProgram(): Command {
           clientVersion: pkg.version,
         });
       } catch (err) {
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1217,7 +1231,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1246,7 +1260,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1281,7 +1295,7 @@ export function createProgram(): Command {
             process.exitCode = code;
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -1312,7 +1326,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1368,7 +1382,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1405,7 +1419,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1439,7 +1453,7 @@ export function createProgram(): Command {
           process.exitCode = code;
           return;
         }
-        failUnexpected(err, verbose);
+        await failUnexpected(err, verbose);
       }
     });
 
@@ -1474,7 +1488,7 @@ export function createProgram(): Command {
             process.exitCode = code;
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -1527,7 +1541,7 @@ export function createProgram(): Command {
             process.exitCode = code;
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -1565,7 +1579,7 @@ export function createProgram(): Command {
             process.exitCode = code;
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         }
       },
     );
@@ -1620,7 +1634,7 @@ export function createProgram(): Command {
             process.exitCode = 2;
             return;
           }
-          failUnexpected(err, verbose);
+          await failUnexpected(err, verbose);
         } finally {
           process.off('SIGINT', onSignal);
           process.off('SIGTERM', onSignal);
@@ -1657,14 +1671,9 @@ if (isMainModule()) {
   createProgram()
     .parseAsync(process.argv)
     // One place for every command whose token was refused (#438): the line, if any, comes after its message.
-    .then(async () => {
-      if (!tokenRefusalSeen()) return;
-      const { outdatedCliLine } = await import('./cli/update-check.js');
-      const line = await outdatedCliLine(pkg.version);
-      if (line !== undefined) process.stderr.write(line + '\n');
-    })
-    .catch((err: unknown) => {
+    .then(printUpdateLine)
+    .catch(async (err: unknown) => {
       process.stderr.write(String(err) + '\n');
-      process.exit(1);
+      await exitAfterUpdateLine(1);
     });
 }

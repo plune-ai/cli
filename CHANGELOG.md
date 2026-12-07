@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **`plune run start`, `run finish`, `run delete` and the other `run` commands print the update line too** (#451). After a refused token, an outdated CLI printed the line added in 0.48.1 only for commands that end without `process.exit`. Every error exit now prints it first. Exit codes do not change.
+
 ## [0.48.1] - 2026-12-07
 
 ### Fixed
