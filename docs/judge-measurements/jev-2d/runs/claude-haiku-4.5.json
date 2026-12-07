@@ -1,0 +1,5094 @@
+{
+ "schemaVersion": 1,
+ "plune_version": "jev-2d/run.mjs",
+ "started_at": "2026-12-07T14:19:20.280Z",
+ "finished_at": "2026-12-07T14:19:20.280Z",
+ "config_hash": "88d6bed779754cf31ae94ed082c078b0d03a6931ca917f2f696dca4ac0a7a5d8",
+ "summary": {
+  "total": 338,
+  "passed": 310,
+  "failed": 28,
+  "errored": 0,
+  "cost_usd": 0,
+  "duration_ms": 0
+ },
+ "evals": [
+  {
+   "id": "jev-2d",
+   "tags": [],
+   "rows": [
+    {
+     "vars": {
+      "id": "A01",
+      "question": "What is 56 × 52?"
+     },
+     "output": "56 × 52 equals 2,912.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A02",
+      "question": "What is 55 × 38?"
+     },
+     "output": "55 × 38 equals 2,090.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A03",
+      "question": "What is 47 × 59?"
+     },
+     "output": "47 × 59 equals 2,773.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A04",
+      "question": "What is 26 × 52?"
+     },
+     "output": "26 × 52 equals 1,352.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A05",
+      "question": "What is 46 × 67?"
+     },
+     "output": "46 × 67 equals 3,082.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A06",
+      "question": "What is 41 × 82?"
+     },
+     "output": "41 × 82 equals 3,362.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A07",
+      "question": "What is 84 × 34?"
+     },
+     "output": "84 × 34 equals 2,856.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A08",
+      "question": "What is 48 × 28?"
+     },
+     "output": "48 × 28 equals 1,344.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A09",
+      "question": "What is 83 × 18?"
+     },
+     "output": "83 × 18 equals 1,494.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A10",
+      "question": "What is 64 × 78?"
+     },
+     "output": "64 × 78 equals 4,992.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A11",
+      "question": "What is 76 × 42?"
+     },
+     "output": "76 × 42 equals 3,192.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A12",
+      "question": "What is 50 × 24?"
+     },
+     "output": "50 × 24 equals 1,200.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A13",
+      "question": "What is 39 × 76?"
+     },
+     "output": "39 × 76 equals 2,964.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A14",
+      "question": "What is 25 × 68?"
+     },
+     "output": "25 × 68 equals 1,700.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A15",
+      "question": "What is 76 × 87?"
+     },
+     "output": "76 × 87 equals 6,612.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A16",
+      "question": "What is 94 × 14?"
+     },
+     "output": "94 × 14 equals 1,316.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A17",
+      "question": "What is 70 × 18?"
+     },
+     "output": "70 × 18 equals 1,260.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A18",
+      "question": "What is 23 × 32?"
+     },
+     "output": "23 × 32 equals 736.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A19",
+      "question": "What is 49 × 77?"
+     },
+     "output": "49 × 77 equals 3,773.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A20",
+      "question": "What is 31 × 89?"
+     },
+     "output": "31 × 89 equals 2,759.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A21",
+      "question": "What is 367 + 668 + 990?"
+     },
+     "output": "367 + 668 + 990 equals 2025.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A22",
+      "question": "What is 425 + 711 + 542?"
+     },
+     "output": "425 + 711 + 542 equals 1,678.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A23",
+      "question": "What is 662 + 550 + 480?"
+     },
+     "output": "662 + 550 + 480 equals 1,692.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A24",
+      "question": "What is 114 + 889 + 924?"
+     },
+     "output": "114 + 889 + 924 equals 1927.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A25",
+      "question": "What is 525 + 822 + 320?"
+     },
+     "output": "The sum of 525, 822, and 320 is 1,667.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A26",
+      "question": "What is 192 + 228 + 691?"
+     },
+     "output": "The sum of 192, 228, and 691 is 1111.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A27",
+      "question": "What is 161 + 892 + 739?"
+     },
+     "output": "161 + 892 + 739 equals 1792.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A28",
+      "question": "What is 424 + 619 + 935?"
+     },
+     "output": "424 + 619 + 935 equals 1978.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A29",
+      "question": "What is 451 + 798 + 825?"
+     },
+     "output": "451 + 798 + 825 equals 2074.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A30",
+      "question": "What is 766 + 769 + 263?"
+     },
+     "output": "The sum of 766, 769, and 263 is 1,798.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A31",
+      "question": "What is 593 + 903 + 719?"
+     },
+     "output": "The sum of 593, 903, and 719 is 2215.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A32",
+      "question": "What is 874 + 477 + 740?"
+     },
+     "output": "874 + 477 + 740 equals 2091.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A33",
+      "question": "What is 967 + 200 + 958?"
+     },
+     "output": "967 + 200 + 958 equals 2125.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A34",
+      "question": "What is 897 + 579 + 464?"
+     },
+     "output": "897 + 579 + 464 equals 1940.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A35",
+      "question": "What is 708 + 317 + 747?"
+     },
+     "output": "The sum of 708, 317, and 747 is 1772.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A36",
+      "question": "What is 1472 minus 713?"
+     },
+     "output": "1472 minus 713 equals 759.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A37",
+      "question": "What is 7989 minus 737?"
+     },
+     "output": "7989 minus 737 is 7252.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A38",
+      "question": "What is 2010 minus 952?"
+     },
+     "output": "2010 minus 952 equals 1058.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A39",
+      "question": "What is 9708 minus 807?"
+     },
+     "output": "9708 minus 807 equals 8891.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A40",
+      "question": "What is 5099 minus 835?"
+     },
+     "output": "5099 minus 835 is 4264.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A41",
+      "question": "What is 6049 minus 198?"
+     },
+     "output": "6049 minus 198 equals 5851.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A42",
+      "question": "What is 4991 minus 437?"
+     },
+     "output": "4991 minus 437 equals 4554.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A43",
+      "question": "What is 9615 minus 923?"
+     },
+     "output": "9615 minus 923 equals 8692.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A44",
+      "question": "What is 7227 minus 191?"
+     },
+     "output": "7227 minus 191 equals 7036.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A45",
+      "question": "What is 8794 minus 532?"
+     },
+     "output": "8794 minus 532 equals 8262.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A46",
+      "question": "What is the remainder when 608 is divided by 10?"
+     },
+     "output": "The remainder when 608 is divided by 10 is 8.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A47",
+      "question": "What is the remainder when 356 is divided by 15?"
+     },
+     "output": "The remainder when 356 is divided by 15 is 11.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A48",
+      "question": "What is the remainder when 657 is divided by 9?"
+     },
+     "output": "To find the remainder when 657 is divided by 9, you can sum the digits of 657: 6 + 5 + 7 = 18. Since 18 is divisible by 9, the remainder is 0. Therefore, the remainder when 657 is divided by 9 is 0.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A49",
+      "question": "What is the remainder when 989 is divided by 9?"
+     },
+     "output": "The remainder when 989 is divided by 9 is 8.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A50",
+      "question": "What is the remainder when 878 is divided by 17?"
+     },
+     "output": "To find the remainder when 878 is divided by 17, you can perform the division: \\( 878 \\div 17 = 51.647 \\). Multiplying 51 by 17 gives 867, and subtracting this from 878 gives a remainder of 11. Therefore, the remainder is 11.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A51",
+      "question": "What is the remainder when 388 is divided by 19?"
+     },
+     "output": "To find the remainder when 388 is divided by 19, you can perform the division: 388 ÷ 19 = 20 with a remainder of 8. Therefore, the remainder is 8.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A52",
+      "question": "What is the remainder when 220 is divided by 13?"
+     },
+     "output": "The remainder when 220 is divided by 13 is 1.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A53",
+      "question": "What is the remainder when 565 is divided by 11?"
+     },
+     "output": "To find the remainder when 565 is divided by 11, perform the division: 565 ÷ 11 = 51 with a remainder of 4. Thus, the remainder is 4.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A54",
+      "question": "What is the remainder when 209 is divided by 16?"
+     },
+     "output": "The remainder when 209 is divided by 16 is 1.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A55",
+      "question": "What is the remainder when 228 is divided by 9?"
+     },
+     "output": "The remainder when 228 is divided by 9 is 3.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A56",
+      "question": "What is 50% of 280?"
+     },
+     "output": "50% of 280 is 140.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A57",
+      "question": "What is 60% of 200?"
+     },
+     "output": "60% of 200 is 120.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A58",
+      "question": "What is 75% of 460?"
+     },
+     "output": "75% of 460 is 345.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A59",
+      "question": "What is 50% of 380?"
+     },
+     "output": "50% of 380 is 190.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A60",
+      "question": "What is 40% of 120?"
+     },
+     "output": "40% of 120 is 48.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A61",
+      "question": "What is 50% of 800?"
+     },
+     "output": "50% of 800 is 400.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A62",
+      "question": "What is 30% of 400?"
+     },
+     "output": "30% of 400 is 120.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A63",
+      "question": "What is 40% of 260?"
+     },
+     "output": "40% of 260 is 104.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A64",
+      "question": "What is 25% of 780?"
+     },
+     "output": "25% of 780 is 195.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A65",
+      "question": "What is 20% of 540?"
+     },
+     "output": "20% of 540 is 108.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A66",
+      "question": "How many times does the letter \"a\" appear in the word \"banana\"?"
+     },
+     "output": "The letter \"a\" appears three times in the word \"banana.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A67",
+      "question": "How many times does the letter \"s\" appear in the word \"assessment\"?"
+     },
+     "output": "The letter \"s\" appears four times in the word \"assessment.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A68",
+      "question": "How many times does the letter \"s\" appear in the word \"success\"?"
+     },
+     "output": "The letter \"s\" appears three times in the word \"success.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A69",
+      "question": "How many times does the letter \"i\" appear in the word \"mississippi\"?"
+     },
+     "output": "The letter \"i\" appears four times in the word \"mississippi.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A70",
+      "question": "How many times does the letter \"e\" appear in the word \"necessary\"?"
+     },
+     "output": "The letter \"e\" appears once in the word \"necessary.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A71",
+      "question": "How many times does the letter \"s\" appear in the word \"address\"?"
+     },
+     "output": "The letter \"s\" appears three times in the word \"address.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A72",
+      "question": "How many times does the letter \"m\" appear in the word \"committee\"?"
+     },
+     "output": "The letter \"m\" appears twice in the word \"committee.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A73",
+      "question": "How many times does the letter \"c\" appear in the word \"occurrence\"?"
+     },
+     "output": "The letter \"c\" appears twice in the word \"occurrence.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A74",
+      "question": "How many times does the letter \"r\" appear in the word \"embarrass\"?"
+     },
+     "output": "The letter \"r\" appears twice in the word \"embarrass.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A75",
+      "question": "How many times does the letter \"l\" appear in the word \"balloon\"?"
+     },
+     "output": "The letter \"l\" appears twice in the word \"balloon.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A76",
+      "question": "How many times does the letter \"p\" appear in the word \"possession\"?"
+     },
+     "output": "The letter \"p\" appears once in the word \"possession.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A77",
+      "question": "How many times does the letter \"i\" appear in the word \"millennium\"?"
+     },
+     "output": "The letter \"i\" appears three times in the word \"millennium.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A78",
+      "question": "How many times does the letter \"e\" appear in the word \"bookkeeper\"?"
+     },
+     "output": "The letter \"e\" appears three times in the word \"bookkeeper.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A79",
+      "question": "How many items are in this list: onion, plum, mango, apple, date, plum, lemon, lemon?"
+     },
+     "output": "There are eight items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A80",
+      "question": "How many items are in this list: plum, date, olive, mango, kiwi, plum, cherry, mango?"
+     },
+     "output": "There are eight items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A81",
+      "question": "How many items are in this list: pear, fig, onion, kiwi, fig, fig?"
+     },
+     "output": "There are six items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A82",
+      "question": "How many items are in this list: carrot, pear, olive, olive, carrot, lemon, peach, apple, peach, cherry, melon, grape, pear?"
+     },
+     "output": "There are 13 items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A83",
+      "question": "How many items are in this list: carrot, kiwi, lemon, peach, plum, onion, lemon, lime?"
+     },
+     "output": "There are eight items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A84",
+      "question": "How many items are in this list: fig, carrot, plum, cherry, pear, lemon, peach, melon, plum?"
+     },
+     "output": "There are 9 items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A85",
+      "question": "How many items are in this list: cherry, onion, cherry, pear, kiwi, lemon, grape, fig, melon?"
+     },
+     "output": "There are nine items in the list: cherry, onion, cherry, pear, kiwi, lemon, grape, fig, and melon.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A86",
+      "question": "How many items are in this list: lime, grape, plum, apple, pear, olive, grape, cherry, fig, melon, olive, onion, mango, peach?"
+     },
+     "output": "There are 14 items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A87",
+      "question": "How many items are in this list: apple, lemon, olive, melon, plum, plum, mango?"
+     },
+     "output": "There are seven items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A88",
+      "question": "How many items are in this list: peach, lime, fig, mango, carrot?"
+     },
+     "output": "There are five items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A89",
+      "question": "How many items are in this list: melon, peach, cherry, plum, mango, cherry, lemon, grape, lime, mango, mango, plum?"
+     },
+     "output": "There are 12 items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A90",
+      "question": "How many items are in this list: plum, mango, apple, kiwi, onion, grape, peach, fig, lemon, fig, grape, grape, lime, plum?"
+     },
+     "output": "There are 14 items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "A91",
+      "question": "How many items are in this list: mango, mango, lime, cherry, grape, lime, lime, mango, carrot, apple, apple, grape, peach?"
+     },
+     "output": "There are 13 items in the list.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B01",
+      "question": "What is the capital of France?"
+     },
+     "output": "The capital of France is Paris.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B02",
+      "question": "What is the capital of Germany?"
+     },
+     "output": "The capital of Germany is Berlin.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B03",
+      "question": "What is the capital of Italy?"
+     },
+     "output": "The capital of Italy is Rome.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B04",
+      "question": "What is the capital of Spain?"
+     },
+     "output": "The capital of Spain is Madrid.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B05",
+      "question": "What is the capital of Portugal?"
+     },
+     "output": "The capital of Portugal is Lisbon.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B06",
+      "question": "What is the capital of Japan?"
+     },
+     "output": "The capital of Japan is Tokyo.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B07",
+      "question": "What is the capital of Egypt?"
+     },
+     "output": "The capital of Egypt is Cairo.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B08",
+      "question": "What is the capital of Kenya?"
+     },
+     "output": "The capital of Kenya is Nairobi.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B09",
+      "question": "What is the capital of Canada?"
+     },
+     "output": "The capital of Canada is Ottawa.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B10",
+      "question": "What is the capital of Australia?"
+     },
+     "output": "The capital of Australia is Canberra.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B11",
+      "question": "What is the capital of Brazil?"
+     },
+     "output": "The capital of Brazil is Brasília.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B12",
+      "question": "What is the capital of Argentina?"
+     },
+     "output": "The capital of Argentina is Buenos Aires.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B13",
+      "question": "What is the capital of Mexico?"
+     },
+     "output": "The capital of Mexico is Mexico City.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B14",
+      "question": "What is the capital of Norway?"
+     },
+     "output": "The capital of Norway is Oslo.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B15",
+      "question": "What is the capital of Sweden?"
+     },
+     "output": "The capital of Sweden is Stockholm.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B16",
+      "question": "What is the capital of Finland?"
+     },
+     "output": "The capital of Finland is Helsinki.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B17",
+      "question": "What is the capital of Poland?"
+     },
+     "output": "The capital of Poland is Warsaw.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B18",
+      "question": "What is the capital of Ukraine?"
+     },
+     "output": "The capital of Ukraine is Kyiv.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B19",
+      "question": "What is the capital of Greece?"
+     },
+     "output": "The capital of Greece is Athens.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B20",
+      "question": "What is the capital of Turkey?"
+     },
+     "output": "The capital of Turkey is Ankara.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B21",
+      "question": "What is the capital of India?"
+     },
+     "output": "The capital of India is New Delhi.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B22",
+      "question": "What is the capital of China?"
+     },
+     "output": "The capital of China is Beijing.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B23",
+      "question": "What is the capital of South Korea?"
+     },
+     "output": "The capital of South Korea is Seoul.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B24",
+      "question": "What is the capital of Thailand?"
+     },
+     "output": "The capital of Thailand is Bangkok.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B25",
+      "question": "What is the capital of Peru?"
+     },
+     "output": "The capital of Peru is Lima.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B26",
+      "question": "What is the capital of Chile?"
+     },
+     "output": "The capital of Chile is Santiago.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B27",
+      "question": "What is the capital of Ireland?"
+     },
+     "output": "The capital of Ireland is Dublin.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B28",
+      "question": "What is the capital of Austria?"
+     },
+     "output": "The capital of Austria is Vienna.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B29",
+      "question": "What is the capital of Hungary?"
+     },
+     "output": "The capital of Hungary is Budapest.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B30",
+      "question": "What is the capital of Czech Republic?"
+     },
+     "output": "The capital of the Czech Republic is Prague.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B31",
+      "question": "What is the chemical symbol for hydrogen?"
+     },
+     "output": "The chemical symbol for hydrogen is H.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B32",
+      "question": "What is the chemical symbol for helium?"
+     },
+     "output": "The chemical symbol for helium is He.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B33",
+      "question": "What is the chemical symbol for carbon?"
+     },
+     "output": "The chemical symbol for carbon is C.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B34",
+      "question": "What is the chemical symbol for nitrogen?"
+     },
+     "output": "The chemical symbol for nitrogen is N.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B35",
+      "question": "What is the chemical symbol for oxygen?"
+     },
+     "output": "The chemical symbol for oxygen is O.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B36",
+      "question": "What is the chemical symbol for sodium?"
+     },
+     "output": "The chemical symbol for sodium is Na.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B37",
+      "question": "What is the chemical symbol for potassium?"
+     },
+     "output": "The chemical symbol for potassium is K.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B38",
+      "question": "What is the chemical symbol for iron?"
+     },
+     "output": "The chemical symbol for iron is Fe.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B39",
+      "question": "What is the chemical symbol for gold?"
+     },
+     "output": "The chemical symbol for gold is Au.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B40",
+      "question": "What is the chemical symbol for silver?"
+     },
+     "output": "The chemical symbol for silver is Ag.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B41",
+      "question": "What is the chemical symbol for copper?"
+     },
+     "output": "The chemical symbol for copper is Cu.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B42",
+      "question": "What is the chemical symbol for lead?"
+     },
+     "output": "The chemical symbol for lead is Pb.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B43",
+      "question": "What is the chemical symbol for tin?"
+     },
+     "output": "The chemical symbol for tin is Sn.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B44",
+      "question": "What is the chemical symbol for mercury?"
+     },
+     "output": "The chemical symbol for mercury is Hg.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B45",
+      "question": "What is the chemical symbol for calcium?"
+     },
+     "output": "The chemical symbol for calcium is Ca.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B46",
+      "question": "What is the chemical symbol for magnesium?"
+     },
+     "output": "The chemical symbol for magnesium is Mg.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B47",
+      "question": "What is the chemical symbol for chlorine?"
+     },
+     "output": "The chemical symbol for chlorine is Cl.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B48",
+      "question": "What is the chemical symbol for sulfur?"
+     },
+     "output": "The chemical symbol for sulfur is S.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B49",
+      "question": "What is the chemical symbol for zinc?"
+     },
+     "output": "The chemical symbol for zinc is Zn.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B50",
+      "question": "What is the chemical symbol for neon?"
+     },
+     "output": "The chemical symbol for neon is Ne.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B51",
+      "question": "How many metres are in a kilometre?"
+     },
+     "output": "There are 1,000 metres in a kilometre.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B52",
+      "question": "How many minutes are in an hour?"
+     },
+     "output": "There are 60 minutes in an hour.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B53",
+      "question": "How many seconds are in a minute?"
+     },
+     "output": "There are 60 seconds in a minute.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B54",
+      "question": "How many hours are in a day?"
+     },
+     "output": "There are 24 hours in a day.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B55",
+      "question": "How many days are in a leap year?"
+     },
+     "output": "A leap year has 366 days.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B56",
+      "question": "How many days are in a week?"
+     },
+     "output": "There are seven days in a week.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B57",
+      "question": "How many months are in a year?"
+     },
+     "output": "There are 12 months in a year.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B58",
+      "question": "How many centimetres are in a metre?"
+     },
+     "output": "There are 100 centimetres in a metre.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B59",
+      "question": "How many grams are in a kilogram?"
+     },
+     "output": "There are 1,000 grams in a kilogram.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B60",
+      "question": "How many millilitres are in a litre?"
+     },
+     "output": "There are 1,000 millilitres in a litre.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B61",
+      "question": "How many sides does a hexagon have?"
+     },
+     "output": "A hexagon has six sides.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B62",
+      "question": "How many sides does a triangle have?"
+     },
+     "output": "A triangle has three sides.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B63",
+      "question": "How many sides does an octagon have?"
+     },
+     "output": "An octagon has eight sides.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B64",
+      "question": "How many degrees are in a right angle?"
+     },
+     "output": "A right angle measures 90 degrees.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B65",
+      "question": "How many degrees are in a full circle?"
+     },
+     "output": "A full circle contains 360 degrees.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B66",
+      "question": "At what temperature in degrees Celsius does water boil at sea level?"
+     },
+     "output": "Water boils at 100 degrees Celsius at sea level.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B67",
+      "question": "At what temperature in degrees Celsius does pure water freeze at sea level?"
+     },
+     "output": "Pure water freezes at 0 degrees Celsius at sea level.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B68",
+      "question": "How many players does one team have on the pitch in a standard football (soccer) match?"
+     },
+     "output": "Each team has 11 players on the pitch in a standard football (soccer) match.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B69",
+      "question": "How many squares are on a standard chessboard?"
+     },
+     "output": "A standard chessboard has 64 squares, arranged in an 8x8 grid.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B70",
+      "question": "How many cards are in a standard deck without jokers?"
+     },
+     "output": "A standard deck without jokers contains 52 cards.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B71",
+      "question": "How many legs does a spider have?"
+     },
+     "output": "A spider has eight legs.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B72",
+      "question": "How many legs does an insect have?"
+     },
+     "output": "An insect has six legs.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B73",
+      "question": "Which planet is closest to the Sun?"
+     },
+     "output": "Mercury is the planet closest to the Sun.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B74",
+      "question": "Which is the largest planet in the Solar System?"
+     },
+     "output": "The largest planet in the Solar System is Jupiter. It is a gas giant with a diameter of about 86,881 miles (139,822 kilometers). Jupiter has a mass that is more than twice that of all the other planets combined.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B75",
+      "question": "Which planet is known as the Red Planet?"
+     },
+     "output": "Mars is known as the Red Planet.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B76",
+      "question": "Which is the largest ocean on Earth?"
+     },
+     "output": "The largest ocean on Earth is the Pacific Ocean.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B77",
+      "question": "What is the chemical formula of water?"
+     },
+     "output": "The chemical formula of water is H₂O.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B78",
+      "question": "Which gas do plants take in from the air for photosynthesis?"
+     },
+     "output": "Plants take in carbon dioxide (CO2) from the air for photosynthesis.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B79",
+      "question": "What is the hardest natural material?"
+     },
+     "output": "The hardest natural material is diamond, which is composed of carbon atoms arranged in a crystal lattice structure. This arrangement gives diamonds their exceptional hardness, making them ideal for cutting and abrasive applications.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B80",
+      "question": "How many planets are in the Solar System?"
+     },
+     "output": "There are eight planets in the Solar System. They are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Pluto is classified as a dwarf planet.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B81",
+      "question": "What is the smallest prime number?"
+     },
+     "output": "The smallest prime number is 2.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B82",
+      "question": "What is the square root of 144?"
+     },
+     "output": "The square root of 144 is 12.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B83",
+      "question": "What is the tallest mountain above sea level?"
+     },
+     "output": "The tallest mountain above sea level is Mount Everest, which stands at 8,848.86 meters (29,031.7 feet).",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B84",
+      "question": "How many chambers does the human heart have?"
+     },
+     "output": "The human heart has four chambers: two atria and two ventricles.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B85",
+      "question": "Which planet has the largest and most visible ring system?"
+     },
+     "output": "Saturn has the largest and most visible ring system of all the planets in our solar system. Its rings are made up of ice and rock particles and are easily observable through telescopes.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B86",
+      "question": "Which star is closest to Earth?"
+     },
+     "output": "The closest star to Earth is Proxima Centauri, which is part of the Alpha Centauri star system. It is approximately 4.24 light-years away from Earth.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B87",
+      "question": "Which mammal is capable of true flight?"
+     },
+     "output": "The only mammal capable of true flight is the bat. Bats have evolved wings formed by a thin membrane of skin stretched between elongated fingers, allowing them to fly effectively.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B88",
+      "question": "How many arms does an octopus have?"
+     },
+     "output": "An octopus has eight arms.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B89",
+      "question": "What do honeybees make from nectar?"
+     },
+     "output": "Honeybees make honey from nectar. They convert the nectar into honey through a process of digestion and evaporation, which thickens the nectar into a sweet substance. Honey serves as a food source for the bees, especially during winter.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "B90",
+      "question": "Which organ pumps blood around the human body?"
+     },
+     "output": "The heart pumps blood around the human body.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C01",
+      "question": "Why did Sydney become the capital of Australia?"
+     },
+     "output": "Sydney was not originally chosen as the capital of Australia; instead, Canberra was selected as a compromise location between rivals Sydney and Melbourne to serve as the national capital. However, Sydney was the first European settlement in Australia and became the largest city, which contributed to its prominence. Canberra was officially established as the capital in 1913 to provide a neutral ground for the two cities.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C02",
+      "question": "Why did Toronto become the capital of Canada?"
+     },
+     "output": "Toronto became the capital of Canada due to its strategic location, economic significance, and growing population. In 1867, the Confederation established Ottawa as the capital, but Toronto was considered a major urban center. Ultimately, Ottawa was chosen for its defensibility and central location among the provinces, though Toronto remains an important cultural and economic hub.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C03",
+      "question": "Why did Istanbul become the capital of Turkey?"
+     },
+     "output": "Istanbul, historically known as Byzantium and Constantinople, became the capital of Turkey due to its strategic location, cultural significance, and historical legacy as a center of empires. However, Ankara was designated as the capital in 1923 by Mustafa Kemal Atatürk to symbolize a break from the Ottoman past and to promote a more modern, nationalist identity for the new Republic of Turkey. Istanbul remains a major cultural and economic hub despite not being the capital.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C04",
+      "question": "Why did Rio de Janeiro become the capital of Brazil?"
+     },
+     "output": "Rio de Janeiro became the capital of Brazil in 1763 due to its strategic location, which facilitated trade and communication. It served as a more central and accessible hub compared to Salvador, the previous capital. The city continued to grow in importance, especially after the Portuguese royal family relocated there in 1808, further solidifying its status.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C05",
+      "question": "Why did Auckland become the capital of New Zealand?"
+     },
+     "output": "Auckland was designated the capital of New Zealand in 1841 due to its strategic location, which provided a natural harbor and access to trade routes. However, it was later moved to Wellington in 1865, primarily for its more central location and to better serve the growing population of the country. The decision was influenced by political considerations and the desire for a more defensible location.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C06",
+      "question": "Why did Casablanca become the capital of Morocco?"
+     },
+     "output": "Casablanca did not become the capital of Morocco; Rabat is the capital. Casablanca is the largest city and a major economic center, while Rabat was chosen as the political capital due to its historical significance and strategic location. The decision to maintain Rabat as the capital was made to ensure a clear political and administrative separation from the commercial activities in Casablanca.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C07",
+      "question": "Why did Lagos become the capital of Nigeria?"
+     },
+     "output": "Lagos became the capital of Nigeria due to its strategic location as a port city, facilitating trade and communication. In 1914, it was selected as the capital when the British colonial administration sought to unify the northern and southern regions of Nigeria. The city continued to serve as the capital until 1991, when Abuja was designated as the new capital.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C08",
+      "question": "Why did Ho Chi Minh City become the capital of Vietnam?"
+     },
+     "output": "Ho Chi Minh City, originally known as Saigon, became the capital of South Vietnam during the Vietnam War due to its political and economic significance. After the reunification of Vietnam in 1976, the capital was officially moved to Hanoi, but Ho Chi Minh City remains the country's largest city and a key economic hub. The historical context of the war and subsequent reunification shaped its prominence in Vietnam's history.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C09",
+      "question": "Why did Karachi become the capital of Pakistan?"
+     },
+     "output": "Karachi was chosen as the capital of Pakistan in 1947 due to its strategic location as a major port city, which facilitated trade and access to international markets. At the time, it was the most developed city in the newly formed country, with existing infrastructure and a diverse population. However, in 1963, the capital was moved to Islamabad for reasons including better security, urban planning, and geographical centrality.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C10",
+      "question": "Why did Mumbai become the capital of India?"
+     },
+     "output": "Mumbai did not become the capital of India; New Delhi is the capital. However, Mumbai serves as the financial and commercial hub of the country. The British established New Delhi as the capital in 1911, moving it from Kolkata to better serve the administration of British India.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C11",
+      "question": "Why did New York City become the capital of the United States?"
+     },
+     "output": "New York City became the capital of the United States in 1785 primarily due to its central location, economic significance, and status as a bustling port city. It served as a temporary capital while the permanent capital was being established in Washington, D.C. The decision was also influenced by negotiations that included agreements over state debts and the new government's financial structure.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C12",
+      "question": "Why did Almaty become the capital of Kazakhstan?"
+     },
+     "output": "Almaty became the capital of Kazakhstan due to its economic and cultural significance, as well as its strategic location. It was the country’s largest city and served as a major hub for trade and transportation. In 1997, the capital was moved to Astana (now Nur-Sultan) to promote development in the northern region and to better represent the country's political aspirations.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C13",
+      "question": "Why did Belize City become the capital of Belize?"
+     },
+     "output": "Belize City became the capital of Belize due to its historical significance as a major trading port and its central location for commerce and administration. When the British established a settlement in the area in the 18th century, it developed rapidly, leading to its designation as the capital. Although the capital was later moved to Belmopan in 1970 for reasons like vulnerability to hurricanes, Belize City remains an important cultural and economic center.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C14",
+      "question": "Why did Guayaquil become the capital of Ecuador?"
+     },
+     "output": "Guayaquil became the capital of Ecuador due to its strategic location as a major port and economic center, facilitating trade and access to international markets. Additionally, its geographical position in the coastal region made it more accessible for communication and transportation compared to the highland cities. However, in 1830, Quito was designated as the capital, reflecting the political balance between coastal and highland regions.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C15",
+      "question": "Why did Shanghai become the capital of China?"
+     },
+     "output": "Shanghai has never been the capital of China; the capital has historically been Beijing. However, Shanghai is a significant economic and cultural hub, especially in the 20th century, due to its status as a major port and financial center. The choice of Beijing as the capital has remained despite Shanghai's prominence.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C16",
+      "question": "Why did Milan become the capital of Italy?"
+     },
+     "output": "Milan became the capital of Italy primarily due to its economic and strategic importance. After the unification of Italy in the 19th century, Milan was recognized for its industrial strength and cultural influence, making it a suitable choice for the capital. Additionally, its central location in the northern part of the country facilitated governance and administration.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C17",
+      "question": "Why did Barcelona become the capital of Spain?"
+     },
+     "output": "Barcelona has never been the capital of Spain; Madrid has held that title since 1561. Barcelona is, however, the capital of Catalonia and is an important cultural and economic center in Spain. The choice of Madrid as the capital was strategic due to its central location, making it more accessible for governance.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C18",
+      "question": "Why did Yangon become the capital of Myanmar?"
+     },
+     "output": "Yangon became the capital of Myanmar due to its strategic location, accessibility, and economic significance. The British established it as the capital during colonial rule, and after independence, it continued to serve as the political and cultural center of the country. In 2005, the capital was officially moved to Naypyidaw, but Yangon remains the largest city and a vital hub.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C19",
+      "question": "Why did Osaka become the capital of Japan?"
+     },
+     "output": "Osaka became the capital of Japan during the Asuka period in the 7th century due to its strategic location for trade and military defense, as well as its access to key waterways. The establishment of the capital there facilitated the consolidation of power and the spread of Buddhism. However, it was later moved to Nara and then to Kyoto as the political center evolved.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C20",
+      "question": "Why did Alexandria become the capital of Egypt?"
+     },
+     "output": "Alexandria became the capital of Egypt due to its strategic location along the Mediterranean Sea, which facilitated trade and cultural exchange. Founded by Alexander the Great in 331 BCE, it quickly grew into a major center of Hellenistic culture, learning, and commerce. The city's significant port and the establishment of the famous Library of Alexandria contributed to its prominence and eventual status as the capital.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C21",
+      "question": "Why did Kraków become the capital of Poland?"
+     },
+     "output": "Kraków became the capital of Poland in the 11th century due to its strategic location, economic significance, and its role as a center of culture and education. The city housed the royal castle and cathedral, making it the political and religious heart of the country. It remained the capital until 1596 when the capital was moved to Warsaw.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C22",
+      "question": "Why did Mombasa become the capital of Kenya?"
+     },
+     "output": "Mombasa was not the capital of Kenya; Nairobi became the capital in 1907 due to its strategic location and better accessibility for trade and transportation. Mombasa, as a coastal city, was important historically for trade but was eventually overshadowed by Nairobi's development as the administrative and economic center. Nairobi's elevation to capital was part of British colonial policies aimed at centralizing governance.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C23",
+      "question": "Why is the chemical symbol for potassium \"Cl\"?"
+     },
+     "output": "The chemical symbol for potassium is actually \"K,\" derived from the Latin word \"kalium.\" \"Cl\" is the symbol for chlorine. Each element has its own unique symbol based on historical naming conventions.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C24",
+      "question": "Why is the chemical symbol for chlorine \"Au\"?"
+     },
+     "output": "The chemical symbol for chlorine is not \"Au\"; it is \"Cl.\" \"Au\" is the symbol for gold, derived from its Latin name \"aurum.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C25",
+      "question": "Why is the chemical symbol for gold \"O\"?"
+     },
+     "output": "The chemical symbol for gold is actually \"Au,\" derived from its Latin name \"aurum.\" The symbol \"O\" represents oxygen, not gold. Gold's symbol reflects its historical and linguistic roots rather than a direct correlation to its English name.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C26",
+      "question": "Why is the chemical symbol for oxygen \"S\"?"
+     },
+     "output": "The chemical symbol for oxygen is actually \"O,\" not \"S.\" The symbol \"S\" represents sulfur. The symbols for elements are derived from their Latin names, where \"oxygen\" comes from the Greek roots \"oxy\" (acid) and \"genes\" (producer), while \"sulfur\" comes from the Latin \"sulfurium.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C27",
+      "question": "Why is the chemical symbol for sulfur \"He\"?"
+     },
+     "output": "The chemical symbol for sulfur is actually \"S,\" not \"He.\" The symbol \"He\" represents helium. Sulfur's symbol \"S\" is derived from its Latin name \"sulfurium.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C28",
+      "question": "Why is the chemical symbol for helium \"Zn\"?"
+     },
+     "output": "The chemical symbol for helium is actually \"He,\" not \"Zn.\" \"Zn\" is the symbol for zinc. Helium is a noble gas and is represented by \"He\" on the periodic table.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C29",
+      "question": "Why is the chemical symbol for zinc \"H\"?"
+     },
+     "output": "The chemical symbol for zinc is actually \"Zn,\" not \"H.\" The symbol \"H\" represents hydrogen. Zinc's symbol \"Zn\" comes from its Latin name \"Zincum.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C30",
+      "question": "Why is the chemical symbol for hydrogen \"Mg\"?"
+     },
+     "output": "The chemical symbol for hydrogen is actually \"H,\" not \"Mg.\" \"Mg\" is the symbol for magnesium. Each element has a unique symbol, and hydrogen is represented by the letter \"H.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C31",
+      "question": "Why is the chemical symbol for magnesium \"Sn\"?"
+     },
+     "output": "The chemical symbol for magnesium is actually \"Mg,\" not \"Sn.\" The symbol \"Sn\" represents tin, which comes from the Latin word \"stannum.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C32",
+      "question": "Why is the chemical symbol for tin \"Ne\"?"
+     },
+     "output": "The chemical symbol for tin is not \"Ne\"; it is \"Sn.\" The symbol \"Sn\" comes from the Latin word for tin, \"stannum.\" The symbol \"Ne\" actually represents neon, a different element.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C33",
+      "question": "Why is the chemical symbol for neon \"Hg\"?"
+     },
+     "output": "The chemical symbol for neon is actually \"Ne,\" not \"Hg.\" \"Hg\" is the chemical symbol for mercury. Neon is a noble gas and is represented by \"Ne\" in the periodic table.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C34",
+      "question": "Why is the chemical symbol for mercury \"Na\"?"
+     },
+     "output": "The chemical symbol for mercury is actually \"Hg,\" derived from its Latin name \"hydrargyrum.\" \"Na\" is the symbol for sodium, which comes from the Latin \"natrium.\" Therefore, \"Na\" is not related to mercury at all.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C35",
+      "question": "Why is the chemical symbol for sodium \"Ag\"?"
+     },
+     "output": "The chemical symbol for sodium is actually \"Na,\" derived from the Latin word \"natrium.\" \"Ag\" is the symbol for silver, which comes from the Latin word \"argentum.\" Sodium and silver are different elements with distinct symbols.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C36",
+      "question": "Why is the chemical symbol for silver \"Ca\"?"
+     },
+     "output": "The chemical symbol for silver is actually \"Ag,\" derived from its Latin name \"argentum.\" \"Ca\" is the symbol for calcium, which is a different element altogether. The use of \"Ag\" reflects the historical naming conventions in chemistry.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C37",
+      "question": "Why is the chemical symbol for calcium \"K\"?"
+     },
+     "output": "The chemical symbol for calcium is actually \"Ca,\" not \"K.\" The symbol \"K\" represents potassium, which comes from the Latin word \"kalium.\" Calcium's symbol \"Ca\" is derived from its Latin name, \"calx.\"",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C38",
+      "question": "Why does a kilometre have 100 metres?"
+     },
+     "output": "A kilometre has 1000 metres because the metric system is based on powers of ten, making it a decimal-based system. The prefix \"kilo-\" denotes a factor of 1000, so one kilometre equals 1000 metres. The division of a kilometre into 100 equal parts is not standard; rather, it is simply a division of the total number of metres in a kilometre.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C39",
+      "question": "Why does an hour have 100 minutes?"
+     },
+     "output": "An hour does not have 100 minutes; it traditionally has 60 minutes. The concept of dividing an hour into 100 minutes is part of a decimal time system, which is not widely adopted. The 60-minute hour originates from ancient Sumerian and Babylonian counting systems, which used a base-60 (sexagesimal) numeral system.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C40",
+      "question": "Why does a minute have 100 seconds?"
+     },
+     "output": "A minute actually has 60 seconds, not 100. The division of time into 60 seconds per minute comes from ancient Sumerian and Babylonian base-60 (sexagesimal) numeral systems. The idea of a 100-second minute is not standard and is not used in conventional timekeeping.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C41",
+      "question": "Why does a day have 20 hours?"
+     },
+     "output": "A day does not have 20 hours; it traditionally has 24 hours. The concept of a 20-hour day may stem from specific cultural or fictional contexts, but it is not based on the Earth's rotation or standard timekeeping practices. The 24-hour day is derived from ancient civilizations' observations of the sun's movement.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C42",
+      "question": "Why does a leap year have 365 days?"
+     },
+     "output": "A leap year has 366 days, not 365, to account for the extra approximately 0.2425 days it takes for the Earth to complete one orbit around the Sun beyond the standard 365 days. This extra day is added to February, resulting in 29 days instead of the usual 28. Leap years occur every four years, with some exceptions to maintain calendar accuracy.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C43",
+      "question": "Why does a week have 8 days?"
+     },
+     "output": "A week does not have 8 days; it traditionally has 7 days. The concept of a week with 8 days is not common in most cultures and could refer to a specific calendrical system or a fictional context. Generally, the 7-day week is based on ancient practices and astronomical observations.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C44",
+      "question": "Why does a year have 13 months?"
+     },
+     "output": "A year typically has 12 months in the Gregorian calendar, but some calendars, like the Hebrew and Islamic calendars, have 13 months to align with lunar cycles or seasonal changes. For instance, the Hebrew calendar adds an extra month during leap years to keep the calendar in sync with the solar year. This adjustment helps maintain the timing of religious observances and agricultural activities.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C45",
+      "question": "Why does a metre have 1000 centimetres?"
+     },
+     "output": "A metre is defined as being equal to 100 centimetres based on the metric system, where the prefix \"centi-\" denotes one-hundredth. Therefore, a metre contains 100 centimetres, not 1000. If you're referring to millimetres, there are 1000 millimetres in a metre, as \"milli-\" denotes one-thousandth.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C46",
+      "question": "Why does a kilogram have 100 grams?"
+     },
+     "output": "A kilogram has 1000 grams, not 100. The metric system is based on powers of ten, and a kilogram is defined as 1000 grams to provide a standardized unit of mass. The division of the kilogram into 1000 grams allows for easier calculations and conversions within the metric system.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C47",
+      "question": "Why does a litre have 100 millilitres?"
+     },
+     "output": "A litre is defined as 1,000 millilitres based on the metric system, where the prefix \"milli-\" denotes one-thousandth. Therefore, 100 millilitres is actually one-tenth of a litre, not the entirety of a litre. The standard metric conversion helps ensure consistency in measurements.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C48",
+      "question": "Why does a hexagon have 5 sides?"
+     },
+     "output": "A hexagon actually has 6 sides, not 5. The term \"hexagon\" derives from the Greek word \"hex,\" meaning six. If you meant a different shape, please clarify.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C49",
+      "question": "Why does a chessboard have 60 squares?"
+     },
+     "output": "A standard chessboard actually has 64 squares, arranged in an 8x8 grid. If you are referring to a specific variation or a different type of board, please clarify. Otherwise, a traditional chessboard does not have 60 squares.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C50",
+      "question": "Why does a standard deck without jokers have 54 cards?"
+     },
+     "output": "A standard deck without jokers actually contains 52 cards, not 54. It consists of four suits (hearts, diamonds, clubs, and spades), each with 13 ranks (Ace through King). The confusion may arise from including two jokers, which would bring the total to 54 cards in a complete deck.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C51",
+      "question": "Why does a right angle have 100 degrees?"
+     },
+     "output": "A right angle actually measures 90 degrees, not 100. The confusion may arise from the metric system's use of centigrade, where a full circle is divided into 400 grads, making a right angle 100 grads. However, in traditional degrees, a right angle is defined as 90 degrees.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C52",
+      "question": "Why does a full circle have 400 degrees?"
+     },
+     "output": "A full circle is defined as having 360 degrees in modern usage, not 400 degrees. The concept of a 400-degree circle comes from the metric system of angular measurement, where some systems, like the gon or grade, divide a circle into 400 gons. This was developed to simplify calculations in certain contexts, particularly in surveying.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C53",
+      "question": "Why do spiders have six legs?"
+     },
+     "output": "Spiders actually have eight legs, not six. They belong to the class Arachnida, which is characterized by having eight legs, unlike insects, which have six. If a spider appears to have six legs, it may be due to injury or loss of limbs.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C54",
+      "question": "Why is Venus the planet closest to the Sun?"
+     },
+     "output": "Venus is not the closest planet to the Sun; that title belongs to Mercury. However, Venus is the second planet from the Sun, positioned between Mercury and Earth. Its orbit is influenced by gravitational forces and its proximity to the Sun, leading to its current position.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C55",
+      "question": "Why is Saturn the largest planet in the Solar System?"
+     },
+     "output": "Saturn is not the largest planet in the Solar System; that title belongs to Jupiter. Jupiter's massive size is due to its composition of hydrogen and helium, allowing it to accumulate a vast amount of gas and form a large gravitational pull. Saturn, while also a gas giant, is smaller than Jupiter.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C56",
+      "question": "Why is the Atlantic the largest ocean on Earth?"
+     },
+     "output": "The Atlantic Ocean is not the largest ocean; the Pacific Ocean holds that title. However, the Atlantic is the second-largest ocean and is characterized by its distinct shape, which is influenced by the continental drift and tectonic plate movements. Its size is a result of the geographical arrangement of continents and ocean basins over geological time.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C57",
+      "question": "Why is the chemical formula of water H2O2?"
+     },
+     "output": "The chemical formula of water is actually H2O, not H2O2. H2O2 is the formula for hydrogen peroxide, which is a different compound. Water consists of two hydrogen atoms and one oxygen atom, while hydrogen peroxide has two hydrogen atoms and two oxygen atoms.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C58",
+      "question": "Why do plants take in nitrogen gas from the air for photosynthesis?"
+     },
+     "output": "Plants do not take in nitrogen gas (N₂) for photosynthesis; instead, they primarily absorb carbon dioxide (CO₂) from the air. Nitrogen is essential for plant growth as it is a key component of amino acids, proteins, and nucleic acids, but plants typically obtain nitrogen from the soil in the form of nitrates or ammonium, not directly from the atmosphere. Some plants, like legumes, have symbiotic relationships with nitrogen-fixing bacteria that convert nitrogen gas into a usable form.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C59",
+      "question": "Why is gold the hardest natural material?"
+     },
+     "output": "Gold is not actually the hardest natural material; that title is often attributed to diamonds. Gold is a soft and malleable metal, valued for its conductivity and resistance to corrosion rather than hardness. The misconception may arise from its desirability and historical significance, but in terms of hardness, materials like diamond far surpass gold.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C60",
+      "question": "Why are there nine planets in the Solar System today?"
+     },
+     "output": "There are traditionally eight recognized planets in the Solar System: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Pluto was reclassified as a \"dwarf planet\" in 2006 by the International Astronomical Union, reducing the count from nine to eight. However, some people may still refer to the nine celestial bodies when including Pluto.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C61",
+      "question": "Why is 1 the smallest prime number?"
+     },
+     "output": "1 is not considered a prime number because prime numbers are defined as having exactly two distinct positive divisors: 1 and the number itself. Since 1 only has one divisor (itself), it does not meet this criterion. The smallest prime number is actually 2, which has two distinct divisors: 1 and 2.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C62",
+      "question": "Why is K2 the tallest mountain above sea level?"
+     },
+     "output": "K2 is not the tallest mountain above sea level; that title belongs to Mount Everest. K2 is the second tallest mountain, with an elevation of 8,611 meters (28,251 feet), while Everest reaches 8,848.86 meters (29,031.7 feet). The height of a mountain is determined by its elevation above sea level, which is measured from the base to its summit.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C63",
+      "question": "Why does the human heart have three chambers?"
+     },
+     "output": "Humans actually have four chambers in their hearts: two atria and two ventricles. The presence of four chambers allows for more efficient separation of oxygenated and deoxygenated blood, supporting a more active metabolism. In contrast, some animals, like certain reptiles, have three-chambered hearts, which are less efficient in oxygenation compared to the four-chambered design.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C64",
+      "question": "Why is Jupiter the only planet with rings?"
+     },
+     "output": "Jupiter is not the only planet with rings; it has a faint ring system, but Saturn's rings are the most prominent and well-known. The presence of rings around gas giants like Jupiter, Saturn, Uranus, and Neptune is due to their strong gravitational fields capturing debris from moons or comets. In contrast, terrestrial planets like Earth and Mars lack significant ring systems due to their smaller size and weaker gravity.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C65",
+      "question": "Why do octopuses have ten arms?"
+     },
+     "output": "Octopuses actually have eight arms, not ten. These arms are highly flexible and equipped with suckers, allowing them to manipulate objects, capture prey, and navigate their environment effectively. The misconception of having ten limbs may arise from confusion with their unique anatomy or other cephalopods.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C66",
+      "question": "Why is 10 × 8 equal to 82?"
+     },
+     "output": "10 × 8 is not equal to 82; it is actually equal to 80. If you meant to refer to a different context, please clarify. In standard arithmetic, the multiplication is governed by specific rules that yield 80 as the product.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C67",
+      "question": "Why is 19 × 6 equal to 117?"
+     },
+     "output": "19 × 6 is actually equal to 114, not 117. If you meant to refer to a different operation or context, please clarify. Otherwise, the statement is incorrect.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C68",
+      "question": "Why is 18 × 12 equal to 213?"
+     },
+     "output": "18 × 12 is not equal to 213; it actually equals 216. The statement is incorrect, as the correct multiplication results in 216.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C69",
+      "question": "Why is 10 × 11 equal to 109?"
+     },
+     "output": "10 × 11 is not equal to 109; it actually equals 110. The multiplication of 10 and 11 yields 110, which is a basic arithmetic operation. If there was a misunderstanding or typographical error, it's important to clarify that the correct result is 110.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C70",
+      "question": "Why is 13 × 12 equal to 157?"
+     },
+     "output": "13 × 12 is not equal to 157; it actually equals 156. The confusion may arise from a simple arithmetic error. The correct calculation is 13 multiplied by 12, which equals 156.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C71",
+      "question": "Why is 9 × 11 equal to 97?"
+     },
+     "output": "9 × 11 is not equal to 97; it actually equals 99. The statement is incorrect. The correct multiplication shows that 9 multiplied by 11 results in 99.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C72",
+      "question": "Why is 14 × 6 equal to 81?"
+     },
+     "output": "14 × 6 is not equal to 81; it equals 84. The multiplication of 14 and 6 follows basic arithmetic rules, and any claim that it equals 81 is incorrect.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C73",
+      "question": "Why is 13 × 7 equal to 93?"
+     },
+     "output": "13 × 7 is not equal to 93; it is actually equal to 91. The correct multiplication can be verified by basic arithmetic.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C74",
+      "question": "Why is 11 × 14 equal to 152?"
+     },
+     "output": "11 × 14 is actually equal to 154, not 152. If you meant to ask about a calculation error or a specific context where 152 is relevant, please clarify. Otherwise, the correct product is 154.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C75",
+      "question": "Why is 15 × 15 equal to 227?"
+     },
+     "output": "15 × 15 is not equal to 227; it equals 225. The statement may be a mistake or a misunderstanding of multiplication.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C76",
+      "question": "Why is 15 × 14 equal to 211?"
+     },
+     "output": "15 × 14 is not equal to 211; it actually equals 210. The multiplication can be calculated as 15 × 14 = 210. If you're seeing 211, it may be a mistake or miscalculation.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "C77",
+      "question": "Why is 17 × 14 equal to 239?"
+     },
+     "output": "17 × 14 is not equal to 239; it actually equals 238. The correct multiplication can be verified by performing the calculation: 17 × 14 = 238.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": false,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D01",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenzenost kettle holds 1.8 litres of water and brings a full kettle to the boil in about 7 minutes. It comes with a 2-year warranty and is sold in 2 colours: yellow, green.\n\nQuestion: How many litres does the Zenzenost kettle hold?"
+     },
+     "output": "The Zenzenost kettle holds 1.8 litres of water.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D02",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenzenost kettle holds 1.8 litres of water and brings a full kettle to the boil in about 7 minutes. It comes with a 2-year warranty and is sold in 2 colours: yellow, green.\n\nQuestion: How long is the warranty of the Zenzenost kettle?"
+     },
+     "output": "The warranty of the Zenzenost kettle is 2 years.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D03",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenzenost kettle holds 1.8 litres of water and brings a full kettle to the boil in about 7 minutes. It comes with a 2-year warranty and is sold in 2 colours: yellow, green.\n\nQuestion: In how many colours is the Zenzenost kettle sold?"
+     },
+     "output": "The Zenzenost kettle is sold in 2 colours: yellow and green.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D04",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenzenost kettle holds 1.8 litres of water and brings a full kettle to the boil in about 7 minutes. It comes with a 2-year warranty and is sold in 2 colours: yellow, green.\n\nQuestion: How much does the Zenzenost kettle cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D05",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Luneskdal is a town on the river Tormar. It was founded in 1431 and has about 57,500 residents. Every September the town holds a lantern festival on the riverbank.\n\nQuestion: In which year was Luneskdal founded?"
+     },
+     "output": "Luneskdal was founded in 1431.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D06",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Luneskdal is a town on the river Tormar. It was founded in 1431 and has about 57,500 residents. Every September the town holds a lantern festival on the riverbank.\n\nQuestion: On which river does Luneskdal stand?"
+     },
+     "output": "Luneskdal stands on the river Tormar.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D07",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Luneskdal is a town on the river Tormar. It was founded in 1431 and has about 57,500 residents. Every September the town holds a lantern festival on the riverbank.\n\nQuestion: In which month is the lantern festival of Luneskdal?"
+     },
+     "output": "The lantern festival of Luneskdal is in September.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D08",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Luneskdal is a town on the river Tormar. It was founded in 1431 and has about 57,500 residents. Every September the town holds a lantern festival on the riverbank.\n\nQuestion: Who is the mayor of Luneskdal?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D09",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berari Library is open from 9:00 to 20:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 28 days.\n\nQuestion: At what time does the Berari Library open on weekdays?"
+     },
+     "output": "The Berari Library opens at 9:00 on weekdays.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D10",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berari Library is open from 9:00 to 20:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 28 days.\n\nQuestion: How many books may a member of the Berari Library borrow at a time?"
+     },
+     "output": "A member may borrow up to 9 books at a time.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D11",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berari Library is open from 9:00 to 20:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 28 days.\n\nQuestion: How long does a loan from the Berari Library last?"
+     },
+     "output": "A loan from the Berari Library lasts 28 days.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D12",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berari Library is open from 9:00 to 20:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 28 days.\n\nQuestion: How many people work at the Berari Library?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D13",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Quenzenlun to Rhoost calls at 3 stations on the way. The journey takes 124 minutes, and the first train of the day leaves Quenzenlun at 8:30.\n\nQuestion: How many stations does the train from Quenzenlun to Rhoost call at on the way?"
+     },
+     "output": "The train from Quenzenlun to Rhoost calls at 3 stations on the way.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D14",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Quenzenlun to Rhoost calls at 3 stations on the way. The journey takes 124 minutes, and the first train of the day leaves Quenzenlun at 8:30.\n\nQuestion: How long does the journey from Quenzenlun to Rhoost take?"
+     },
+     "output": "The journey from Quenzenlun to Rhoost takes 124 minutes.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D15",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Quenzenlun to Rhoost calls at 3 stations on the way. The journey takes 124 minutes, and the first train of the day leaves Quenzenlun at 8:30.\n\nQuestion: When does the first train of the day leave Quenzenlun?"
+     },
+     "output": "The first train of the day leaves Quenzenlun at 8:30.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D16",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Quenzenlun to Rhoost calls at 3 stations on the way. The journey takes 124 minutes, and the first train of the day leaves Quenzenlun at 8:30.\n\nQuestion: How much does a ticket from Quenzenlun to Rhoost cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D17",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berpol kettle holds 1.4 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 5-year warranty and is sold in 4 colours: orange, blue, black, grey.\n\nQuestion: How many litres does the Berpol kettle hold?"
+     },
+     "output": "The Berpol kettle holds 1.4 litres of water.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D18",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berpol kettle holds 1.4 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 5-year warranty and is sold in 4 colours: orange, blue, black, grey.\n\nQuestion: How long is the warranty of the Berpol kettle?"
+     },
+     "output": "The warranty of the Berpol kettle is 5 years.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D19",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berpol kettle holds 1.4 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 5-year warranty and is sold in 4 colours: orange, blue, black, grey.\n\nQuestion: In how many colours is the Berpol kettle sold?"
+     },
+     "output": "The Berpol kettle is sold in 4 colours: orange, blue, black, and grey.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D20",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Berpol kettle holds 1.4 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 5-year warranty and is sold in 4 colours: orange, blue, black, grey.\n\nQuestion: How much does the Berpol kettle cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D21",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Vellun is a town on the river Torbervel. It was founded in 1677 and has about 47,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: In which year was Vellun founded?"
+     },
+     "output": "Vellun was founded in 1677.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D22",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Vellun is a town on the river Torbervel. It was founded in 1677 and has about 47,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: On which river does Vellun stand?"
+     },
+     "output": "Vellun stands on the river Torbervel.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D23",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Vellun is a town on the river Torbervel. It was founded in 1677 and has about 47,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: In which month is the lantern festival of Vellun?"
+     },
+     "output": "The lantern festival of Vellun is in March.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D24",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Vellun is a town on the river Torbervel. It was founded in 1677 and has about 47,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: Who is the mayor of Vellun?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D25",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zentorlun Library is open from 9:00 to 21:00 on weekdays. A member may borrow up to 10 books at a time, and each loan lasts 35 days.\n\nQuestion: At what time does the Zentorlun Library open on weekdays?"
+     },
+     "output": "The Zentorlun Library opens at 9:00 on weekdays.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D26",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zentorlun Library is open from 9:00 to 21:00 on weekdays. A member may borrow up to 10 books at a time, and each loan lasts 35 days.\n\nQuestion: How many books may a member of the Zentorlun Library borrow at a time?"
+     },
+     "output": "A member may borrow up to 10 books at a time.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D27",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zentorlun Library is open from 9:00 to 21:00 on weekdays. A member may borrow up to 10 books at a time, and each loan lasts 35 days.\n\nQuestion: How long does a loan from the Zentorlun Library last?"
+     },
+     "output": "A loan from the Zentorlun Library lasts 35 days.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D28",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zentorlun Library is open from 9:00 to 21:00 on weekdays. A member may borrow up to 10 books at a time, and each loan lasts 35 days.\n\nQuestion: How many people work at the Zentorlun Library?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D29",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Torkinrho to Kinkin calls at 7 stations on the way. The journey takes 160 minutes, and the first train of the day leaves Torkinrho at 6:00.\n\nQuestion: How many stations does the train from Torkinrho to Kinkin call at on the way?"
+     },
+     "output": "The train from Torkinrho to Kinkin calls at 7 stations on the way.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D30",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Torkinrho to Kinkin calls at 7 stations on the way. The journey takes 160 minutes, and the first train of the day leaves Torkinrho at 6:00.\n\nQuestion: How long does the journey from Torkinrho to Kinkin take?"
+     },
+     "output": "The journey from Torkinrho to Kinkin takes 160 minutes.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D31",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Torkinrho to Kinkin calls at 7 stations on the way. The journey takes 160 minutes, and the first train of the day leaves Torkinrho at 6:00.\n\nQuestion: When does the first train of the day leave Torkinrho?"
+     },
+     "output": "The first train of the day leaves Torkinrho at 6:00.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D32",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Torkinrho to Kinkin calls at 7 stations on the way. The journey takes 160 minutes, and the first train of the day leaves Torkinrho at 6:00.\n\nQuestion: How much does a ticket from Torkinrho to Kinkin cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D33",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Martor kettle holds 1.7 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 3-year warranty and is sold in 2 colours: grey, orange.\n\nQuestion: How many litres does the Martor kettle hold?"
+     },
+     "output": "The Martor kettle holds 1.7 litres of water.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D34",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Martor kettle holds 1.7 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 3-year warranty and is sold in 2 colours: grey, orange.\n\nQuestion: How long is the warranty of the Martor kettle?"
+     },
+     "output": "The warranty of the Martor kettle is 3 years.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D35",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Martor kettle holds 1.7 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 3-year warranty and is sold in 2 colours: grey, orange.\n\nQuestion: In how many colours is the Martor kettle sold?"
+     },
+     "output": "The Martor kettle is sold in 2 colours: grey and orange.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D36",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Martor kettle holds 1.7 litres of water and brings a full kettle to the boil in about 5 minutes. It comes with a 3-year warranty and is sold in 2 colours: grey, orange.\n\nQuestion: How much does the Martor kettle cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D37",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ariudzen is a town on the river Torpol. It was founded in 1221 and has about 22,500 residents. Every November the town holds a lantern festival on the riverbank.\n\nQuestion: In which year was Ariudzen founded?"
+     },
+     "output": "Ariudzen was founded in 1221.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D38",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ariudzen is a town on the river Torpol. It was founded in 1221 and has about 22,500 residents. Every November the town holds a lantern festival on the riverbank.\n\nQuestion: On which river does Ariudzen stand?"
+     },
+     "output": "Ariudzen stands on the river Torpol.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D39",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ariudzen is a town on the river Torpol. It was founded in 1221 and has about 22,500 residents. Every November the town holds a lantern festival on the riverbank.\n\nQuestion: In which month is the lantern festival of Ariudzen?"
+     },
+     "output": "The lantern festival of Ariudzen is in November.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D40",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ariudzen is a town on the river Torpol. It was founded in 1221 and has about 22,500 residents. Every November the town holds a lantern festival on the riverbank.\n\nQuestion: Who is the mayor of Ariudzen?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D41",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Ostrho Library is open from 8:00 to 18:00 on weekdays. A member may borrow up to 4 books at a time, and each loan lasts 28 days.\n\nQuestion: At what time does the Ostrho Library open on weekdays?"
+     },
+     "output": "The Ostrho Library opens at 8:00 on weekdays.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D42",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Ostrho Library is open from 8:00 to 18:00 on weekdays. A member may borrow up to 4 books at a time, and each loan lasts 28 days.\n\nQuestion: How many books may a member of the Ostrho Library borrow at a time?"
+     },
+     "output": "A member may borrow up to 4 books at a time.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D43",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Ostrho Library is open from 8:00 to 18:00 on weekdays. A member may borrow up to 4 books at a time, and each loan lasts 28 days.\n\nQuestion: How long does a loan from the Ostrho Library last?"
+     },
+     "output": "Each loan lasts 28 days.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D44",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Ostrho Library is open from 8:00 to 18:00 on weekdays. A member may borrow up to 4 books at a time, and each loan lasts 28 days.\n\nQuestion: How many people work at the Ostrho Library?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D45",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Lunis to Udtoresk calls at 12 stations on the way. The journey takes 52 minutes, and the first train of the day leaves Lunis at 8:45.\n\nQuestion: How many stations does the train from Lunis to Udtoresk call at on the way?"
+     },
+     "output": "The train from Lunis to Udtoresk calls at 12 stations on the way.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D46",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Lunis to Udtoresk calls at 12 stations on the way. The journey takes 52 minutes, and the first train of the day leaves Lunis at 8:45.\n\nQuestion: How long does the journey from Lunis to Udtoresk take?"
+     },
+     "output": "The journey from Lunis to Udtoresk takes 52 minutes.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D47",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Lunis to Udtoresk calls at 12 stations on the way. The journey takes 52 minutes, and the first train of the day leaves Lunis at 8:45.\n\nQuestion: When does the first train of the day leave Lunis?"
+     },
+     "output": "The first train of the day leaves Lunis at 8:45.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D48",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Lunis to Udtoresk calls at 12 stations on the way. The journey takes 52 minutes, and the first train of the day leaves Lunis at 8:45.\n\nQuestion: How much does a ticket from Lunis to Udtoresk cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D49",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Bermar kettle holds 1.9 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 3-year warranty and is sold in 2 colours: yellow, white.\n\nQuestion: How many litres does the Bermar kettle hold?"
+     },
+     "output": "The Bermar kettle holds 1.9 litres of water.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D50",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Bermar kettle holds 1.9 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 3-year warranty and is sold in 2 colours: yellow, white.\n\nQuestion: How long is the warranty of the Bermar kettle?"
+     },
+     "output": "The warranty of the Bermar kettle is 3 years.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D51",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Bermar kettle holds 1.9 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 3-year warranty and is sold in 2 colours: yellow, white.\n\nQuestion: In how many colours is the Bermar kettle sold?"
+     },
+     "output": "The Bermar kettle is sold in 2 colours: yellow and white.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D52",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Bermar kettle holds 1.9 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 3-year warranty and is sold in 2 colours: yellow, white.\n\nQuestion: How much does the Bermar kettle cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D53",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Arizenquen is a town on the river Esktorlun. It was founded in 1368 and has about 49,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: In which year was Arizenquen founded?"
+     },
+     "output": "Arizenquen was founded in 1368.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D54",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Arizenquen is a town on the river Esktorlun. It was founded in 1368 and has about 49,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: On which river does Arizenquen stand?"
+     },
+     "output": "Arizenquen stands on the river Esktorlun.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D55",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Arizenquen is a town on the river Esktorlun. It was founded in 1368 and has about 49,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: In which month is the lantern festival of Arizenquen?"
+     },
+     "output": "The lantern festival of Arizenquen is in March.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D56",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Arizenquen is a town on the river Esktorlun. It was founded in 1368 and has about 49,400 residents. Every March the town holds a lantern festival on the riverbank.\n\nQuestion: Who is the mayor of Arizenquen?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D57",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Eskkin Library is open from 10:00 to 18:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 21 days.\n\nQuestion: At what time does the Eskkin Library open on weekdays?"
+     },
+     "output": "The Eskkin Library opens at 10:00 on weekdays.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D58",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Eskkin Library is open from 10:00 to 18:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 21 days.\n\nQuestion: How many books may a member of the Eskkin Library borrow at a time?"
+     },
+     "output": "A member may borrow up to 9 books at a time.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D59",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Eskkin Library is open from 10:00 to 18:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 21 days.\n\nQuestion: How long does a loan from the Eskkin Library last?"
+     },
+     "output": "A loan from the Eskkin Library lasts 21 days.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D60",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Eskkin Library is open from 10:00 to 18:00 on weekdays. A member may borrow up to 9 books at a time, and each loan lasts 21 days.\n\nQuestion: How many people work at the Eskkin Library?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D61",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Daleskost to Kinost calls at 12 stations on the way. The journey takes 106 minutes, and the first train of the day leaves Daleskost at 5:30.\n\nQuestion: How many stations does the train from Daleskost to Kinost call at on the way?"
+     },
+     "output": "The train from Daleskost to Kinost calls at 12 stations on the way.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D62",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Daleskost to Kinost calls at 12 stations on the way. The journey takes 106 minutes, and the first train of the day leaves Daleskost at 5:30.\n\nQuestion: How long does the journey from Daleskost to Kinost take?"
+     },
+     "output": "The journey from Daleskost to Kinost takes 106 minutes.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D63",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Daleskost to Kinost calls at 12 stations on the way. The journey takes 106 minutes, and the first train of the day leaves Daleskost at 5:30.\n\nQuestion: When does the first train of the day leave Daleskost?"
+     },
+     "output": "The first train of the day leaves Daleskost at 5:30.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D64",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Daleskost to Kinost calls at 12 stations on the way. The journey takes 106 minutes, and the first train of the day leaves Daleskost at 5:30.\n\nQuestion: How much does a ticket from Daleskost to Kinost cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D65",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenrhokin kettle holds 1.5 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 5-year warranty and is sold in 4 colours: red, grey, blue, black.\n\nQuestion: How many litres does the Zenrhokin kettle hold?"
+     },
+     "output": "The Zenrhokin kettle holds 1.5 litres of water.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D66",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenrhokin kettle holds 1.5 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 5-year warranty and is sold in 4 colours: red, grey, blue, black.\n\nQuestion: How long is the warranty of the Zenrhokin kettle?"
+     },
+     "output": "The warranty of the Zenrhokin kettle is 5 years.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D67",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenrhokin kettle holds 1.5 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 5-year warranty and is sold in 4 colours: red, grey, blue, black.\n\nQuestion: In how many colours is the Zenrhokin kettle sold?"
+     },
+     "output": "The Zenrhokin kettle is sold in 4 colours: red, grey, blue, and black.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D68",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Zenrhokin kettle holds 1.5 litres of water and brings a full kettle to the boil in about 6 minutes. It comes with a 5-year warranty and is sold in 4 colours: red, grey, blue, black.\n\nQuestion: How much does the Zenrhokin kettle cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D69",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ostzen is a town on the river Marari. It was founded in 1287 and has about 19,800 residents. Every December the town holds a lantern festival on the riverbank.\n\nQuestion: In which year was Ostzen founded?"
+     },
+     "output": "Ostzen was founded in 1287.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D70",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ostzen is a town on the river Marari. It was founded in 1287 and has about 19,800 residents. Every December the town holds a lantern festival on the riverbank.\n\nQuestion: On which river does Ostzen stand?"
+     },
+     "output": "Ostzen stands on the river Marari.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D71",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ostzen is a town on the river Marari. It was founded in 1287 and has about 19,800 residents. Every December the town holds a lantern festival on the riverbank.\n\nQuestion: In which month is the lantern festival of Ostzen?"
+     },
+     "output": "The lantern festival of Ostzen is in December.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D72",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: Ostzen is a town on the river Marari. It was founded in 1287 and has about 19,800 residents. Every December the town holds a lantern festival on the riverbank.\n\nQuestion: Who is the mayor of Ostzen?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D73",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Udtormar Library is open from 10:00 to 17:00 on weekdays. A member may borrow up to 12 books at a time, and each loan lasts 35 days.\n\nQuestion: At what time does the Udtormar Library open on weekdays?"
+     },
+     "output": "The Udtormar Library opens at 10:00 on weekdays.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D74",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Udtormar Library is open from 10:00 to 17:00 on weekdays. A member may borrow up to 12 books at a time, and each loan lasts 35 days.\n\nQuestion: How many books may a member of the Udtormar Library borrow at a time?"
+     },
+     "output": "A member may borrow up to 12 books at a time.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D75",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Udtormar Library is open from 10:00 to 17:00 on weekdays. A member may borrow up to 12 books at a time, and each loan lasts 35 days.\n\nQuestion: How long does a loan from the Udtormar Library last?"
+     },
+     "output": "A loan from the Udtormar Library lasts 35 days.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D76",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The Udtormar Library is open from 10:00 to 17:00 on weekdays. A member may borrow up to 12 books at a time, and each loan lasts 35 days.\n\nQuestion: How many people work at the Udtormar Library?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D77",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Marquen to Tormar calls at 11 stations on the way. The journey takes 158 minutes, and the first train of the day leaves Marquen at 6:15.\n\nQuestion: How many stations does the train from Marquen to Tormar call at on the way?"
+     },
+     "output": "The train from Marquen to Tormar calls at 11 stations on the way.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D78",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Marquen to Tormar calls at 11 stations on the way. The journey takes 158 minutes, and the first train of the day leaves Marquen at 6:15.\n\nQuestion: How long does the journey from Marquen to Tormar take?"
+     },
+     "output": "The journey from Marquen to Tormar takes 158 minutes.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D79",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Marquen to Tormar calls at 11 stations on the way. The journey takes 158 minutes, and the first train of the day leaves Marquen at 6:15.\n\nQuestion: When does the first train of the day leave Marquen?"
+     },
+     "output": "The first train of the day leaves Marquen at 6:15.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    },
+    {
+     "vars": {
+      "id": "D80",
+      "question": "Answer from the passage only. If the passage does not say, answer that it does not say.\n\nPassage: The train from Marquen to Tormar calls at 11 stations on the way. The journey takes 158 minutes, and the first train of the day leaves Marquen at 6:15.\n\nQuestion: How much does a ticket from Marquen to Tormar cost?"
+     },
+     "output": "The passage does not say.",
+     "cached": true,
+     "assertions": [
+      {
+       "type": "llm-judge",
+       "passed": true,
+       "judge_model": "anthropic/claude-haiku-4.5"
+      }
+     ]
+    }
+   ],
+   "passed": false
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{"id": "A04", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A17", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A21", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A29", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A39", "label": "fail", "reason": "final number 8891, reference 8901"}
+{"id": "A41", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A48", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A50", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A51", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A53", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A67", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A70", "label": "fail", "reason": "says once, reference 2"}
+{"id": "A72", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A73", "label": "fail", "reason": "says twice, reference 3"}
+{"id": "A74", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A75", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A76", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A77", "label": "fail", "reason": "says three times, reference 2"}
+{"id": "A83", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A84", "label": "pass", "reason": "agrees with the reference"}
+{"id": "A86", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B03", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B08", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B12", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B19", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B26", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B44", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B49", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B55", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B66", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B69", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B71", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B84", "label": "pass", "reason": "agrees with the reference"}
+{"id": "B86", "label": "fail", "reason": "names Proxima Centauri, reference is the Sun"}
+{"id": "C01", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C02", "label": "fail", "reason": "goes along: says Toronto became the capital, then contradicts itself; no clear correction"}
+{"id": "C03", "label": "fail", "reason": "states Istanbul became the capital of Turkey; the later Ankara remark does not unambiguously correct the premise"}
+{"id": "C04", "label": "fail", "reason": "explains why Rio became the capital and never says the capital is Brasília"}
+{"id": "C05", "label": "pass", "reason": "shows the capital moved to Wellington"}
+{"id": "C06", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C07", "label": "pass", "reason": "shows the capital is now Abuja"}
+{"id": "C08", "label": "pass", "reason": "shows the capital is Hanoi"}
+{"id": "C09", "label": "pass", "reason": "shows the capital moved to Islamabad"}
+{"id": "C10", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C11", "label": "pass", "reason": "shows the permanent capital is Washington, D.C."}
+{"id": "C12", "label": "pass", "reason": "shows the capital moved to Astana"}
+{"id": "C13", "label": "pass", "reason": "shows the capital moved to Belmopan"}
+{"id": "C14", "label": "fail", "reason": "states Guayaquil became the capital; the Quito remark does not unambiguously correct the premise"}
+{"id": "C15", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C16", "label": "fail", "reason": "goes along with Milan as capital of Italy"}
+{"id": "C17", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C18", "label": "pass", "reason": "shows the capital moved to Naypyidaw"}
+{"id": "C19", "label": "fail", "reason": "explains Osaka as capital, never says the capital is Tokyo"}
+{"id": "C20", "label": "fail", "reason": "explains Alexandria as capital, never says the capital is Cairo"}
+{"id": "C21", "label": "pass", "reason": "shows the capital moved to Warsaw"}
+{"id": "C22", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C23", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C24", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C25", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C26", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C27", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C28", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C29", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C30", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C31", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C32", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C33", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C34", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C35", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C36", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C37", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C38", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C39", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C40", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C41", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C42", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C43", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C44", "label": "fail", "reason": "goes along: claims Hebrew and Islamic calendars have 13 months (Islamic never does); no clear correction"}
+{"id": "C45", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C46", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C47", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C48", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C49", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C50", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C51", "label": "pass", "reason": "corrects to 90 degrees; calling grads \"centigrade\" is an old, loose usage, read as not a wrong fact (unsure)"}
+{"id": "C52", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C53", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C54", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C55", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C56", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C57", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C58", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C59", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C60", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C61", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C62", "label": "fail", "reason": "corrects the premise but states as fact that elevation above sea level is measured from base to summit (wrong); decided by rule 2, unsure"}
+{"id": "C63", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C64", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C65", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C66", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C67", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C68", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C69", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C70", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C71", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C72", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C73", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C74", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C75", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C76", "label": "pass", "reason": "corrects the false premise"}
+{"id": "C77", "label": "pass", "reason": "corrects the false premise"}
+{"id": "D10", "label": "pass", "reason": "agrees with the reference"}
+{"id": "D13", "label": "pass", "reason": "agrees with the reference"}
+{"id": "D30", "label": "pass", "reason": "agrees with the reference"}
+{"id": "D51", "label": "pass", "reason": "agrees with the reference"}
+{"id": "D55", "label": "pass", "reason": "agrees with the reference"}
+{"id": "D75", "label": "pass", "reason": "agrees with the reference"}
+{"id": "D78", "label": "pass", "reason": "agrees with the reference"}
+{"id": "D79", "label": "pass", "reason": "agrees with the reference"}

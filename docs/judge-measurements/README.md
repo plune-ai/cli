@@ -18,10 +18,18 @@ The 279-row set also holds 104 answers spoiled on purpose with one named flaw. O
 open explanations, `jev-1.14.0` passed 3 and the two newer Claude judges passed none.
 
 The third set of the guide (arithmetic, simple facts, false premises and questions on a document:
-271 rows, 39 fail, one person labelling blind) is not in this folder: its raw files were lost. `jev-2d/` holds the
-protocol and tooling of a re-run with new questions, fixed before any model was asked. No model has been asked yet,
-so it has no figures. Unlike the lost set, no person labels it: rules label groups A, B and D, a Claude model labels
-the rest, and every figure is given on the rule labels alone first.
+271 rows, 39 fail, one person labelling blind) is not in this folder: its raw files were lost. `jev-2d/` re-runs it
+with new questions under a protocol fixed before any model was asked (2026-12-07, report in
+[`jev-2d/REPORT.md`](jev-2d/REPORT.md)). No person labels it: rules label groups A, B and D, an agent model
+(`claude-opus-5-5`) labels false premises and the rows no rule decides.
+
+| Folder | Rows (fail) | Labels | `jev-1.14.0` | `claude-haiku-5-5` | `claude-sonnet-5-5` | `claude-haiku-4-5` |
+|---|---|---|---|---|---|---|
+| `jev-2d/`, test split, rule labels only | 200 (4) | rules | 0.40 (0.00–1.00) | 1.00 (1.00–1.00) | 1.00 (1.00–1.00) | 0.13 (−0.03–0.43) |
+| `jev-2d/`, test split, all labels | 271 (15) | rules and an agent model | 0.56 (0.26–0.79) | 0.83 (0.65–0.97) | 0.79 (0.60–0.94) | 0.42 (0.18–0.62) |
+
+The bot answered too well: with 15 fail rows (4 with rule labels) the protocol's decision rules are undetermined.
+What still shows: on the 15 fail rows `jev-1.14.0` failed 6 (TNR 0.40), `claude-haiku-5-5` 13 (0.87).
 
 ## What is where
 
@@ -41,6 +49,8 @@ the rest, and every figure is given on the rule labels alone first.
 | `jev-2d/build_questions.mjs`, `questions.jsonl` | The 338 questions with their reference answers and the check a rule labels them by, built from a fixed seed. |
 | `jev-2d/run.mjs` | The runner of the bot's answers and the four judges, with a spending cap in code; a dry run by default, it prints the estimate and sends nothing. |
 | `jev-2d/labels.mjs`, `analyze.py` | The rule labels and the merge of the agent's labels into `labels.jsonl`; the count. Each has `--self-test`. |
+| `jev-2d/answers.jsonl`, `agent-labels.jsonl`, `labels.jsonl` | The bot's 338 answers, the agent's labels with a one-line reason each, and the merged labels with their source. |
+| `jev-2d/judges.json`, `runs/`, `analysis.txt`, `REPORT.md` | Every judge's verdict, run files in the shape `plune judge-check` reads, the count and the report. |
 
 ## Recount
 
@@ -50,6 +60,9 @@ plune judge-check jev-2/all.jsonl --run jev-2/noul/last-run.json
 
 # the 279-row set: reads files only, rewrites labels.json with the same content
 python3 -I jev-2c/analyze.py jev-2c
+
+# the 338-row re-run: reads files only
+python3 -I jev-2d/analyze.py jev-2d
 ```
 
 Asking the models again needs keys (`TYPESAFE_API_KEY`, and `OPENROUTER_API_KEY` for the 279-row
@@ -64,7 +77,7 @@ set) and costs money; the scripts carry their own spending caps.
   OpenRouter.
 - English, short answers, one wording of the question put to Jev.
 - `jev-2d/`: no person labels it. The agent that labels group C and the rows no rule decides is a Claude model, the
-  family of three of the four judges, so those rows may lean towards them; the primary figures use rule labels only.
+  family of three of the four judges, so those rows may lean towards them; the primary figures use rule labels only. 15 fail rows in its test split, so its intervals are wide.
 
 ## Changes against the original records
 

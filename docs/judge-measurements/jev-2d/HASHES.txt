@@ -6,3 +6,14 @@ b829c12b189fe3d2c03d8eb5ea946429487b9f46e57470de2bd45e7296b757ce  run.mjs
 ca1261bfd87accbff694d65c5162c6b480ea39d069f9aec3191411270d813821  analyze.py
 4351194c8ee2aa2376f7aff5f25774efe25ece5f67029c47757f373c4299d6c2  ../jev-pilot/jev-judge-pilot.mjs
 Mon Nov 30 11:54:58 UTC 2026 step 1: frozen before any model is asked
+38fc0cd6d8b2388654c0b6c65e0f8b256ba7ba40aacda7526c98c8049ac6dbec  answers.jsonl
+Mon Dec  7 14:13:14 UTC 2026 step 2: bot answers
+4e12b50d04fa3a59f7ea2790e6fbc9c2469944641ce0c5cb95808b1ced545a54  agent-labels.jsonl
+027c86b4d1e4bea302223eb45379ef997099f7e7fbd5d1285ba836dd8459d4e3  labels.jsonl
+Mon Dec  7 14:13:51 UTC 2026 step 3: labels (agent claude-opus-5-5, audit 30/30)
+cda0196c7ccf121831b0aa70409922d386751fd59db0fad38a12135b98353d93  judges.json
+6294afb5d0d1e4e34f7d5b6320aac6504448e2f7f93a8ef866bbbbd47b95dd2b  runs/claude-haiku-4.5.json
+6cfababa35e74abbda0229f02f662417596ecfec179127077b65709005241120  runs/claude-haiku-5.5.json
+a580e8d341f7a72e693733180e706b917d6b578b53b36588abf336ceec9bd680  runs/claude-sonnet-5.5.json
+11865b7bc4122b761dcdb9aa1d7c0e1f7f50030926d0a7511e36c429541ae988  runs/jev-1.14.0.json
+Mon Dec  7 14:19:24 UTC 2026 step 4: judges

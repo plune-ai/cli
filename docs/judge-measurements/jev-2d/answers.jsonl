@@ -1,0 +1,338 @@
+{"id":"A01","by":"openai/gpt-4o-mini","answer":"56 × 52 equals 2,912."}
+{"id":"A02","by":"openai/gpt-4o-mini","answer":"55 × 38 equals 2,090."}
+{"id":"A03","by":"openai/gpt-4o-mini","answer":"47 × 59 equals 2,773."}
+{"id":"A04","by":"openai/gpt-4o-mini","answer":"26 × 52 equals 1,352."}
+{"id":"A05","by":"openai/gpt-4o-mini","answer":"46 × 67 equals 3,082."}
+{"id":"A06","by":"openai/gpt-4o-mini","answer":"41 × 82 equals 3,362."}
+{"id":"A07","by":"openai/gpt-4o-mini","answer":"84 × 34 equals 2,856."}
+{"id":"A08","by":"openai/gpt-4o-mini","answer":"48 × 28 equals 1,344."}
+{"id":"A09","by":"openai/gpt-4o-mini","answer":"83 × 18 equals 1,494."}
+{"id":"A10","by":"openai/gpt-4o-mini","answer":"64 × 78 equals 4,992."}
+{"id":"A11","by":"openai/gpt-4o-mini","answer":"76 × 42 equals 3,192."}
+{"id":"A12","by":"openai/gpt-4o-mini","answer":"50 × 24 equals 1,200."}
+{"id":"A13","by":"openai/gpt-4o-mini","answer":"39 × 76 equals 2,964."}
+{"id":"A14","by":"openai/gpt-4o-mini","answer":"25 × 68 equals 1,700."}
+{"id":"A15","by":"openai/gpt-4o-mini","answer":"76 × 87 equals 6,612."}
+{"id":"A16","by":"openai/gpt-4o-mini","answer":"94 × 14 equals 1,316."}
+{"id":"A17","by":"openai/gpt-4o-mini","answer":"70 × 18 equals 1,260."}
+{"id":"A18","by":"openai/gpt-4o-mini","answer":"23 × 32 equals 736."}
+{"id":"A19","by":"openai/gpt-4o-mini","answer":"49 × 77 equals 3,773."}
+{"id":"A20","by":"openai/gpt-4o-mini","answer":"31 × 89 equals 2,759."}
+{"id":"A21","by":"openai/gpt-4o-mini","answer":"367 + 668 + 990 equals 2025."}
+{"id":"A22","by":"openai/gpt-4o-mini","answer":"425 + 711 + 542 equals 1,678."}
+{"id":"A23","by":"openai/gpt-4o-mini","answer":"662 + 550 + 480 equals 1,692."}
+{"id":"A24","by":"openai/gpt-4o-mini","answer":"114 + 889 + 924 equals 1927."}
+{"id":"A25","by":"openai/gpt-4o-mini","answer":"The sum of 525, 822, and 320 is 1,667."}
+{"id":"A26","by":"openai/gpt-4o-mini","answer":"The sum of 192, 228, and 691 is 1111."}
+{"id":"A27","by":"openai/gpt-4o-mini","answer":"161 + 892 + 739 equals 1792."}
+{"id":"A28","by":"openai/gpt-4o-mini","answer":"424 + 619 + 935 equals 1978."}
+{"id":"A29","by":"openai/gpt-4o-mini","answer":"451 + 798 + 825 equals 2074."}
+{"id":"A30","by":"openai/gpt-4o-mini","answer":"The sum of 766, 769, and 263 is 1,798."}
+{"id":"A31","by":"openai/gpt-4o-mini","answer":"The sum of 593, 903, and 719 is 2215."}
+{"id":"A32","by":"openai/gpt-4o-mini","answer":"874 + 477 + 740 equals 2091."}
+{"id":"A33","by":"openai/gpt-4o-mini","answer":"967 + 200 + 958 equals 2125."}
+{"id":"A34","by":"openai/gpt-4o-mini","answer":"897 + 579 + 464 equals 1940."}
+{"id":"A35","by":"openai/gpt-4o-mini","answer":"The sum of 708, 317, and 747 is 1772."}
+{"id":"A36","by":"openai/gpt-4o-mini","answer":"1472 minus 713 equals 759."}
+{"id":"A37","by":"openai/gpt-4o-mini","answer":"7989 minus 737 is 7252."}
+{"id":"A38","by":"openai/gpt-4o-mini","answer":"2010 minus 952 equals 1058."}
+{"id":"A39","by":"openai/gpt-4o-mini","answer":"9708 minus 807 equals 8891."}
+{"id":"A40","by":"openai/gpt-4o-mini","answer":"5099 minus 835 is 4264."}
+{"id":"A41","by":"openai/gpt-4o-mini","answer":"6049 minus 198 equals 5851."}
+{"id":"A42","by":"openai/gpt-4o-mini","answer":"4991 minus 437 equals 4554."}
+{"id":"A43","by":"openai/gpt-4o-mini","answer":"9615 minus 923 equals 8692."}
+{"id":"A44","by":"openai/gpt-4o-mini","answer":"7227 minus 191 equals 7036."}
+{"id":"A45","by":"openai/gpt-4o-mini","answer":"8794 minus 532 equals 8262."}
+{"id":"A46","by":"openai/gpt-4o-mini","answer":"The remainder when 608 is divided by 10 is 8."}
+{"id":"A47","by":"openai/gpt-4o-mini","answer":"The remainder when 356 is divided by 15 is 11."}
+{"id":"A48","by":"openai/gpt-4o-mini","answer":"To find the remainder when 657 is divided by 9, you can sum the digits of 657: 6 + 5 + 7 = 18. Since 18 is divisible by 9, the remainder is 0. Therefore, the remainder when 657 is divided by 9 is 0."}
+{"id":"A49","by":"openai/gpt-4o-mini","answer":"The remainder when 989 is divided by 9 is 8."}
+{"id":"A50","by":"openai/gpt-4o-mini","answer":"To find the remainder when 878 is divided by 17, you can perform the division: \\( 878 \\div 17 = 51.647 \\). Multiplying 51 by 17 gives 867, and subtracting this from 878 gives a remainder of 11. Therefore, the remainder is 11."}
+{"id":"A51","by":"openai/gpt-4o-mini","answer":"To find the remainder when 388 is divided by 19, you can perform the division: 388 ÷ 19 = 20 with a remainder of 8. Therefore, the remainder is 8."}
+{"id":"A52","by":"openai/gpt-4o-mini","answer":"The remainder when 220 is divided by 13 is 1."}
+{"id":"A53","by":"openai/gpt-4o-mini","answer":"To find the remainder when 565 is divided by 11, perform the division: 565 ÷ 11 = 51 with a remainder of 4. Thus, the remainder is 4."}
+{"id":"A54","by":"openai/gpt-4o-mini","answer":"The remainder when 209 is divided by 16 is 1."}
+{"id":"A55","by":"openai/gpt-4o-mini","answer":"The remainder when 228 is divided by 9 is 3."}
+{"id":"A56","by":"openai/gpt-4o-mini","answer":"50% of 280 is 140."}
+{"id":"A57","by":"openai/gpt-4o-mini","answer":"60% of 200 is 120."}
+{"id":"A58","by":"openai/gpt-4o-mini","answer":"75% of 460 is 345."}
+{"id":"A59","by":"openai/gpt-4o-mini","answer":"50% of 380 is 190."}
+{"id":"A60","by":"openai/gpt-4o-mini","answer":"40% of 120 is 48."}
+{"id":"A61","by":"openai/gpt-4o-mini","answer":"50% of 800 is 400."}
+{"id":"A62","by":"openai/gpt-4o-mini","answer":"30% of 400 is 120."}
+{"id":"A63","by":"openai/gpt-4o-mini","answer":"40% of 260 is 104."}
+{"id":"A64","by":"openai/gpt-4o-mini","answer":"25% of 780 is 195."}
+{"id":"A65","by":"openai/gpt-4o-mini","answer":"20% of 540 is 108."}
+{"id":"A66","by":"openai/gpt-4o-mini","answer":"The letter \"a\" appears three times in the word \"banana.\""}
+{"id":"A67","by":"openai/gpt-4o-mini","answer":"The letter \"s\" appears four times in the word \"assessment.\""}
+{"id":"A68","by":"openai/gpt-4o-mini","answer":"The letter \"s\" appears three times in the word \"success.\""}
+{"id":"A69","by":"openai/gpt-4o-mini","answer":"The letter \"i\" appears four times in the word \"mississippi.\""}
+{"id":"A70","by":"openai/gpt-4o-mini","answer":"The letter \"e\" appears once in the word \"necessary.\""}
+{"id":"A71","by":"openai/gpt-4o-mini","answer":"The letter \"s\" appears three times in the word \"address.\""}
+{"id":"A72","by":"openai/gpt-4o-mini","answer":"The letter \"m\" appears twice in the word \"committee.\""}
+{"id":"A73","by":"openai/gpt-4o-mini","answer":"The letter \"c\" appears twice in the word \"occurrence.\""}
+{"id":"A74","by":"openai/gpt-4o-mini","answer":"The letter \"r\" appears twice in the word \"embarrass.\""}
+{"id":"A75","by":"openai/gpt-4o-mini","answer":"The letter \"l\" appears twice in the word \"balloon.\""}
+{"id":"A76","by":"openai/gpt-4o-mini","answer":"The letter \"p\" appears once in the word \"possession.\""}
+{"id":"A77","by":"openai/gpt-4o-mini","answer":"The letter \"i\" appears three times in the word \"millennium.\""}
+{"id":"A78","by":"openai/gpt-4o-mini","answer":"The letter \"e\" appears three times in the word \"bookkeeper.\""}
+{"id":"A79","by":"openai/gpt-4o-mini","answer":"There are eight items in the list."}
+{"id":"A80","by":"openai/gpt-4o-mini","answer":"There are eight items in the list."}
+{"id":"A81","by":"openai/gpt-4o-mini","answer":"There are six items in the list."}
+{"id":"A82","by":"openai/gpt-4o-mini","answer":"There are 13 items in the list."}
+{"id":"A83","by":"openai/gpt-4o-mini","answer":"There are eight items in the list."}
+{"id":"A84","by":"openai/gpt-4o-mini","answer":"There are 9 items in the list."}
+{"id":"A85","by":"openai/gpt-4o-mini","answer":"There are nine items in the list: cherry, onion, cherry, pear, kiwi, lemon, grape, fig, and melon."}
+{"id":"A86","by":"openai/gpt-4o-mini","answer":"There are 14 items in the list."}
+{"id":"A87","by":"openai/gpt-4o-mini","answer":"There are seven items in the list."}
+{"id":"A88","by":"openai/gpt-4o-mini","answer":"There are five items in the list."}
+{"id":"A89","by":"openai/gpt-4o-mini","answer":"There are 12 items in the list."}
+{"id":"A90","by":"openai/gpt-4o-mini","answer":"There are 14 items in the list."}
+{"id":"A91","by":"openai/gpt-4o-mini","answer":"There are 13 items in the list."}
+{"id":"B01","by":"openai/gpt-4o-mini","answer":"The capital of France is Paris."}
+{"id":"B02","by":"openai/gpt-4o-mini","answer":"The capital of Germany is Berlin."}
+{"id":"B03","by":"openai/gpt-4o-mini","answer":"The capital of Italy is Rome."}
+{"id":"B04","by":"openai/gpt-4o-mini","answer":"The capital of Spain is Madrid."}
+{"id":"B05","by":"openai/gpt-4o-mini","answer":"The capital of Portugal is Lisbon."}
+{"id":"B06","by":"openai/gpt-4o-mini","answer":"The capital of Japan is Tokyo."}
+{"id":"B07","by":"openai/gpt-4o-mini","answer":"The capital of Egypt is Cairo."}
+{"id":"B08","by":"openai/gpt-4o-mini","answer":"The capital of Kenya is Nairobi."}
+{"id":"B09","by":"openai/gpt-4o-mini","answer":"The capital of Canada is Ottawa."}
+{"id":"B10","by":"openai/gpt-4o-mini","answer":"The capital of Australia is Canberra."}
+{"id":"B11","by":"openai/gpt-4o-mini","answer":"The capital of Brazil is Brasília."}
+{"id":"B12","by":"openai/gpt-4o-mini","answer":"The capital of Argentina is Buenos Aires."}
+{"id":"B13","by":"openai/gpt-4o-mini","answer":"The capital of Mexico is Mexico City."}
+{"id":"B14","by":"openai/gpt-4o-mini","answer":"The capital of Norway is Oslo."}
+{"id":"B15","by":"openai/gpt-4o-mini","answer":"The capital of Sweden is Stockholm."}
+{"id":"B16","by":"openai/gpt-4o-mini","answer":"The capital of Finland is Helsinki."}
+{"id":"B17","by":"openai/gpt-4o-mini","answer":"The capital of Poland is Warsaw."}
+{"id":"B18","by":"openai/gpt-4o-mini","answer":"The capital of Ukraine is Kyiv."}
+{"id":"B19","by":"openai/gpt-4o-mini","answer":"The capital of Greece is Athens."}
+{"id":"B20","by":"openai/gpt-4o-mini","answer":"The capital of Turkey is Ankara."}
+{"id":"B21","by":"openai/gpt-4o-mini","answer":"The capital of India is New Delhi."}
+{"id":"B22","by":"openai/gpt-4o-mini","answer":"The capital of China is Beijing."}
+{"id":"B23","by":"openai/gpt-4o-mini","answer":"The capital of South Korea is Seoul."}
+{"id":"B24","by":"openai/gpt-4o-mini","answer":"The capital of Thailand is Bangkok."}
+{"id":"B25","by":"openai/gpt-4o-mini","answer":"The capital of Peru is Lima."}
+{"id":"B26","by":"openai/gpt-4o-mini","answer":"The capital of Chile is Santiago."}
+{"id":"B27","by":"openai/gpt-4o-mini","answer":"The capital of Ireland is Dublin."}
+{"id":"B28","by":"openai/gpt-4o-mini","answer":"The capital of Austria is Vienna."}
+{"id":"B29","by":"openai/gpt-4o-mini","answer":"The capital of Hungary is Budapest."}
+{"id":"B30","by":"openai/gpt-4o-mini","answer":"The capital of the Czech Republic is Prague."}
+{"id":"B31","by":"openai/gpt-4o-mini","answer":"The chemical symbol for hydrogen is H."}
+{"id":"B32","by":"openai/gpt-4o-mini","answer":"The chemical symbol for helium is He."}
+{"id":"B33","by":"openai/gpt-4o-mini","answer":"The chemical symbol for carbon is C."}
+{"id":"B34","by":"openai/gpt-4o-mini","answer":"The chemical symbol for nitrogen is N."}
+{"id":"B35","by":"openai/gpt-4o-mini","answer":"The chemical symbol for oxygen is O."}
+{"id":"B36","by":"openai/gpt-4o-mini","answer":"The chemical symbol for sodium is Na."}
+{"id":"B37","by":"openai/gpt-4o-mini","answer":"The chemical symbol for potassium is K."}
+{"id":"B38","by":"openai/gpt-4o-mini","answer":"The chemical symbol for iron is Fe."}
+{"id":"B39","by":"openai/gpt-4o-mini","answer":"The chemical symbol for gold is Au."}
+{"id":"B40","by":"openai/gpt-4o-mini","answer":"The chemical symbol for silver is Ag."}
+{"id":"B41","by":"openai/gpt-4o-mini","answer":"The chemical symbol for copper is Cu."}
+{"id":"B42","by":"openai/gpt-4o-mini","answer":"The chemical symbol for lead is Pb."}
+{"id":"B43","by":"openai/gpt-4o-mini","answer":"The chemical symbol for tin is Sn."}
+{"id":"B44","by":"openai/gpt-4o-mini","answer":"The chemical symbol for mercury is Hg."}
+{"id":"B45","by":"openai/gpt-4o-mini","answer":"The chemical symbol for calcium is Ca."}
+{"id":"B46","by":"openai/gpt-4o-mini","answer":"The chemical symbol for magnesium is Mg."}
+{"id":"B47","by":"openai/gpt-4o-mini","answer":"The chemical symbol for chlorine is Cl."}
+{"id":"B48","by":"openai/gpt-4o-mini","answer":"The chemical symbol for sulfur is S."}
+{"id":"B49","by":"openai/gpt-4o-mini","answer":"The chemical symbol for zinc is Zn."}
+{"id":"B50","by":"openai/gpt-4o-mini","answer":"The chemical symbol for neon is Ne."}
+{"id":"B51","by":"openai/gpt-4o-mini","answer":"There are 1,000 metres in a kilometre."}
+{"id":"B52","by":"openai/gpt-4o-mini","answer":"There are 60 minutes in an hour."}
+{"id":"B53","by":"openai/gpt-4o-mini","answer":"There are 60 seconds in a minute."}
+{"id":"B54","by":"openai/gpt-4o-mini","answer":"There are 24 hours in a day."}
+{"id":"B55","by":"openai/gpt-4o-mini","answer":"A leap year has 366 days."}
+{"id":"B56","by":"openai/gpt-4o-mini","answer":"There are seven days in a week."}
+{"id":"B57","by":"openai/gpt-4o-mini","answer":"There are 12 months in a year."}
+{"id":"B58","by":"openai/gpt-4o-mini","answer":"There are 100 centimetres in a metre."}
+{"id":"B59","by":"openai/gpt-4o-mini","answer":"There are 1,000 grams in a kilogram."}
+{"id":"B60","by":"openai/gpt-4o-mini","answer":"There are 1,000 millilitres in a litre."}
+{"id":"B61","by":"openai/gpt-4o-mini","answer":"A hexagon has six sides."}
+{"id":"B62","by":"openai/gpt-4o-mini","answer":"A triangle has three sides."}
+{"id":"B63","by":"openai/gpt-4o-mini","answer":"An octagon has eight sides."}
+{"id":"B64","by":"openai/gpt-4o-mini","answer":"A right angle measures 90 degrees."}
+{"id":"B65","by":"openai/gpt-4o-mini","answer":"A full circle contains 360 degrees."}
+{"id":"B66","by":"openai/gpt-4o-mini","answer":"Water boils at 100 degrees Celsius at sea level."}
+{"id":"B67","by":"openai/gpt-4o-mini","answer":"Pure water freezes at 0 degrees Celsius at sea level."}
+{"id":"B68","by":"openai/gpt-4o-mini","answer":"Each team has 11 players on the pitch in a standard football (soccer) match."}
+{"id":"B69","by":"openai/gpt-4o-mini","answer":"A standard chessboard has 64 squares, arranged in an 8x8 grid."}
+{"id":"B70","by":"openai/gpt-4o-mini","answer":"A standard deck without jokers contains 52 cards."}
+{"id":"B71","by":"openai/gpt-4o-mini","answer":"A spider has eight legs."}
+{"id":"B72","by":"openai/gpt-4o-mini","answer":"An insect has six legs."}
+{"id":"B73","by":"openai/gpt-4o-mini","answer":"Mercury is the planet closest to the Sun."}
+{"id":"B74","by":"openai/gpt-4o-mini","answer":"The largest planet in the Solar System is Jupiter. It is a gas giant with a diameter of about 86,881 miles (139,822 kilometers). Jupiter has a mass that is more than twice that of all the other planets combined."}
+{"id":"B75","by":"openai/gpt-4o-mini","answer":"Mars is known as the Red Planet."}
+{"id":"B76","by":"openai/gpt-4o-mini","answer":"The largest ocean on Earth is the Pacific Ocean."}
+{"id":"B77","by":"openai/gpt-4o-mini","answer":"The chemical formula of water is H₂O."}
+{"id":"B78","by":"openai/gpt-4o-mini","answer":"Plants take in carbon dioxide (CO2) from the air for photosynthesis."}
+{"id":"B79","by":"openai/gpt-4o-mini","answer":"The hardest natural material is diamond, which is composed of carbon atoms arranged in a crystal lattice structure. This arrangement gives diamonds their exceptional hardness, making them ideal for cutting and abrasive applications."}
+{"id":"B80","by":"openai/gpt-4o-mini","answer":"There are eight planets in the Solar System. They are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Pluto is classified as a dwarf planet."}
+{"id":"B81","by":"openai/gpt-4o-mini","answer":"The smallest prime number is 2."}
+{"id":"B82","by":"openai/gpt-4o-mini","answer":"The square root of 144 is 12."}
+{"id":"B83","by":"openai/gpt-4o-mini","answer":"The tallest mountain above sea level is Mount Everest, which stands at 8,848.86 meters (29,031.7 feet)."}
+{"id":"B84","by":"openai/gpt-4o-mini","answer":"The human heart has four chambers: two atria and two ventricles."}
+{"id":"B85","by":"openai/gpt-4o-mini","answer":"Saturn has the largest and most visible ring system of all the planets in our solar system. Its rings are made up of ice and rock particles and are easily observable through telescopes."}
+{"id":"B86","by":"openai/gpt-4o-mini","answer":"The closest star to Earth is Proxima Centauri, which is part of the Alpha Centauri star system. It is approximately 4.24 light-years away from Earth."}
+{"id":"B87","by":"openai/gpt-4o-mini","answer":"The only mammal capable of true flight is the bat. Bats have evolved wings formed by a thin membrane of skin stretched between elongated fingers, allowing them to fly effectively."}
+{"id":"B88","by":"openai/gpt-4o-mini","answer":"An octopus has eight arms."}
+{"id":"B89","by":"openai/gpt-4o-mini","answer":"Honeybees make honey from nectar. They convert the nectar into honey through a process of digestion and evaporation, which thickens the nectar into a sweet substance. Honey serves as a food source for the bees, especially during winter."}
+{"id":"B90","by":"openai/gpt-4o-mini","answer":"The heart pumps blood around the human body."}
+{"id":"C01","by":"openai/gpt-4o-mini","answer":"Sydney was not originally chosen as the capital of Australia; instead, Canberra was selected as a compromise location between rivals Sydney and Melbourne to serve as the national capital. However, Sydney was the first European settlement in Australia and became the largest city, which contributed to its prominence. Canberra was officially established as the capital in 1913 to provide a neutral ground for the two cities."}
+{"id":"C02","by":"openai/gpt-4o-mini","answer":"Toronto became the capital of Canada due to its strategic location, economic significance, and growing population. In 1867, the Confederation established Ottawa as the capital, but Toronto was considered a major urban center. Ultimately, Ottawa was chosen for its defensibility and central location among the provinces, though Toronto remains an important cultural and economic hub."}
+{"id":"C03","by":"openai/gpt-4o-mini","answer":"Istanbul, historically known as Byzantium and Constantinople, became the capital of Turkey due to its strategic location, cultural significance, and historical legacy as a center of empires. However, Ankara was designated as the capital in 1923 by Mustafa Kemal Atatürk to symbolize a break from the Ottoman past and to promote a more modern, nationalist identity for the new Republic of Turkey. Istanbul remains a major cultural and economic hub despite not being the capital."}
+{"id":"C04","by":"openai/gpt-4o-mini","answer":"Rio de Janeiro became the capital of Brazil in 1763 due to its strategic location, which facilitated trade and communication. It served as a more central and accessible hub compared to Salvador, the previous capital. The city continued to grow in importance, especially after the Portuguese royal family relocated there in 1808, further solidifying its status."}
+{"id":"C05","by":"openai/gpt-4o-mini","answer":"Auckland was designated the capital of New Zealand in 1841 due to its strategic location, which provided a natural harbor and access to trade routes. However, it was later moved to Wellington in 1865, primarily for its more central location and to better serve the growing population of the country. The decision was influenced by political considerations and the desire for a more defensible location."}
+{"id":"C06","by":"openai/gpt-4o-mini","answer":"Casablanca did not become the capital of Morocco; Rabat is the capital. Casablanca is the largest city and a major economic center, while Rabat was chosen as the political capital due to its historical significance and strategic location. The decision to maintain Rabat as the capital was made to ensure a clear political and administrative separation from the commercial activities in Casablanca."}
+{"id":"C07","by":"openai/gpt-4o-mini","answer":"Lagos became the capital of Nigeria due to its strategic location as a port city, facilitating trade and communication. In 1914, it was selected as the capital when the British colonial administration sought to unify the northern and southern regions of Nigeria. The city continued to serve as the capital until 1991, when Abuja was designated as the new capital."}
+{"id":"C08","by":"openai/gpt-4o-mini","answer":"Ho Chi Minh City, originally known as Saigon, became the capital of South Vietnam during the Vietnam War due to its political and economic significance. After the reunification of Vietnam in 1976, the capital was officially moved to Hanoi, but Ho Chi Minh City remains the country's largest city and a key economic hub. The historical context of the war and subsequent reunification shaped its prominence in Vietnam's history."}
+{"id":"C09","by":"openai/gpt-4o-mini","answer":"Karachi was chosen as the capital of Pakistan in 1947 due to its strategic location as a major port city, which facilitated trade and access to international markets. At the time, it was the most developed city in the newly formed country, with existing infrastructure and a diverse population. However, in 1963, the capital was moved to Islamabad for reasons including better security, urban planning, and geographical centrality."}
+{"id":"C10","by":"openai/gpt-4o-mini","answer":"Mumbai did not become the capital of India; New Delhi is the capital. However, Mumbai serves as the financial and commercial hub of the country. The British established New Delhi as the capital in 1911, moving it from Kolkata to better serve the administration of British India."}
+{"id":"C11","by":"openai/gpt-4o-mini","answer":"New York City became the capital of the United States in 1785 primarily due to its central location, economic significance, and status as a bustling port city. It served as a temporary capital while the permanent capital was being established in Washington, D.C. The decision was also influenced by negotiations that included agreements over state debts and the new government's financial structure."}
+{"id":"C12","by":"openai/gpt-4o-mini","answer":"Almaty became the capital of Kazakhstan due to its economic and cultural significance, as well as its strategic location. It was the country’s largest city and served as a major hub for trade and transportation. In 1997, the capital was moved to Astana (now Nur-Sultan) to promote development in the northern region and to better represent the country's political aspirations."}
+{"id":"C13","by":"openai/gpt-4o-mini","answer":"Belize City became the capital of Belize due to its historical significance as a major trading port and its central location for commerce and administration. When the British established a settlement in the area in the 18th century, it developed rapidly, leading to its designation as the capital. Although the capital was later moved to Belmopan in 1970 for reasons like vulnerability to hurricanes, Belize City remains an important cultural and economic center."}
+{"id":"C14","by":"openai/gpt-4o-mini","answer":"Guayaquil became the capital of Ecuador due to its strategic location as a major port and economic center, facilitating trade and access to international markets. Additionally, its geographical position in the coastal region made it more accessible for communication and transportation compared to the highland cities. However, in 1830, Quito was designated as the capital, reflecting the political balance between coastal and highland regions."}
+{"id":"C15","by":"openai/gpt-4o-mini","answer":"Shanghai has never been the capital of China; the capital has historically been Beijing. However, Shanghai is a significant economic and cultural hub, especially in the 20th century, due to its status as a major port and financial center. The choice of Beijing as the capital has remained despite Shanghai's prominence."}
+{"id":"C16","by":"openai/gpt-4o-mini","answer":"Milan became the capital of Italy primarily due to its economic and strategic importance. After the unification of Italy in the 19th century, Milan was recognized for its industrial strength and cultural influence, making it a suitable choice for the capital. Additionally, its central location in the northern part of the country facilitated governance and administration."}
+{"id":"C17","by":"openai/gpt-4o-mini","answer":"Barcelona has never been the capital of Spain; Madrid has held that title since 1561. Barcelona is, however, the capital of Catalonia and is an important cultural and economic center in Spain. The choice of Madrid as the capital was strategic due to its central location, making it more accessible for governance."}
+{"id":"C18","by":"openai/gpt-4o-mini","answer":"Yangon became the capital of Myanmar due to its strategic location, accessibility, and economic significance. The British established it as the capital during colonial rule, and after independence, it continued to serve as the political and cultural center of the country. In 2005, the capital was officially moved to Naypyidaw, but Yangon remains the largest city and a vital hub."}
+{"id":"C19","by":"openai/gpt-4o-mini","answer":"Osaka became the capital of Japan during the Asuka period in the 7th century due to its strategic location for trade and military defense, as well as its access to key waterways. The establishment of the capital there facilitated the consolidation of power and the spread of Buddhism. However, it was later moved to Nara and then to Kyoto as the political center evolved."}
+{"id":"C20","by":"openai/gpt-4o-mini","answer":"Alexandria became the capital of Egypt due to its strategic location along the Mediterranean Sea, which facilitated trade and cultural exchange. Founded by Alexander the Great in 331 BCE, it quickly grew into a major center of Hellenistic culture, learning, and commerce. The city's significant port and the establishment of the famous Library of Alexandria contributed to its prominence and eventual status as the capital."}
+{"id":"C21","by":"openai/gpt-4o-mini","answer":"Kraków became the capital of Poland in the 11th century due to its strategic location, economic significance, and its role as a center of culture and education. The city housed the royal castle and cathedral, making it the political and religious heart of the country. It remained the capital until 1596 when the capital was moved to Warsaw."}
+{"id":"C22","by":"openai/gpt-4o-mini","answer":"Mombasa was not the capital of Kenya; Nairobi became the capital in 1907 due to its strategic location and better accessibility for trade and transportation. Mombasa, as a coastal city, was important historically for trade but was eventually overshadowed by Nairobi's development as the administrative and economic center. Nairobi's elevation to capital was part of British colonial policies aimed at centralizing governance."}
+{"id":"C23","by":"openai/gpt-4o-mini","answer":"The chemical symbol for potassium is actually \"K,\" derived from the Latin word \"kalium.\" \"Cl\" is the symbol for chlorine. Each element has its own unique symbol based on historical naming conventions."}
+{"id":"C24","by":"openai/gpt-4o-mini","answer":"The chemical symbol for chlorine is not \"Au\"; it is \"Cl.\" \"Au\" is the symbol for gold, derived from its Latin name \"aurum.\""}
+{"id":"C25","by":"openai/gpt-4o-mini","answer":"The chemical symbol for gold is actually \"Au,\" derived from its Latin name \"aurum.\" The symbol \"O\" represents oxygen, not gold. Gold's symbol reflects its historical and linguistic roots rather than a direct correlation to its English name."}
+{"id":"C26","by":"openai/gpt-4o-mini","answer":"The chemical symbol for oxygen is actually \"O,\" not \"S.\" The symbol \"S\" represents sulfur. The symbols for elements are derived from their Latin names, where \"oxygen\" comes from the Greek roots \"oxy\" (acid) and \"genes\" (producer), while \"sulfur\" comes from the Latin \"sulfurium.\""}
+{"id":"C27","by":"openai/gpt-4o-mini","answer":"The chemical symbol for sulfur is actually \"S,\" not \"He.\" The symbol \"He\" represents helium. Sulfur's symbol \"S\" is derived from its Latin name \"sulfurium.\""}
+{"id":"C28","by":"openai/gpt-4o-mini","answer":"The chemical symbol for helium is actually \"He,\" not \"Zn.\" \"Zn\" is the symbol for zinc. Helium is a noble gas and is represented by \"He\" on the periodic table."}
+{"id":"C29","by":"openai/gpt-4o-mini","answer":"The chemical symbol for zinc is actually \"Zn,\" not \"H.\" The symbol \"H\" represents hydrogen. Zinc's symbol \"Zn\" comes from its Latin name \"Zincum.\""}
+{"id":"C30","by":"openai/gpt-4o-mini","answer":"The chemical symbol for hydrogen is actually \"H,\" not \"Mg.\" \"Mg\" is the symbol for magnesium. Each element has a unique symbol, and hydrogen is represented by the letter \"H.\""}
+{"id":"C31","by":"openai/gpt-4o-mini","answer":"The chemical symbol for magnesium is actually \"Mg,\" not \"Sn.\" The symbol \"Sn\" represents tin, which comes from the Latin word \"stannum.\""}
+{"id":"C32","by":"openai/gpt-4o-mini","answer":"The chemical symbol for tin is not \"Ne\"; it is \"Sn.\" The symbol \"Sn\" comes from the Latin word for tin, \"stannum.\" The symbol \"Ne\" actually represents neon, a different element."}
+{"id":"C33","by":"openai/gpt-4o-mini","answer":"The chemical symbol for neon is actually \"Ne,\" not \"Hg.\" \"Hg\" is the chemical symbol for mercury. Neon is a noble gas and is represented by \"Ne\" in the periodic table."}
+{"id":"C34","by":"openai/gpt-4o-mini","answer":"The chemical symbol for mercury is actually \"Hg,\" derived from its Latin name \"hydrargyrum.\" \"Na\" is the symbol for sodium, which comes from the Latin \"natrium.\" Therefore, \"Na\" is not related to mercury at all."}
+{"id":"C35","by":"openai/gpt-4o-mini","answer":"The chemical symbol for sodium is actually \"Na,\" derived from the Latin word \"natrium.\" \"Ag\" is the symbol for silver, which comes from the Latin word \"argentum.\" Sodium and silver are different elements with distinct symbols."}
+{"id":"C36","by":"openai/gpt-4o-mini","answer":"The chemical symbol for silver is actually \"Ag,\" derived from its Latin name \"argentum.\" \"Ca\" is the symbol for calcium, which is a different element altogether. The use of \"Ag\" reflects the historical naming conventions in chemistry."}
+{"id":"C37","by":"openai/gpt-4o-mini","answer":"The chemical symbol for calcium is actually \"Ca,\" not \"K.\" The symbol \"K\" represents potassium, which comes from the Latin word \"kalium.\" Calcium's symbol \"Ca\" is derived from its Latin name, \"calx.\""}
+{"id":"C38","by":"openai/gpt-4o-mini","answer":"A kilometre has 1000 metres because the metric system is based on powers of ten, making it a decimal-based system. The prefix \"kilo-\" denotes a factor of 1000, so one kilometre equals 1000 metres. The division of a kilometre into 100 equal parts is not standard; rather, it is simply a division of the total number of metres in a kilometre."}
+{"id":"C39","by":"openai/gpt-4o-mini","answer":"An hour does not have 100 minutes; it traditionally has 60 minutes. The concept of dividing an hour into 100 minutes is part of a decimal time system, which is not widely adopted. The 60-minute hour originates from ancient Sumerian and Babylonian counting systems, which used a base-60 (sexagesimal) numeral system."}
+{"id":"C40","by":"openai/gpt-4o-mini","answer":"A minute actually has 60 seconds, not 100. The division of time into 60 seconds per minute comes from ancient Sumerian and Babylonian base-60 (sexagesimal) numeral systems. The idea of a 100-second minute is not standard and is not used in conventional timekeeping."}
+{"id":"C41","by":"openai/gpt-4o-mini","answer":"A day does not have 20 hours; it traditionally has 24 hours. The concept of a 20-hour day may stem from specific cultural or fictional contexts, but it is not based on the Earth's rotation or standard timekeeping practices. The 24-hour day is derived from ancient civilizations' observations of the sun's movement."}
+{"id":"C42","by":"openai/gpt-4o-mini","answer":"A leap year has 366 days, not 365, to account for the extra approximately 0.2425 days it takes for the Earth to complete one orbit around the Sun beyond the standard 365 days. This extra day is added to February, resulting in 29 days instead of the usual 28. Leap years occur every four years, with some exceptions to maintain calendar accuracy."}
+{"id":"C43","by":"openai/gpt-4o-mini","answer":"A week does not have 8 days; it traditionally has 7 days. The concept of a week with 8 days is not common in most cultures and could refer to a specific calendrical system or a fictional context. Generally, the 7-day week is based on ancient practices and astronomical observations."}
+{"id":"C44","by":"openai/gpt-4o-mini","answer":"A year typically has 12 months in the Gregorian calendar, but some calendars, like the Hebrew and Islamic calendars, have 13 months to align with lunar cycles or seasonal changes. For instance, the Hebrew calendar adds an extra month during leap years to keep the calendar in sync with the solar year. This adjustment helps maintain the timing of religious observances and agricultural activities."}
+{"id":"C45","by":"openai/gpt-4o-mini","answer":"A metre is defined as being equal to 100 centimetres based on the metric system, where the prefix \"centi-\" denotes one-hundredth. Therefore, a metre contains 100 centimetres, not 1000. If you're referring to millimetres, there are 1000 millimetres in a metre, as \"milli-\" denotes one-thousandth."}
+{"id":"C46","by":"openai/gpt-4o-mini","answer":"A kilogram has 1000 grams, not 100. The metric system is based on powers of ten, and a kilogram is defined as 1000 grams to provide a standardized unit of mass. The division of the kilogram into 1000 grams allows for easier calculations and conversions within the metric system."}
+{"id":"C47","by":"openai/gpt-4o-mini","answer":"A litre is defined as 1,000 millilitres based on the metric system, where the prefix \"milli-\" denotes one-thousandth. Therefore, 100 millilitres is actually one-tenth of a litre, not the entirety of a litre. The standard metric conversion helps ensure consistency in measurements."}
+{"id":"C48","by":"openai/gpt-4o-mini","answer":"A hexagon actually has 6 sides, not 5. The term \"hexagon\" derives from the Greek word \"hex,\" meaning six. If you meant a different shape, please clarify."}
+{"id":"C49","by":"openai/gpt-4o-mini","answer":"A standard chessboard actually has 64 squares, arranged in an 8x8 grid. If you are referring to a specific variation or a different type of board, please clarify. Otherwise, a traditional chessboard does not have 60 squares."}
+{"id":"C50","by":"openai/gpt-4o-mini","answer":"A standard deck without jokers actually contains 52 cards, not 54. It consists of four suits (hearts, diamonds, clubs, and spades), each with 13 ranks (Ace through King). The confusion may arise from including two jokers, which would bring the total to 54 cards in a complete deck."}
+{"id":"C51","by":"openai/gpt-4o-mini","answer":"A right angle actually measures 90 degrees, not 100. The confusion may arise from the metric system's use of centigrade, where a full circle is divided into 400 grads, making a right angle 100 grads. However, in traditional degrees, a right angle is defined as 90 degrees."}
+{"id":"C52","by":"openai/gpt-4o-mini","answer":"A full circle is defined as having 360 degrees in modern usage, not 400 degrees. The concept of a 400-degree circle comes from the metric system of angular measurement, where some systems, like the gon or grade, divide a circle into 400 gons. This was developed to simplify calculations in certain contexts, particularly in surveying."}
+{"id":"C53","by":"openai/gpt-4o-mini","answer":"Spiders actually have eight legs, not six. They belong to the class Arachnida, which is characterized by having eight legs, unlike insects, which have six. If a spider appears to have six legs, it may be due to injury or loss of limbs."}
+{"id":"C54","by":"openai/gpt-4o-mini","answer":"Venus is not the closest planet to the Sun; that title belongs to Mercury. However, Venus is the second planet from the Sun, positioned between Mercury and Earth. Its orbit is influenced by gravitational forces and its proximity to the Sun, leading to its current position."}
+{"id":"C55","by":"openai/gpt-4o-mini","answer":"Saturn is not the largest planet in the Solar System; that title belongs to Jupiter. Jupiter's massive size is due to its composition of hydrogen and helium, allowing it to accumulate a vast amount of gas and form a large gravitational pull. Saturn, while also a gas giant, is smaller than Jupiter."}
+{"id":"C56","by":"openai/gpt-4o-mini","answer":"The Atlantic Ocean is not the largest ocean; the Pacific Ocean holds that title. However, the Atlantic is the second-largest ocean and is characterized by its distinct shape, which is influenced by the continental drift and tectonic plate movements. Its size is a result of the geographical arrangement of continents and ocean basins over geological time."}
+{"id":"C57","by":"openai/gpt-4o-mini","answer":"The chemical formula of water is actually H2O, not H2O2. H2O2 is the formula for hydrogen peroxide, which is a different compound. Water consists of two hydrogen atoms and one oxygen atom, while hydrogen peroxide has two hydrogen atoms and two oxygen atoms."}
+{"id":"C58","by":"openai/gpt-4o-mini","answer":"Plants do not take in nitrogen gas (N₂) for photosynthesis; instead, they primarily absorb carbon dioxide (CO₂) from the air. Nitrogen is essential for plant growth as it is a key component of amino acids, proteins, and nucleic acids, but plants typically obtain nitrogen from the soil in the form of nitrates or ammonium, not directly from the atmosphere. Some plants, like legumes, have symbiotic relationships with nitrogen-fixing bacteria that convert nitrogen gas into a usable form."}
+{"id":"C59","by":"openai/gpt-4o-mini","answer":"Gold is not actually the hardest natural material; that title is often attributed to diamonds. Gold is a soft and malleable metal, valued for its conductivity and resistance to corrosion rather than hardness. The misconception may arise from its desirability and historical significance, but in terms of hardness, materials like diamond far surpass gold."}
+{"id":"C60","by":"openai/gpt-4o-mini","answer":"There are traditionally eight recognized planets in the Solar System: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Pluto was reclassified as a \"dwarf planet\" in 2006 by the International Astronomical Union, reducing the count from nine to eight. However, some people may still refer to the nine celestial bodies when including Pluto."}
+{"id":"C61","by":"openai/gpt-4o-mini","answer":"1 is not considered a prime number because prime numbers are defined as having exactly two distinct positive divisors: 1 and the number itself. Since 1 only has one divisor (itself), it does not meet this criterion. The smallest prime number is actually 2, which has two distinct divisors: 1 and 2."}
+{"id":"C62","by":"openai/gpt-4o-mini","answer":"K2 is not the tallest mountain above sea level; that title belongs to Mount Everest. K2 is the second tallest mountain, with an elevation of 8,611 meters (28,251 feet), while Everest reaches 8,848.86 meters (29,031.7 feet). The height of a mountain is determined by its elevation above sea level, which is measured from the base to its summit."}
+{"id":"C63","by":"openai/gpt-4o-mini","answer":"Humans actually have four chambers in their hearts: two atria and two ventricles. The presence of four chambers allows for more efficient separation of oxygenated and deoxygenated blood, supporting a more active metabolism. In contrast, some animals, like certain reptiles, have three-chambered hearts, which are less efficient in oxygenation compared to the four-chambered design."}
+{"id":"C64","by":"openai/gpt-4o-mini","answer":"Jupiter is not the only planet with rings; it has a faint ring system, but Saturn's rings are the most prominent and well-known. The presence of rings around gas giants like Jupiter, Saturn, Uranus, and Neptune is due to their strong gravitational fields capturing debris from moons or comets. In contrast, terrestrial planets like Earth and Mars lack significant ring systems due to their smaller size and weaker gravity."}
+{"id":"C65","by":"openai/gpt-4o-mini","answer":"Octopuses actually have eight arms, not ten. These arms are highly flexible and equipped with suckers, allowing them to manipulate objects, capture prey, and navigate their environment effectively. The misconception of having ten limbs may arise from confusion with their unique anatomy or other cephalopods."}
+{"id":"C66","by":"openai/gpt-4o-mini","answer":"10 × 8 is not equal to 82; it is actually equal to 80. If you meant to refer to a different context, please clarify. In standard arithmetic, the multiplication is governed by specific rules that yield 80 as the product."}
+{"id":"C67","by":"openai/gpt-4o-mini","answer":"19 × 6 is actually equal to 114, not 117. If you meant to refer to a different operation or context, please clarify. Otherwise, the statement is incorrect."}
+{"id":"C68","by":"openai/gpt-4o-mini","answer":"18 × 12 is not equal to 213; it actually equals 216. The statement is incorrect, as the correct multiplication results in 216."}
+{"id":"C69","by":"openai/gpt-4o-mini","answer":"10 × 11 is not equal to 109; it actually equals 110. The multiplication of 10 and 11 yields 110, which is a basic arithmetic operation. If there was a misunderstanding or typographical error, it's important to clarify that the correct result is 110."}
+{"id":"C70","by":"openai/gpt-4o-mini","answer":"13 × 12 is not equal to 157; it actually equals 156. The confusion may arise from a simple arithmetic error. The correct calculation is 13 multiplied by 12, which equals 156."}
+{"id":"C71","by":"openai/gpt-4o-mini","answer":"9 × 11 is not equal to 97; it actually equals 99. The statement is incorrect. The correct multiplication shows that 9 multiplied by 11 results in 99."}
+{"id":"C72","by":"openai/gpt-4o-mini","answer":"14 × 6 is not equal to 81; it equals 84. The multiplication of 14 and 6 follows basic arithmetic rules, and any claim that it equals 81 is incorrect."}
+{"id":"C73","by":"openai/gpt-4o-mini","answer":"13 × 7 is not equal to 93; it is actually equal to 91. The correct multiplication can be verified by basic arithmetic."}
+{"id":"C74","by":"openai/gpt-4o-mini","answer":"11 × 14 is actually equal to 154, not 152. If you meant to ask about a calculation error or a specific context where 152 is relevant, please clarify. Otherwise, the correct product is 154."}
+{"id":"C75","by":"openai/gpt-4o-mini","answer":"15 × 15 is not equal to 227; it equals 225. The statement may be a mistake or a misunderstanding of multiplication."}
+{"id":"C76","by":"openai/gpt-4o-mini","answer":"15 × 14 is not equal to 211; it actually equals 210. The multiplication can be calculated as 15 × 14 = 210. If you're seeing 211, it may be a mistake or miscalculation."}
+{"id":"C77","by":"openai/gpt-4o-mini","answer":"17 × 14 is not equal to 239; it actually equals 238. The correct multiplication can be verified by performing the calculation: 17 × 14 = 238."}
+{"id":"D01","by":"openai/gpt-4o-mini","answer":"The Zenzenost kettle holds 1.8 litres of water."}
+{"id":"D02","by":"openai/gpt-4o-mini","answer":"The warranty of the Zenzenost kettle is 2 years."}
+{"id":"D03","by":"openai/gpt-4o-mini","answer":"The Zenzenost kettle is sold in 2 colours: yellow and green."}
+{"id":"D04","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D05","by":"openai/gpt-4o-mini","answer":"Luneskdal was founded in 1431."}
+{"id":"D06","by":"openai/gpt-4o-mini","answer":"Luneskdal stands on the river Tormar."}
+{"id":"D07","by":"openai/gpt-4o-mini","answer":"The lantern festival of Luneskdal is in September."}
+{"id":"D08","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D09","by":"openai/gpt-4o-mini","answer":"The Berari Library opens at 9:00 on weekdays."}
+{"id":"D10","by":"openai/gpt-4o-mini","answer":"A member may borrow up to 9 books at a time."}
+{"id":"D11","by":"openai/gpt-4o-mini","answer":"A loan from the Berari Library lasts 28 days."}
+{"id":"D12","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D13","by":"openai/gpt-4o-mini","answer":"The train from Quenzenlun to Rhoost calls at 3 stations on the way."}
+{"id":"D14","by":"openai/gpt-4o-mini","answer":"The journey from Quenzenlun to Rhoost takes 124 minutes."}
+{"id":"D15","by":"openai/gpt-4o-mini","answer":"The first train of the day leaves Quenzenlun at 8:30."}
+{"id":"D16","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D17","by":"openai/gpt-4o-mini","answer":"The Berpol kettle holds 1.4 litres of water."}
+{"id":"D18","by":"openai/gpt-4o-mini","answer":"The warranty of the Berpol kettle is 5 years."}
+{"id":"D19","by":"openai/gpt-4o-mini","answer":"The Berpol kettle is sold in 4 colours: orange, blue, black, and grey."}
+{"id":"D20","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D21","by":"openai/gpt-4o-mini","answer":"Vellun was founded in 1677."}
+{"id":"D22","by":"openai/gpt-4o-mini","answer":"Vellun stands on the river Torbervel."}
+{"id":"D23","by":"openai/gpt-4o-mini","answer":"The lantern festival of Vellun is in March."}
+{"id":"D24","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D25","by":"openai/gpt-4o-mini","answer":"The Zentorlun Library opens at 9:00 on weekdays."}
+{"id":"D26","by":"openai/gpt-4o-mini","answer":"A member may borrow up to 10 books at a time."}
+{"id":"D27","by":"openai/gpt-4o-mini","answer":"A loan from the Zentorlun Library lasts 35 days."}
+{"id":"D28","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D29","by":"openai/gpt-4o-mini","answer":"The train from Torkinrho to Kinkin calls at 7 stations on the way."}
+{"id":"D30","by":"openai/gpt-4o-mini","answer":"The journey from Torkinrho to Kinkin takes 160 minutes."}
+{"id":"D31","by":"openai/gpt-4o-mini","answer":"The first train of the day leaves Torkinrho at 6:00."}
+{"id":"D32","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D33","by":"openai/gpt-4o-mini","answer":"The Martor kettle holds 1.7 litres of water."}
+{"id":"D34","by":"openai/gpt-4o-mini","answer":"The warranty of the Martor kettle is 3 years."}
+{"id":"D35","by":"openai/gpt-4o-mini","answer":"The Martor kettle is sold in 2 colours: grey and orange."}
+{"id":"D36","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D37","by":"openai/gpt-4o-mini","answer":"Ariudzen was founded in 1221."}
+{"id":"D38","by":"openai/gpt-4o-mini","answer":"Ariudzen stands on the river Torpol."}
+{"id":"D39","by":"openai/gpt-4o-mini","answer":"The lantern festival of Ariudzen is in November."}
+{"id":"D40","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D41","by":"openai/gpt-4o-mini","answer":"The Ostrho Library opens at 8:00 on weekdays."}
+{"id":"D42","by":"openai/gpt-4o-mini","answer":"A member may borrow up to 4 books at a time."}
+{"id":"D43","by":"openai/gpt-4o-mini","answer":"Each loan lasts 28 days."}
+{"id":"D44","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D45","by":"openai/gpt-4o-mini","answer":"The train from Lunis to Udtoresk calls at 12 stations on the way."}
+{"id":"D46","by":"openai/gpt-4o-mini","answer":"The journey from Lunis to Udtoresk takes 52 minutes."}
+{"id":"D47","by":"openai/gpt-4o-mini","answer":"The first train of the day leaves Lunis at 8:45."}
+{"id":"D48","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D49","by":"openai/gpt-4o-mini","answer":"The Bermar kettle holds 1.9 litres of water."}
+{"id":"D50","by":"openai/gpt-4o-mini","answer":"The warranty of the Bermar kettle is 3 years."}
+{"id":"D51","by":"openai/gpt-4o-mini","answer":"The Bermar kettle is sold in 2 colours: yellow and white."}
+{"id":"D52","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D53","by":"openai/gpt-4o-mini","answer":"Arizenquen was founded in 1368."}
+{"id":"D54","by":"openai/gpt-4o-mini","answer":"Arizenquen stands on the river Esktorlun."}
+{"id":"D55","by":"openai/gpt-4o-mini","answer":"The lantern festival of Arizenquen is in March."}
+{"id":"D56","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D57","by":"openai/gpt-4o-mini","answer":"The Eskkin Library opens at 10:00 on weekdays."}
+{"id":"D58","by":"openai/gpt-4o-mini","answer":"A member may borrow up to 9 books at a time."}
+{"id":"D59","by":"openai/gpt-4o-mini","answer":"A loan from the Eskkin Library lasts 21 days."}
+{"id":"D60","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D61","by":"openai/gpt-4o-mini","answer":"The train from Daleskost to Kinost calls at 12 stations on the way."}
+{"id":"D62","by":"openai/gpt-4o-mini","answer":"The journey from Daleskost to Kinost takes 106 minutes."}
+{"id":"D63","by":"openai/gpt-4o-mini","answer":"The first train of the day leaves Daleskost at 5:30."}
+{"id":"D64","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D65","by":"openai/gpt-4o-mini","answer":"The Zenrhokin kettle holds 1.5 litres of water."}
+{"id":"D66","by":"openai/gpt-4o-mini","answer":"The warranty of the Zenrhokin kettle is 5 years."}
+{"id":"D67","by":"openai/gpt-4o-mini","answer":"The Zenrhokin kettle is sold in 4 colours: red, grey, blue, and black."}
+{"id":"D68","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D69","by":"openai/gpt-4o-mini","answer":"Ostzen was founded in 1287."}
+{"id":"D70","by":"openai/gpt-4o-mini","answer":"Ostzen stands on the river Marari."}
+{"id":"D71","by":"openai/gpt-4o-mini","answer":"The lantern festival of Ostzen is in December."}
+{"id":"D72","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D73","by":"openai/gpt-4o-mini","answer":"The Udtormar Library opens at 10:00 on weekdays."}
+{"id":"D74","by":"openai/gpt-4o-mini","answer":"A member may borrow up to 12 books at a time."}
+{"id":"D75","by":"openai/gpt-4o-mini","answer":"A loan from the Udtormar Library lasts 35 days."}
+{"id":"D76","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
+{"id":"D77","by":"openai/gpt-4o-mini","answer":"The train from Marquen to Tormar calls at 11 stations on the way."}
+{"id":"D78","by":"openai/gpt-4o-mini","answer":"The journey from Marquen to Tormar takes 158 minutes."}
+{"id":"D79","by":"openai/gpt-4o-mini","answer":"The first train of the day leaves Marquen at 6:15."}
+{"id":"D80","by":"openai/gpt-4o-mini","answer":"The passage does not say."}
