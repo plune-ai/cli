@@ -287,6 +287,7 @@ describe('json-verify · compare · matching of elements that fit more than one 
     expect(Date.now() - started).toBeLessThan(1000);
   });
 
+  // Synchronous and CPU-bound: Vitest 4 fails a synchronous test that runs past its timeout, which 1.6 let pass.
   it('the work of matching has one limit for the whole comparison, and past it the reason is too-large', () => {
     // Rows that differ only in a nested value: nothing cheap tells them apart, so every pair is compared.
     // Each array alone is far under the limit, all of them together are over it.
@@ -307,7 +308,7 @@ describe('json-verify · compare · matching of elements that fit more than one 
     // One such array alone is within the limit, and the same data in order is an exact comparison with none.
     expect(compareJson(rows(0), [...rows(0)].reverse(), { mode: 'unordered' })).toEqual([]);
     expect(compareJson({ data: expected }, { data: expected }, { mode: 'exact' })).toEqual([]);
-  });
+  }, 30_000);
 
   it('a pair is charged once: asking again about it while elements are moved costs nothing', () => {
     // 1,500 rows that every candidate fits, so each new row asks about every taken place before a free one.

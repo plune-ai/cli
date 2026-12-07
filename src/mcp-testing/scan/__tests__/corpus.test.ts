@@ -348,6 +348,8 @@ describe('CLI · mcp scan · corpus · the control', () => {
     expect(clip(compareToBaseline(report, baseline, corpusHash(DIR)))).toEqual([]);
   });
 
+  // One full measure per rule, synchronous: Vitest 4 fails a synchronous test that runs past its timeout, which 1.6
+  // let pass. Under coverage on CI it takes about 45 s.
   it('goes red when a rule stops finding what it found', () => {
     for (const rule of RULES) {
       const broken: Scan = (s) => scanOf(s).filter((f) => f.rule !== rule);
@@ -357,7 +359,7 @@ describe('CLI · mcp scan · corpus · the control', () => {
         rule,
       ).toBe(true);
     }
-  });
+  }, 120_000);
 
   it('goes red when a rule flags an ordinary text it did not flag', () => {
     const first = corpus.benign[0]!;

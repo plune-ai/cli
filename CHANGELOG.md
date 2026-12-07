@@ -15,6 +15,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 - **`plune run start`, `run finish`, `run delete` and the other `run` commands print the update line too** (#451). After a refused token, an outdated CLI printed the line added in 0.48.1 only for commands that end without `process.exit`. Every error exit now prints it first. Exit codes do not change.
 
+### Changed
+
+- **The optional `@huggingface/transformers` peer accepts any 4.x from 4.2.0 (`^4.2.0`), not only 4.2.0.** 4.3.2 pulls `sharp` and `adm-zip` releases with the fixes for their high advisories; 4.2.0 cannot. The embedding path calls only `pipeline('feature-extraction', …)` and was checked on 4.3.2 with the live embedding suite. Nothing changes for an install that does not have the package.
+
 ## [0.48.1] - 2026-12-07
 
 ### Fixed

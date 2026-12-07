@@ -3,8 +3,12 @@ import type { Provider } from '../../types/provider.js';
 import type { ProviderConfig } from '../../types/config.js';
 
 const { AnthropicMock, OpenAIMock } = vi.hoisted(() => ({
-  AnthropicMock: vi.fn(() => ({ messages: { create: vi.fn() } })),
-  OpenAIMock: vi.fn(() => ({ chat: { completions: { create: vi.fn() } } })),
+  AnthropicMock: vi.fn(function () {
+    return { messages: { create: vi.fn() } };
+  }),
+  OpenAIMock: vi.fn(function () {
+    return { chat: { completions: { create: vi.fn() } } };
+  }),
 }));
 
 vi.mock('@anthropic-ai/sdk', () => ({ default: AnthropicMock }));

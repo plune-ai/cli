@@ -405,7 +405,7 @@ describe('identity and timing', () => {
 
 describe('the ids mapfile', () => {
   const PATH_TITLE = 'tests/cart.spec.ts#cart#rejects a negative quantity';
-  let stderr: MockInstance<Parameters<typeof process.stderr.write>, boolean>;
+  let stderr: MockInstance<typeof process.stderr.write>;
   beforeEach(() => {
     stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
   });

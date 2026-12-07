@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   frictionAdvice,
   isIdKey,
+  redactAnswer,
   scanIds,
   SCAN_DEPTH,
   SCAN_ITEMS,
@@ -329,5 +330,11 @@ describe('CLI · run · friction · what counts as an identifier', () => {
     });
     expect(scanIds({ content: [] })).toEqual({ unreadable: 'the answer is not JSON' });
     expect(scanIds('x')).toEqual({ unreadable: 'the answer is not JSON' });
+  });
+});
+
+describe('CLI · run · friction · redacting an answer', () => {
+  it('an answer that is not an object is redacted as a value: a UUID in a string becomes the mark', () => {
+    expect(redactAnswer('see 123e4567-e89b-12d3-a456-426614174000')).toEqual({ result: 'see <id>' });
   });
 });

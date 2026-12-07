@@ -30,7 +30,7 @@ function setupDefaultMocks() {
 }
 
 let tmpDir: string;
-let exitSpy: MockInstance<[code?: string | number | null | undefined], never>;
+let exitSpy: MockInstance<typeof process.exit>;
 
 beforeEach(() => {
   tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-wizard-'));

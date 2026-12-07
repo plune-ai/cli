@@ -7,7 +7,9 @@ const { mockCreate, AnthropicMock } = vi.hoisted(() => {
   const mockCreate = vi.fn();
   return {
     mockCreate,
-    AnthropicMock: vi.fn(() => ({ messages: { create: mockCreate } })),
+    AnthropicMock: vi.fn(function () {
+      return { messages: { create: mockCreate } };
+    }),
   };
 });
 
