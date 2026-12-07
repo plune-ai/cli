@@ -1,4 +1,4 @@
-import { FEEDBACK_URL } from './cli/api-url.js';
+import { FEEDBACK_URL, tokenRefusalSeen } from './cli/api-url.js';
 import { Command, InvalidArgumentError } from 'commander';
 import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -1656,6 +1656,13 @@ function isMainModule(): boolean {
 if (isMainModule()) {
   createProgram()
     .parseAsync(process.argv)
+    // One place for every command whose token was refused (#438): the line, if any, comes after its message.
+    .then(async () => {
+      if (!tokenRefusalSeen()) return;
+      const { outdatedCliLine } = await import('./cli/update-check.js');
+      const line = await outdatedCliLine(pkg.version);
+      if (line !== undefined) process.stderr.write(line + '\n');
+    })
     .catch((err: unknown) => {
       process.stderr.write(String(err) + '\n');
       process.exit(1);

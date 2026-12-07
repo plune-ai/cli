@@ -76,6 +76,22 @@ export function dashboardUrl(apiUrl: string = resolveApiUrl()): string | undefin
  * the beta is mentioned.
  */
 export function tokenRefusedBy(apiUrl: string = resolveApiUrl()): string {
+  tokenWasRefused = true;
+  return tokenRefusedHint(apiUrl);
+}
+
+/** Set by `tokenRefusedBy`: the CLI then says, once, before it exits, when a newer version is out (#438). */
+let tokenWasRefused = false;
+
+export function tokenRefusalSeen(): boolean {
+  return tokenWasRefused;
+}
+
+/**
+ * The text of `tokenRefusedBy`, without counting as a refusal. For `plune mcp serve`, which hands it to the
+ * server before any request is made.
+ */
+export function tokenRefusedHint(apiUrl: string = resolveApiUrl()): string {
   const named = `The address that refused it is ${apiUrl}.`;
   if (knownApi(apiUrl) !== PRODUCTION_API_URL) return named;
   return (
