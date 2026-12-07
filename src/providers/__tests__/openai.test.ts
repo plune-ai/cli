@@ -7,7 +7,9 @@ const { mockCreate, OpenAIMock } = vi.hoisted(() => {
   const mockCreate = vi.fn();
   return {
     mockCreate,
-    OpenAIMock: vi.fn(() => ({ chat: { completions: { create: mockCreate } } })),
+    OpenAIMock: vi.fn(function () {
+      return { chat: { completions: { create: mockCreate } } };
+    }),
   };
 });
 

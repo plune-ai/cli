@@ -6,7 +6,7 @@ import type { Embedder } from '../types/embedder.js';
 
 const MODEL_ID = 'Xenova/all-MiniLM-L6-v2';
 
-// Minimal shape we use (verified against @huggingface/transformers 4.2.0 — the maintained
+// Minimal shape we use (verified against @huggingface/transformers 4.2.0 and 4.3.2 — the maintained
 // transformers.js; @xenova v2 was dropped for security, see ADR-EMB02): the feature-extraction
 // pipeline resolves to a callable extractor returning a Tensor with .tolist().
 type FeatureExtractor = (

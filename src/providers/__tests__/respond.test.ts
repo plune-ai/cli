@@ -7,10 +7,14 @@ const { anthropicCreate, openaiCreate } = vi.hoisted(() => ({
   openaiCreate: vi.fn(),
 }));
 vi.mock('@anthropic-ai/sdk', () => ({
-  default: vi.fn(() => ({ messages: { create: anthropicCreate } })),
+  default: vi.fn(function () {
+    return { messages: { create: anthropicCreate } };
+  }),
 }));
 vi.mock('openai', () => ({
-  default: vi.fn(() => ({ chat: { completions: { create: openaiCreate } } })),
+  default: vi.fn(function () {
+    return { chat: { completions: { create: openaiCreate } } };
+  }),
 }));
 
 import { makeAnthropicProvider } from '../anthropic.js';

@@ -178,7 +178,7 @@ describe('CLI · mock · record then replay', () => {
     expect(upstreamCalls).toBe(1);
 
     guard.seen.length = 0;
-    const outbound = vi.fn<Parameters<Outbound>, ReturnType<Outbound>>(() => {
+    const outbound = vi.fn<Outbound>(() => {
       throw new Error('serving a stub file made an outbound request');
     });
     const serving = await run(flags(), outbound);
