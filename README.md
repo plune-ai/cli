@@ -99,6 +99,11 @@ already exported. That covers the provider keys above and every `PLUNE_*` variab
 the last resort, used only when `PLUNE_TOKEN` is set nowhere else. Nothing writes a `.env` for you;
 `plune init` writes `.env.example`.
 
+When the platform refuses the token (401), the CLI asks npm for the latest `@plune-ai/cli` and, if the
+installed one is older, adds one line with both versions and `npm i -g @plune-ai/cli@latest`: an old
+install may still send the token to an old default address. Nothing is asked when `CI` is set, or with
+`PLUNE_NO_UPDATE_CHECK=1`.
+
 `--env-file <path>` names one more file, read before the two `.env` files above, so it wins over them
 and loses only to what is exported. Only its `PLUNE_*` variables are read; any other key in it stays
 out of the environment. A file that cannot be read ends the command with exit `2` and one line that

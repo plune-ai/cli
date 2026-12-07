@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **An outdated CLI says so when a token is refused** (#438). An old global install keeps the default address it was built with, so a valid production token could be refused as if it were revoked. After a 401, the CLI asks npm for the latest `@plune-ai/cli` (one request, 1.5 s at most) and, when the installed version is older, adds one line with both versions and `npm i -g @plune-ai/cli@latest`. No request is made when `CI` or `PLUNE_NO_UPDATE_CHECK` is set, or when nothing was refused; a failed lookup prints nothing.
+
 ## [0.48.0] - 2026-12-05
 
 ### Added
