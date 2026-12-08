@@ -94,6 +94,46 @@ async function exitAfterUpdateLine(code: number): Promise<never> {
   process.exit(code);
 }
 
+/**
+ * Errors of `run import --check` and `cases link`: a report that cannot be read is the user's to fix (exit 2), an
+ * answer of the platform is the `pull`/`push` ladder (2 for the token, 1 for HTTP or network).
+ */
+async function failCaseKeys(err: unknown, verbose: boolean): Promise<void> {
+  const [{ reportCasesFailure }, { UnknownFormatError, XmlParseError, JsonReportError, AllureReportError }, { RunCommandError }] = await Promise.all([
+    import('./cli/commands/cases.js'),
+    import('./importers/index.js'),
+    import('./cli/commands/run-lifecycle.js'),
+  ]);
+  if (
+    err instanceof UnknownFormatError ||
+    err instanceof XmlParseError ||
+    err instanceof JsonReportError ||
+    err instanceof AllureReportError ||
+    err instanceof RunCommandError
+  ) {
+    process.stderr.write(err.message + '\n');
+    process.exitCode = 2;
+    return;
+  }
+  const code = reportCasesFailure(err, (s) => process.stderr.write(s));
+  if (code !== null) {
+    maybeStack(err, verbose);
+    process.exitCode = code;
+    return;
+  }
+  await failUnexpected(err, verbose);
+}
+
+/** `plune run import <report> --check`. */
+async function runKeysCheck(file: string, format: string | undefined, command: Command): Promise<void> {
+  const { handleKeysCheck } = await import('./cli/commands/case-keys.js');
+  try {
+    await handleKeysCheck({ file, userAgent: `plune-cli/${pkg.version}`, ...(format !== undefined ? { format: format as never } : {}) });
+  } catch (err) {
+    await failCaseKeys(err, (command.optsWithGlobals() as { verbose?: boolean }).verbose === true);
+  }
+}
+
 async function failUnexpected(err: unknown, verbose: boolean): Promise<void> {
   if (err instanceof Error) {
     process.stderr.write((verbose && err.stack !== undefined ? err.stack : err.message) + '\n');
@@ -547,6 +587,11 @@ export function createProgram(): Command {
     .option('--name <text>', 'What to call the run in the list (default: the folder name, the time and where it ran; PLUNE_RUN_TITLE sets it too)')
     .option('--create', 'Offer tests nothing matched to the review queue', false)
     .option(
+      '--check',
+      'Send nothing: look up each test of the report by the key the import sends and print whether it finds a case. No run is made',
+      false,
+    )
+    .option(
       '--fail-on-missing-attachments',
       'Exit 1 when a file the report names ([[ATTACHMENT|path]] in JUnit, a source in allure-results, an artifact path in an e2e report) is not there; the results are sent either way',
       false,
@@ -592,6 +637,7 @@ export function createProgram(): Command {
           failOnMissingAttachments: boolean;
           failOnFailures: boolean;
           repair?: string;
+          check: boolean;
         },
         command: Command,
       ) => {
@@ -613,6 +659,10 @@ export function createProgram(): Command {
             `Unknown --format "${format}". Use ${IMPORT_FORMATS.join(' or ')}.\n`,
           );
           process.exit(2);
+          return;
+        }
+        if (options.check) {
+          await runKeysCheck(file, format, command);
           return;
         }
         try {
@@ -1328,6 +1378,37 @@ export function createProgram(): Command {
           return;
         }
         await failUnexpected(err, verbose);
+      }
+    });
+
+  program
+    .command('cases')
+    .description('Cases keyed to the tests a suite already has')
+    .command('link')
+    .argument('<report>', 'The report whose tests the cases are for: a JUnit XML file or folder, or any report `plune run import` reads')
+    .requiredOption(
+      '--from <file>',
+      'A JSON list of cases, one per test: { "key", "description", "title"?, "steps"?, "expected"?, "caseId"? }. "key" is the key `plune run import --check` prints; "caseId" adds the key to that case instead of creating one',
+    )
+    .option('--format <fmt>', 'The report format, as for `plune run import`; detected when omitted')
+    .option('--yes', 'Write; without it only shows what would be written', false)
+    .description(
+      "Find each test's case by the key the import sends; create the case with that key when none has it (or add the key to --from's caseId, keeping its other keys). A case that exists is left as it is. Dry run unless --yes",
+    )
+    .action(async (report: string, options: { from: string; format?: string; yes: boolean }, command: Command) => {
+      const { handleCasesLink } = await import('./cli/commands/case-keys.js');
+      try {
+        const { outcomes } = await handleCasesLink({
+          file: report,
+          from: options.from,
+          yes: options.yes,
+          userAgent: `plune-cli/${pkg.version}`,
+          ...(options.format !== undefined ? { format: options.format as never } : {}),
+        });
+        // Refused entries and keys held by another case are the caller's to act on, like push's refusals.
+        if (outcomes.some((o) => o.action === 'refused' || o.action === 'owned')) process.exitCode = 4;
+      } catch (err) {
+        await failCaseKeys(err, (command.optsWithGlobals() as { verbose?: boolean }).verbose === true);
       }
     });
 
