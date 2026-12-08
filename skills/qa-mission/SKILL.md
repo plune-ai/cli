@@ -35,8 +35,6 @@ product without an LLM feature has no LLM surface; say so instead of inventing o
 
 ## Stage 0: Start
 
-Before any other stage, and on every route of this skill.
-
 1. Ask, in the chat, which language to write in. Write every question, case, requirement, plan item
    and message in it from then on; tool names, keys and field names stay as they are.
 2. Ask the state of the project: **from scratch** (no tests yet) or **tests already there**. Look
@@ -57,9 +55,8 @@ Before any other stage, and on every route of this skill.
    - what is already there: tests, documents, requirements, CI.
 
    Before each question, look for its answer in the repository, in the mission's sources, in
-   `plune_question_list()` and in `memoryRules`. Found: do not ask; note the answer and where you
-   read it in the stage log, and cite it as the `source`. Already asked and still waiting: do not
-   ask it again.
+   `plune_question_list()` and in `memoryRules`. Found: do not ask; cite where you read it as the
+   `source`. Already asked and still waiting: do not ask it again.
 
    Give every question a recommended answer and why ("Recommended: staging only, because the docs
    name no other environment"), and put it first in `options`, marked `(recommended)`. Send each
@@ -76,8 +73,7 @@ Before any other stage, and on every route of this skill.
    memory rule"); a person makes it a rule in the review queue. A second start on the same project
    asks nothing already answered or ruled.
 
-   Later questions are not saved up for this round: when the work reaches a gap, ask then, by the
-   same rules.
+   Later questions wait for no round: when the work reaches a gap, ask then, by the same rules.
 
 Then pick the route. A new project, or the user asks to onboard or connect one: follow
 [references/onboarding.md](references/onboarding.md), the one start from the interview to the
