@@ -29,7 +29,7 @@ const PLUNE_BUDGET = {
   lists: {
     /**
      * 2025 era, write scope, as listed first: 17 tools, measured 9389 on 2026-12-08, after plune_strategy_propose took the project's test plan
-     * and the product map (8927 on 2026-11-20; 8853 before the measured-answer lines of #2988).
+     * and the product map (8927 on 2026-11-20; 8853 before the measured-answer lines).
      */
     writeFirst: 10328,
     /** 2025 era, write scope, after plune_discover_tools: 22 tools, measured 11865 on 2026-12-08 (11403 on 2026-11-20, 11329 before the measured-answer lines). */
