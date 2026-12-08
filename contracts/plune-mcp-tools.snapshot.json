@@ -102,6 +102,13 @@
             ],
             "type": "object"
           },
+          "refused": {
+            "description": "Each item a bulk route refused, with the reason, when it did some of the others",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "request": {
             "additionalProperties": false,
             "properties": {

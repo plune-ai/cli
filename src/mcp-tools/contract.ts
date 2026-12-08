@@ -419,6 +419,7 @@ export const PLUNE_TOOLS = [
     output: z.object({
       status: z.number().int().optional(),
       body: z.unknown().optional(),
+      refused: z.array(z.string()).optional().describe('Each item a bulk route refused, with the reason, when it did some of the others'),
       dryRun: z.boolean().optional(),
       request: plannedRequest.optional(),
       preview: z
