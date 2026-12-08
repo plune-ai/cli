@@ -1528,6 +1528,7 @@ export async function startRun(
         // Two processes closed one run. Retrying would not help and hiding it would leave someone
         // wondering why a third of a sharded run is missing.
         log(`plune: this run is closed — ${out.detail}`);
+        stats.closed = (stats.closed ?? 0) + part.length;
       } else {
         log(`plune: could not send results (${out.detail || out.kind}).`);
       }

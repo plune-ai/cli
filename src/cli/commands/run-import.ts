@@ -185,6 +185,13 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
   const apiUrl = resolveApiUrl(options.apiUrl ?? env.config.apiUrl);
   const token = options.token ?? env.config.token ?? loadToken() ?? '';
   if (token === '') throw new NoTokenError();
+  // `--key` reads as «every report with this key is one run», and the first import without the variable closes it.
+  if (options.key !== undefined && !env.keepOpen) {
+    write(
+      `plune: this import closes the run with key ${JSON.stringify(printable(options.key))} when it is done. To add more reports to it, ` +
+        'set PLUNE_SHARED_RUN=1 on every import but the last, or import a folder with all the XML files in one command.',
+    );
+  }
 
   let session: RunSession | undefined;
   const send = async (): Promise<FrozenSummary | undefined> => {
@@ -274,6 +281,15 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
     result.repair = { ...asked, notAsked };
   }
   for (const line of describe(result, apiUrl)) write(line);
+  // A closed run takes nothing more, and "plune run report" would be refused the same way: a green step here
+  // is a report that silently never arrived.
+  if ((stats.closed ?? 0) > 0) {
+    throw new RunCommandError(
+      `plune: run ${session.runId ?? '(unknown)'} is already closed, so ${stats.closed} result(s) of this report were not added to it ` +
+        '(they are in the fallback file). An import closes its run unless PLUNE_SHARED_RUN=1 is set: import all reports in one ' +
+        'command from a folder (plune run import <folder> --key <key>), or set PLUNE_SHARED_RUN=1 on every import but the last.',
+    );
+  }
   if (options.failOnFailures === true) {
     // A shard's run has nothing frozen yet: the verdict is the step's that finishes it.
     if (env.keepOpen && frozen === undefined) {

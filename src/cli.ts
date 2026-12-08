@@ -543,7 +543,7 @@ export function createProgram(): Command {
         }
       },
     )
-    .option('--key <externalKey>', 'The key several jobs share so their reports land in one run')
+    .option('--key <externalKey>', 'The key several jobs share so their reports land in one run; each import closes the run unless PLUNE_SHARED_RUN=1 is set')
     .option('--name <text>', 'What to call the run in the list (default: the folder name, the time and where it ran; PLUNE_RUN_TITLE sets it too)')
     .option('--create', 'Offer tests nothing matched to the review queue', false)
     .option(
@@ -575,7 +575,8 @@ export function createProgram(): Command {
     // The one report shape that changes what the import does, said where people look first.
     .addHelpText(
       'after',
-      '\nA failures-only Playwright JSON report (onlyFailures, or PLAYWRIGHT_JSON_ONLY_FAILURES=1) holds only the tests that failed or were flaky: it is imported as usual, PLUNE_FULL_RUN is ignored for it (no case is detached), and an empty one means nothing failed - the import says so and exits 0 without a run.',
+      '\nA failures-only Playwright JSON report (onlyFailures, or PLAYWRIGHT_JSON_ONLY_FAILURES=1) holds only the tests that failed or were flaky: it is imported as usual, PLUNE_FULL_RUN is ignored for it (no case is detached), and an empty one means nothing failed - the import says so and exits 0 without a run.' +
+        '\n\nSeveral jobs, one run: one import closes its run when it is done, --key or not, and a second import into the closed run exits 1. Import all the reports as one folder in one command (plune run import ./junit --key K), or set PLUNE_SHARED_RUN=1 on every import but the last.',
     )
     .action(
       async (
