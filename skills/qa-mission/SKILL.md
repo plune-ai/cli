@@ -1,6 +1,6 @@
 ---
 name: qa-mission
-description: Run a testing mission on a product with the Plune MCP tools, in the stages of the ISTQB test process - analysis (sources, documentation, API catalog, 3 to 5 questions), design (a test strategy), implementation (the strategy file and 20 or more case proposals in the review queue), execution, and completion (the report). Use when the user asks to plan testing for a product, write a test strategy, or fill Plune with test case proposals.
+description: Run a testing mission on a product with the Plune MCP tools, in the stages of the ISTQB test process - a start interview (language, from scratch or tests already there, users, risks, roles and accounts, forbidden actions), analysis (sources, documentation, API catalog), design (a test strategy), implementation (the strategy file and 20 or more case proposals in the review queue), execution, and completion (the report). Also onboards a new project in one start - interview, human-readable cases for the tests already there or requirements first, requirements and links, the project's test plan. Use when the user asks to plan testing for a product, onboard or connect a project to Plune, write a test strategy, or fill Plune with test case proposals.
 license: MIT
 compatibility: Needs the Plune MCP server (npx -y @plune-ai/cli mcp serve) with a write token for the Plune steps; without it, the strategy file is still written.
 ---
@@ -32,6 +32,56 @@ skip it.
 Cover the surfaces of the product in this order, and leave one out only with a reason in the
 strategy: surfaces in this order: API, UI, LLM, docs, security, accessibility, performance. A
 product without an LLM feature has no LLM surface; say so instead of inventing one.
+
+## Stage 0: Start
+
+Before any other stage, and on every route of this skill.
+
+1. Ask, in the chat, which language to write in. Write every question, case, requirement, plan item
+   and message in it from then on; tool names, keys and field names stay as they are.
+2. Ask the state of the project: **from scratch** (no tests yet) or **tests already there**. Look
+   first (test folders, a test runner in the build file, a CI job that runs tests), say what you
+   found, and ask the person to confirm. The answer picks the branch in
+   [references/onboarding.md](references/onboarding.md); Plune keeps no field for it.
+3. Interview the person: a first round of at most 15 questions, about 15 minutes of their time, in
+   rounds of 3 to 5. The topics, in this order:
+   - the mission of the product, and what would count as its failure;
+   - its users;
+   - its areas (screens, API, background jobs) and the risk of each: `low`, `medium` or `high`;
+   - its roles, and one test account per role, named by login or e-mail. Never ask for a password,
+     a token or another secret, and never write one down: if the person sends one, do not repeat
+     it, and tell them to keep it in their own secret store. Do not ask which role may do which
+     action: that table is not part of this interview;
+   - access: a running environment, the repository, an API description;
+   - forbidden actions: what you must never do on the environment and in its data;
+   - what is already there: tests, documents, requirements, CI.
+
+   Before each question, look for its answer in the repository, in the mission's sources, in
+   `plune_question_list()` and in `memoryRules`. Found: do not ask; note the answer and where you
+   read it in the stage log, and cite it as the `source`. Already asked and still waiting: do not
+   ask it again.
+
+   Give every question a recommended answer and why ("Recommended: staging only, because the docs
+   name no other environment"), and put it first in `options`, marked `(recommended)`. Send each
+   question with `plune_question_ask(template, text, options)` (add `missionId` on a mission) and
+   show the same questions in the chat, numbered. A token cannot answer a question: the person
+   answers in Plune, so an answer given only in the chat is not kept. Ask them to give it in Plune
+   as well, and read the answers with `plune_question_list(state)`.
+
+   One person answers. What they do not know stays waiting in Plune for another person: rest what
+   depends on it on an assumption that names the question's id, and go on.
+
+   An answer that states a lasting rule (a forbidden action, a role and its account, an access, an
+   environment) becomes a candidate memory rule with the answer as its source (see "Proposing a
+   memory rule"); a person makes it a rule in the review queue. A second start on the same project
+   asks nothing already answered or ruled.
+
+   Later questions are not saved up for this round: when the work reaches a gap, ask then, by the
+   same rules.
+
+Then pick the route. A new project, or the user asks to onboard or connect one: follow
+[references/onboarding.md](references/onboarding.md), the one start from the interview to the
+project's test plan. A testing mission: go on with stage 1.
 
 ## Stage 1: Analysis
 
@@ -110,12 +160,12 @@ What is there to test, and what does the user know that the sources do not say.
 
    Up to 100 endpoints go in one call. They wait in the review queue for a person, like every other
    proposal.
-7. Ask 3 to 5 questions. Ask only what the sources do not answer and what changes the plan: who
-   uses the product, what must never break, which environments exist, what is out of scope, what
-   access you lack. Ask 3 at least and 5 at most.
+7. Ask what the start interview (stage 0) and the sources left open, and only what changes the
+   plan: what must never break, which environments exist, what is out of scope, what access you
+   lack. Ask 5 at most, each with its recommended answer, by the rules of stage 0.
    - A second mission on a product you have asked about before: read what was answered before with
      `plune_question_list()` and the rules in `memoryRules`, and do not ask again what was already
-     answered. Ask only what is new, even if that is fewer than 3; say in the stage log how many you
+     answered. Ask only what is new, even if that is none; say in the stage log how many you
      skipped and why. An old answer you doubt still becomes a question, with the old answer in its text.
      A question an earlier mission asked that still waits for an answer is not asked again: rest what
      depends on it on an assumption that names that question's id in its text (`plune_question_list(state)`
@@ -248,6 +298,7 @@ final message:
 
 | Stage | What it produced | Tool calls | Tokens (as reported) |
 |---|---|---|---|
+| 0. Start | language, project state, questions asked, answered, skipped (and where the answer was read) | 6 | ... |
 | 1. Analysis | mission id, sources attached, endpoints proposed, questions asked and answered | 8 | ... |
 | 2. Design | strategy file path, proposed or not | 2 | ... |
 | 3. Implementation | cases proposed, applied; eval set and its pull request, if any | 2 | ... |

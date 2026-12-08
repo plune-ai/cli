@@ -955,8 +955,10 @@ never among them. A platform that keeps no project memory answers no rules, and 
 context stands.
 
 To run a whole testing mission with these tools, give the agent the [`qa-mission` skill](docs/guide/qa-mission.md)
-(it ships in the package under `skills/qa-mission`): it reads the product's docs, asks 3 to 5 questions,
-writes a test strategy file and proposes 20 or more cases to the review queue.
+(it ships in the package under `skills/qa-mission`): it interviews you first (language, from scratch or
+tests already there, users, risks, roles and accounts, forbidden actions), reads the product's docs,
+writes a test strategy file and proposes 20 or more cases to the review queue. On a new project the same
+skill is the one start: from the interview to human-readable cases, requirements and the project's test plan.
 
 The server speaks both MCP protocol eras: a client that opens with `initialize` (revision
 `2025-11-25` and earlier) and a client on revision `2026-07-28` that sends `server/discover` and

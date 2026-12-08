@@ -428,6 +428,86 @@ describe('the qa-mission skill', () => {
     });
   });
 
+  describe('the start and the one start of a new project', () => {
+    const skill = texts.get('SKILL.md')!;
+    const start = flatten(
+      skill.slice(skill.search(/^## Stage 0: Start/m), skill.search(/^## Stage 1: /m)),
+    );
+    const onboarding = flatten(texts.get('references/onboarding.md') ?? '');
+
+    it('comes before the analysis and asks the language and the project state first', () => {
+      expect(skill.search(/^## Stage 0: Start/m)).toBeGreaterThan(-1);
+      expect(start.indexOf('which language')).toBeLessThan(start.indexOf('from scratch'));
+      expect(start).toContain('**tests already there**');
+    });
+
+    it('interviews on every topic, at most 15 questions, each with a recommended answer', () => {
+      for (const topic of [
+        'failure',
+        'users',
+        'risk of each',
+        'one test account per role',
+        'access',
+        'forbidden actions',
+        'what is already there',
+      ])
+        expect(start, topic).toContain(topic);
+      expect(start).toMatch(/at most 15 questions/);
+      expect(start).toMatch(/recommended answer/);
+      expect(start).toContain('plune_question_ask(');
+    });
+
+    it('never asks for or writes a secret, and asks nothing already answered or ruled', () => {
+      expect(start).toMatch(/Never ask for a password, a token or another secret/);
+      expect(start).toMatch(/asks nothing already answered or ruled/);
+      for (const where of ['plune_question_list()', 'memoryRules']) expect(start).toContain(where);
+      // A token cannot answer a question: the platform refuses it, so the answer has to come from the person in Plune.
+      expect(start).toMatch(/A token cannot answer a question/);
+    });
+
+    it('turns a lasting answer into a candidate memory rule, through the review queue', () => {
+      expect(start).toMatch(/candidate memory rule with the answer as its source/);
+      expect(start).toMatch(/review queue/);
+    });
+
+    it('runs the one start in order: resume, interview, branch, requirements, plan, reports, summary', () => {
+      let from = 0;
+      for (const heading of [
+        '## 1. Resume check',
+        '## 2. Start interview',
+        '## 3a. Tests already there',
+        '## 3b. From scratch',
+        '## 4. Requirements and links',
+        '## 5. The project',
+        '## 6. Reports into runs',
+        '## 7. Summary',
+      ]) {
+        const i = onboarding.indexOf(heading, from);
+        expect(i, heading).toBeGreaterThan(-1);
+        from = i;
+      }
+    });
+
+    it('checks the keys of a real report before it writes, and never takes an error for a missing case', () => {
+      expect(onboarding).toContain('POST /v1/test-cases/resolve');
+      expect(onboarding).toMatch(/Never read it as "no case"/);
+      expect(onboarding).toMatch(/409.*ownerCaseId.*Create nothing/);
+      expect(onboarding).toMatch(/replaces the whole list/);
+      expect(onboarding).toMatch(/without `--create`/);
+    });
+
+    it('proposes the project plan with no mission and leaves its approval to a person in a session', () => {
+      expect(onboarding).toContain('plune_strategy_propose(content, dry_run)');
+      expect(
+        pluneTool('plune_strategy_propose').input.shape['missionId']!.safeParse(undefined).success,
+      ).toBe(true);
+      expect(onboarding).toContain('productMap');
+      expect(onboarding).toContain('approval.text');
+      expect(onboarding).toContain('session_required');
+      expect(onboarding).toContain('strategy_waiting');
+    });
+  });
+
   it('never asks the agent to decide its own proposals', () => {
     expect(all).not.toContain('plune_review_decide');
   });

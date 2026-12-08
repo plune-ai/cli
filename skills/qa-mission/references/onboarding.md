@@ -1,0 +1,137 @@
+# Onboarding a project: the one start
+
+One prompt to the agent ("Onboard this repository to Plune with the qa-mission skill") takes a project
+from nothing in Plune to a test plan in the review queue. The person only answers questions and says
+yes before each write. The steps run in this order; each one uses a skill step or a CLI command that
+already exists.
+
+1. Resume check
+2. Start interview (stage 0 of the skill)
+3. Branch: tests already there, or from scratch
+4. Requirements with acceptance criteria, and their links to tests
+5. The project's test plan
+6. Reports into runs
+7. Summary
+
+Note the time when you start (`date`): the summary gives the time from start to plan.
+
+Before every write to Plune: run it as a dry run first, show the person what it would write, and
+write only after they say yes.
+
+## 1. Resume check
+
+What is done is read from Plune, never from a local file, so a stopped start goes on where it stopped
+and writes nothing twice:
+
+- questions asked and answered: `plune_question_list()`;
+- cases: the keys of the tests (see step 3) looked up with `POST /v1/test-cases/resolve`;
+- requirements: `GET /v1/requirements` with `plune_api_request(method, path, query)`;
+- the plan: `GET /v1/projects/<id>/test-plan`; `waiting` says a proposal still waits in the queue.
+
+Skip each step whose result is already there, and say which you skipped.
+
+## 2. Start interview
+
+Stage 0 of the skill: language, project state, the interview. The answer "tests already there" leads to
+3a, "from scratch" to 3b.
+
+## 3a. Tests already there
+
+The pain here is old tests nobody can read, and a manager's question "what is covered?". Each test gets
+a case a person can read, bound to the test by the key its report gives, with no duplicates and nothing
+left for the Discovered queue.
+
+1. **Find the tests**: the test files (JS/TS, Python, Java, C#, Rust, Gherkin), the runner, and the
+   command or CI job that writes a JUnit XML report. Ask before you run the project's test command.
+2. **Take the keys from a real report**, never build them by hand. A JUnit test's key is
+   `path-title` with the value `<classname>#<name>`, as the report writes them (a Playwright report:
+   the file and the titles joined by `#`).
+3. **Check before you write**, and write nothing yet: send the keys, up to 500 per call, to
+   `POST /v1/test-cases/resolve` with `plune_api_request(method, path, body)` and the body
+   `{ "keys": [{ "kind": "path-title", "value": "<key>" }] }`. Show the person how many tests of the
+   report already find a case and how many do not.
+4. **Write a human case for each test**: read the test's code, and write its description with these
+   sections: "What it checks", "Steps", "Expected result", and "Requirement" when you know it. A test
+   whose purpose you cannot see: write your guess marked "Assumption:", and ask the person "What
+   should this test check?" with `plune_question_ask(template, text, options)`. Never delete a test or a
+   case without the person's word.
+5. **Write, after a yes**:
+   - the key finds no case: create one with `POST /v1/test-cases`
+     (`{ "type": "automated", "title": "...", "specRef": "tests/cli.rs:42", "description": "...",
+     "externalKeys": [{ "kind": "path-title", "value": "<key>" }] }`);
+   - the key finds a case: leave its description alone if it has one (a person may have changed it
+     in Plune); fill it only when it is empty. Cases an earlier report import created carry only the
+     function name: these are the ones to fill;
+   - a create answers 409: the key already belongs to the case `ownerCaseId` names. Create nothing;
+     read that case and add the key to it;
+   - add a key with `PATCH /v1/test-cases/<id>` and `externalKeys` set to the case's current keys
+     plus the new one: the list you send replaces the whole list;
+   - a lookup that answers anything but a found case or 404 (a 403, a 500) stops the write with the
+     error. Never read it as "no case": that is how duplicates are made.
+6. Your own HTTP client, if you write one, sends an explicit `User-Agent`: the platform's edge can
+   refuse a library's default one with a 403.
+7. Then import the same report (step 6 below): it prints `0 unmatched`, without `--create`.
+
+A second run on the same repository changes no case count and meets no 409.
+
+## 3b. From scratch
+
+1. Requirements first, each with its acceptance criteria (step 4).
+2. Cases come with each feature. A feature is a pull request whose title starts with `feat`, or a new
+   task in the tracker. When one starts, write its cases with it and propose them to the review queue
+   (`plune_case_propose`, with the requirement key as the source).
+
+## 4. Requirements and links
+
+1. Write the requirements as a Markdown table, one row each: key, requirement, acceptance criteria,
+   priority. Take them from the interview and the repository's documents; cite where each came from.
+2. `plune requirements import <file>` lists the tables. Then
+   `plune requirements import <file> --table 1 --key-column Key --text-column Requirement --criteria-column "Acceptance criteria"`
+   is a dry run: show it, and add `--yes` after the person's yes.
+3. Links: a table of requirement key and test (an exact case title or the test's source path), then
+   `plune requirements links <file> --table 1 --requirement-column Key --test-column Test` as a dry
+   run, and the same with `--yes`. `--fail-on-unmatched` makes a link that matched nothing fail the
+   command.
+
+## 5. The project's test plan
+
+Build it from the interview, the requirements and the tests already there, in the sections of a
+strategy (see [tool-calls.md](tool-calls.md)), plus the product map:
+
+- `productMap`: up to 30 areas, each with `text`, `kind` (`screen`, `api` or `job`), `roles` (each a
+  `name` and its test `account`, a login or e-mail, never a secret) and `risk`. Like every item, an
+  area rests on exactly one of `source`, `assumption` or `waitingOn`. An item that waits for a question
+  of no mission rests on an assumption that names the question's id.
+- Send it with `plune_strategy_propose(content, dry_run)` and no `missionId`. The platform has no
+  check-only route for a project's plan, so the dry run shows the planned request only.
+- The answer carries `approval`: show `approval.text` to the person as it is, with its link
+  (`approval.url`, or `approval.path` when there is no url). A person signed in to Plune approves
+  it in the review queue. Never try to approve it with the token: the platform refuses a token
+  (403 `session_required`).
+- A 409 `strategy_waiting` is not an error: an earlier plan still waits for a decision. Tell the person
+  so, with the link in the answer's `url` or `path`, and send no new plan until that one is decided.
+- Once a person approves it, `GET /v1/projects/<id>/test-plan` shows a new version number: name it as
+  the confirmation.
+
+## 6. Reports into runs
+
+- `plune run import <report>` without `--create` when the cases already carry the report's keys;
+  `--create` sends the tests nothing matched to the review queue instead.
+- Several XML files of one test run: import their folder in one command
+  (`plune run import <folder> --key <key>`). That is one run.
+- Separate imports that share a `--key`: each import closes the run unless `PLUNE_SHARED_RUN=1` is set
+  on every import but the last. The CLI warns when a shared key would close it.
+
+## 7. Summary
+
+End with the numbers, read from Plune, not counted from what you sent:
+
+- cases with a human description, and how many tests of the report are still unmatched;
+- requirements, and how many of them are covered;
+- the plan: its state in the review queue, and who may approve it (`approval.text`);
+- how the manager reads it all: a project member with the `reader` role;
+- the time from start to plan;
+- the questions still waiting, and the candidate memory rules you proposed.
+
+Plune holds the result. A copy as files in the project's repository (for example
+`docs/testing/`) only when the person asks for it.

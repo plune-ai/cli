@@ -19,5 +19,5 @@ The tool descriptions say what each tool does. This file says only how to work w
   asks for something the listed tools do not do.
 - A refusal carries a `code`. A plan limit and a missing permission are different refusals: tell the
   user which one it is, and do not retry the same call.
-- For a whole testing mission (sources, questions, strategy, 20 or more cases), use the
-  `qa-mission` skill.
+- For a whole testing mission (sources, questions, strategy, 20 or more cases), or to onboard a new
+  project (interview, readable cases, requirements, the test plan), use the `qa-mission` skill.

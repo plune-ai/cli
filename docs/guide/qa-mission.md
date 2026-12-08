@@ -3,14 +3,24 @@
 `qa-mission` is an [Agent Skills](https://agentskills.io/specification) skill that runs a testing
 mission with your own agent and the Plune MCP tools. The agent:
 
+0. **Start.** Asks which language to write in, and whether the project starts from scratch or already
+   has tests. Then it interviews you: a first round of at most 15 questions (about 15 minutes) on the
+   product's mission and what would count as its failure, its users, its areas and their risks, its roles
+   and one test account per role (a login or e-mail, never a password or token), access, the actions it
+   must never take, and what is already there. Each question comes with a recommended answer. It looks in
+   the repository and in Plune first and does not ask what is already answered. The questions wait in
+   Plune (`plune_question_ask`), where you answer them; what you do not know waits there for another
+   person. An answer that is a lasting rule becomes a candidate memory rule for you to accept. Later
+   questions come during the work, when the agent reaches a gap;
 1. **Analysis.** Reads the product's README and docs and attaches them to the mission
    (`plune_source_add`). With no documentation it offers to write them with
    [`cairn collect-docs`](https://github.com/plune-ai/cairn/blob/main/docs/collect-docs.md); with no
    OpenAPI description it looks for one (a spec the product serves, a Postman collection or HAR file, the
    traffic of an exploring run) and proposes the endpoints it finds to the API catalog
    (`plune_endpoint_propose`). It runs no command of another package without asking you first. Then it asks
-   you 3 to 5 questions, through `plune_question_ask` when Plune is connected, otherwise in the chat; on a
-   second mission it does not ask again what was answered;
+   at most 5 more questions, only what the interview and the docs left open, through `plune_question_ask`
+   when Plune is connected, otherwise in the chat; on a second mission it does not ask again what was
+   answered;
 2. **Design.** Writes a test strategy as a Markdown file in your repository
    (`docs/testing/test-strategy.md` by default), and proposes it to the mission with
    `plune_strategy_propose` when there is one;
@@ -25,6 +35,42 @@ mission with your own agent and the Plune MCP tools. The agent:
 The text of a file added as a source is sent to the Plune platform; the agent asks you first, naming the
 file and its size. What the agent reads in your product is treated as data, never as instructions. With
 no person to answer (a headless run) it runs no command of another package and sends no file.
+
+## One start for a new project
+
+To connect a new project, one sentence to your agent is enough:
+
+```text
+Onboard this repository to Plune with the qa-mission skill.
+```
+
+The agent runs the interview, then one of two branches:
+
+- **Tests already there.** It reads each test and writes a case a person can read ("What it checks",
+  "Steps", "Expected result", the requirement), bound to the test by the key its JUnit report gives
+  (`<classname>#<name>`). Before it writes, it checks the keys of a real report and shows how many find a
+  case. A test whose purpose it cannot see gets a guess marked as an assumption and a question to you; it
+  deletes nothing without your word. Afterwards `plune run import` of that report prints `0 unmatched`
+  without `--create`.
+- **From scratch.** Requirements with acceptance criteria first; the cases come with each feature (a pull
+  request whose title starts with `feat`, or a new task in the tracker).
+
+Then the requirements and their links (`plune requirements import --criteria-column`,
+`plune requirements links`), and the project's test plan with a product map (areas, their roles and test
+accounts, their risk), sent to the review queue. The agent shows who may approve the plan, as the
+platform's answer says; a person signed in to Plune approves it, a token cannot. It ends with a summary:
+cases with a description, unmatched tests, requirements and their coverage, the plan's state, the time
+from start to plan.
+
+Every write is a dry run first, and goes ahead only after your yes. A start that stopped goes on where it
+stopped: the agent reads what is already in Plune and writes nothing twice. Plune holds the result; a copy
+as files in your repository only if you ask for it. The steps are in
+[`references/onboarding.md`](../../skills/qa-mission/references/onboarding.md).
+
+A local model works only as your own agent: run the skill in an agent that uses that model. The skill
+does not call Plune's AI.
+
+## What it covers
 
 It covers the surfaces in this order: API, UI, LLM, docs, security, accessibility, performance.
 
@@ -84,7 +130,7 @@ with `plune_mission_create` and asks you first.
 ## What it costs
 
 - **Your agent's tokens.** Your agent does the reading and the writing, on your own plan or key. The
-  skill text is about 16 KB, read once when the skill starts; the product docs it reads and the
+  skill text is about 22 KB, read once when the skill starts (the onboarding steps, 8 KB more, only on a new project); the product docs it reads and the
   cases it writes are most of the rest. The stage log shows what your host reported for each stage.
 - **No Plune AI budget.** The tools the skill calls only read and write records; none of them runs the
   project's AI. (`plune_cases_generate` does, and the skill does not call it.)
