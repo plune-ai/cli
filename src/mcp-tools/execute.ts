@@ -137,6 +137,19 @@ const asRecord = (v: unknown): Record<string, unknown> => (v !== null && typeof 
 const asArray = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const cursorOf = (v: unknown): string | null => (typeof v === 'string' ? v : null);
 
+/**
+ * The refused items of a `{ done, refused: [{ id, error }] }` answer (a bulk route), one line each with the platform's reason.
+ * An answer of another shape has none.
+ */
+function refusedLines(body: unknown): string[] {
+  const b = asRecord(body);
+  if (!Array.isArray(b['done'])) return [];
+  return asArray(b['refused'])
+    .map(asRecord)
+    .filter((r) => typeof r['id'] === 'string' && typeof r['error'] === 'string')
+    .map((r) => `- ${r['id'] as string}: ${r['error'] as string}`);
+}
+
 /** A deletion, by method or by what the body asks for — the escape hatch previews it before anything is sent. */
 function isDeletion(req: ApiRequest): boolean {
   if (req.method === 'DELETE') return true;
@@ -503,7 +516,12 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
         req.query = { ...query, confirm };
       }
       const res = await call(req);
-      return { status: res.status, body: res.body };
+      // A bulk route answers 200 even when it refused every item. Nothing done is an error here, with each reason in the
+      // message, so it never reads as a success; a partial refusal names each refused item beside the answer.
+      const refused = refusedLines(res.body);
+      if (refused.length > 0 && asArray(asRecord(res.body)['done']).length === 0)
+        return fail('all_refused', `Nothing was done: Plune refused every item (${refused.length}).\n${refused.join('\n')}`, { status: res.status, details: res.body });
+      return refused.length > 0 ? { status: res.status, body: res.body, refused } : { status: res.status, body: res.body };
     },
   };
 

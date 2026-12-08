@@ -522,6 +522,14 @@ describe('batch writes report how many were applied', () => {
     expect((data['results'] as { ok: boolean; status: number }[])[1]).toMatchObject({ ok: false, status: 404 });
   });
 
+  it('a token moving a case in_review → active gets the reason per case, not a silent pass', async () => {
+    const error = 'an agent cannot move a case from in_review to active — allowed from in_review: in_review';
+    const { exec } = executor(() => ({ status: 400, body: { error } }));
+    const data = await ok(exec, 'plune_cases_update', { cases: [{ id: 'a', changes: { state: 'active' } }] });
+    expect(data).toMatchObject({ requested: 1, applied: 0 });
+    expect((data['results'] as { ok: boolean; error: string }[])[0]).toMatchObject({ ok: false, status: 400, error: expect.stringContaining(error) });
+  });
+
   it('writes results into a run in one request and reads the counts back', async () => {
     const { exec, seen } = executor(() => ({ status: 200, body: { items: [], counts: { accepted: 2, duplicate: 0, conflict: 0, rejected: 1 } } }));
     const data = await ok(exec, 'plune_results_write', { runId: 'r1', results: [{ a: 1 }, { a: 2 }, { a: 3 }] });
@@ -583,6 +591,28 @@ describe('plune_api_request — the escape hatch keeps every guard', () => {
     const out = await exec.execute('plune_api_request', { ...call, confirm: (preview['preview'] as { confirm: string }).confirm });
     expect(out.ok).toBe(false);
     if (!out.ok) expect(out.error).toMatchObject({ status: 403, code: 'bulk_delete_needs_person', message: expect.stringContaining(refusal.error) });
+  });
+
+  // The platform answers a bulk call 200 even when the token may not make the move (in_review → active is a person's).
+  const IN_REVIEW_REFUSAL = 'an agent cannot move a case from in_review to active — allowed from in_review: in_review';
+  const activate = { method: 'POST', path: '/v1/test-cases/bulk', body: { ids: ['a', 'b'], action: { kind: 'state', state: 'active' } } };
+
+  it('bulk: nothing done is an error that names every refused case with its reason, not a 200 success', async () => {
+    const body = { done: [], refused: [{ id: 'a', error: IN_REVIEW_REFUSAL }, { id: 'b', error: IN_REVIEW_REFUSAL }], allRefused: true };
+    const { exec } = executor((r) => (r.url.pathname === '/v1/test-cases/bulk' ? { status: 200, body } : undefined));
+    const out = await exec.execute('plune_api_request', activate);
+    expect(out.ok).toBe(false);
+    if (!out.ok) {
+      expect(out.error).toMatchObject({ status: 200, code: 'all_refused', details: body });
+      expect(out.error.message).toBe(`Nothing was done: Plune refused every item (2).\n- a: ${IN_REVIEW_REFUSAL}\n- b: ${IN_REVIEW_REFUSAL}`);
+    }
+  });
+
+  it('bulk: a partial refusal stays a success and names each refused case with its reason', async () => {
+    const body = { done: ['a'], refused: [{ id: 'b', error: IN_REVIEW_REFUSAL }] };
+    const { exec } = executor((r) => (r.url.pathname === '/v1/test-cases/bulk' ? { status: 200, body } : undefined));
+    const data = await ok(exec, 'plune_api_request', activate);
+    expect(data).toEqual({ status: 200, body, refused: [`- b: ${IN_REVIEW_REFUSAL}`] });
   });
 
   it('refuses a confirm value it never issued, or one issued for another request', async () => {
