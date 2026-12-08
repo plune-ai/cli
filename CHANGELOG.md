@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-08
+
 ### Added
 
 - **`plune run import <report> --check` and `plune cases link <report> --from <file>` key cases to the tests a suite already has.** `--check` sends nothing: it looks up each test of the report by the key the import sends for it and prints `found … -> case <id>` or `not found …` with a count. `cases link` takes a JSON list of cases, one per test by that key, and for each key that finds no case creates an automated case with the key (or adds the key to the `caseId` an entry names, merged into the keys the case has); a key that already finds a case is left as it is, so a description a person changed is never rewritten and a second run writes nothing. A 409 names the case that holds the key and makes no second case. A dry run unless `--yes`. Both read the report with the import's own reader, so the key is built in one place, and both stop on any lookup the platform did not answer (a 403 from a proxy, a 429, a 5xx), which a script had read as «no case has this key» and nearly made a duplicate of every case. Requests name the client in `User-Agent`. The `qa-mission` skill's "tests already there" branch now calls these commands instead of the raw API.
@@ -26,6 +28,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 ### Changed
 
 - **The optional `@huggingface/transformers` peer accepts any 4.x from 4.2.0 (`^4.2.0`), not only 4.2.0.** 4.3.2 pulls `sharp` and `adm-zip` releases with the fixes for their high advisories; 4.2.0 cannot. The embedding path calls only `pipeline('feature-extraction', …)` and was checked on 4.3.2 with the live embedding suite. Nothing changes for an install that does not have the package.
+- **`@plune-ai/mcp-server` 0.4.0 carries the two MCP changes above** (#465, #466). `plune_strategy_propose` without `missionId` proposes the project's test plan and takes the optional `productMap`, and `plune_api_request` returns the error `all_refused` when a bulk call refused every item.
+- **`@plune-ai/playwright` 0.10.2, `@plune-ai/mocha` 0.1.3, `@plune-ai/cypress` 0.1.4 and `@plune-ai/webdriverio` 0.1.4 bundle the reporter core again.** The core now counts the results the platform refused because the run was already closed; no reporter reads that count, so what the reporters send and print does not change.
 
 ## [0.48.1] - 2026-12-07
 
