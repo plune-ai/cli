@@ -201,6 +201,33 @@ describe('mission tools', () => {
     expect(seen[1]?.body).toEqual({});
   });
 
+  it("without a mission it proposes the project's test plan, product map included, and hands back who may approve it", async () => {
+    const approval = { session: true, roles: ['owner', 'manager', 'member'], authorMayApprove: true, approvalsRequired: 0, path: '/projects/proj-1/review/r2', url: null, text: 'Who may approve it.' };
+    const { exec, seen } = executor(() => ({ status: 201, body: { id: 'r2', kind: 'strategy', state: 'pending', approval } }));
+    const item = (text: string) => ({ text, assumption: true as const });
+    const content = {
+      objectives: [item('Checkout works')],
+      scope: { in: [item('Cart')], out: [item('Admin')] },
+      productMap: [{ ...item('The cart screen'), kind: 'screen', roles: [{ name: 'Buyer', account: 'buyer@example.com' }], risk: 'high' }],
+      approach: [item('Risk-based')],
+      profile: { levels: ['system'], characteristics: ['security'], techniques: ['boundary-value'], split: { api: 50, ui: 30, manual: 20 }, notes: [item('Web shop')] },
+      risks: [{ ...item('Payment fails'), likelihood: 'medium', impact: 'high' }],
+      entryCriteria: [item('Staging is up')],
+      exitCriteria: [item('No open high risk')],
+    };
+    const data = await ok(exec, 'plune_strategy_propose', { content });
+    expect((data['result'] as Record<string, unknown>)['approval']).toEqual(approval);
+    await ok(exec, 'plune_strategy_propose', { projectId: 'proj-2', content });
+    expect(seen.map((r) => `${r.method} ${r.url.pathname}`)).toEqual(['POST /v1/projects/proj-1/test-plan', 'POST /v1/projects/proj-2/test-plan']);
+    expect(seen[0]?.body).toEqual(content);
+    // A dry run has no check-only route for the project's plan: the planned request, nothing sent.
+    expect(await ok(exec, 'plune_strategy_propose', { content, dry_run: true })).toMatchObject({ dryRun: true, request: { method: 'POST', path: '/v1/projects/proj-1/test-plan' } });
+    expect(seen).toHaveLength(2);
+    // A role named twice in one area is refused before sending.
+    const twice = await exec.execute('plune_strategy_propose', { content: { ...content, productMap: [{ ...content.productMap[0], roles: [{ name: 'Buyer' }, { name: 'buyer' }] }] } });
+    expect(twice.ok).toBe(false);
+  });
+
   it('refuses a strategy split that does not add up to 100 before sending', async () => {
     const out = await executor().exec.execute('plune_strategy_propose', { missionId: 'm1', content: { split: 1 } });
     expect(out.ok).toBe(false);

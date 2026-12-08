@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`plune_strategy_propose` proposes the project's test plan too.** Without `missionId` it sends the plan to `POST /v1/projects/:id/test-plan` (the `projectId` given, or the one the server was started with). The platform's answer, in `result.approval`, says who may approve the plan and where: a person signed in with the owner, manager or member role, never a token; the author too unless the project's review policy turns self-merge off; after the approvals the policy asks for; and the link to the entry in the review queue. `result.approval.text` says it in one paragraph to show the person. A dry run of the project's plan returns the planned request: the platform has no check-only route for it. The strategy content takes the optional `productMap`: up to 30 areas (screen, API, background job), each with its roles, the test account of each role (login or e-mail, never a secret) and its risk. The tool's listed size grows to about 2601 tokens; the budget limits are set again by their rule.
+
 ### Fixed
 
 - **A second `plune run import` with the same `--key` into a run the first one closed exits 1** (#463). It printed `0 accepted … N not delivered` and exited 0, with the results only in the fallback file. It now prints the summary, then says the run is already closed and how to land several reports in one run (one folder in one command, or `PLUNE_SHARED_RUN=1` on every import but the last), and exits 1. An import with `--key` and without `PLUNE_SHARED_RUN` / `PLUNE_PROCEED` says in one line that it closes the run. The README section «Several jobs, one run» opens with this and shows a folder import for a workspace with several JUnit reports.

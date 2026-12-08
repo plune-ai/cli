@@ -2339,7 +2339,7 @@
         "readOnlyHint": false,
         "title": "Propose a test strategy"
       },
-      "description": "Propose a test strategy for a mission in ISTQB sections — objectives, scope in and out, approach, levels and techniques, risks, entry and exit criteria — for a person to accept.",
+      "description": "Propose a test strategy for a mission, or without missionId the project's test plan, in ISTQB sections — objectives, scope in and out, an optional product map, approach, levels and techniques, risks, entry and exit criteria — for a person to accept. For the project's plan, result.approval.text says who may approve it and where: tell the person as it is.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -2571,6 +2571,108 @@
                   "type": "object"
                 },
                 "maxItems": 25,
+                "minItems": 1,
+                "type": "array"
+              },
+              "productMap": {
+                "description": "The product map: areas (screen, API, background job), who works with each, the risk",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "assumption": {
+                      "const": true,
+                      "description": "You assumed it: a person confirms",
+                      "type": "boolean"
+                    },
+                    "kind": {
+                      "enum": [
+                        "screen",
+                        "api",
+                        "job"
+                      ],
+                      "type": "string"
+                    },
+                    "risk": {
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ],
+                      "type": "string"
+                    },
+                    "roles": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "account": {
+                            "description": "The test account: login or e-mail, never a password or a token",
+                            "maxLength": 100,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "name": {
+                            "maxLength": 100,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 20,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "source": {
+                      "additionalProperties": false,
+                      "description": "Where it was read",
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "mission-source",
+                            "doc-section",
+                            "screen",
+                            "endpoint",
+                            "requirement",
+                            "url"
+                          ],
+                          "type": "string"
+                        },
+                        "ref": {
+                          "maxLength": 300,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "ref"
+                      ],
+                      "type": "object"
+                    },
+                    "text": {
+                      "description": "Markdown",
+                      "maxLength": 1000,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "waitingOn": {
+                      "description": "The id of an open question of this mission it waits for",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "risk",
+                    "roles",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 30,
                 "minItems": 1,
                 "type": "array"
               },
@@ -2953,14 +3055,18 @@
             "type": "boolean"
           },
           "missionId": {
-            "description": "The mission id",
+            "description": "The mission; left out, the plan is the project's test plan",
+            "minLength": 1,
+            "type": "string"
+          },
+          "projectId": {
+            "description": "The project; the one the server was started with when left out",
             "minLength": 1,
             "type": "string"
           }
         },
         "required": [
-          "content",
-          "missionId"
+          "content"
         ],
         "type": "object"
       },

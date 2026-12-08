@@ -385,6 +385,12 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
     },
 
     async plune_strategy_propose(i) {
+      if (i['missionId'] === undefined) {
+        // The project's test plan: the platform has no check-only route for it, so a dry run is the planned request.
+        const project = (i['projectId'] as string | undefined) ?? opts.projectId;
+        if (project === undefined) return fail('invalid_input', NO_PROJECT);
+        return write({ method: 'POST', path: path('/v1/projects/:id/test-plan', project), body: i['content'] }, i['dry_run'] as boolean | undefined);
+      }
       const req: ApiRequest = { method: 'POST', path: path('/v1/missions/:id/strategy', str(i['missionId'])), body: i['content'] };
       if (i['dry_run'] === true) {
         // The platform's own checks, writing nothing. A platform without the route answers a bare 404 (a mission that is not there says `mission_not_found`), and a read token is refused: the planned request is all there is.

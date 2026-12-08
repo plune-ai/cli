@@ -27,17 +27,20 @@ const PLUNE_BUDGET = {
   tooLooseShare: 0.8,
   /** Whole tool lists, outputSchema and annotations included. */
   lists: {
-    /** 2025 era, write scope, as listed first: 17 tools, measured 8927 on 2026-11-20 (8853 before the measured-answer lines of #2988). */
-    writeFirst: 9272,
-    /** 2025 era, write scope, after plune_discover_tools: 22 tools, measured 11403 on 2026-11-20 (11329 before the measured-answer lines). */
-    writeAll: 11926,
+    /**
+     * 2025 era, write scope, as listed first: 17 tools, measured 9389 on 2026-12-08, after plune_strategy_propose took the project's test plan
+     * and the product map (8927 on 2026-11-20; 8853 before the measured-answer lines).
+     */
+    writeFirst: 10328,
+    /** 2025 era, write scope, after plune_discover_tools: 22 tools, measured 11865 on 2026-12-08 (11403 on 2026-11-20, 11329 before the measured-answer lines). */
+    writeAll: 13052,
     /** Read scope, either era: 7 tools, measured 2296 on 2026-11-20 (2222 before the measured-answer lines; a read token is not offered plune_discover_tools). */
     read: 2445,
-    /** 2026-07-28 era, write scope: all 22 tools from the start, since the list cannot grow later; measured 11390 on 2026-12-05, as writeAll. */
-    modernWrite: 11926,
+    /** 2026-07-28 era, write scope: all 22 tools from the start, since the list cannot grow later; measured 11865 on 2026-12-08, as writeAll. */
+    modernWrite: 13052,
   },
-  /** The biggest single tool, plune_strategy_propose, measured 2177. */
-  largestTool: 2395,
+  /** The biggest single tool, plune_strategy_propose, measured 2601 on 2026-12-08 (2177 before the project's test plan and the product map). */
+  largestTool: 2862,
   /**
    * The text content of an answer, on live answers recorded in plune-budget.fixtures.ts, measured 2026-11-14 with the
    * text unindented (before, with a two-space indent): the beta demo project of 2026-11-10 (cases in Ukrainian) gives
