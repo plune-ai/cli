@@ -134,27 +134,30 @@ function emptyImport(format: ImportFormat): ImportResult {
  * job is to never break a test run, and wrong for a command a person just typed: they would get a
  * cheerful summary and nothing in Plune.
  */
+/**
+ * The report as the import reads it: a folder is an allure-results report or JUnit files; anything else is a file.
+ * The one reader `run import`, `run import --check` and `cases link` share, so a test's key is built in one place.
+ */
+export function readImportReport(
+  file: string,
+  format?: ImportFormat,
+  minScores?: Record<string, number>,
+): { format: ImportFormat; results: PendingResult[]; missing: MissingAttachment[]; notes: string[]; ciUrl?: string; ci?: unknown; usage?: E2eUsage; failuresOnly?: true } {
+  const options = minScores !== undefined ? { minScores } : {};
+  if (isFolder(file)) return readFolder(file, format, options);
+  let source: string;
+  try {
+    source = readReportFile(file);
+  } catch {
+    throw new RunCommandError(`Cannot read ${printable(file)}.`);
+  }
+  return readReport(source, file, format, options);
+}
+
 export async function handleRunImport(options: ImportOptions): Promise<ImportResult> {
   const write = options.write ?? ((line: string) => void process.stdout.write(`${line}\n`));
 
-  // A folder is an allure-results report or JUnit files; anything else is a file.
-  let read: { format: ImportFormat; results: PendingResult[]; missing: MissingAttachment[]; notes: string[]; ciUrl?: string; ci?: unknown; usage?: E2eUsage; failuresOnly?: true };
-  if (isFolder(options.file)) {
-    read = readFolder(options.file, options.format, {
-      ...(options.minScores !== undefined ? { minScores: options.minScores } : {}),
-    });
-  } else {
-    let source: string;
-    try {
-      source = readReportFile(options.file);
-    } catch {
-      throw new RunCommandError(`Cannot read ${printable(options.file)}.`);
-    }
-    read = readReport(source, options.file, options.format, {
-      ...(options.minScores !== undefined ? { minScores: options.minScores } : {}),
-    });
-  }
-  const { format, results, missing, notes, ciUrl, ci, usage, failuresOnly } = read;
+  const { format, results, missing, notes, ciUrl, ci, usage, failuresOnly } = readImportReport(options.file, options.format, options.minScores);
   // Read before anything is sent: a file that is not Cairn's repair report refuses the import, rather than asking wrong questions.
   const repair = options.repair === undefined ? undefined : readRepairReport(options.repair);
   if (results.length === 0) {

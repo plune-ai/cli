@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { createDefaultRegistry } from '../../assertions/registry.js';
+import { createProgram } from '../../cli.js';
 import { pluneConfigSchema } from '../../config/schema.js';
 import { isPluneToolName, pluneTool } from '../index.js';
 
@@ -491,9 +492,22 @@ describe('the qa-mission skill', () => {
     it('checks the keys of a real report before it writes, and never takes an error for a missing case', () => {
       expect(onboarding).toContain('POST /v1/test-cases/resolve');
       expect(onboarding).toMatch(/Never read it as "no case"/);
-      expect(onboarding).toMatch(/409.*ownerCaseId.*Create nothing/);
+      expect(onboarding).toMatch(/409[^]*?ownerCaseId[^]*?makes no second case\. Create nothing/);
       expect(onboarding).toMatch(/replaces the whole list/);
       expect(onboarding).toMatch(/without `--create`/);
+    });
+
+    it('checks and links keys with the CLI commands, not with raw writes through plune_api_request', () => {
+      const branch = onboarding.slice(onboarding.indexOf('## 3a. Tests already there'), onboarding.indexOf('## 3b. From scratch'));
+      expect(branch).toContain('plune run import <report> --check');
+      expect(branch).toContain('plune cases link <report> --from cases.json');
+      expect(branch).toContain('--yes');
+      expect(branch).not.toMatch(/plune_api_request\(method, path, body\)/);
+      // The commands the skill names are the CLI's own.
+      const paths = createProgram().commands.flatMap((c) => [c.name(), ...c.commands.map((s) => `${c.name()} ${s.name()}`)]);
+      expect(paths).toContain('cases link');
+      const runImport = createProgram().commands.find((c) => c.name() === 'run')!.commands.find((c) => c.name() === 'import')!;
+      expect(runImport.options.map((o) => o.long)).toContain('--check');
     });
 
     it('proposes the project plan with no mission and leaves its approval to a person in a session', () => {

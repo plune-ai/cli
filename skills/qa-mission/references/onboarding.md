@@ -24,7 +24,8 @@ What is done is read from Plune, never from a local file, so a stopped start goe
 and writes nothing twice:
 
 - questions asked and answered: `plune_question_list()`;
-- cases: the keys of the tests (see step 3) looked up with `POST /v1/test-cases/resolve`;
+- cases: `plune run import <report> --check` (step 3a) — it looks up every test of the report by its key
+  (`POST /v1/test-cases/resolve`) and writes nothing;
 - requirements: `GET /v1/requirements` with `plune_api_request(method, path, query)`;
 - the plan: `GET /v1/projects/<id>/test-plan`; `waiting` says a proposal still waits in the queue.
 
@@ -45,31 +46,35 @@ left for the Discovered queue.
    command or CI job that writes a JUnit XML report. Ask before you run the project's test command.
 2. **Take the keys from a real report**, never build them by hand. A JUnit test's key is
    `path-title` with the value `<classname>#<name>`, as the report writes them (a Playwright report:
-   the file and the titles joined by `#`).
-3. **Check before you write**, and write nothing yet: send the keys, up to 500 per call, to
-   `POST /v1/test-cases/resolve` with `plune_api_request(method, path, body)` and the body
-   `{ "keys": [{ "kind": "path-title", "value": "<key>" }] }`. Show the person how many tests of the
-   report already find a case and how many do not.
+   the file and the titles joined by `#`). `plune run import <report> --check` prints them: it reads the
+   report with the import's own reader, so the key it prints is the key the import sends.
+3. **Check before you write**, and write nothing yet: run `plune run import <report> --check`. It looks
+   every test up with `POST /v1/test-cases/resolve` and prints `found <key> -> case <id>` or
+   `not found <key>`, then how many tests of the report find a case and how many do not. Show the
+   person that count. It sends no results and makes no run.
 4. **Write a human case for each test**: read the test's code, and write its description with these
    sections: "What it checks", "Steps", "Expected result", and "Requirement" when you know it. A test
    whose purpose you cannot see: write your guess marked "Assumption:", and ask the person "What
    should this test check?" with `plune_question_ask(template, text, options)`. Never delete a test or a
-   case without the person's word.
-5. **Write, after a yes**:
-   - the key finds no case: create one with `POST /v1/test-cases`
-     (`{ "type": "automated", "title": "...", "specRef": "tests/cli.rs:42", "description": "...",
-     "externalKeys": [{ "kind": "path-title", "value": "<key>" }] }`);
-   - the key finds a case: leave its description alone if it has one (a person may have changed it
-     in Plune); fill it only when it is empty. Cases an earlier report import created carry only the
-     function name: these are the ones to fill;
-   - a create answers 409: the key already belongs to the case `ownerCaseId` names. Create nothing;
-     read that case and add the key to it;
-   - add a key with `PATCH /v1/test-cases/<id>` and `externalKeys` set to the case's current keys
-     plus the new one: the list you send replaces the whole list;
-   - a lookup that answers anything but a found case or 404 (a 403, a 500) stops the write with the
-     error. Never read it as "no case": that is how duplicates are made.
-6. Your own HTTP client, if you write one, sends an explicit `User-Agent`: the platform's edge can
-   refuse a library's default one with a 403.
+   case without the person's word. Put the cases in a JSON file, one entry per test:
+   `[{ "key": "<key as --check printed it>", "title": "...", "description": "..." }]`; an entry may add
+   `"steps"` and `"expected"`, and `"caseId"` for a case a person already wrote for that test.
+5. **Write, after a yes**: run `plune cases link <report> --from cases.json` first. It is a dry run: it
+   looks every key up and prints what it would do. Show it, and on a yes run it again with `--yes`:
+   - the key finds no case: it creates one with the key (`POST /v1/test-cases`, automated, with the
+     report's file or class as its spec), or with `caseId` adds the key to that case;
+   - the key finds a case: it leaves it as it is. A case with no description (an earlier report import
+     made it, with only the function name) gets the description of the file; a description already
+     there is never rewritten, because a person may have changed it in Plune;
+   - a key another case already holds (a 409, or a case in the Bin): it prints `owned` with the
+     `ownerCaseId` and makes no second case. Create nothing by hand either: read that case, or ask the
+     person to restore it from the Bin;
+   - a key it adds goes with the case's current keys: `PATCH` with `externalKeys` replaces the whole list;
+   - a lookup that answers anything but a list (a 403, a 429, a 500) stops the command before it writes,
+     with the error. Never read it as "no case": that is how duplicates are made. Do not fall back to
+     `plune_api_request` to write around it; tell the person what answered.
+6. Both commands send `User-Agent: plune-cli/<version>`. Your own HTTP client, if you ever write one,
+   sends an explicit `User-Agent` too: the platform's edge can refuse a library's default one with a 403.
 7. Then import the same report (step 6 below): it prints `0 unmatched`, without `--create`.
 
 A second run on the same repository changes no case count and meets no 409.
