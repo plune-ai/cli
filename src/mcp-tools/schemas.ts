@@ -156,9 +156,29 @@ const linkIds = z
   .refine((a) => new Set(a).size === a.length, { message: 'an id is named once' });
 const share = z.number().int().min(0).max(100);
 
+export const PRODUCT_AREA_KINDS = ['screen', 'api', 'job'] as const;
+
+/** An area of the product map: what it is, its kind, the roles that work with it (with the test account of each, never a secret), its risk. */
+const productArea = z.strictObject({
+  ...itemFields,
+  kind: z.enum(PRODUCT_AREA_KINDS),
+  roles: z
+    .array(
+      z.strictObject({
+        name: z.string().trim().min(1).max(100),
+        account: z.string().trim().min(1).max(100).optional().describe('The test account: login or e-mail, never a password or a token'),
+      }),
+    )
+    .min(1)
+    .max(20)
+    .refine((a) => new Set(a.map((r) => r.name.toLowerCase())).size === a.length, { message: 'a role is named once in an area' }),
+  risk: z.enum(RISK_SCALE),
+});
+
 export const strategyContent = z.strictObject({
   objectives: items,
   scope: z.strictObject({ in: items, out: items.describe('What is deliberately not tested, and why') }),
+  productMap: z.array(productArea).min(1).max(30).optional().describe('The product map: areas (screen, API, background job), who works with each, the risk'),
   approach: items,
   profile: z.strictObject({
     levels: unique(TEST_LEVELS),

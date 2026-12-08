@@ -298,12 +298,17 @@ export const PLUNE_TOOLS = [
     name: 'plune_strategy_propose',
     title: 'Propose a test strategy',
     description:
-      'Propose a test strategy for a mission in ISTQB sections — objectives, scope in and out, approach, levels and techniques, risks, entry and exit criteria — for a person to accept.',
-    input: z.strictObject({ missionId, content: strategyContent, dry_run: dryRun }),
+      "Propose a test strategy for a mission, or without missionId the project's test plan, in ISTQB sections — objectives, scope in and out, an optional product map, approach, levels and techniques, risks, entry and exit criteria — for a person to accept. For the project's plan, result.approval.text says who may approve it and where: tell the person as it is.",
+    input: z.strictObject({
+      missionId: z.string().min(1).optional().describe("The mission; left out, the plan is the project's test plan"),
+      projectId,
+      content: strategyContent,
+      dry_run: dryRun,
+    }),
     output: strategyOutput,
     write: true,
     visibility: 'core',
-    endpoints: ['POST /v1/missions/:id/strategy'],
+    endpoints: ['POST /v1/missions/:id/strategy', 'POST /v1/projects/:id/test-plan'],
   }),
   define({
     name: 'plune_report_request',
