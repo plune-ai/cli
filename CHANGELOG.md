@@ -13,6 +13,7 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ### Fixed
 
+- **A second `plune run import` with the same `--key` into a run the first one closed exits 1** (#463). It printed `0 accepted … N not delivered` and exited 0, with the results only in the fallback file. It now prints the summary, then says the run is already closed and how to land several reports in one run (one folder in one command, or `PLUNE_SHARED_RUN=1` on every import but the last), and exits 1. An import with `--key` and without `PLUNE_SHARED_RUN` / `PLUNE_PROCEED` says in one line that it closes the run. The README section «Several jobs, one run» opens with this and shows a folder import for a workspace with several JUnit reports.
 - **`plune run start`, `run finish`, `run delete` and the other `run` commands print the update line too** (#451). After a refused token, an outdated CLI printed the line added in 0.48.1 only for commands that end without `process.exit`. Every error exit now prints it first. Exit codes do not change.
 
 ### Changed

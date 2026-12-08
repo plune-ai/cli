@@ -676,6 +676,19 @@ In CI, after the step that runs your suite with Playwright's JSON reporter:
 
 ### Several jobs, one run
 
+One `plune run import` closes its run when it is done, `--key` or not: a second import with the same
+key then exits 1 with `run <id> is already closed`, and its results stay in the fallback file. The
+import says so in one line when it gets `--key` without `PLUNE_SHARED_RUN`.
+
+When the reports are on one machine, import them as one folder, in one command. A Rust workspace
+where `cargo nextest` writes a JUnit file per package or profile:
+
+```bash
+mkdir -p junit   # the folder is read one level deep, so give each file its own name
+for f in target/nextest/*/junit.xml; do cp "$f" "junit/$(basename "$(dirname "$f")").xml"; done
+plune run import ./junit --key "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+```
+
 Two suites, or a sharded matrix, report into a single run when every job shares a key **and** knows
 it is not the last one:
 

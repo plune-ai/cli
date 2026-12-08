@@ -394,6 +394,8 @@ export interface RunStats extends SubmitCounts {
    * the platform could not be asked about. Apart from `rejected` and `unresolved`, which it did answer.
    */
   deferred: number;
+  /** Of `deferred`, the results the platform refused because the run was already closed (a 409 on a batch). */
+  closed?: number;
   /**
    * The screenshots of the accepted results: uploaded to their result; skipped
    * because the platform would refuse them or the file is not here; refused or unanswered on the way.

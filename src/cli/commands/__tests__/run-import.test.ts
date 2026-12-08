@@ -584,6 +584,39 @@ describe('plune run import', () => {
 
       expect(finishes(seen)).toHaveLength(1);
     });
+
+    // `--key K` reads as «every report with K is one run»; without PLUNE_SHARED_RUN the first one closes it.
+    it('CLI · run import · --key without PLUNE_SHARED_RUN warns that this import closes the run', async () => {
+      const { fetchImpl } = platform();
+      await handleRunImport({ ...deps(fetchImpl), file: write('a.xml', REPORT), key: 'K' });
+
+      expect(lines.filter((l) => l.includes('closes the run'))).toEqual([
+        'plune: this import closes the run with key "K" when it is done. To add more reports to it, set PLUNE_SHARED_RUN=1 on every import but the last, or import a folder with all the XML files in one command.',
+      ]);
+    });
+
+    it('CLI · run import · --key with PLUNE_SHARED_RUN does not warn', async () => {
+      process.env['PLUNE_SHARED_RUN'] = '1';
+      const { fetchImpl } = platform();
+      await handleRunImport({ ...deps(fetchImpl), file: write('a.xml', REPORT), key: 'K' });
+
+      expect(lines.some((l) => l.includes('closes the run'))).toBe(false);
+    });
+
+    // 0.48.1: the second import was answered 409, its results went to the fallback file, and the step exited 0.
+    it('CLI · run import · a second --key K into the closed run exits non-zero and says why', async () => {
+      vi.stubEnv('PLUNE_FALLBACK', path.join(dir, 'pending.jsonl'));
+      const { fetchImpl: open } = platform();
+      const fetchImpl = (async (url: string | URL | Request, init?: RequestInit) =>
+        String(url).endsWith('/v1/runs/r-9/results')
+          ? json(409, { error: "run 'r-9' is closed to new results" })
+          : open(url, init)) as unknown as typeof fetch;
+
+      const second = handleRunImport({ ...deps(fetchImpl), file: write('b.xml', REPORT), key: 'K' });
+
+      await expect(second).rejects.toBeInstanceOf(RunCommandError);
+      await expect(second).rejects.toThrow(/run r-9 is already closed.*2 result\(s\).*PLUNE_SHARED_RUN=1.*folder/s);
+    });
   });
 
   /**
