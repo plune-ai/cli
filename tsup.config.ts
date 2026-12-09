@@ -42,7 +42,9 @@ export default defineConfig([
     target: 'node20',
     // No banner: this is a library entry, imported/required — not an executable.
     clean: false, // the cli target already cleaned dist/
-    dts: true,
+    // tsup 8 sets `baseUrl` for its declaration build, and TypeScript 6 refuses that deprecated option unless told to
+    // ignore it. Scoped to this build only, so `tsc --noEmit` still reports any deprecated option in our own tsconfig.
+    dts: { compilerOptions: { ignoreDeprecations: '6.0' } },
     outDir: 'dist',
     splitting: false,
     shims: true,
