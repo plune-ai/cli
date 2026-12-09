@@ -40,7 +40,7 @@ jobs:
             echo "present=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         if: steps.token.outputs.present == 'true'
 
       - name: Setup pnpm
