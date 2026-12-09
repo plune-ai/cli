@@ -39,7 +39,7 @@ packages:
 overrides:
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.0
   # Dev-only, through the WebdriverIO adapter's test tooling. WebdriverIO 10 pulls fixed versions of both, but it
-  # needs Node 22.23 or later and this repo builds and tests on Node 20, so the 9.x line stays and these two are
+  # needs Node 22.23 or later and this repo supported Node 20 until it moved to 22, so the 9.x line stays and these two are
   # lifted under it. Drop each one once the adapter moves to WebdriverIO 10.
   # GHSA-c475-qrg2-pj4r (high, CPU exhaustion parsing a directory listing): basic-ftp below 6.2.1, via
   # @wdio/utils > @puppeteer/browsers > proxy-agent > pac-proxy-agent > get-uri, whose 6.x asks for ^5. basic-ftp
