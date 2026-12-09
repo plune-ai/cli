@@ -11,6 +11,9 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Changed
+- Node.js 22 or later is now required by the CLI and by every adapter package (`engines` was `>=20.0.0`). Node.js 20 reached end of life on 2026-04-30; the bundles now target Node 22, and CI tests on it.
+
 ## [0.49.0] - 2026-12-08
 
 ### Added

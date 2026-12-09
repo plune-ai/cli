@@ -15,7 +15,7 @@ export default defineConfig([
   {
     entry: { cli: 'src/cli.ts' },
     format: ['cjs'],
-    target: 'node20',
+    target: 'node22',
     banner: { js: '#!/usr/bin/env node' },
     clean: true,
     dts: false,
@@ -39,7 +39,7 @@ export default defineConfig([
       'mcp-http': 'src/mcp/http.ts',
     },
     format: ['esm', 'cjs'],
-    target: 'node20',
+    target: 'node22',
     // No banner: this is a library entry, imported/required — not an executable.
     clean: false, // the cli target already cleaned dist/
     // tsup 8 sets `baseUrl` for its declaration build, and TypeScript 6 refuses that deprecated option unless told to
