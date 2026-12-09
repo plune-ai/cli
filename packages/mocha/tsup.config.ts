@@ -10,7 +10,8 @@ export default defineConfig({
   entry: { index: 'src/index.ts' },
   format: ['esm', 'cjs'],
   target: 'node20',
-  dts: true,
+  // tsup 8 sets the deprecated `baseUrl` for the declaration build; TypeScript 6 needs this to accept it (see the root tsup.config.ts).
+  dts: { compilerOptions: { ignoreDeprecations: '6.0' } },
   clean: true,
   splitting: false,
   shims: true,
