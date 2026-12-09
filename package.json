@@ -97,7 +97,7 @@
     "zod": "^4.6.7"
   },
   "optionalDependencies": {
-    "better-sqlite3": "^12.10.0"
+    "better-sqlite3": "^13.2.0"
   },
   "devDependencies": {
     "@huggingface/transformers": "4.3.2",
