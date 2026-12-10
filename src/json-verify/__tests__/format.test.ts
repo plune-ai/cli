@@ -80,6 +80,8 @@ describe('json-verify · format · the mismatch text', () => {
     expect(text(1, 2)).toBe(['1 mismatch', '    $: value differs', '      expected: 1', '      actual:   2'].join('\n'));
   });
 
+  // The matching of 2100 elements in any order compares them four million times; under the coverage
+  // gate that takes longer than the default five seconds on a loaded runner.
   it('a check that gave a note carries it, and an array over the matching limit says so', () => {
     const long = 'a'.repeat(10_001);
     expect(text('@matchesRegex("^a+$")', long).split('\n')[1]).toBe(
@@ -92,7 +94,7 @@ describe('json-verify · format · the mismatch text', () => {
         '    $: too large: matching arrays in any order took more than 2000000 comparisons of elements',
       ].join('\n'),
     );
-  });
+  }, 30_000);
 
   it(`a fragment is cut at ${MAX_FRAGMENT} characters`, () => {
     const long = 'x'.repeat(300);
