@@ -115,7 +115,7 @@ describe('a Mocha project reports one run to Plune', () => {
     expect(platform.received[0]?.path).toBe('/v1/runs');
     expect(platform.received[0]?.body).toMatchObject({ kind: 'automated', meta: { runner: 'mocha' } });
     expect(platform.received.filter((r) => r.path === '/v1/runs')).toHaveLength(1);
-    expect(platform.received.filter((r) => r.path.endsWith('/events')).map((r) => r.body)).toEqual([{ event: 'finish' }]);
+    expect(platform.received.filter((r) => r.path.endsWith('/events')).map((r) => r.body)).toEqual([{ event: 'finish', unmatched: [] }]);
     expect(platform.received.at(-1)?.path).toMatch(/\/events$/);
   });
 

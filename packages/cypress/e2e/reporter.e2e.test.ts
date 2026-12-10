@@ -220,7 +220,7 @@ describe('a Cypress project reports one run to Plune', () => {
     expect(starts).toHaveLength(1);
     expect(starts[0]?.body).toMatchObject({ kind: 'automated', meta: { runner: 'cypress' } });
     expect(firstReceived.filter((r) => r.path.endsWith('/events')).map((r) => r.body)).toEqual([
-      { event: 'finish' },
+      { event: 'finish', unmatched: [] },
     ]);
     expect(firstReceived.at(-1)?.path).toMatch(/\/events$/);
   });
@@ -301,8 +301,8 @@ describe('two shards of one run (PLUNE_SHARD=1/2 and 2/2)', () => {
     expect(platform.closed()).toEqual(['r-1']);
     expect(two.stderr).toContain('plune: run closed');
     expect(received.filter((r) => r.path.endsWith('/events')).map((r) => r.body)).toEqual([
-      { event: 'finish', shardIndex: 1, shardsExpected: 2 },
-      { event: 'finish', shardIndex: 2, shardsExpected: 2 },
+      { event: 'finish', shardIndex: 1, shardsExpected: 2, unmatched: [] },
+      { event: 'finish', shardIndex: 2, shardsExpected: 2, unmatched: [] },
     ]);
   });
 
