@@ -220,7 +220,7 @@ describe('a WebdriverIO project with two workers reports one run to Plune', () =
     expect(new Set(firstReceived.filter((r) => r.path.endsWith('/results')).map((r) => r.path))).toEqual(
       new Set(['/v1/runs/r-1/results']),
     );
-    expect(firstReceived.filter((r) => r.path.endsWith('/events')).map((r) => r.body)).toEqual([{ event: 'finish', unmatched: [] }]);
+    expect(firstReceived.filter((r) => r.path.endsWith('/events')).map((r) => r.body)).toEqual([{ event: 'finish' }]);
     expect(firstReceived.at(-1)?.path).toMatch(/\/events$/);
     expect(closedAfterFirst).toEqual(['r-1']);
   });
@@ -301,8 +301,8 @@ describe('two shards of one run (PLUNE_SHARD=1/2 and 2/2)', () => {
     expect(platform.closed()).toEqual(['r-1']);
     expect(two.stderr + two.stdout).toContain('plune: run closed');
     expect(received.filter((r) => r.path.endsWith('/events')).map((r) => r.body)).toEqual([
-      { event: 'finish', shardIndex: 1, shardsExpected: 2, unmatched: [] },
-      { event: 'finish', shardIndex: 2, shardsExpected: 2, unmatched: [] },
+      { event: 'finish', shardIndex: 1, shardsExpected: 2 },
+      { event: 'finish', shardIndex: 2, shardsExpected: 2 },
     ]);
   });
 
