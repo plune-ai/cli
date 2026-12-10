@@ -88,6 +88,22 @@ export function looksLikeToken(value: string): boolean {
   return TOKEN_LIKE.test(value.trim());
 }
 
+/** A token of some service standing among other words: the forms of `TOKEN_LIKE`, unanchored. */
+const TOKEN_INSIDE = /\b(?:sk|pk|ghp|gho|xox[baprs]|AKIA|ASIA)[-_][A-Za-z0-9_-]{8,}|\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+|\bBearer\s+\S+/gi;
+/** A `key=value` or `key: value` pair inside a string: a query string, a connection string, a sentence. */
+const PAIR_INSIDE = /([A-Za-z][A-Za-z0-9_-]*)(\s*[=:]\s*)([^\s&;,'"]+)/g;
+
+/**
+ * A string with the secrets written inside it hidden (#3510): the value of a pair whose key names a secret
+ * (`password=…`, `api_key: …`), and a token among other words. A string that is itself a token is `MASK` whole.
+ */
+function maskInside(value: string): string {
+  if (looksLikeToken(value)) return MASK;
+  return value
+    .replace(TOKEN_INSIDE, MASK)
+    .replace(PAIR_INSIDE, (pair, key: string, sep: string) => (isSecretKey(key) ? `${key}${sep}${MASK}` : pair));
+}
+
 /** The limits of a preview, as the settings name them: how long a string may be, how deep, how many items. */
 export const PREVIEW_LIMITS: PreviewLimits = { string: 200, depth: 3, items: 20 };
 
@@ -112,10 +128,12 @@ export function previewOf(value: unknown, limits = PREVIEW_LIMITS): PreviewResul
   const walk = (input: unknown, depth: number): unknown => {
     if (input === null || input === undefined) return input;
     if (typeof input === 'string') {
-      if (input.length <= limits.string) return looksLikeToken(input) ? MASK : input;
+      // Masked before it is cut: a secret in the part that is kept must not show either.
+      const masked = maskInside(input);
+      if (masked.length <= limits.string) return masked;
       truncated = true;
       reason ??= `a value longer than ${limits.string} characters`;
-      return `${input.slice(0, limits.string)}…`;
+      return `${masked.slice(0, limits.string)}…`;
     }
     if (typeof input !== 'object') return input;
     if (depth >= limits.depth) {

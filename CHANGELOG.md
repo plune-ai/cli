@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **The preview of an MCP action hides a secret written inside a string too** (plune-ai/plune#3510). Until now it hid a value under a secret key and a string that was a token as a whole; a `password=…` in a query string, an `api_key: …` in a sentence, or an `sk-…` token, a JWT or a `Bearer` value among other words was shown as written. A long string is masked before it is cut, so a token in the part that is kept is hidden as well. The gate is in `@plune-ai/mcp-server` too, so the package carries the fix with its next version.
+
 ## [0.50.1] - 2026-12-10
 
 ### Added
