@@ -955,7 +955,7 @@ Every call goes through one gate. A tool that only reads runs. A tool that write
 first call changes nothing and answers with a preview of the action and a `confirm` value, and the same
 call with that value does the work. The preview is what a person sees, so it is masked — a value under a
 key like `token`, `password`, `secret`, `authorization`, `api_key`, `cookie`, `credential`, `jwt` or
-`signature` is hidden, and so is a value that looks like a token (`sk-…`, a JWT) wherever it stands — and
+`signature` is hidden, and so is a value that looks like a token (a string that starts with `sk-`, or a JWT) wherever it stands — and
 it is cut when it is too long, too deep or too long a list. A cut preview cannot be confirmed: nobody
 can agree to half of an action, so the reason is shown and no `confirm` value is given.
 
