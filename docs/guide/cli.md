@@ -579,6 +579,32 @@ case's code snapshot (for a manual case, it makes a new automated case beside it
 
 It needs a `write` token and a Plune that serves `POST /v1/review-items/automations`.
 
+### `--task <id>`: the code in the task's own worktree
+
+With `--task <id>`, the files are not only printed: they go into a **separate git worktree** for that task,
+on a new branch `automation/<id>`, and are kept there as a draft commit. Your checkout is not touched.
+
+- **Where it starts:** the command runs `git fetch origin` in `--repo` and branches from the branch that
+  `origin/HEAD` names (`origin/main`, for example) — never from your local branch, which may be behind.
+- **Where it lives:** beside the checkout, in `<checkout>-automation/<id>`; never inside it.
+- **Refused, with the reason:** a task id that is not a plain name (letters, digits, `.`, `_`, `-`), a
+  branch `automation/<id>` that already exists here or on origin, or a target folder that already holds files.
+- **Only inside the worktree:** every file is written through a check. A path with `..` that climbs out, an
+  absolute or drive path, a path into `.git`, and a path through a symlink (or junction) that points outside
+  are refused, and the task ends.
+- **The diff** on stdout is git's, from the fork point: new, changed and deleted files. stderr lists each
+  file with what happened to it, or `no changes`.
+- **Nothing is pushed** unless you pass `--push`, which is the confirmation. Without it, the branch stays on
+  your machine.
+- **At the end:** a worktree with nothing in it that origin lacks (no changes, or pushed) is removed — no
+  entry in `git worktree list`, no folder. A worktree with uncommitted changes or a commit that origin does
+  not have is kept, and stderr says why and how to remove it.
+
+```bash
+plune automate 0b6c…e1 --task T-42 > cart.diff          # draft commit on automation/T-42, kept for review
+plune automate 0b6c…e1 --task T-43 --push               # or: the same, and the branch pushed to origin
+```
+
 The diff on stdout:
 
 ```diff
@@ -599,6 +625,8 @@ new file mode 100644
 | `--cairn <path>` | Cairn's executable, or its `.js` entry point (run with this Node). Default: `cairn` on `PATH`. |
 | `--url <url>` | The app's address, for Cairn. A case in Plune does not carry one. |
 | `--send` | Also put the code in the review queue as an automation proposal (see above). |
+| `--task <id>` | Write the code into the task's own worktree and branch `automation/<id>` as a draft commit (see above). |
+| `--push` | With `--task`: push the branch to origin. Without it nothing is pushed. |
 | `-- <args>` | Passed to `cairn automate`. `--run` and `--into-project` are refused: the command owns the run folder and does not write into the repo. |
 
 ### Exit codes
@@ -607,7 +635,7 @@ new file mode 100644
 |------|---------|
 | `0` | Cairn wrote code; the diff is on stdout (and, with `--send`, the proposal is in the queue). |
 | `1` | Cairn exited with an error, or finished without writing a file; the platform could not be reached; with `--send`, no file has a `test()` call, or the platform refused the proposal. |
-| `2` | Not logged in, or the token was refused; Cairn not found; the case not found; a case with no steps; a bad `--repo` or a refused Cairn argument; with `--send`, the proposal is over a bound. |
+| `2` | Not logged in, or the token was refused; Cairn not found; the case not found; a case with no steps; a bad `--repo` or a refused Cairn argument; with `--send`, the proposal is over a bound; with `--task`, the worktree was refused or a write left it; `--push` without `--task`. |
 
 ## `plune mcp check`
 

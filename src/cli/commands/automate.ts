@@ -8,6 +8,10 @@
 // the user's or their CI's job, so nothing here touches the repo. The diff goes to stdout; with `--send` the same
 // files go to the review queue as an automation proposal (`POST /v1/review-items/automations`),
 // with the case's `test()` call named as the code a person approves.
+//
+// With `--task <id>` the files go instead into the task's own worktree (`src/automation/worktree.ts`): a branch
+// `automation/<id>` from `origin/<default>`, outside the user's checkout, as a draft commit; the diff is then git's,
+// from the fork point. The user's checkout is still not touched, and nothing is pushed without `--push`.
 
 import { spawn } from 'node:child_process';
 import * as fs from 'node:fs';
@@ -18,6 +22,15 @@ import { loadToken } from '../credentials.js';
 import { platformGet } from './plan.js';
 import { NotLoggedInError, SyncFileError, SyncHttpError, SyncNetworkError, TokenRejectedError } from './sync.js';
 import { reportCasesFailure } from './cases.js';
+import {
+  WorktreeRefusedError,
+  cleanupTaskWorktree,
+  commitDraft,
+  createTaskWorktree,
+  writeInWorktree,
+  type TaskWorktree,
+  type WorktreeDiff,
+} from '../../automation/worktree.js';
 
 /** No Cairn where we looked. (exit 2) */
 export class CairnMissingError extends Error {
@@ -331,6 +344,24 @@ export async function handleAutomate(deps: AutomateDeps): Promise<AutomateResult
   }
 }
 
+/** `--task`: Cairn's files into the task's worktree, under `tests/` as the diff names them, as a draft commit. */
+export function applyToTaskWorktree(
+  repo: string,
+  taskId: string,
+  files: GeneratedFile[],
+): { worktree: TaskWorktree; result: WorktreeDiff } {
+  const worktree = createTaskWorktree({ repo, taskId });
+  try {
+    for (const f of files) writeInWorktree(worktree.path, `tests/${f.path}`, f.content);
+    return { worktree, result: commitDraft(worktree) };
+  } catch (err) {
+    // A refused write ends the task: the worktree goes unless something in it would be lost, and then it is named.
+    const cleanup = cleanupTaskWorktree(worktree);
+    if (!cleanup.removed && err instanceof Error) err.message += `\n${cleanup.reason}`;
+    throw err;
+  }
+}
+
 /** A `/` here starts a regex literal, not a division: the last code character before it is one of these, or none. */
 const REGEX_AFTER = new Set(['', '(', ',', '=', ':', '[', '!', '&', '|', '?', '{', '}', ';', '+', '-', '*', '%', '<', '>', '~', '^']);
 
@@ -535,7 +566,8 @@ export function reportAutomateFailure(err: unknown, write: (s: string) => void):
     err instanceof CairnMissingError ||
     err instanceof CaseNotFoundError ||
     err instanceof CaseNotAutomatableError ||
-    err instanceof ProposalBoundsError
+    err instanceof ProposalBoundsError ||
+    err instanceof WorktreeRefusedError
   ) {
     write(err.message + '\n');
     return 2;

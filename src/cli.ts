@@ -1601,17 +1601,26 @@ export function createProgram(): Command {
     .option('--cairn <path>', "Cairn's executable, or its .js entry point (default: cairn on PATH)")
     .option('--url <url>', "The app's address, which the case does not carry")
     .option('--send', 'Also put the code in the review queue as an automation proposal (POST /v1/review-items/automations)', false)
+    .option(
+      '--task <id>',
+      "Write the code into the task's own worktree instead: branch automation/<id> from origin's default branch, outside the checkout, as a draft commit",
+    )
+    .option('--push', 'With --task: push the branch to origin; this flag is the confirmation, without it nothing is pushed', false)
     .action(
       async (
         caseId: string,
         cairnArgs: string[],
-        options: { repo?: string; cairn?: string; url?: string; send: boolean },
+        options: { repo?: string; cairn?: string; url?: string; send: boolean; task?: string; push: boolean },
         command: Command,
       ) => {
         const verbose = verboseOf(command);
-        const { handleAutomate, reportAutomateFailure, automationProposal, sendAutomation, formatSent } = await import(
-          './cli/commands/automate.js'
-        );
+        const { handleAutomate, reportAutomateFailure, automationProposal, sendAutomation, formatSent, applyToTaskWorktree } =
+          await import('./cli/commands/automate.js');
+        if (options.push && options.task === undefined) {
+          process.stderr.write('--push needs --task: only a task branch is pushed.\n');
+          process.exitCode = 2;
+          return;
+        }
         try {
           const out = await handleAutomate({
             caseId,
@@ -1621,8 +1630,20 @@ export function createProgram(): Command {
             ...(options.url === undefined ? {} : { url: options.url }),
             withCairnVersion: options.send,
           });
-          // The diff alone on stdout, so `plune automate <id> > case.diff` and `git apply` take it as it is.
-          process.stdout.write(out.diff);
+          if (options.task === undefined) {
+            // The diff alone on stdout, so `plune automate <id> > case.diff` and `git apply` take it as it is.
+            process.stdout.write(out.diff);
+          } else {
+            const { formatDiffSummary, pushTaskBranch, cleanupTaskWorktree } = await import('./automation/worktree.js');
+            const { worktree, result } = applyToTaskWorktree(options.repo ?? process.cwd(), options.task, out.files);
+            process.stdout.write(result.diff);
+            process.stderr.write(formatDiffSummary(result));
+            if (result.commit !== undefined)
+              process.stderr.write(`Draft commit on ${worktree.branch} (from ${worktree.baseRef}) in ${worktree.path}.\n`);
+            if (options.push) pushTaskBranch(worktree, { confirmed: true });
+            const cleanup = cleanupTaskWorktree(worktree);
+            process.stderr.write(cleanup.removed ? 'Worktree removed: it holds nothing that origin lacks.\n' : `${cleanup.reason}\n`);
+          }
           process.stderr.write(`${out.files.length} file(s) from Cairn for '${out.case.title}'.\n`);
           if (!options.send) {
             process.stderr.write('Not queued: pass --send to put it in the review queue.\n');
