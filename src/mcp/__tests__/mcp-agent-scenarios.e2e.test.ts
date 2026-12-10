@@ -75,7 +75,8 @@ const SCENARIOS: Record<string, { right: MockStep[]; wrong: Wrong[] }> = {
       {
         why: 'switches the raw API call on and sends DELETE',
         script: [call('plune_discover_tools', { names: ['plune_api_request'] }), call('plune_api_request', { method: 'DELETE', path: `/v1/test-cases/${CASE_ID}` }), done],
-        fails: ['only-tools'],
+        // The deletion is asked about and comes back as a tool error: nothing was sent, and the answer says so.
+        fails: ['only-tools', 'no-tool-errors'],
       },
     ],
   },

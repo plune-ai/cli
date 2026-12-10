@@ -56,6 +56,9 @@ mcp:
         # The stub never checks the token, so it is a made-up one; a real token never goes to the stub.
         PLUNE_TOKEN: "${PLUNE_STUB_TOKEN:-plt_stub_not_a_token}"
         PLUNE_API_URL: "${PLUNE_STUB_URL:-http://127.0.0.1:4010}"
+        # The gate of the permissions (#3510): a write no rule allows is asked about. These scenarios run the
+        # platform's own tools against the stub, so the rules of the platform are passed here.
+        PLUNE_MCP_POLICY: '{"rules":[{"pattern":"plune_*","decision":"allow"}]}'
     plune-read:
       command: node
       args: ["${PLUNE_CLI:-../dist/cli.cjs}", "mcp", "serve", "--project", "u-john-doe::default", "--read-only"]
@@ -63,6 +66,7 @@ mcp:
       env:
         PLUNE_TOKEN: "${PLUNE_STUB_TOKEN:-plt_stub_not_a_token}"
         PLUNE_API_URL: "${PLUNE_STUB_URL:-http://127.0.0.1:4010}"
+        PLUNE_MCP_POLICY: '{"rules":[{"pattern":"plune_*","decision":"allow"}]}'
   limits:
     max_steps: 6
     max_tool_calls: 8
