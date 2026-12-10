@@ -34,8 +34,7 @@ describe('loadEnv', () => {
   it('prints nothing while it loads: no dotenv banner on stdout or stderr (#480)', () => {
     // dotenv 17 and later print «injected env (N) from .env» unless told to be quiet; every command reads a .env first,
     // so the line would sit above each command's own output, and above the address `plune mock` prints first.
-    fs.writeFileSync(path.join(tmpDir, '.env'), 'PLUNE_TEST_FRESH_KEY=from_dotenv
-');
+    fs.writeFileSync(path.join(tmpDir, '.env'), 'PLUNE_TEST_FRESH_KEY=from_dotenv\n');
     const said: unknown[] = [];
     const spies = [
       vi.spyOn(console, 'log').mockImplementation((...a: unknown[]) => void said.push(a)),
