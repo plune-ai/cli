@@ -18,7 +18,8 @@ import * as path from 'node:path';
  * - Key *values* are never logged here; we only mutate the environment (NFR-2).
  */
 export function loadEnv(dir: string): void {
-  dotenvConfig({ path: path.join(dir, '.env'), override: false });
+  // quiet: dotenv 17 and later print «injected env (N) from .env» on every load unless told not to (#480).
+  dotenvConfig({ path: path.join(dir, '.env'), override: false, quiet: true });
 }
 
 /** `--env-file` names a file that cannot be read: said, never a quiet run without the token it was meant to give. */
