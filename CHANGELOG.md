@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.50.0] - 2026-12-10
+
 ### Added
 
 - **Every MCP call goes through one gate: what may be done without a person, what is asked about, and what is forbidden**. A tool that only reads runs. A tool that writes is asked about: the first call changes nothing and answers with a tool error that carries a preview of the action and a `confirm` value, and the same call with that value does the work. The answer of the gate is not the output of the tool, so it cannot be the tool's structured content; it comes back as an error the agent can read. The preview is what a person sees, so it is masked — a value under a key like `token`, `password`, `secret`, `authorization`, `api_key`, `cookie`, `credential`, `jwt` or `signature` is hidden, and so is a value that looks like a token (a string that starts with `sk-`, or a JWT) wherever it stands — and it is cut when it is too long, too deep or too long a list. A cut preview cannot be confirmed: nobody can agree to half of an action, so the reason is shown and no `confirm` value is given.
@@ -19,6 +21,7 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ### Changed
 
+- **`@plune-ai/mcp-server` 0.5.0 carries the gate of the permissions.** The host that serves the tools gives it the rules and writes the decision of every call into its own journal; the local stdio server takes them from `--policy` or `PLUNE_MCP_POLICY`.
 - **A write through MCP is asked about by default.** Without a rule that allows it, the first call changes nothing and answers with a preview and a `confirm` value; the same call with that value does the work. A host that serves the tools itself — the platform's MCP route — passes the rules of the project and the session.
 - **A cancelled call stops the call it names, and only that call.** `notifications/cancelled` reaches the request it names, and the request to the platform is aborted with it; a call of the same session that is in flight runs to its end.
 - Node.js 22 or later is now required by the CLI and by every adapter package (`engines` was `>=20.0.0`). Node.js 20 reached end of life on 2026-04-30; the bundles now target Node 22, and CI tests on it.
