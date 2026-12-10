@@ -31,14 +31,33 @@ describe('plune mcp serve', () => {
   it('serves with the token, the API URL without a trailing slash and the CLI version', async () => {
     const { serve, calls } = capture();
     await handleMcpServe({}, { loadToken: () => 'tok', apiUrl: 'https://beta-api.plune.ai/', serve, version: '1.2.3' });
-    expect(calls).toEqual([
-      {
-        token: 'tok',
-        apiUrl: 'https://beta-api.plune.ai',
-        version: '1.2.3',
-        tokenRejectedHint: 'The address that refused it is https://beta-api.plune.ai.',
-      },
-    ]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({
+      token: 'tok',
+      apiUrl: 'https://beta-api.plune.ai',
+      version: '1.2.3',
+      tokenRejectedHint: 'The address that refused it is https://beta-api.plune.ai.',
+      // #3510: the rules of what may be done without a person, and the journal of the decisions.
+      policy: { rules: [] },
+    });
+    expect(typeof calls[0]?.audit).toBe('function');
+  });
+
+  it('#3510: the rules of the policy are read from the flag, else from the environment', async () => {
+    const a = capture();
+    await handleMcpServe({ policy: '{"rules":[{"pattern":"plune_mission_get","decision":"allow"}]}' }, { loadToken: () => 'tok', apiUrl: 'https://x', serve: a.serve, version: '1' });
+    expect(a.calls[0]?.policy?.rules).toEqual([{ pattern: 'plune_mission_get', decision: 'allow' }]);
+
+    vi.stubEnv('PLUNE_MCP_POLICY', '{"rules":[{"pattern":"plune_mission_get","decision":"deny"}]}');
+    const b = capture();
+    await handleMcpServe({}, { loadToken: () => 'tok', apiUrl: 'https://x', serve: b.serve, version: '1' });
+    expect(b.calls[0]?.policy?.rules).toEqual([{ pattern: 'plune_mission_get', decision: 'deny' }]);
+  });
+
+  it('#3510: a policy that cannot be read only narrows: every write is asked about', async () => {
+    const { serve, calls } = capture();
+    await handleMcpServe({ policy: 'no/such/file.json' }, { loadToken: () => 'tok', apiUrl: 'https://x', serve, version: '1' });
+    expect(calls[0]?.policy?.rules).toEqual([]);
   });
 
   it('on production, hands the server the two ways on for a token of a beta account', async () => {

@@ -13,6 +13,11 @@ export interface PluneApiOptions {
   sessionId: string;
   fetchImpl?: typeof fetch | undefined;
   userAgent?: string | undefined;
+  /**
+   * #3510: the signal of the request the call in flight belongs to. A cancelled call stops at once - and only
+   * that call: two calls in flight have two signals, and cancelling one leaves the other running.
+   */
+  signal?: (() => AbortSignal | undefined) | undefined;
 }
 
 export interface ApiRequest {
@@ -51,6 +56,14 @@ export class PluneNetworkError extends Error {
   }
 }
 
+/** #3510: the call was cancelled - by the client, or by the person who owns the session. */
+export class PluneCallCancelled extends Error {
+  constructor() {
+    super('the call was cancelled');
+    this.name = 'PluneCallCancelled';
+  }
+}
+
 function bodyField(body: unknown, key: string): string | undefined {
   if (body === null || typeof body !== 'object') return undefined;
   const value = (body as Record<string, unknown>)[key];
@@ -81,6 +94,7 @@ export function createPluneApi(opts: PluneApiOptions) {
 
   return async function request(req: ApiRequest): Promise<ApiResponse> {
     const url = buildUrl(opts.apiUrl, req);
+    const signal = opts.signal?.();
     let res: Response;
     try {
       res = await doFetch(url.toString(), {
@@ -89,8 +103,12 @@ export function createPluneApi(opts: PluneApiOptions) {
         ...(req.body === undefined ? {} : { body: JSON.stringify(req.body) }),
         // Host pinning: a redirect elsewhere would carry the token there.
         redirect: 'manual',
+        // #3510: the call of one request, cancelled with the request that made it.
+        ...(signal === undefined ? {} : { signal }),
       });
     } catch {
+      // A cancelled call is not a network that could not be reached: it was stopped on purpose.
+      if (signal?.aborted === true) throw new PluneCallCancelled();
       throw new PluneNetworkError(apiBase(opts.apiUrl));
     }
     const text = await res.text();

@@ -180,7 +180,7 @@ call, and so is a `timeout` stub without `provider.timeout`. A run that holds a 
 | `plune init` | Scaffold `plune.yaml`, a sample dataset, and `.env.example`. Flags: `--yes` (non-interactive), `--force`, `--from-openai-eval <eval.json>` (build it from an exported OpenAI eval). |
 | `plune login` | Save a [Plune platform](https://plune.ai/platform) API token so `sync` and `ingest` can reach it. The token is **checked against the API before it is saved**, so a wrong one fails here rather than two commands later. Get one at `https://app.plune.ai` → Account → API tokens. Flags: `--token <token>` (omit to paste it or pipe it via stdin), `--skip-verify` (save without checking, for offline setup). In CI, skip this step: every platform command reads `PLUNE_TOKEN` from the environment first, and the saved login only when it is not set. |
 | `plune logout` | Remove the saved token. |
-| `plune mcp serve` | Serve the Plune tools to an AI agent (Claude Code, Codex, any MCP client) over **MCP stdio**. See [Plune tools for AI agents](#plune-tools-for-ai-agents-plune-mcp). Flags: `--project <id>` (default `PLUNE_PROJECT`), `--read-only` (offer only the read tools), `--disable-tool <name>` (switch one tool off; repeatable), `--enable-tool <name>` (list a hidden tool from the start; repeatable). |
+| `plune mcp serve` | Serve the Plune tools to an AI agent (Claude Code, Codex, any MCP client) over **MCP stdio**. See [Plune tools for AI agents](#plune-tools-for-ai-agents-plune-mcp). Flags: `--project <id>` (default `PLUNE_PROJECT`), `--read-only` (offer only the read tools), `--disable-tool <name>` (switch one tool off; repeatable), `--enable-tool <name>` (list a hidden tool from the start; repeatable), `--policy <path>` (rules of what may be done without a person; default `PLUNE_MCP_POLICY`). |
 | `plune mcp check` | Check that **any** MCP server starts and answers: handshake, protocol version, capabilities, the lists, `ping`. See [Is the server alive](#is-the-server-alive-plune-mcp-check). Flags: `--check-timeout <duration>`, `--wait <duration>`, `--smoke` (with `--smoke-limit`, `--smoke-timeout`, `--budget`, `--allow-write-calls`), `--out [<format>=]<path>` (repeatable), `--reporter junit-xml`, `--format human\|json\|github\|markdown`, and the connection flags. Exit `0` healthy, `1` a check failed, `2` the server did not start, could not be reached or wants credentials, or a flag is wrong, `3` something could not be measured. |
 | `plune mcp lint` | Check the tool list of **any** MCP server for what confuses a model — no account, no model. See [Checking any MCP server](#checking-any-mcp-server-plune-mcp-lint). Flags: `--fail-on error\|warn\|info\|never`, `--show-info`, `--format human\|json\|github\|markdown`, `--reporter junit-xml`, `--out [<format>=]<path>`, `--ignore-file <path>`, `--list-rules`, `--call`, `--call-limit <n>`, `--call-timeout <duration>`, and the connection flags (`--url`, `--header-env`, `--env`, …). Exit `0` clean, `1` findings, `2` the server did not start or a flag is wrong, `3` nothing measured. |
 | `plune mcp snapshot` | Write the contract of **any** MCP server — tools, resources, resource templates, prompts, capabilities, instructions — as one stable JSON file to commit. See [Contract snapshots](#contract-snapshots-plune-mcp-snapshot-and-plune-mcp-diff). Flags: `--out <path>` (default stdout), `--push` with `--server <id>` or `--server-name <name>` and optional `--environment <text>` (send it to the platform's MCP catalog; nothing is sent without `--push`), and the connection flags. Exit `0` written (or sent), `1` with `--push` the platform could not be reached (the snapshot is kept in a file), `2` the server did not start, a declared list could not be read, or the platform refused the push (login, body, quota), `3` the server lists nothing. |
@@ -948,6 +948,41 @@ token, and `--disable-tool` wins over `--enable-tool`, in either case.
 ```bash
 claude mcp add plune -- npx -y @plune-ai/cli mcp serve --enable-tool plune_cases_update
 ```
+
+#### What an agent may do without a person
+
+Every call goes through one gate. A tool that only reads runs. A tool that writes is asked about: the
+first call changes nothing and answers with a preview of the action and a `confirm` value, and the same
+call with that value does the work. The preview is what a person sees, so it is masked — a value under a
+key like `token`, `password`, `secret`, `authorization`, `api_key`, `cookie`, `credential`, `jwt` or
+`signature` is hidden, and so is a value that looks like a token (`sk-…`, a JWT) wherever it stands — and
+it is cut when it is too long, too deep or too long a list. A cut preview cannot be confirmed: nobody
+can agree to half of an action, so the reason is shown and no `confirm` value is given.
+
+A rule may allow a tool, ask about it, or forbid it. The rules are read in the order `deny` → `ask` →
+`allow`, and a tool that only reads needs no rule. A rule for a family of tools (`plune_*`) never covers
+the tools that overwrite or remove something — `plune_api_request`, `plune_mission_update`,
+`plune_cases_update`: those are asked about whatever the family says, and only a rule that names one of
+them speaks of it. A rules file that cannot be read, and a pattern that speaks of no tool at all, only
+narrow the permission: every write is asked about.
+
+```json
+{
+  "rules": [
+    { "pattern": "plune_cases_update", "decision": "ask" },
+    { "pattern": "plune_question_ask", "decision": "allow" }
+  ],
+  "limits": { "string": 200, "depth": 3, "items": 20 }
+}
+```
+
+```bash
+claude mcp add plune -- npx -y @plune-ai/cli mcp serve --policy ./plune-mcp-policy.json
+```
+
+`PLUNE_MCP_POLICY` names the same file. Every decision is written to the server's log as one JSON line —
+the server, the tool, the decision, the status and the time it took — and never the arguments of the
+call and never a token.
 
 `plune_project_context`, the call an agent starts with, also answers `memoryRules`: the rules of the
 project's memory that a person accepted in the review queue and has not retired, each as its `id` and

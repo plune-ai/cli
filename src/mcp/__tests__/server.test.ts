@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { MAX_VISIBLE_TOOLS, PLUNE_TOOLS, defaultVisibleTools, offeredTo } from '../../mcp-tools/index.js';
 import { createPluneMcpServer, unsupportedClaim } from '../server.js';
 import { CREATED, REFUSAL, fakeFetch, platformAnswer, type AnswerFn } from './fixtures/platform.js';
+import { allowAll } from './fixtures/policy.js';
 import { FIXTURE_MISSION_ID } from '../../mcp-testing/__tests__/plune-budget.fixtures.js';
 
 type Era = 'legacy' | 'modern';
@@ -36,6 +37,7 @@ async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools
             token: 'plt_test',
             apiUrl: 'https://api.test',
             fetchImpl: platform.fetchImpl,
+            policy: allowAll,
             version: '0.0.0-test',
             ...(opts.scope === undefined ? {} : { scope: opts.scope }),
             ...(opts.disabledTools === undefined ? {} : { disabledTools: opts.disabledTools }),

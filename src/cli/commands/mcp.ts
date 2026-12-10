@@ -1,6 +1,7 @@
 import { loadToken as loadStoredToken } from '../credentials.js';
 import { resolveApiUrl, tokenRefusedHint } from '../api-url.js';
 import { NotLoggedInError } from './sync.js';
+import { readPolicy } from './mcp-policy.js';
 import type { PluneMcpServerOptions } from '../../mcp/server.js';
 
 export interface McpServeFlags {
@@ -10,6 +11,8 @@ export interface McpServeFlags {
   disableTool?: string[] | undefined;
   /** `--enable-tool`, once per name. */
   enableTool?: string[] | undefined;
+  /** `--policy`, a file of rules or the rules themselves: what may be done without a person. */
+  policy?: string | undefined;
 }
 
 /** `--disable-tool` or `--enable-tool` named something that is not a Plune tool: a typo would otherwise leave the tool on without a word. */
@@ -46,12 +49,21 @@ export async function handleMcpServe(flags: McpServeFlags, deps: McpServeDeps): 
   const apiUrl = resolveApiUrl(deps.apiUrl);
   const projectId = flags.project?.trim() || process.env['PLUNE_PROJECT']?.trim() || undefined;
   const serve = deps.serve ?? (await import('../../mcp/server.js')).serveMcpStdio;
+  // #3510: the rules of what may be done without a person. They are read from the flag, else from the environment;
+  // a file that cannot be read narrows the permission to `ask`, it never widens it.
+  const policy = await readPolicy(flags.policy ?? process.env['PLUNE_MCP_POLICY']);
 
   await serve({
     token,
     apiUrl,
     version: deps.version,
     tokenRejectedHint: tokenRefusedHint(apiUrl),
+    policy,
+    // The decisions of the calls are written to the log: the server, the tool, the decision, the status and the time
+    // it took - never the arguments, never a token.
+    audit: (entry) => {
+      process.stderr.write(`${JSON.stringify(entry)}\n`);
+    },
     ...(projectId !== undefined ? { projectId } : {}),
     ...(flags.readOnly === true ? { scope: 'read' as const } : {}),
     ...(disabledTools.length > 0 ? { disabledTools } : {}),

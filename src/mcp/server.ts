@@ -1,6 +1,16 @@
 import { Transform } from 'node:stream';
 import { StringDecoder } from 'node:string_decoder';
-import { McpServer, PROTOCOL_VERSION_META_KEY, UnsupportedProtocolVersionError, type CallToolResult, type JSONRPCMessage, type ProtocolEra, type RegisteredTool, type Tool } from '@modelcontextprotocol/server';
+import {
+  McpServer,
+  PROTOCOL_VERSION_META_KEY,
+  UnsupportedProtocolVersionError,
+  type CallToolResult,
+  type JSONRPCMessage,
+  type ProtocolEra,
+  type RegisteredTool,
+  type ServerContext,
+  type Tool,
+} from '@modelcontextprotocol/server';
 import { z } from 'zod';
 // A static import on purpose: the CLI bundle is CommonJS, where a dynamic import() of the package loads its ESM build, and
 // an McpServer from one build cannot be served by serveStdio from the other (the discover handler fails with -32603).
@@ -139,8 +149,9 @@ export function createPluneMcpServer(opts: PluneMcpServerOptions, era: ProtocolE
         outputSchema: tool.output,
         annotations: annotationsOf(tool),
       },
-      async (args: unknown) => {
-        const outcome = await executor.execute(tool.name, args);
+      async (args: unknown, ctx: ServerContext) => {
+        // #3510: the signal of this request. A cancellation stops this call alone.
+        const outcome = await executor.execute(tool.name, args, ctx.mcpReq.signal);
         if (!fixed) sync();
         return toResult(outcome);
       },

@@ -963,24 +963,39 @@ export function createProgram(): Command {
       (val: string, prev: string[]) => [...prev, val],
       [] as string[],
     )
-    .action(async (options: { project?: string; readOnly: boolean; disableTool: string[]; enableTool: string[] }, command: Command) => {
-      const verbose = (command.optsWithGlobals() as { verbose?: boolean }).verbose === true;
-      const { handleMcpServe, NoSuchToolError } = await import('./cli/commands/mcp.js');
-      const { NotLoggedInError } = await import('./cli/commands/sync.js');
-      try {
-        await handleMcpServe(
-          { project: options.project, readOnly: options.readOnly, disableTool: options.disableTool, enableTool: options.enableTool },
-          { version: pkg.version },
-        );
-      } catch (err) {
-        if (err instanceof NotLoggedInError || err instanceof NoSuchToolError) {
-          process.stderr.write(`plune: ${err.message}\n`);
-          process.exitCode = 2;
-          return;
+    .option(
+      '--policy <path>',
+      'Rules of what may be done without a person: a file of rules, or the rules themselves (default: PLUNE_MCP_POLICY). A write is asked about when no rule allows it',
+    )
+    .action(
+      async (
+        options: { project?: string; readOnly: boolean; disableTool: string[]; enableTool: string[]; policy?: string },
+        command: Command,
+      ) => {
+        const verbose = (command.optsWithGlobals() as { verbose?: boolean }).verbose === true;
+        const { handleMcpServe, NoSuchToolError } = await import('./cli/commands/mcp.js');
+        const { NotLoggedInError } = await import('./cli/commands/sync.js');
+        try {
+          await handleMcpServe(
+            {
+              project: options.project,
+              readOnly: options.readOnly,
+              disableTool: options.disableTool,
+              enableTool: options.enableTool,
+              ...(options.policy === undefined ? {} : { policy: options.policy }),
+            },
+            { version: pkg.version },
+          );
+        } catch (err) {
+          if (err instanceof NotLoggedInError || err instanceof NoSuchToolError) {
+            process.stderr.write(`plune: ${err.message}\n`);
+            process.exitCode = 2;
+            return;
+          }
+          await failUnexpected(err, verbose);
         }
-        await failUnexpected(err, verbose);
-      }
-    });
+      },
+    );
 
   const checkCommand = addConnectionOptions(
     mcp
