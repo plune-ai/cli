@@ -11,7 +11,16 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **Every MCP call goes through one gate: what may be done without a person, what is asked about, and what is forbidden**. A tool that only reads runs. A tool that writes is asked about: the first call changes nothing and answers with a tool error that carries a preview of the action and a `confirm` value, and the same call with that value does the work. The answer of the gate is not the output of the tool, so it cannot be the tool's structured content; it comes back as an error the agent can read. The preview is what a person sees, so it is masked — a value under a key like `token`, `password`, `secret`, `authorization`, `api_key`, `cookie`, `credential`, `jwt` or `signature` is hidden, and so is a value that looks like a token (a string that starts with `sk-`, or a JWT) wherever it stands — and it is cut when it is too long, too deep or too long a list. A cut preview cannot be confirmed: nobody can agree to half of an action, so the reason is shown and no `confirm` value is given.
+- **`--policy <path>` (or `PLUNE_MCP_POLICY`) names the rules of what may be done without a person.** A rule says `deny`, `ask` or `allow` of one tool or of a family of them (`plune_*`), and the rules are read in the order `deny` → `ask` → `allow`. A rule for a family never covers the tools that overwrite or remove something — `plune_api_request`, `plune_mission_update`, `plune_cases_update`: those are asked about whatever the family says, and only a rule that names one of them speaks of it. A rules file that cannot be read, and a pattern that speaks of no tool at all, only narrow the permission: every write is asked about. The limits of the preview are read from the same file (`limits`).
+- **Every decision is written to the server's log as one JSON line** — the server, the tool, the decision, the status and the time it took — and never the arguments of the call and never a token.
+
 ### Changed
+
+- **A write through MCP is asked about by default.** Without a rule that allows it, the first call changes nothing and answers with a preview and a `confirm` value; the same call with that value does the work. A host that serves the tools itself — the platform's MCP route — passes the rules of the project and the session.
+- **A cancelled call stops the call it names, and only that call.** `notifications/cancelled` reaches the request it names, and the request to the platform is aborted with it; a call of the same session that is in flight runs to its end.
 - Node.js 22 or later is now required by the CLI and by every adapter package (`engines` was `>=20.0.0`). Node.js 20 reached end of life on 2026-04-30; the bundles now target Node 22, and CI tests on it.
 
 ## [0.49.0] - 2026-12-08

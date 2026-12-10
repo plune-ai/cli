@@ -1,7 +1,23 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { z } from 'zod';
-import { createPluneApi, PluneApiError, PluneNetworkError, type ApiRequest, type ApiResponse } from './client.js';
+import {
+  createPluneApi,
+  PluneApiError,
+  PluneCallCancelled,
+  PluneNetworkError,
+  type ApiRequest,
+  type ApiResponse,
+} from './client.js';
 import { PLUNE_TOOLS, defaultVisibleTools, isPluneToolName, offeredTo, pluneTool, type PluneToolName } from './contract.js';
+import {
+  PREVIEW_LIMITS,
+  decidePermission,
+  previewOf,
+  type PermissionDecision,
+  type PermissionOutcome,
+  type PermissionPolicy,
+} from './policy.js';
 import { fileSource, linkSource } from './schemas.js';
 
 /**
@@ -60,6 +76,32 @@ export interface PluneToolExecutorOptions {
    * read by the next call: a deletion preview gives its reason at once and mints no `confirm` nobody could redeem.
    */
   oneRequest?: boolean | undefined;
+  /**
+   * The rules of what may be done without a person. Without them every write is asked about - the rules
+   * only ever widen what a tool may do on its own, and only the tools that only read are free.
+   */
+  policy?: PermissionPolicy | undefined;
+  /**
+   * The signal of the request this call belongs to. Cancelling that request stops this call and leaves
+   * every other call of the session alone.
+   */
+  signal?: AbortSignal | undefined;
+  /**
+   * What the server is called, and where the decision of every call is written: the server, the tool, the
+   * decision, the status and how long it took - never the arguments, never a token.
+   */
+  audit?: ((entry: PermissionAuditEntry) => void | Promise<void>) | undefined;
+  /** The name of the server, as the audit names it. */
+  serverName?: string | undefined;
+}
+
+/** What a decision is recorded as: the server, the tool, the decision, the status and the time it took. */
+export interface PermissionAuditEntry {
+  server: string;
+  tool: string;
+  decision: PermissionDecision;
+  status: 'allowed' | 'asked' | 'denied' | 'failed' | 'cancelled';
+  durationMs: number;
 }
 
 export interface PluneToolExecutor {
@@ -68,11 +110,17 @@ export interface PluneToolExecutor {
   scope(): TokenScope | undefined;
   /** The tools a client should be shown now. */
   visibleTools(): PluneToolName[];
-  execute(name: string, input: unknown): Promise<ToolOutcome>;
+  execute(name: string, input: unknown, signal?: AbortSignal): Promise<ToolOutcome>;
 }
 
 /** How long a confirm value of the escape hatch lives — the platform's own five minutes. */
 export const CONFIRM_TTL_MS = 5 * 60 * 1000;
+
+/**
+ * What a confirm value of the gate starts with. The tools have a confirm value of their own (the preview of a
+ * deletion), so the two live in one field but not in one world: the prefix tells them apart.
+ */
+export const PERMISSION_CONFIRM_PREFIX = 'plune_perm_';
 
 const READ_ONLY_REFUSAL = 'read-only token';
 
@@ -119,6 +167,8 @@ function errorOf(err: unknown, tokenRejectedHint?: string): ToolError {
     return { status: err.status, code, message: `Plune refused (${err.status} ${code}): ${why}${err.message}${detailLines(err.body)}`, details: err.body };
   }
   if (err instanceof PluneNetworkError) return { code: 'network', message: `${err.message}. Check PLUNE_API_URL and the network.` };
+  // A cancelled call is not a failure of the platform: it was stopped on purpose, by the client that asked for it.
+  if (err instanceof PluneCallCancelled) return { code: 'cancelled', message: 'The call was cancelled.' };
   throw err;
 }
 
@@ -132,6 +182,13 @@ const path = (template: string, ...ids: string[]) => {
 
 const withoutUndefined = <T extends Record<string, unknown>>(o: T): Partial<T> =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as Partial<T>;
+
+/** One field of an object, taken out of it; the rest is the object itself. */
+const omit = (o: Record<string, unknown>, key: string): Record<string, unknown> => {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(o)) if (k !== key) out[k] = v;
+  return out;
+};
 
 const asRecord = (v: unknown): Record<string, unknown> => (v !== null && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 const asArray = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
@@ -172,7 +229,9 @@ function safePath(apiUrl: string, raw: string): string | undefined {
 export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneToolExecutor {
   const sessionId = opts.sessionId ?? randomUUID();
   const now = opts.now ?? Date.now;
-  const request = createPluneApi({ ...opts, sessionId });
+  // The signal of the call in flight: one executor serves many calls, and a cancellation belongs to one of them.
+  const signals = new AsyncLocalStorage<AbortSignal | undefined>();
+  const request = createPluneApi({ ...opts, sessionId, signal: () => signals.getStore() });
   let scope: TokenScope | undefined = opts.scope;
   const disabled = opts.disabledTools ?? [];
   const revealed = new Set<PluneToolName>((opts.enabledTools ?? []).filter(isPluneToolName));
@@ -225,6 +284,34 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
   }
 
   const fingerprint = (req: ApiRequest) => JSON.stringify([req.method, req.path, req.query ?? {}, req.body ?? null]);
+  /**
+   * The call a confirm value belongs to: its tool and its arguments. The confirm value itself is not part of it -
+   * the same action asked about twice is the same action, whatever value confirmed it.
+   */
+  const fingerprintOfArgs = (tool: string, args: Record<string, unknown>) => {
+    const { confirm: _ignored, ...rest } = args;
+    return JSON.stringify([tool, Object.keys(rest).sort().map((k) => [k, rest[k]])]);
+  };
+
+  /** The asks of this session: a confirm value, the call it belongs to, and when it stops being one. */
+  const asks = new Map<string, { tool: string; fingerprint: string; expires: number }>();
+
+  /**
+   * The calls a person has already agreed to. A tool that asks for its own confirmation (the preview of a deletion)
+   * answers the second call with a confirm value of its own, and the gate must not ask about that call again:
+   * the person has already seen this action.
+   */
+  const approved = new Map<string, number>();
+
+  /** The decision of a call, written where the host keeps it. A failure to write is logged and changes nothing. */
+  async function record(entry: PermissionAuditEntry): Promise<void> {
+    if (opts.audit === undefined) return;
+    try {
+      await opts.audit(entry);
+    } catch (err) {
+      console.error('could not record the decision of a tool call', err);
+    }
+  }
 
   type Handler = (input: Record<string, unknown>) => Promise<Record<string, unknown> | ToolOutcome>;
   const str = (v: unknown) => v as string;
@@ -529,23 +616,161 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
     sessionId,
     scope: () => scope,
     visibleTools,
-    async execute(name, input) {
-      const handler = isPluneToolName(name) ? handlers[name] : undefined;
-      if (handler === undefined) return fail('unknown_tool', `No such tool: ${name}.`);
-      // Off is not read-only: a dry run is refused too, and before the input is read, so input that does not fit gets the same answer.
-      if (disabled.includes(name)) return fail('tool_disabled', switchedOffMessage(name));
-      const tool = pluneTool(name as PluneToolName);
-      const parsed = tool.input.safeParse(input ?? {});
-      if (!parsed.success) return fail('invalid_input', `The input does not fit: ${zodMessage(parsed.error)}`);
-      const args = parsed.data as Record<string, unknown>;
-      const writes = name === 'plune_api_request' ? rawWrites(str(args['method']), str(args['path'])) : tool.write;
-      if (writes && scope === 'read' && args['dry_run'] !== true) return fail('read_only_token', readScopeMessage(`${name} is refused before any request`));
-      try {
-        const out = await handler(args);
-        return 'ok' in out && typeof out['ok'] === 'boolean' && ('error' in out || 'data' in out) ? (out as ToolOutcome) : { ok: true, data: out };
-      } catch (err) {
-        return { ok: false, error: errorOf(err, opts.tokenRejectedHint) };
-      }
+    async execute(name, input, signal?: AbortSignal) {
+      return signals.run(signal, async () => {
+        const handler = isPluneToolName(name) ? handlers[name] : undefined;
+        if (handler === undefined) return fail('unknown_tool', `No such tool: ${name}.`);
+        // Off is not read-only: a dry run is refused too, and before the input is read, so input that does not fit gets the same answer.
+        if (disabled.includes(name)) return fail('tool_disabled', switchedOffMessage(name));
+        const tool = pluneTool(name as PluneToolName);
+        // The confirm value of a preview is not part of the tool's own arguments in every case: the gate's value is
+        // taken out before the arguments are read, the tool's own value is left in place for the tool.
+        const raw = (input ?? {}) as Record<string, unknown>;
+        const given = typeof raw['confirm'] === 'string' ? (raw['confirm'] as string) : undefined;
+        const mine = given !== undefined && given.startsWith(PERMISSION_CONFIRM_PREFIX);
+        const confirmValue = mine ? given : undefined;
+        const rest = mine ? omit(raw, 'confirm') : raw;
+        const parsed = tool.input.safeParse(rest);
+        if (!parsed.success) return fail('invalid_input', `The input does not fit: ${zodMessage(parsed.error)}`);
+        const args = parsed.data as Record<string, unknown>;
+        const writes = name === 'plune_api_request' ? rawWrites(str(args['method']), str(args['path'])) : tool.write;
+        if (writes && scope === 'read' && args['dry_run'] !== true)
+          return fail('read_only_token', readScopeMessage(`${name} is refused before any request`));
+
+        const started = now();
+        // The gate. A call that was previewed and comes back with its confirm value is the one the person
+        // agreed to; a call that needs a person is answered with a preview and a confirm value, and nothing is sent
+        // until the same call comes back with that value; a call that is forbidden is never sent at all.
+        const fingerprint = fingerprintOfArgs(name, args);
+        const confirmed = confirmValue === undefined ? undefined : asks.get(confirmValue);
+        for (const [key, expires] of approved) if (expires <= now()) approved.delete(key);
+        if (confirmed !== undefined && confirmed.expires > now() && confirmValue !== undefined) {
+          asks.delete(confirmValue);
+          if (confirmed.tool !== name || confirmed.fingerprint !== fingerprint)
+            return fail('confirm_invalid', 'The confirm value belongs to another call — preview the action again.');
+          approved.set(fingerprint, now() + CONFIRM_TTL_MS);
+        } else if (!approved.has(fingerprint)) {
+          // The person has not agreed to this action yet: the rules decide, and a write without a rule is asked about.
+          // A policy that cannot decide is a refusal, not a call that goes through: the gate never lets a call by
+          // because it could not read its own rules.
+          let decision: PermissionOutcome;
+          try {
+            decision = decidePermission(name, writes, opts.policy ?? { rules: [], sessionId });
+          } catch (err) {
+            await record({
+              server: opts.serverName ?? 'plune',
+              tool: name,
+              decision: 'deny',
+              status: 'denied',
+              durationMs: now() - started,
+            });
+            return fail(
+              'permission_denied',
+              `${name} is not allowed: the permission rules could not be read (${err instanceof Error ? err.message : 'unknown error'}).`,
+            );
+          }
+          if (decision.decision === 'deny') {
+            await record({
+              server: opts.serverName ?? 'plune',
+              tool: name,
+              decision: 'deny',
+              status: 'denied',
+              durationMs: now() - started,
+            });
+            return fail('permission_denied', `${name} is not allowed: ${decision.reason}.`);
+          }
+          if (decision.decision === 'ask') {
+            // The preview is what the person sees, so it is masked and cut. A cut preview is not a preview: the
+            // person cannot agree to half of an action, so no confirm value is minted and the reason is named.
+            const preview = previewOf(args, opts.policy?.limits ?? PREVIEW_LIMITS);
+            await record({
+              server: opts.serverName ?? 'plune',
+              tool: name,
+              decision: 'ask',
+              status: 'asked',
+              durationMs: now() - started,
+            });
+            // The answer of the gate is not the output of the tool: the tool's schema cannot carry it, and the
+            // protocol asks a server not to answer a call with a structured content that does not fit. So the ask
+            // comes back as a tool error, and the error carries the preview and the value to repeat the call with.
+            if (preview.truncated)
+              return {
+                ok: false,
+                error: {
+                  code: 'needs_confirmation',
+                  message:
+                    `${name} was not sent: ${preview.reason ?? 'the action is too long to be shown whole'}, so the preview is cut and cannot be confirmed here. A person has to do it.`,
+                  details: {
+                    tool: name,
+                    reason: decision.reason,
+                    preview: preview.value,
+                    truncated: true,
+                  },
+                },
+              };
+            // A server that is gone after one request cannot hold a confirm value for the next one.
+            if (opts.oneRequest === true)
+              return {
+                ok: false,
+                error: {
+                  code: 'needs_confirmation',
+                  message: `${name} was not sent: ${decision.reason} — this connection holds no confirmation, so a person has to do it.`,
+                  details: {
+                    tool: name,
+                    reason: decision.reason,
+                    preview: preview.value,
+                  },
+                },
+              };
+            const confirm = `${PERMISSION_CONFIRM_PREFIX}${randomBytes(24).toString('base64url')}`;
+            asks.set(confirm, {
+              tool: name,
+              fingerprint,
+              expires: now() + CONFIRM_TTL_MS,
+            });
+            return {
+              ok: false,
+              error: {
+                code: 'needs_confirmation',
+                message: `${name} was not sent: ${decision.reason}. Repeat the same call with confirm: ${confirm} to do it.`,
+                details: {
+                  tool: name,
+                  reason: decision.reason,
+                  preview: preview.value,
+                  confirm,
+                  expiresInSeconds: CONFIRM_TTL_MS / 1000,
+                },
+              },
+            };
+          }
+        }
+
+        try {
+          const out = await handler(args);
+          const outcome: ToolOutcome =
+            'ok' in out && typeof out['ok'] === 'boolean' && ('error' in out || 'data' in out)
+              ? (out as ToolOutcome)
+              : { ok: true, data: out };
+          await record({
+            server: opts.serverName ?? 'plune',
+            tool: name,
+            decision: 'allow',
+            status: outcome.ok ? 'allowed' : 'failed',
+            durationMs: now() - started,
+          });
+          return outcome;
+        } catch (err) {
+          const cancelled = err instanceof PluneCallCancelled;
+          await record({
+            server: opts.serverName ?? 'plune',
+            tool: name,
+            decision: 'allow',
+            status: cancelled ? 'cancelled' : 'failed',
+            durationMs: now() - started,
+          });
+          return { ok: false, error: errorOf(err, opts.tokenRejectedHint) };
+        }
+      });
     },
   };
 }

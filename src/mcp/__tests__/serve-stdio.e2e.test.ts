@@ -89,7 +89,15 @@ afterAll(async () => {
 function serveEnv(extra: Record<string, string> = {}): Record<string, string> {
   const env: Record<string, string> = {};
   for (const [k, v] of Object.entries(process.env)) if (v !== undefined && !k.startsWith('PLUNE_')) env[k] = v;
-  return { ...env, PLUNE_TOKEN: TOKEN, PLUNE_API_URL: apiUrl, ...extra };
+  // The gate asks about a write no rule allows. The server here stands for the platform's own tools, so
+  // the rules of the platform are passed to it; the gate itself is tested in src/mcp-tools/__tests__/gate.test.ts.
+  return {
+    ...env,
+    PLUNE_TOKEN: TOKEN,
+    PLUNE_API_URL: apiUrl,
+    PLUNE_MCP_POLICY: '{"rules":[{"pattern":"plune_*","decision":"allow"}]}',
+    ...extra,
+  };
 }
 
 // ---------------------------------------------------------------------------------------------------------

@@ -8,6 +8,7 @@ import { FIXTURE_MISSION_ID } from '../../mcp-testing/__tests__/plune-budget.fix
 import { snapshotPluneTools } from '../../mcp-testing/plune-snapshot.js';
 import { createPluneMcpHttpHandler } from '../http.js';
 import { fakeFetch, platformAnswer, type AnswerFn } from './fixtures/platform.js';
+import { allowAll } from './fixtures/policy.js';
 
 type Era = 'legacy' | 'modern';
 type Scope = 'read' | 'write';
@@ -35,6 +36,7 @@ function client(era: Era, opts: { scope?: Scope; answer?: AnswerFn; apiUrl?: str
     token: 'plt_test',
     apiUrl: opts.apiUrl ?? 'https://api.test',
     fetchImpl: platform.fetchImpl,
+    policy: allowAll,
     ...(opts.scope === undefined ? {} : { scope: opts.scope }),
   };
   let next = 1;

@@ -19,12 +19,31 @@ export {
 } from './contract.js';
 export {
   CONFIRM_TTL_MS,
+  PERMISSION_CONFIRM_PREFIX,
   createPluneToolExecutor,
+  type PermissionAuditEntry,
   type PluneToolExecutor,
   type PluneToolExecutorOptions,
   type TokenScope,
   type ToolError,
   type ToolOutcome,
 } from './execute.js';
-export { PluneApiError, PluneNetworkError } from './client.js';
+export {
+  DESTRUCTIVE_TOOLS,
+  MASK,
+  PREVIEW_LIMITS,
+  decidePermission,
+  isWildcard,
+  looksLikeToken,
+  parsePolicy,
+  patternMatches,
+  previewOf,
+  type PermissionDecision,
+  type PermissionOutcome,
+  type PermissionPolicy,
+  type PermissionRule,
+  type PreviewLimits,
+  type PreviewResult,
+} from './policy.js';
+export { PluneApiError, PluneCallCancelled, PluneNetworkError } from './client.js';
 export { BATCH_MAX } from './schemas.js';

@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLUNE_TOOLS, createPluneToolExecutor, pluneTool, type PluneToolExecutor } from '../index.js';
 import { fakeFetch, platformAnswer } from '../../mcp/__tests__/fixtures/platform.js';
+import { allowAll } from '../../mcp/__tests__/fixtures/policy.js';
 
 interface Seen {
   method: string;
@@ -42,6 +43,7 @@ function executor(responder?: Responder, extra: { scope?: 'read' | 'write'; disa
     apiUrl: 'https://api.test',
     projectId: 'proj-1',
     fetchImpl: platform.fetchImpl,
+    policy: allowAll,
     ...extra,
   });
   return { ...platform, exec };
@@ -314,7 +316,7 @@ describe('plune_cases_search', () => {
   // The stub platform answers a search with no limit with every matching case (48 recorded cases of the demo project).
   const stub = () => {
     const platform = fakeFetch(platformAnswer);
-    return { ...platform, exec: createPluneToolExecutor({ token: 'plt_test', apiUrl: 'https://api.test', projectId: 'proj-1', fetchImpl: platform.fetchImpl }) };
+    return { ...platform, exec: createPluneToolExecutor({ token: 'plt_test', apiUrl: 'https://api.test', projectId: 'proj-1', fetchImpl: platform.fetchImpl, policy: allowAll }) };
   };
 
   it('asks for a page of 20 when no limit is given, so one answer stays small and the next page is a cursor away', async () => {
@@ -342,7 +344,7 @@ describe('executors that live for one request', () => {
     const ids: string[] = [];
     for (let n = 0; n < 2; n++) {
       const platform = fakePlatform(() => ({ status: 201, body: { runId: 'run-x', linked: 0, proposed: 1, skipped: 0 } }));
-      const exec = createPluneToolExecutor({ token: 'plt_test', apiUrl: 'https://api.test', projectId: 'proj-1', fetchImpl: platform.fetchImpl, sessionId: 'same-session' });
+      const exec = createPluneToolExecutor({ token: 'plt_test', apiUrl: 'https://api.test', projectId: 'proj-1', fetchImpl: platform.fetchImpl, sessionId: 'same-session', policy: allowAll });
       await exec.execute('plune_case_propose', { target: 'https://shop.example', cases: [one] });
       ids.push((platform.seen[0]?.body as { run: { runId: string } }).run.runId);
     }
@@ -464,7 +466,7 @@ describe('plune_cases_generate — cases from pasted text', () => {
 
   it('asks for a project when the server was started without one', async () => {
     const platform = fakePlatform();
-    const exec = createPluneToolExecutor({ token: 't', apiUrl: 'https://api.test', fetchImpl: platform.fetchImpl });
+    const exec = createPluneToolExecutor({ token: 't', apiUrl: 'https://api.test', fetchImpl: platform.fetchImpl, policy: allowAll });
     const out = await exec.execute('plune_cases_generate', { input: { kind: 'pasted-text', text } });
     expect(out.ok).toBe(false);
     if (!out.ok) expect(out.error).toMatchObject({ code: 'invalid_input', message: expect.stringContaining('projectId') });
@@ -741,14 +743,14 @@ describe('errors', () => {
 
   it('ends a rejected token with the hint of the host that gave one', async () => {
     const platform = fakePlatform(() => ({ status: 401, body: { error: 'invalid or revoked token' } }));
-    const exec = createPluneToolExecutor({ token: 't', apiUrl: 'https://api.test', fetchImpl: platform.fetchImpl, tokenRejectedHint: 'Ask at the door.' });
+    const exec = createPluneToolExecutor({ token: 't', apiUrl: 'https://api.test', fetchImpl: platform.fetchImpl, tokenRejectedHint: 'Ask at the door.', policy: allowAll });
     const out = await exec.execute('plune_mission_get', { missionId: 'm1' });
     expect(out.ok).toBe(false);
     if (!out.ok) expect(out.error.message).toBe('Plune rejected the token (401): invalid or revoked token. Run `plune login` or set PLUNE_TOKEN to a live token. Ask at the door.');
   });
 
   it('says the platform is unreachable on a network failure', async () => {
-    const exec = createPluneToolExecutor({ token: 't', apiUrl: 'https://api.test', fetchImpl: (async () => { throw new TypeError('fetch failed'); }) as typeof fetch });
+    const exec = createPluneToolExecutor({ token: 't', apiUrl: 'https://api.test', fetchImpl: (async () => { throw new TypeError('fetch failed'); }) as typeof fetch, policy: allowAll });
     const out = await exec.execute('plune_mission_get', { missionId: 'm1' });
     expect(out.ok).toBe(false);
     if (!out.ok) expect(out.error.code).toBe('network');
