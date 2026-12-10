@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`@plune-ai/webdriverio`: the close of a run with workers names the tests that found no case** (#477). Each worker tells the launcher's service what it knows when it ends; the service's `finish` sends every name once. An empty list goes only when every worker that reported answered for each of its tests; a worker that opened a session and said nothing (it crashed) leaves it out. Shards close the same way, each with its own workers' names.
+
 ## [0.50.0] - 2026-12-10
 
 ### Added

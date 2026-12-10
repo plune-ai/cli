@@ -318,12 +318,18 @@ export interface RunSession {
    * Send what is left and close the run. Resolves to the summary the platform froze at `finish`, or
    * `undefined` when it answered with none: no run, a refused finish, a deployment older than the summary.
    */
-  finish(reason?: string): Promise<FrozenSummary | undefined>;
+  finish(reason?: string, opts?: { unmatched?: readonly string[] }): Promise<FrozenSummary | undefined>;
   /**
    * Send what is left and deliberately leave the run open - the shard case (AC-03). With `PLUNE_SHARD=k/N`
    * it reports "shard k of N is done" instead (cli#110) and resolves to the summary when that was the Nth.
    */
-  leaveOpen(opts?: { holdShardLines?: boolean }): Promise<FrozenSummary | undefined>;
+  leaveOpen(opts?: { holdShardLines?: boolean; unmatched?: readonly string[] }): Promise<FrozenSummary | undefined>;
+  /**
+   * What this process knows about the tests with no case, as the close would send it: `{ unmatched }`, or `{}` when it
+   * does not know (plune-ai/cli#477). A process that closes a run for others (a WebdriverIO launcher) passes their
+   * names to `finish` or `leaveOpen` as `unmatched`, and those are sent instead.
+   */
+  unmatched(): { unmatched?: string[] };
   /** The closing lines of a `PLUNE_SHARD` report (`run closed`, `shard k of N done`). Printed by `leaveOpen` unless it was told to hold them for a caller that has more to say first. */
   readonly shardLines: readonly string[];
 }
@@ -1200,7 +1206,8 @@ export async function startRun(
    * says «every test had a case», so it goes only when that is known: no result was left unanswered (deferred) and
    * every test with no case had a name. Otherwise the field stays out and the platform keeps «nothing said».
    */
-  function unmatchedField(): { unmatched?: string[] } {
+  function unmatchedField(given?: readonly string[]): { unmatched?: string[] } {
+    if (given !== undefined) return { unmatched: [...new Set(given)].slice(0, UNMATCHED_MAX) };
     if (unmatchedNames.size > 0) return { unmatched: [...unmatchedNames].slice(0, UNMATCHED_MAX) };
     const answered = COUNTED.reduce((n, k) => n + stats[k], 0) + stats.unresolved;
     return answered > 0 && stats.deferred === 0 && unmatchedUnnamed === 0 ? { unmatched: [] } : {};
@@ -1673,7 +1680,7 @@ export async function startRun(
       if (buffer.length >= batchSize) await flushBuffer();
     },
     flush,
-    async finish(reason?: string) {
+    async finish(reason?: string, opts?: { unmatched?: readonly string[] }) {
       if (done) return undefined;
       done = true;
       await flush();
@@ -1686,7 +1693,7 @@ export async function startRun(
         const out = await client.post<{ detached?: number; summary?: FrozenSummary }>(`/v1/runs/${runId}/events`, {
           event: 'finish',
           ...(reason !== undefined ? { reason } : {}),
-          ...unmatchedField(),
+          ...unmatchedField(opts?.unmatched),
         });
         // A refusal here leaves the run open, which is a truthful state — see `leaveOpen`.
         if (!out.ok) log(`plune: could not close run ${runId} (${out.detail || out.kind}).`);
@@ -1704,6 +1711,7 @@ export async function startRun(
       return frozen;
     },
     shardLines,
+    unmatched: () => unmatchedField(),
     async leaveOpen(opts) {
       if (done) return undefined;
       done = true;
@@ -1729,7 +1737,7 @@ export async function startRun(
           event: 'finish',
           shardIndex: shard.index,
           shardsExpected: shard.total,
-          ...unmatchedField(),
+          ...unmatchedField(opts?.unmatched),
         });
         if (out.ok && typeof out.body?.shardsReported === 'number') {
           counted = true;

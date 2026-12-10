@@ -1481,6 +1481,25 @@ describe('the close names the tests that found no case', () => {
     expect(p.seen.events[0]?.body).toEqual({ event: 'finish' });
   });
 
+  it('a process that closes the run for others sends the names it was given, each once, instead of its own', async () => {
+    const { seen, fetchImpl } = platform();
+    const run = await startRun(config(fetchImpl));
+    expect(run.unmatched()).toEqual({});
+    await run.finish(undefined, { unmatched: ['checkout pays', 'login fails', 'checkout pays'] });
+
+    expect(seen.events[0]?.body).toEqual({ event: 'finish', unmatched: ['checkout pays', 'login fails'] });
+  });
+
+  it('says what it knows about the tests with no case, as its close would send it', async () => {
+    const { fetchImpl } = platform({ known: { a: 'tc-a' } });
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('a', { title: 'cart adds an item' }));
+    await run.add(result('x', { title: 'checkout pays' }));
+    await run.flush();
+
+    expect(run.unmatched()).toEqual({ unmatched: ['checkout pays'] });
+  });
+
   it('a run with no results says nothing about them', async () => {
     const { seen, fetchImpl } = platform();
     const run = await startRun(config(fetchImpl));
