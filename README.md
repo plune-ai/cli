@@ -952,8 +952,11 @@ claude mcp add plune -- npx -y @plune-ai/cli mcp serve --enable-tool plune_cases
 #### What an agent may do without a person
 
 Every call goes through one gate. A tool that only reads runs. A tool that writes is asked about: the
-first call changes nothing and answers with a preview of the action and a `confirm` value, and the same
-call with that value does the work. The preview is what a person sees, so it is masked — a value under a
+first call changes nothing and answers with a tool error that carries a preview of the action and a
+`confirm` value, and the same call with that value does the work. The error is the answer of the gate,
+not of the tool: a tool's own output has no room for a question about a person, and the protocol asks a
+server not to answer a call with a structured content that does not fit the tool's schema. The preview is
+what a person sees, so it is masked — a value under a
 key like `token`, `password`, `secret`, `authorization`, `api_key`, `cookie`, `credential`, `jwt` or
 `signature` is hidden, and so is a value that looks like a token (a string that starts with `sk-`, or a JWT) wherever it stands — and
 it is cut when it is too long, too deep or too long a list. A cut preview cannot be confirmed: nobody

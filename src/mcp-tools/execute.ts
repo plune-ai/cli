@@ -690,26 +690,36 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
               status: 'asked',
               durationMs: now() - started,
             });
+            // The answer of the gate is not the output of the tool: the tool's schema cannot carry it, and the
+            // protocol asks a server not to answer a call with a structured content that does not fit. So the ask
+            // comes back as a tool error, and the error carries the preview and the value to repeat the call with.
             if (preview.truncated)
               return {
-                ok: true,
-                data: {
-                  status: 'needs_confirmation',
-                  tool: name,
-                  reason: `${preview.reason ?? 'the action is too long to be shown whole'} — the preview is cut, so it cannot be confirmed here`,
-                  preview: preview.value,
-                  truncated: true,
+                ok: false,
+                error: {
+                  code: 'needs_confirmation',
+                  message:
+                    `${name} was not sent: ${preview.reason ?? 'the action is too long to be shown whole'}, so the preview is cut and cannot be confirmed here. A person has to do it.`,
+                  details: {
+                    tool: name,
+                    reason: decision.reason,
+                    preview: preview.value,
+                    truncated: true,
+                  },
                 },
               };
             // A server that is gone after one request cannot hold a confirm value for the next one.
             if (opts.oneRequest === true)
               return {
-                ok: true,
-                data: {
-                  status: 'needs_confirmation',
-                  tool: name,
-                  reason: `${decision.reason} — this connection holds no confirmation, so a person must do it`,
-                  preview: preview.value,
+                ok: false,
+                error: {
+                  code: 'needs_confirmation',
+                  message: `${name} was not sent: ${decision.reason} — this connection holds no confirmation, so a person has to do it.`,
+                  details: {
+                    tool: name,
+                    reason: decision.reason,
+                    preview: preview.value,
+                  },
                 },
               };
             const confirm = `${PERMISSION_CONFIRM_PREFIX}${randomBytes(24).toString('base64url')}`;
@@ -719,14 +729,17 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
               expires: now() + CONFIRM_TTL_MS,
             });
             return {
-              ok: true,
-              data: {
-                status: 'needs_confirmation',
-                tool: name,
-                reason: decision.reason,
-                preview: preview.value,
-                confirm,
-                expiresInSeconds: CONFIRM_TTL_MS / 1000,
+              ok: false,
+              error: {
+                code: 'needs_confirmation',
+                message: `${name} was not sent: ${decision.reason}. Repeat the same call with confirm: ${confirm} to do it.`,
+                details: {
+                  tool: name,
+                  reason: decision.reason,
+                  preview: preview.value,
+                  confirm,
+                  expiresInSeconds: CONFIRM_TTL_MS / 1000,
+                },
               },
             };
           }

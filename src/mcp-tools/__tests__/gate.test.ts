@@ -27,13 +27,16 @@ describe('the gate of a call (#3510)', () => {
   it('asks about a write, and sends nothing until the person agrees', async () => {
     const { exec, platform } = executor();
     const asked = await exec.execute('plune_mission_create', MISSION);
-    expect(asked.ok).toBe(true);
-    const data = asked.data as { status: string; confirm: string; reason: string; preview: unknown };
-    expect(data.status).toBe('needs_confirmation');
-    expect(data.reason).toContain('writes');
+    // The ask is not the output of the tool, so it comes back as a tool error with the value to repeat it with.
+    expect(asked.ok).toBe(false);
+    if (asked.ok) return;
+    expect(asked.error.code).toBe('needs_confirmation');
+    expect(asked.error.message).toContain('writes');
+    const details = asked.error.details as { reason: string; confirm: string; preview: unknown };
+    expect(details.reason).toContain('writes');
     expect(platform.calls).toHaveLength(0);
 
-    const done = await exec.execute('plune_mission_create', { ...MISSION, confirm: data.confirm });
+    const done = await exec.execute('plune_mission_create', { ...MISSION, confirm: details.confirm });
     expect(done.ok).toBe(true);
     expect(platform.calls).toHaveLength(1);
     expect(platform.calls[0]?.method).toBe('POST');
@@ -57,15 +60,15 @@ describe('the gate of a call (#3510)', () => {
   it('asks about what a rule asks about, even a read', async () => {
     const { exec, platform } = executor({ rules: [{ pattern: 'plune_mission_get', decision: 'ask' }] });
     const out = await exec.execute('plune_mission_get', { missionId: FIXTURE_MISSION_ID });
-    expect(out.ok).toBe(true);
-    expect((out.data as { status: string }).status).toBe('needs_confirmation');
+    expect(out.ok).toBe(false);
+    expect(out.ok === false && out.error.code).toBe('needs_confirmation');
     expect(platform.calls).toHaveLength(0);
   });
 
   it('refuses a confirm value of another call', async () => {
     const { exec } = executor();
     const asked = await exec.execute('plune_mission_create', MISSION);
-    const confirm = (asked.data as { confirm: string }).confirm;
+    const confirm = (asked.ok === false ? (asked.error.details as { confirm: string }).confirm : '');
     const other = await exec.execute('plune_mission_create', { ...MISSION, name: 'Payments', confirm });
     expect(other.ok).toBe(false);
     expect(other.ok === false && other.error.code).toBe('confirm_invalid');
@@ -99,8 +102,8 @@ describe('the gate of a call (#3510)', () => {
     for (const [tool, args] of calls) {
       const { exec, platform } = executor({ rules: [{ pattern: 'plune_*', decision: 'allow' }] });
       const out = await exec.execute(tool, args);
-      expect(out.ok).toBe(true);
-      expect((out.data as { status: string }).status).toBe('needs_confirmation');
+      expect(out.ok).toBe(false);
+      expect(out.ok === false && out.error.code).toBe('needs_confirmation');
       expect(platform.calls).toHaveLength(0);
     }
   });
@@ -118,8 +121,9 @@ describe('the gate of a call (#3510)', () => {
     const { exec, platform } = executor();
     const call = { method: 'DELETE', path: '/v1/test-cases/case-1' };
     const asked = await exec.execute('plune_api_request', call);
-    const gate = (asked.data as { status: string; confirm: string }).confirm;
-    expect(asked.ok).toBe(true);
+    expect(asked.ok).toBe(false);
+    const gate = (asked.ok === false ? (asked.error.details as { confirm: string }).confirm : '');
+    expect(gate).not.toBe('');
     expect(platform.calls).toHaveLength(0);
 
     const preview = await exec.execute('plune_api_request', { ...call, confirm: gate });
@@ -144,7 +148,8 @@ describe('what the person sees (#3510)', () => {
       path: '/v1/missions',
       body: { name: 'Checkout', password: 'hunter2', note: 'sk-abcdefgh1234', jwt: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc' },
     });
-    const preview = (asked.data as { preview: Record<string, unknown> }).preview as Record<string, unknown>;
+    expect(asked.ok).toBe(false);
+    const preview = (asked.ok === false ? (asked.error.details as { preview: Record<string, unknown> }).preview : {}) as Record<string, unknown>;
     const body = preview['body'] as Record<string, unknown>;
     expect(body['password']).toBe('•••');
     expect(body['note']).toBe('•••');
@@ -159,10 +164,13 @@ describe('what the person sees (#3510)', () => {
       path: '/v1/missions',
       body: { name: 'Checkout', summary: 'x'.repeat(4000) },
     });
-    const data = asked.data as { status: string; reason: string; confirm?: string; preview: unknown };
-    expect(data.status).toBe('needs_confirmation');
-    expect(data.confirm).toBeUndefined();
-    expect(data.reason).toContain('cut');
+    expect(asked.ok).toBe(false);
+    if (asked.ok) return;
+    expect(asked.error.code).toBe('needs_confirmation');
+    expect(asked.error.message).toContain('cut');
+    const details = asked.error.details as { reason: string; confirm?: string; truncated?: boolean };
+    expect(details.confirm).toBeUndefined();
+    expect(details.truncated).toBe(true);
     expect(platform.calls).toHaveLength(0);
   });
 });
