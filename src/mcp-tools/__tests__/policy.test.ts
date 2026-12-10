@@ -100,6 +100,28 @@ describe('the preview a person sees', () => {
     expect(preview.value).toEqual({ note: MASK, body: MASK });
   });
 
+  it('hides a secret written inside a string: a key=value pair and a token among words (#3510)', () => {
+    const preview = previewOf({
+      path: '/v1/connect?user=jd&password=hunter2&mode=ro',
+      note: 'db password: hunter2, api_key=abc123 for John Doe',
+      header: 'Bearer abc.def.ghi',
+      text: 'use sk-abcdefgh1234 then eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc to sign in',
+      title: 'Pay = 10, mode: ro',
+    });
+    const v = preview.value as Record<string, string>;
+    for (const secret of ['hunter2', 'abc123', 'abc.def.ghi', 'sk-abcdefgh1234', 'eyJhbGciOiJIUzI1NiJ9']) expect(JSON.stringify(v)).not.toContain(secret);
+    expect(v['path']).toBe(`/v1/connect?user=jd&password=${MASK}&mode=ro`);
+    expect(v['note']).toBe(`db password: ${MASK}, api_key=${MASK} for John Doe`);
+    expect(v['text']).toBe(`use ${MASK} then ${MASK} to sign in`);
+    expect(v['title']).toBe('Pay = 10, mode: ro');
+  });
+
+  it('masks a secret before it cuts: a token in the kept part of a long string is not shown (#3510)', () => {
+    const preview = previewOf({ text: `token=sk-abcdefgh1234 ${'x'.repeat(500)}` });
+    expect(preview.truncated).toBe(true);
+    expect(JSON.stringify(preview.value)).not.toContain('sk-abcdefgh1234');
+  });
+
   it('cuts what is too long, and says so', () => {
     const preview = previewOf({ text: 'x'.repeat(500) });
     expect(preview.truncated).toBe(true);
