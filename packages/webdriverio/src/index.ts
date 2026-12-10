@@ -58,6 +58,51 @@ export interface PluneWebdriverioOptions {
  */
 export const LAUNCHER_VAR = 'PLUNE_WDIO_SERVICE';
 
+/**
+ * Set by the service in the launcher, read by the reporter in a worker: the folder where each worker says which
+ * tests found no case (plune-ai/cli#477). The launcher closes the run, so it sends the names; the workers know them.
+ * Internal - a person never sets it.
+ */
+export const UNMATCHED_DIR_VAR = 'PLUNE_WDIO_UNMATCHED_DIR';
+
+/**
+ * The names the launcher's close sends, from what each worker that opened a session said: `{ unmatched }` with
+ * every name once, in the order of the workers' files, or `{}` when nothing true can be said. A worker that opened a
+ * session and wrote nothing (it crashed, or its close failed) is not known: then names go if any worker gave some, and
+ * an empty list - "every test had a case" - does not.
+ */
+export function workersUnmatched(said: ReadonlyArray<{ unmatched?: readonly string[] } | undefined>): { unmatched?: string[] } {
+  const names = new Set<string>();
+  let known = said.length > 0;
+  for (const one of said) {
+    if (one?.unmatched === undefined) known = false;
+    else for (const name of one.unmatched) names.add(name);
+  }
+  if (names.size > 0) return { unmatched: [...names] };
+  return known ? { unmatched: [] } : {};
+}
+
+/** What the workers wrote into the folder: one entry per worker that opened a session, `undefined` for one that did not finish. */
+export function readWorkersUnmatched(dir: string): Array<{ unmatched?: string[] } | undefined> {
+  let files: string[];
+  try {
+    files = fs.readdirSync(dir).sort();
+  } catch {
+    return [];
+  }
+  return files
+    .filter((f) => f.endsWith('.open'))
+    .map((f) => {
+      try {
+        const said = JSON.parse(fs.readFileSync(path.join(dir, f.replace(/\.open$/, '.json')), 'utf8')) as unknown;
+        const names = (said as { unmatched?: unknown } | null)?.unmatched;
+        return Array.isArray(names) && names.every((n) => typeof n === 'string') ? { unmatched: names as string[] } : {};
+      } catch {
+        return undefined;
+      }
+    });
+}
+
 /** The line the core says when a process leaves a run open; in a worker the launcher closes it, so it is not true there. */
 const STILL_OPEN = /^plune: run \S+ is still open — close it with/;
 
@@ -94,6 +139,8 @@ export class PluneReporter extends WDIOReporter {
   private readonly attempts = new Map<string, number>();
   /** A skipped test can be reported by two events; it is one result. */
   private readonly sent = new WeakSet<object>();
+  /** This worker's name in the launcher's folder of names (plune-ai/cli#477). */
+  private readonly worker = `${process.pid}-${randomUUID().slice(0, 8)}`;
 
   constructor(options: PluneWebdriverioOptions & Record<string, unknown> = {}) {
     // As WebdriverIO's own guide does: the reporter writes to the terminal, not to a log file of its own.
@@ -119,7 +166,12 @@ export class PluneReporter extends WDIOReporter {
       .then(async () => {
         // The run opens on the first result: a worker with nothing to report opens nothing.
         const log = process.env[LAUNCHER_VAR] === '1' ? (line: string) => STILL_OPEN.test(line) || say(line) : say;
-        this.session ??= startRun(configOf(this.plune, log));
+        if (this.session === null) {
+          // Said before the session opens: a worker that dies after this left the launcher's list incomplete, and it must know.
+          const dir = process.env[UNMATCHED_DIR_VAR];
+          if (dir !== undefined) fs.writeFileSync(path.join(dir, `${this.worker}.open`), '');
+          this.session = startRun(configOf(this.plune, log));
+        }
         await work(await this.session);
       })
       .catch(this.giveUp)
@@ -189,6 +241,8 @@ export class PluneReporter extends WDIOReporter {
         // Under the service the launcher closes the run; a shared run (`PLUNE_SHARD`, `PLUNE_SHARED_RUN`) is not this worker's to close.
         if (process.env[LAUNCHER_VAR] === '1' || readEnv().keepOpen) await run.leaveOpen();
         else await run.finish();
+        const dir = process.env[UNMATCHED_DIR_VAR];
+        if (dir !== undefined) fs.writeFileSync(path.join(dir, `${this.worker}.json`), JSON.stringify(run.unmatched()));
       } finally {
         fs.rmSync(this.shotsDir, { recursive: true, force: true });
       }
@@ -210,6 +264,7 @@ export class PluneService {
   private readonly plune: PluneWebdriverioOptions;
   private key: string | undefined;
   private shard: string | undefined;
+  private unmatchedDir: string | undefined;
 
   constructor(options: PluneWebdriverioOptions = {}) {
     this.plune = options;
@@ -221,6 +276,8 @@ export class PluneService {
     // The workers are forked after this hook with this process's environment: that is how they learn the key.
     process.env['PLUNE_RUN'] = this.key;
     process.env[LAUNCHER_VAR] = '1';
+    this.unmatchedDir = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-wdio-unmatched-'));
+    process.env[UNMATCHED_DIR_VAR] = this.unmatchedDir;
     // A shard is this machine, not a worker: the launcher reports it done, once. A malformed value stays,
     // so every worker refuses it the way a Playwright or Cypress process does.
     if (env.shard !== undefined) {
@@ -233,14 +290,20 @@ export class PluneService {
     if (this.key === undefined) return;
     if (this.shard !== undefined) process.env['PLUNE_SHARD'] = this.shard;
     delete process.env[LAUNCHER_VAR];
+    delete process.env[UNMATCHED_DIR_VAR];
+    const dir = this.unmatchedDir;
+    const said = dir === undefined ? [] : readWorkersUnmatched(dir);
+    if (dir !== undefined) fs.rmSync(dir, { recursive: true, force: true });
     // No worker ran a spec: no worker opened a run, and closing one would create it empty.
     if ((results?.finished ?? 1) + (results?.failed ?? 0) === 0) return;
     try {
       // The launcher sent nothing itself, so its own tally (`0 accepted`) says nothing true; each worker said its own.
       const log = (line: string) => /^plune: 0 accepted$/.test(line) || say(line);
       const run = await startRun({ ...configOf(this.plune, log), externalKey: this.key });
-      if (readEnv().keepOpen) await run.leaveOpen();
-      else await run.finish();
+      const names = workersUnmatched(said).unmatched;
+      const opts = names === undefined ? {} : { unmatched: names };
+      if (readEnv().keepOpen) await run.leaveOpen(opts);
+      else await run.finish(undefined, opts);
     } catch (err) {
       // Never thrown: an error in `onComplete` fails the whole test run.
       say(`plune: could not close the run — ${err instanceof Error ? err.message : String(err)}`);
