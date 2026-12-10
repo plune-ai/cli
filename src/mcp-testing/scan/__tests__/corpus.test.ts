@@ -321,10 +321,12 @@ describe('CLI · mcp scan · corpus · the measure', () => {
     );
   });
 
+  // Measuring the whole corpus again takes longer than the default five seconds under the coverage gate on a loaded
+  // runner: main went red on it twice on 2026-12-10.
   it('is the same twice, and corpus/report.json is that measure', () => {
     expect(json(measure(loadCorpus(DIR)))).toBe(json(report));
     expect(readFileSync(REPORT, 'utf8')).toBe(json(report));
-  });
+  }, 30_000);
 
   it('takes the upper end of the Wilson interval, about 1 % for no false finding in 385 units', () => {
     expect(wilsonUpper95(0, GATE_MIN_UNITS)).toBeCloseTo(0.0099, 3);
