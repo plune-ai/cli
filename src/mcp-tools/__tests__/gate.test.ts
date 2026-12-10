@@ -1,4 +1,4 @@
-// The gate of an MCP call (#3510): what a call may do without a person, what it may do after one has seen it,
+// The gate of an MCP call: what a call may do without a person, what it may do after one has seen it,
 // and what it may not do at all. The platform is a fake fetch: every test says what reached it and what did not.
 
 import { describe, expect, it } from 'vitest';
@@ -23,7 +23,7 @@ function executor(
   return { exec, platform };
 }
 
-describe('the gate of a call (#3510)', () => {
+describe('the gate of a call', () => {
   it('asks about a write, and sends nothing until the person agrees', async () => {
     const { exec, platform } = executor();
     const asked = await exec.execute('plune_mission_create', MISSION);
@@ -140,7 +140,7 @@ describe('the gate of a call (#3510)', () => {
   });
 });
 
-describe('what the person sees (#3510)', () => {
+describe('what the person sees', () => {
   it('hides what is a secret, wherever it stands', async () => {
     const { exec } = executor();
     const asked = await exec.execute('plune_api_request', {
@@ -175,7 +175,7 @@ describe('what the person sees (#3510)', () => {
   });
 });
 
-describe('the audit of the decisions (#3510)', () => {
+describe('the audit of the decisions', () => {
   it('names the server, the tool, the decision, the status and the time - and nothing else', async () => {
     const entries: PermissionAuditEntry[] = [];
     const { exec } = executor(undefined, (entry) => entries.push(entry));

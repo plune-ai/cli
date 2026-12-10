@@ -77,17 +77,17 @@ export interface PluneToolExecutorOptions {
    */
   oneRequest?: boolean | undefined;
   /**
-   * #3510: the rules of what may be done without a person. Without them every write is asked about - the rules
+   * The rules of what may be done without a person. Without them every write is asked about - the rules
    * only ever widen what a tool may do on its own, and only the tools that only read are free.
    */
   policy?: PermissionPolicy | undefined;
   /**
-   * #3510: the signal of the request this call belongs to. Cancelling that request stops this call and leaves
+   * The signal of the request this call belongs to. Cancelling that request stops this call and leaves
    * every other call of the session alone.
    */
   signal?: AbortSignal | undefined;
   /**
-   * #3510: what the server is called, and where the decision of every call is written: the server, the tool, the
+   * What the server is called, and where the decision of every call is written: the server, the tool, the
    * decision, the status and how long it took - never the arguments, never a token.
    */
   audit?: ((entry: PermissionAuditEntry) => void | Promise<void>) | undefined;
@@ -117,7 +117,7 @@ export interface PluneToolExecutor {
 export const CONFIRM_TTL_MS = 5 * 60 * 1000;
 
 /**
- * #3510: what a confirm value of the gate starts with. The tools have a confirm value of their own (the preview of a
+ * What a confirm value of the gate starts with. The tools have a confirm value of their own (the preview of a
  * deletion), so the two live in one field but not in one world: the prefix tells them apart.
  */
 export const PERMISSION_CONFIRM_PREFIX = 'plune_perm_';
@@ -638,7 +638,7 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
           return fail('read_only_token', readScopeMessage(`${name} is refused before any request`));
 
         const started = now();
-        // The gate (#3510). A call that was previewed and comes back with its confirm value is the one the person
+        // The gate. A call that was previewed and comes back with its confirm value is the one the person
         // agreed to; a call that needs a person is answered with a preview and a confirm value, and nothing is sent
         // until the same call comes back with that value; a call that is forbidden is never sent at all.
         const fingerprint = fingerprintOfArgs(name, args);

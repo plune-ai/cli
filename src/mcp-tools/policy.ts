@@ -1,5 +1,5 @@
 /**
- * The gate of an MCP call (#3510): what may be done without a person, what may be done after one has seen it,
+ * The gate of an MCP call: what may be done without a person, what may be done after one has seen it,
  * and what may not be done at all.
  *
  * The order is `deny` → `ask` → `allow`: a rule that forbids wins over a rule that asks, and a rule that asks wins

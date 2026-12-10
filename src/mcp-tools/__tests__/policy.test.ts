@@ -10,7 +10,7 @@ import {
   previewOf,
 } from '../policy.js';
 
-describe('the permission rules (#3510)', () => {
+describe('the permission rules', () => {
   it('asks about a write, and lets a read alone', () => {
     const decision = decidePermission('plune_cases_update', true, { rules: [] });
     expect(decision.decision).toBe('ask');
@@ -86,7 +86,7 @@ describe('the permission rules (#3510)', () => {
   });
 });
 
-describe('the preview a person sees (#3510)', () => {
+describe('the preview a person sees', () => {
   it('hides a value under a secret key', () => {
     const preview = previewOf({ password: 'hunter2', apiKey: 'abc', title: 'Pay' });
     expect(preview.value).toEqual({ password: MASK, apiKey: MASK, title: 'Pay' });

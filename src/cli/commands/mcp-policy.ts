@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { parsePolicy, type PermissionPolicy } from '../../mcp-tools/index.js';
 
 /**
- * #3510: the rules of what may be done without a person, as they are read from the settings of the caller.
+ * The rules of what may be done without a person, as they are read from the settings of the caller.
  *
  * The value is a path to a file, or the rules themselves when it starts with `{`. A file that cannot be read, or rules
  * that cannot be read, only narrow the permission: the rules that are left are none, so every write is asked about.

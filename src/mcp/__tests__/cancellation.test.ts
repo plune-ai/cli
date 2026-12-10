@@ -1,4 +1,4 @@
-// The cancellation of a call (#3510): `notifications/cancelled` stops the call it names, and only that one.
+// The cancellation of a call: `notifications/cancelled` stops the call it names, and only that one.
 // Two calls are in flight, one is cancelled, the other runs to its end.
 
 import { InMemoryTransport } from '@modelcontextprotocol/server';
@@ -92,7 +92,7 @@ async function connect(fetchImpl: typeof fetch) {
   };
 }
 
-describe('the cancellation of a call (#3510)', () => {
+describe('the cancellation of a call', () => {
   it('stops the call it names, and leaves the other call of the session alone', async () => {
     const p = platform();
     const c = await connect(p.fetchImpl);

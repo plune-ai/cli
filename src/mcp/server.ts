@@ -150,7 +150,7 @@ export function createPluneMcpServer(opts: PluneMcpServerOptions, era: ProtocolE
         annotations: annotationsOf(tool),
       },
       async (args: unknown, ctx: ServerContext) => {
-        // #3510: the signal of this request. A cancellation stops this call alone.
+        // The signal of this request. A cancellation stops this call alone.
         const outcome = await executor.execute(tool.name, args, ctx.mcpReq.signal);
         if (!fixed) sync();
         return toResult(outcome);

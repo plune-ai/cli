@@ -37,7 +37,7 @@ describe('plune mcp serve', () => {
       apiUrl: 'https://beta-api.plune.ai',
       version: '1.2.3',
       tokenRejectedHint: 'The address that refused it is https://beta-api.plune.ai.',
-      // #3510: the rules of what may be done without a person, and the journal of the decisions.
+      // The rules of what may be done without a person, and the journal of the decisions.
       policy: { rules: [] },
     });
     expect(typeof calls[0]?.audit).toBe('function');
