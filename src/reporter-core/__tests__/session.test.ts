@@ -1385,6 +1385,111 @@ describe('a closed run is a configuration mistake, not a blip (AC-07)', () => {
   });
 });
 
+/**
+ * The tests a run found no case for are named on its close, so the platform can show «a test with no case»
+ * (plune-ai/cli#472). Only what the platform answered: a lookup that never came back is «not known», not «no case».
+ */
+describe('the close names the tests that found no case', () => {
+  it('two tests with no case: the finish carries both names', async () => {
+    const { seen, fetchImpl } = platform({ known: { a: 'tc-a' } });
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('a', { title: 'cart adds an item' }));
+    await run.add(result('x', { title: 'checkout pays' }));
+    await run.add(result('y', { title: 'login fails' }));
+    await run.finish();
+
+    expect(seen.events[0]?.body).toEqual({ event: 'finish', unmatched: ['checkout pays', 'login fails'] });
+  });
+
+  it('two tests of one name give the name once, in the order it was first seen', async () => {
+    const { seen, fetchImpl } = platform();
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('x', { title: 'same name' }));
+    await run.add(result('z', { title: 'other' }));
+    await run.add(result('y', { title: 'same name' }));
+    await run.finish();
+
+    expect(seen.events[0]?.body['unmatched']).toEqual(['same name', 'other']);
+  });
+
+  it('a test with no title is not named: there is nothing to show', async () => {
+    const { seen, fetchImpl } = platform();
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('x'));
+    await run.add(result('y', { title: 'named' }));
+    await run.finish();
+
+    expect(seen.events[0]?.body['unmatched']).toEqual(['named']);
+  });
+
+  it('a long name is cut, as the review queue cuts it', async () => {
+    const { seen, fetchImpl } = platform();
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('x', { title: 'n'.repeat(1000) }));
+    await run.finish();
+
+    const [name] = seen.events[0]?.body['unmatched'] as string[];
+    expect(name!.length).toBeLessThanOrEqual(300);
+  });
+
+  it('every test found its case: the finish says so with an empty list', async () => {
+    const { seen, fetchImpl } = platform({ known: { a: 'tc-a' } });
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('a', { title: 'cart adds an item' }));
+    await run.finish();
+
+    expect(seen.events[0]?.body).toEqual({ event: 'finish', unmatched: [] });
+  });
+
+  it('a lookup that did not answer names nothing, and does not claim every test had a case', async () => {
+    const p = platform({ known: { a: 'tc-a' } });
+    const fetchImpl = (async (url: string | URL | Request, init?: RequestInit) =>
+      /\/v1\/test-cases\/resolve$/.test(String(url))
+        ? new Response('null', { status: 200, headers: { 'content-type': 'application/json' } })
+        : p.fetchImpl(url, init)) as unknown as typeof fetch;
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('x', { title: 'checkout pays' }));
+    await run.finish();
+
+    expect(run.stats.deferred).toBe(1);
+    expect(p.seen.events[0]?.body).toEqual({ event: 'finish' });
+  });
+
+  it('a test with no case and no title leaves the list out: an empty one would say every test had a case', async () => {
+    const { seen, fetchImpl } = platform({ known: { a: 'tc-a' } });
+    const run = await startRun(config(fetchImpl));
+    await run.add(result('a', { title: 'cart adds an item' }));
+    await run.add(result('x'));
+    await run.finish();
+
+    expect(seen.events[0]?.body).toEqual({ event: 'finish' });
+  });
+
+  it('one test found its case and the lookup of another did not answer: no empty list', async () => {
+    const p = platform({ known: { a: 'tc-a' } });
+    let lookups = 0;
+    const fetchImpl = (async (url: string | URL | Request, init?: RequestInit) =>
+      /\/v1\/test-cases\/resolve$/.test(String(url)) && ++lookups === 2
+        ? new Response('null', { status: 200, headers: { 'content-type': 'application/json' } })
+        : p.fetchImpl(url, init)) as unknown as typeof fetch;
+    const run = await startRun(config(fetchImpl, { batchSize: 1 }));
+    await run.add(result('a', { title: 'cart adds an item' }));
+    await run.add(result('x', { title: 'checkout pays' }));
+    await run.finish();
+
+    expect(run.stats).toMatchObject({ accepted: 1, deferred: 1 });
+    expect(p.seen.events[0]?.body).toEqual({ event: 'finish' });
+  });
+
+  it('a run with no results says nothing about them', async () => {
+    const { seen, fetchImpl } = platform();
+    const run = await startRun(config(fetchImpl));
+    await run.finish();
+
+    expect(seen.events[0]?.body).toEqual({ event: 'finish' });
+  });
+});
+
 describe('who closes the run (AC-03, AC-08)', () => {
   it('finish sends the lifecycle event', async () => {
     const { seen, fetchImpl } = platform();

@@ -109,7 +109,8 @@ describe('PLUNE_SHARD=k/N', () => {
       expect(lines.includes('plune: run closed')).toBe(i === 2);
     }
     expect(p.closed).toBe(1);
-    expect(p.finishes[0]).toEqual({ event: 'finish', shardIndex: 3, shardsExpected: 3 });
+    // Every test of the report found its case, so the shard says so (plune-ai/cli#472).
+    expect(p.finishes[0]).toEqual({ event: 'finish', shardIndex: 3, shardsExpected: 3, unmatched: [] });
     expect(p.finishes.map((f) => f['shardIndex'])).toEqual([3, 1, 2]);
   });
 
@@ -174,7 +175,7 @@ describe('PLUNE_SHARD=k/N', () => {
   it('behaves as before when unset: a plain finish, no shard fields', async () => {
     const p = platform();
     await run(p.fetchImpl);
-    expect(p.finishes).toEqual([{ event: 'finish' }]);
+    expect(p.finishes).toEqual([{ event: 'finish', unmatched: [] }]);
   });
 
   it('never prints the token', async () => {

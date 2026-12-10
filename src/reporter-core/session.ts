@@ -54,6 +54,8 @@ const EXPECTED_MAX = 10_000;
 /** The platform's ceiling on one external key's value, and on the title of a queue entry. */
 const KEY_MAX = 1024;
 const TITLE_MAX = 300;
+/** The most names of tests with no case a close carries: the platform keeps this many of a run. */
+const UNMATCHED_MAX = 500;
 /** What a batch's answer counts — the part of `RunStats` a submission adds to. */
 const COUNTED = ['accepted', 'duplicate', 'conflict', 'rejected'] as const;
 
@@ -992,6 +994,10 @@ export async function startRun(
   });
 
   const resultIds = new Map<string, string>();
+  /** The names of the tests the platform found no case for, each once, in the order first seen. */
+  const unmatchedNames = new Set<string>();
+  /** Tests with no case and no title: they cannot be named, so the list is not the whole answer. */
+  let unmatchedUnnamed = 0;
   const stats: RunStats = {
     accepted: 0,
     duplicate: 0,
@@ -1187,6 +1193,17 @@ export async function startRun(
       // The start is a run's first request, so this is where a token of another deployment is refused.
       log(`plune: could not start the run (${why}). Results will be written to ${fallbackPath}.${start.ok ? '' : ifTokenRefused(start.status, apiUrl)}`);
     }
+  }
+
+  /**
+   * The tests with no case, as the close says them (plune-ai/cli#472). The names go when there are any. An empty list
+   * says «every test had a case», so it goes only when that is known: no result was left unanswered (deferred) and
+   * every test with no case had a name. Otherwise the field stays out and the platform keeps «nothing said».
+   */
+  function unmatchedField(): { unmatched?: string[] } {
+    if (unmatchedNames.size > 0) return { unmatched: [...unmatchedNames].slice(0, UNMATCHED_MAX) };
+    const answered = COUNTED.reduce((n, k) => n + stats[k], 0) + stats.unresolved;
+    return answered > 0 && stats.deferred === 0 && unmatchedUnnamed === 0 ? { unmatched: [] } : {};
   }
 
   /**
@@ -1440,6 +1457,8 @@ export async function startRun(
         if (files !== undefined) filesByKey.set(result.resultKey, files);
       } else if (match.kind === 'unmatched') {
         stats.unresolved += 1;
+        if (result.title !== undefined && result.title.trim() !== '') unmatchedNames.add(boundTitle(result.title));
+        else unmatchedUnnamed += 1;
         remember(result);
       } else {
         unanswered.push(result);
@@ -1667,6 +1686,7 @@ export async function startRun(
         const out = await client.post<{ detached?: number; summary?: FrozenSummary }>(`/v1/runs/${runId}/events`, {
           event: 'finish',
           ...(reason !== undefined ? { reason } : {}),
+          ...unmatchedField(),
         });
         // A refusal here leaves the run open, which is a truthful state — see `leaveOpen`.
         if (!out.ok) log(`plune: could not close run ${runId} (${out.detail || out.kind}).`);
@@ -1705,7 +1725,12 @@ export async function startRun(
           detached?: number;
           shardsReported?: number;
           shardsExpected?: number;
-        }>(`/v1/runs/${runId}/events`, { event: 'finish', shardIndex: shard.index, shardsExpected: shard.total });
+        }>(`/v1/runs/${runId}/events`, {
+          event: 'finish',
+          shardIndex: shard.index,
+          shardsExpected: shard.total,
+          ...unmatchedField(),
+        });
         if (out.ok && typeof out.body?.shardsReported === 'number') {
           counted = true;
           frozen = out.body.summary ?? undefined;

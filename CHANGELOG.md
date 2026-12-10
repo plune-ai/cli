@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **A run's close names the tests that found no case** (#472). `plune run import` and the adapters send, with `finish`, the names of the tests the platform looked up and found no case for: each once, in the order first seen, cut at 300 characters, at most 500. A test with no title is not named. A lookup that did not answer names nothing: a result the platform never answered about is not "no case". An empty list goes only when it is true (every result answered, and every test with no case had a name); otherwise the field is left out. The platform shows these names as "a test with no case" on the coverage page. A platform older than the field ignores it.
+
 ### Changed
 - Node.js 22 or later is now required by the CLI and by every adapter package (`engines` was `>=20.0.0`). Node.js 20 reached end of life on 2026-04-30; the bundles now target Node 22, and CI tests on it.
 
