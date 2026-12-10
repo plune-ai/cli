@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- **`plune automate --task <id>` writes the code into the task's own git worktree, not into your checkout**. The command fetches origin and branches `automation/<id>` from the branch `origin/HEAD` names, never from a local branch that may be behind, in a folder beside the checkout. It refuses, with the reason, a branch that already exists here or on origin and a target folder that already holds files. Every file is written through a check that refuses a path that climbs out with `..`, an absolute or drive path, a path into `.git`, and a symlink or junction that points outside. The diff on stdout is git's, from the fork point, with new, changed and deleted files; stderr lists them, or says `no changes`; the files are kept as a draft commit. Nothing is pushed unless `--push` is given. At the end the worktree is removed when it holds nothing that origin lacks, with no entry left in `git worktree list` and no folder; with uncommitted changes or a commit origin does not have, it is kept and the reason is printed.
+
 ## [0.50.2] - 2026-12-10
 
 ### Fixed
