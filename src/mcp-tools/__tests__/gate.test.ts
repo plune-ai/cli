@@ -71,6 +71,25 @@ describe('the gate of a call (#3510)', () => {
     expect(other.ok === false && other.error.code).toBe('confirm_invalid');
   });
 
+  it('a policy that cannot decide is a refusal, not a call that goes through', async () => {
+    const platform = fakeFetch(platformAnswer);
+    const broken = {
+      get rules(): never {
+        throw new Error('the rules are not readable');
+      },
+    };
+    const exec = createPluneToolExecutor({
+      token: 'plt_test',
+      apiUrl: 'https://api.test',
+      fetchImpl: platform.fetchImpl,
+      policy: broken as unknown as { rules: [] },
+    });
+    const out = await exec.execute('plune_mission_create', MISSION);
+    expect(out.ok).toBe(false);
+    expect(out.ok === false && out.error.code).toBe('permission_denied');
+    expect(platform.calls).toHaveLength(0);
+  });
+
   it('never lets a rule of the family cover a tool that overwrites or removes something', async () => {
     const calls: [string, Record<string, unknown>][] = [
       ['plune_mission_update', { missionId: FIXTURE_MISSION_ID, state: 'active' }],

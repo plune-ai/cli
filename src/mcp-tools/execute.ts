@@ -15,6 +15,7 @@ import {
   decidePermission,
   previewOf,
   type PermissionDecision,
+  type PermissionOutcome,
   type PermissionPolicy,
 } from './policy.js';
 import { fileSource, linkSource } from './schemas.js';
@@ -650,7 +651,24 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
           approved.set(fingerprint, now() + CONFIRM_TTL_MS);
         } else if (!approved.has(fingerprint)) {
           // The person has not agreed to this action yet: the rules decide, and a write without a rule is asked about.
-          const decision = decidePermission(name, writes, opts.policy ?? { rules: [], sessionId });
+          // A policy that cannot decide is a refusal, not a call that goes through: the gate never lets a call by
+          // because it could not read its own rules.
+          let decision: PermissionOutcome;
+          try {
+            decision = decidePermission(name, writes, opts.policy ?? { rules: [], sessionId });
+          } catch (err) {
+            await record({
+              server: opts.serverName ?? 'plune',
+              tool: name,
+              decision: 'deny',
+              status: 'denied',
+              durationMs: now() - started,
+            });
+            return fail(
+              'permission_denied',
+              `${name} is not allowed: the permission rules could not be read (${err instanceof Error ? err.message : 'unknown error'}).`,
+            );
+          }
           if (decision.decision === 'deny') {
             await record({
               server: opts.serverName ?? 'plune',
