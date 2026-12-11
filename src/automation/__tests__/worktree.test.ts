@@ -103,6 +103,16 @@ describe('createTaskWorktree', () => {
     expect(fs.readFileSync(path.join(dir, 'mine.txt'), 'utf8')).toBe('keep');
   });
 
+  it('two tasks never share a worktree: each gets its own folder and branch, and a second task is refused the first one\'s folder', () => {
+    const one = make('t-1');
+    const two = make('t-2');
+    expect(two.path).not.toBe(one.path);
+    expect(git(two.path, 'branch', '--show-current')).toBe('automation/t-2');
+    expect(() => createTaskWorktree({ repo, taskId: 't-3', dir: one.path })).toThrow(/already holds files/);
+    expect(git(one.path, 'branch', '--show-current')).toBe('automation/t-1');
+    expect(worktreeList()).not.toContain('automation/t-3');
+  });
+
   it('refuses a worktree inside the checkout and a task id that is not a plain name', () => {
     expect(() => createTaskWorktree({ repo, taskId: 't-1', dir: path.join(repo, 'wt') })).toThrow(/outside the checkout/);
     expect(() => createTaskWorktree({ repo, taskId: '../x' })).toThrow(WorktreeRefusedError);

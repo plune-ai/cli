@@ -19,7 +19,7 @@ interface Call {
 }
 
 /** The platform, as far as the run reads and writes it: a task, its confirmed configuration, and the run's routes. */
-function fakePlatform(config: Partial<RunConfig> | null) {
+function fakePlatform(config: Partial<RunConfig> | null, task: { status: string } = { status: 'code_ready' }) {
   const calls: Call[] = [];
   let runs = 0;
   let results = 0;
@@ -27,7 +27,8 @@ function fakePlatform(config: Partial<RunConfig> | null) {
   const client: PlatformClient = {
     get<T>(p: string) {
       calls.push({ method: 'GET', path: p });
-      if (p === '/v1/automation/tasks/T-1') return ok<T>({ id: 'T-1', title: 'Pay by card', caseIds: [CASE], worktreePath: null });
+      const id = /^\/v1\/automation\/tasks\/([^/]+)$/.exec(p)?.[1];
+      if (id !== undefined) return ok<T>({ id, title: 'Pay by card', caseIds: [CASE], worktreePath: null, status: task.status });
       if (p === '/v1/automation/run-config')
         return ok<T>({ active: config === null ? null : { workingDir: '.', envNames: [], timeoutMs: 30_000, resultFormat: 'exit-code', ...config }, proposal: null });
       return Promise.resolve({ ok: false, kind: 'other', status: 404, detail: 'not found' });
@@ -65,6 +66,8 @@ beforeEach(() => {
   fs.writeFileSync(path.join(worktree, 'tests', 'pay.spec.ts'), "test('pay by card', async () => {});\n");
   git(worktree, 'add', '.');
   git(worktree, 'commit', '--quiet', '-m', 'draft');
+  // The task's own worktree is on its branch, as `createTaskWorktree` leaves it.
+  git(worktree, 'checkout', '--quiet', '-b', 'automation/T-1');
 });
 
 afterEach(() => {
@@ -123,6 +126,43 @@ describe('plune automate --task --run: the confirmed command, its result recorde
     expect(() => process.kill(childPid, 0)).toThrow();
     expect(p.of('POST', /events$/)).toHaveLength(1);
   }, 30_000);
+
+  it('CLI · automate --run · a task cancelled during the run stops the process and its child; nothing is recorded', async () => {
+    const pidFile = path.join(tmp, 'child.pid');
+    const cmd = script(
+      'hang.js',
+      `const c=require('child_process').spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'});require('fs').writeFileSync(${JSON.stringify(pidFile)},String(c.pid));setInterval(()=>{},1000);`,
+    );
+    const task = { status: 'running' };
+    const p = fakePlatform({ command: cmd, timeoutMs: 60_000 }, task);
+    const lines: string[] = [];
+    const started = Date.now();
+    const pending = handleAutomationRun({ taskId: 'T-1', worktree, client: p.client, env: { ...process.env }, write: (l) => void lines.push(l), pollMs: 200 });
+    while (!fs.existsSync(pidFile)) await new Promise((r) => setTimeout(r, 100));
+    task.status = 'cancelled';
+    const out = await pending;
+    expect(Date.now() - started).toBeLessThan(20_000);
+    expect(out).toEqual({ recorded: false, reason: 'Not recorded: task T-1 was cancelled during the run, so the run and the processes under it were stopped.', changed: [] });
+    const childPid = Number(fs.readFileSync(pidFile, 'utf8'));
+    await new Promise((r) => setTimeout(r, 500));
+    expect(() => process.kill(childPid, 0)).toThrow();
+    expect(p.of('POST', /^\/v1\/runs/)).toHaveLength(0);
+    expect(lines.at(-1)).toBe(out.recorded ? '' : out.reason);
+  }, 30_000);
+
+  it('CLI · automate --run · two tasks never work in one worktree: task T-2 is refused the worktree of T-1, and nothing runs', async () => {
+    const marker = path.join(tmp, 'ran');
+    const cmd = script('mark.js', `require('fs').writeFileSync(${JSON.stringify(marker)}, 'x');`);
+    const p = fakePlatform({ command: cmd });
+    const err = await handleAutomationRun({ taskId: 'T-2', worktree, client: p.client, env: { ...process.env }, write: () => {} }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(AutomationRunRefusedError);
+    expect((err as Error).message).toBe(`Not run: ${worktree} is on automation/T-1, not on automation/T-2. One task works in one worktree; task T-2 runs only in its own.`);
+    expect(fs.existsSync(marker)).toBe(false);
+    expect(p.of('POST', /^\/v1\/runs/)).toHaveLength(0);
+    // The worktree's own task still runs in it.
+    expect(await run(p)).toMatchObject({ recorded: true });
+    expect(fs.existsSync(marker)).toBe(true);
+  });
 
   it('CLI · automate --run · a run that changes its test file records nothing and says which file', async () => {
     const cmd = script('rewrite.js', `require('fs').appendFileSync('tests/pay.spec.ts', '// changed\\n');`);

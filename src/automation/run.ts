@@ -34,6 +34,8 @@ export interface AutomationTaskRef {
   title: string;
   caseIds: string[];
   worktreePath: string | null;
+  /** Read again during the run: `cancelled` stops it. */
+  status?: string;
 }
 
 /** No run was recorded: no confirmed configuration, a variable missing, or the run changed its own tests. (exit 2 / 1) */
@@ -61,6 +63,8 @@ export interface Bounded {
   /** Bytes the ceiling left out of `output`. */
   omitted: number;
   durationMs: number;
+  /** Stopped by `signal` (the task was cancelled), not by its end or its time. */
+  cancelled?: boolean;
 }
 
 /** Stop `pid` and every process under it. */
@@ -74,7 +78,7 @@ export function killTree(pid: number): void {
 }
 
 /** Run `command` through the shell in `cwd`, stdout and stderr in one log, stopped (with its children) at `timeoutMs`. */
-export function runBounded(opts: { command: string; cwd: string; env: NodeJS.ProcessEnv; timeoutMs: number; maxBytes?: number }): Promise<Bounded> {
+export function runBounded(opts: { command: string; cwd: string; env: NodeJS.ProcessEnv; timeoutMs: number; maxBytes?: number; signal?: AbortSignal }): Promise<Bounded> {
   const max = opts.maxBytes ?? OUTPUT_MAX_BYTES;
   const started = Date.now();
   return new Promise((resolve) => {
@@ -106,11 +110,12 @@ export function runBounded(opts: { command: string; cwd: string; env: NodeJS.Pro
       clearTimeout(drain);
       const omitted = seen - head.length - tail.length;
       const output = omitted > 0 ? `${head.toString('utf8')}\n[… ${omitted} bytes of output cut …]\n${tail.toString('utf8')}` : Buffer.concat([head, tail]).toString('utf8');
-      resolve({ code, timedOut, output, omitted, durationMs: Date.now() - started });
+      opts.signal?.removeEventListener('abort', cancel);
+      resolve({ code, timedOut, output, omitted, durationMs: Date.now() - started, ...(cancelled ? { cancelled } : {}) });
     };
     let drain: NodeJS.Timeout | undefined;
-    const timer = setTimeout(() => {
-      timedOut = true;
+    let cancelled = false;
+    const stop = () => {
       if (child.pid !== undefined) killTree(child.pid);
       // A grandchild that kept a pipe open is gone with the tree; should a pipe still hang, the run ends anyway.
       drain = setTimeout(() => {
@@ -118,12 +123,24 @@ export function runBounded(opts: { command: string; cwd: string; env: NodeJS.Pro
         child.stderr.destroy();
         finish(null);
       }, DRAIN_MS);
+    };
+    const cancel = () => {
+      if (done || cancelled || timedOut) return;
+      cancelled = true;
+      clearTimeout(timer);
+      stop();
+    };
+    const timer = setTimeout(() => {
+      timedOut = true;
+      stop();
     }, opts.timeoutMs);
+    if (opts.signal?.aborted) cancel();
+    else opts.signal?.addEventListener('abort', cancel);
     child.on('error', (err) => {
       take(Buffer.from(`${err.message}\n`));
       finish(null);
     });
-    child.on('close', (code) => finish(timedOut ? null : code));
+    child.on('close', (code) => finish(timedOut || cancelled ? null : code));
   });
 }
 
@@ -200,6 +217,8 @@ export interface AutomationRunDeps {
   repo?: string;
   env?: NodeJS.ProcessEnv;
   write?: (line: string) => void;
+  /** How often the task is read again during the run, to stop it once cancelled. Default 5 s. */
+  pollMs?: number;
 }
 
 export type AutomationRunResult =
@@ -228,6 +247,16 @@ export async function handleAutomationRun(deps: AutomationRunDeps): Promise<Auto
   const repo = path.resolve(deps.repo ?? process.cwd());
   const worktree = deps.worktree ?? task.worktreePath ?? taskWorktreeDefault(repo, taskId);
   if (!fs.existsSync(worktree)) throw new AutomationRunRefusedError(`No worktree of task ${taskId} at ${worktree}: write the code first (plune automate <case> --task ${taskId}).`);
+  // One task per worktree: the task's own is on its branch, `automation/<task>`; another task's worktree is not this one's to run in.
+  const own = `automation/${taskId}`;
+  let branch: string;
+  try {
+    branch = execFileSync('git', ['branch', '--show-current'], { cwd: worktree, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    throw new AutomationRunRefusedError(`${worktree} is not a git worktree: task ${taskId} runs only in its own (${own}).`);
+  }
+  if (branch !== own)
+    throw new AutomationRunRefusedError(`Not run: ${worktree} is on ${branch === '' ? 'no branch' : branch}, not on ${own}. One task works in one worktree; task ${taskId} runs only in its own.`);
   const cwd = config.workingDir === '.' ? fs.realpathSync(worktree) : resolveInWorktree(worktree, config.workingDir);
   // Inside the worktree, as every path of the configuration: the platform checks it, and so does this.
   const reportFile = config.reportPath === undefined ? undefined : resolveInWorktree(worktree, `${config.workingDir}/${config.reportPath}`);
@@ -237,7 +266,27 @@ export async function handleAutomationRun(deps: AutomationRunDeps): Promise<Auto
   const before = hashTestFiles(worktree);
   const startedAt = new Date().toISOString();
   write(`Running \`${config.command}\` in ${cwd} (at most ${config.timeoutMs} ms).`);
-  const run = await runBounded({ command: config.command, cwd, env: { ...env }, timeoutMs: config.timeoutMs });
+  // A task cancelled on the platform during the run stops it, with every process under it.
+  const abort = new AbortController();
+  const poll = setInterval(() => {
+    void client.get<AutomationTaskRef>(`/v1/automation/tasks/${encodeURIComponent(taskId)}`).then(
+      (now) => {
+        if (now.ok && now.body.status === 'cancelled') abort.abort();
+      },
+      () => {},
+    );
+  }, deps.pollMs ?? 5_000);
+  let run: Bounded;
+  try {
+    run = await runBounded({ command: config.command, cwd, env: { ...env }, timeoutMs: config.timeoutMs, signal: abort.signal });
+  } finally {
+    clearInterval(poll);
+  }
+  if (run.cancelled === true) {
+    const reason = `Not recorded: task ${taskId} was cancelled during the run, so the run and the processes under it were stopped.`;
+    write(reason);
+    return { recorded: false, reason, changed: [] };
+  }
   const finishedAt = new Date().toISOString();
   const changed = changedFiles(before, hashTestFiles(worktree));
   if (changed.length > 0) {
