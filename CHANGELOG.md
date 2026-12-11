@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.51.0] - 2026-12-11
+
 ### Added
 
 - **`plune automate --task <id> --run` runs the task's tests and records the result as a new run.** The command, its folder in the task worktree, the names of its environment variables, the timeout and the result format (`junit` with its report, or `exit-code`) come from the project's run configuration, which an agent proposes and a person allows on the platform; nothing is run without one, and a variable this machine does not set stops it. The run is held to its timeout (its whole process tree is stopped: `taskkill /T` on Windows, the process group elsewhere) and to 256 KiB of kept output. The test files are hashed before and after: a run that changed them records nothing and names them. Each case of the task gets `passed`, `failed` or `skipped` with a short message, a report that cannot be read is `failed` «format not understood», and the whole log goes beside each result with the variables' values as `[redacted]` and other credentials masked. A second run is a second run, never an overwrite.
