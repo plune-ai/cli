@@ -31,6 +31,8 @@ import {
   type TaskWorktree,
   type WorktreeDiff,
 } from '../../automation/worktree.js';
+import { AutomationRunRefusedError, handleAutomationRun, type AutomationRunResult } from '../../automation/run.js';
+import { createClient } from '../../reporter-core/client.js';
 
 /** No Cairn where we looked. (exit 2) */
 export class CairnMissingError extends Error {
@@ -572,6 +574,10 @@ export function reportAutomateFailure(err: unknown, write: (s: string) => void):
     write(err.message + '\n');
     return 2;
   }
+  if (err instanceof AutomationRunRefusedError) {
+    write(err.message + '\n');
+    return err.exitCode;
+  }
   if (
     err instanceof CairnFailedError ||
     err instanceof CairnProducedNothingError ||
@@ -582,4 +588,26 @@ export function reportAutomateFailure(err: unknown, write: (s: string) => void):
     return 1;
   }
   return reportCasesFailure(err, write);
+}
+
+/**
+ * `--task <id> --run`: the project's confirmed run configuration, run in the task's worktree, its result recorded as a new
+ * run on the platform (`src/automation/run.ts`). The command comes from the platform, never from this machine's flags.
+ */
+export async function runAutomationTask(opts: {
+  taskId: string;
+  repo?: string;
+  worktree?: string;
+  apiUrl?: string;
+  loadToken?: () => string | null;
+}): Promise<AutomationRunResult> {
+  const token = (opts.loadToken ?? loadToken)();
+  if (token === null) throw new NotLoggedInError();
+  const client = createClient({ apiUrl: resolveApiUrl(opts.apiUrl), token });
+  return handleAutomationRun({
+    taskId: opts.taskId,
+    client,
+    ...(opts.repo === undefined ? {} : { repo: opts.repo }),
+    ...(opts.worktree === undefined ? {} : { worktree: opts.worktree }),
+  });
 }

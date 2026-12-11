@@ -98,6 +98,9 @@ function originDefault(repo: string): string {
   return ref;
 }
 
+/** Where a task's worktree goes when no folder is named: `<checkout>-automation/<task>`, beside the checkout. */
+export const taskWorktreeDefault = (repo: string, taskId: string): string => path.join(path.dirname(repo), `${path.basename(repo)}-automation`, taskId);
+
 /**
  * Make the task's worktree and branch. Refused, with the reason, when the task id is not a plain name, when the
  * branch already exists here or on origin, or when the target folder already holds files.
@@ -108,7 +111,7 @@ export function createTaskWorktree(opts: { repo: string; taskId: string; dir?: s
     throw new WorktreeRefusedError(`Task id '${taskId}' cannot name a branch: letters, digits, '.', '_' and '-' only.`);
   const repo = fs.realpathSync(git(opts.repo, ['rev-parse', '--show-toplevel']));
   const branch = `automation/${taskId}`;
-  const target = path.resolve(opts.dir ?? path.join(path.dirname(repo), `${path.basename(repo)}-automation`, taskId));
+  const target = path.resolve(opts.dir ?? taskWorktreeDefault(repo, taskId));
   if (isInside(repo, target)) throw new WorktreeRefusedError(`The worktree must be outside the checkout: ${target} is inside ${repo}.`);
 
   git(repo, ['fetch', '--quiet', 'origin']);

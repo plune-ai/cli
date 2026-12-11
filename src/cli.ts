@@ -1592,7 +1592,7 @@ export function createProgram(): Command {
 
   program
     .command('automate')
-    .argument('<caseId>', 'The case to automate: its id in Plune')
+    .argument('[caseId]', 'The case to automate: its id in Plune (not with --run)')
     .argument('[cairnArgs...]', 'Passed to `cairn automate`, after `--` (for example -- --validate --session myapp)')
     .description(
       "Run Cairn's `automate` on a case from Plune and print the code it wrote as a diff — the repo is not touched",
@@ -1606,16 +1606,53 @@ export function createProgram(): Command {
       "Write the code into the task's own worktree instead: branch automation/<id> from origin's default branch, outside the checkout, as a draft commit",
     )
     .option('--push', 'With --task: push the branch to origin; this flag is the confirmation, without it nothing is pushed', false)
+    .option(
+      '--run',
+      "With --task: run the task's tests with the project's confirmed run configuration, in the task worktree, and record the result as a new run",
+      false,
+    )
+    .option('--worktree <dir>', "With --run: the task's worktree, when it is not where --task put it")
     .action(
       async (
-        caseId: string,
+        caseId: string | undefined,
         cairnArgs: string[],
-        options: { repo?: string; cairn?: string; url?: string; send: boolean; task?: string; push: boolean },
+        options: { repo?: string; cairn?: string; url?: string; send: boolean; task?: string; push: boolean; run: boolean; worktree?: string },
         command: Command,
       ) => {
         const verbose = verboseOf(command);
-        const { handleAutomate, reportAutomateFailure, automationProposal, sendAutomation, formatSent, applyToTaskWorktree } =
+        const { handleAutomate, reportAutomateFailure, automationProposal, sendAutomation, formatSent, applyToTaskWorktree, runAutomationTask } =
           await import('./cli/commands/automate.js');
+        if (options.run) {
+          // The run reads the task and its worktree, never a case: Cairn does not start.
+          if (options.task === undefined || caseId !== undefined || options.send || options.push) {
+            process.stderr.write('--run goes with --task <id> alone: no case, no --send, no --push.\n');
+            process.exitCode = 2;
+            return;
+          }
+          try {
+            const out = await runAutomationTask({
+              taskId: options.task,
+              ...(options.repo === undefined ? {} : { repo: options.repo }),
+              ...(options.worktree === undefined ? {} : { worktree: options.worktree }),
+            });
+            // A run that changed its tests recorded nothing; a recorded red run fails the command too.
+            if (!out.recorded || out.outcomes.some((o) => o.status === 'failed')) process.exitCode = 1;
+          } catch (err) {
+            const code = reportAutomateFailure(err, (s) => process.stderr.write(s));
+            if (code !== null) {
+              maybeStack(err, verbose);
+              process.exitCode = code;
+              return;
+            }
+            await failUnexpected(err, verbose);
+          }
+          return;
+        }
+        if (caseId === undefined) {
+          process.stderr.write('plune automate needs a case id (or --task <id> --run).\n');
+          process.exitCode = 2;
+          return;
+        }
         if (options.push && options.task === undefined) {
           process.stderr.write('--push needs --task: only a task branch is pushed.\n');
           process.exitCode = 2;
