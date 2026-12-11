@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.52.0] - 2026-12-11
+
 ### Changed
 
 - **`plune automate --task <id> --run` stops when the task is cancelled, and runs only in the task's own worktree.** During the run the task is read again every few seconds; once it is `cancelled` on the platform, the command and every process under it are stopped and no run is recorded. The worktree must be on the task's branch `automation/<id>`: a folder on another branch (another task's worktree) is refused with the reason, and nothing runs in it.
