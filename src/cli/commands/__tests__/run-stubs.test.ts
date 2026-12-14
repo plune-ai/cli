@@ -180,7 +180,8 @@ describe('CLI · run · stubs · the example of the configuration guide', () => 
       ['POST', '/v1/messages', true],
       ['POST', '/v1/messages', true],
     ]);
-    expect(journal[0]!.headers['x-api-key']).toBe('[masked]');
+    // The SDK sends the key as `x-api-key` up to 0.x and as `Authorization: Bearer` from 1.x; either way it is masked.
+    expect(journal[0]!.headers['authorization'] ?? journal[0]!.headers['x-api-key']).toBe('[masked]');
     expect(JSON.stringify(journal)).not.toContain(KEY);
     expect(warnings()).toEqual([]);
   });
