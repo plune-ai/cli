@@ -497,6 +497,12 @@ describe('the qa-mission skill', () => {
       expect(onboarding).toMatch(/without `--create`/);
     });
 
+    it('ends by suggesting the manager is invited read-only, with the page that says how', () => {
+      const summary = onboarding.slice(onboarding.indexOf('## 7. Summary'));
+      expect(summary).toMatch(/invites the manager[^]*?`reader` role/);
+      expect(summary).toContain('https://docs.plune.ai/platform/team/members/#invite-a-manager-to-read');
+    });
+
     it('checks and links keys with the CLI commands, not with raw writes through plune_api_request', () => {
       const branch = onboarding.slice(onboarding.indexOf('## 3a. Tests already there'), onboarding.indexOf('## 3b. From scratch'));
       expect(branch).toContain('plune run import <report> --check');
