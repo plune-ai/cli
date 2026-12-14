@@ -134,7 +134,9 @@ End with the numbers, read from Plune, not counted from what you sent:
 - cases with a human description, and how many tests of the report are still unmatched;
 - requirements, and how many of them are covered;
 - the plan: its state in the review queue, and who may approve it (`approval.text`);
-- how the manager reads it all: a project member with the `reader` role;
+- how the manager reads it all: suggest that the person invites the manager as a project member with
+  the `reader` role, which takes no seat that writes, with the steps at
+  https://docs.plune.ai/platform/team/members/#invite-a-manager-to-read;
 - the time from start to plan;
 - the questions still waiting, and the candidate memory rules you proposed.
 
