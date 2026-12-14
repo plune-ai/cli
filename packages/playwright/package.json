@@ -33,7 +33,7 @@
   "devDependencies": {
     "@playwright/test": "^1.44.0",
     "@plune-ai/cli": "workspace:*",
-    "@types/node": "^25.9.1",
+    "@types/node": "^26.6.12",
     "tsup": "^8.0.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"

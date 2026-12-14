@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@plune-ai/cli": "workspace:*",
-    "@types/node": "^25.9.1",
+    "@types/node": "^26.6.12",
     "cypress": "16.3.0",
     "tsup": "^8.0.0",
     "typescript": "^6.0.3",

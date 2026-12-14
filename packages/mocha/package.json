@@ -28,7 +28,7 @@
   "devDependencies": {
     "@plune-ai/cli": "workspace:*",
     "@types/mocha": "10.0.10",
-    "@types/node": "^25.9.1",
+    "@types/node": "^26.6.12",
     "mocha": "12.0.3",
     "tsup": "^8.0.0",
     "typescript": "^6.0.3",
