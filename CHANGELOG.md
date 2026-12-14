@@ -11,6 +11,16 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.53.0] - 2026-12-14
+
+### Added
+
+- **The onboarding summary of the `qa-mission` skill suggests inviting a manager read-only.** At the end of a new project's onboarding the summary suggests inviting the manager as a project member with the `reader` role, which takes no seat that writes, and links the docs page with the steps.
+
+### Changed
+
+- **The model provider SDKs move to their next major versions:** the Anthropic SDK 0.102.0 → 1.20.0 and the OpenAI SDK 6.42.0 → 7.72.0. The Anthropic SDK 1.x sends the key in the `Authorization: Bearer` header instead of `x-api-key`; the stub log masks it there as well, so the key never reaches a log.
+
 ## [0.52.0] - 2026-12-11
 
 ### Changed
