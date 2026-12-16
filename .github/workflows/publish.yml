@@ -356,12 +356,13 @@ jobs:
             exit 0
           fi
           TGZ="https://registry.npmjs.org/@plune-ai/cli/-/cli-$VERSION.tgz"
-          for _ in $(seq 1 20); do
+          # Up to 30 minutes: the registry has served the file anywhere from 5 to more than 10 minutes after the publish.
+          for _ in $(seq 1 60); do
             if curl -fsSI -o /dev/null "$TGZ"; then SERVED=1; break; fi
             sleep 30
           done
           if [ -z "${SERVED:-}" ]; then
-            echo "::warning::$TGZ did not answer 200 within 10 minutes: no bump pull requests opened. Run cli-bump.yml by hand once it does."
+            echo "::warning::$TGZ did not answer 200 within 30 minutes: no bump pull requests opened. Run cli-bump.yml by hand once it does."
             exit 1
           fi
           FAILED=""
