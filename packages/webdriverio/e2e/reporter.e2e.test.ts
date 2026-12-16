@@ -40,9 +40,10 @@ interface Sent {
  * A stub of the platform, one per scenario, that outlives several `wdio run` processes. A run key names one run:
  * the first start of a key opens it (201), a later one joins it (200). Every key resolves to a case named after
  * the key itself, so the same key twice is the same case. A shard's finish is counted, and the run closes when
- * the last of N has reported, as the platform does; a finish without a shard closes it at once.
+ * the last of N has reported, as the platform does; a finish without a shard closes it at once. The keys in
+ * `withoutCase` resolve to no case.
  */
-async function stub(): Promise<{
+async function stub(withoutCase: readonly string[] = []): Promise<{
   url: string;
   received: Received[];
   closed: () => string[];
@@ -97,7 +98,7 @@ async function stub(): Promise<{
       }
       if (url === '/v1/test-cases/resolve') {
         const keys = (body['keys'] ?? []) as { value: string }[];
-        return json({ results: keys.map((k) => ({ key: k, testCaseId: `tc:${k.value}` })) });
+        return json({ results: keys.map((k) => ({ key: k, testCaseId: withoutCase.includes(k.value) ? null : `tc:${k.value}` })) });
       }
       if (url.endsWith('/results')) {
         const list = (body['results'] ?? []) as { resultKey: string }[];
@@ -265,6 +266,27 @@ describe('a WebdriverIO project with two workers reports one run to Plune', () =
     // A new `wdio run` is a new run, not a second visit to the first one.
     expect(new Set(secondReceived.filter((r) => r.path === '/v1/runs').map((r) => r.body['externalKey']))).not.toEqual(
       new Set(firstReceived.filter((r) => r.path === '/v1/runs').map((r) => r.body['externalKey'])),
+    );
+  });
+});
+
+describe('a test with no case in each of the two workers', () => {
+  let platform: Awaited<ReturnType<typeof stub>>;
+
+  beforeAll(async () => {
+    platform = await stub([`${CART}#cart#adds an item`, `${LOGIN}#login#signs in`]);
+    await wdio(platform.url, []);
+  }, 600_000);
+  afterAll(() => platform.stop());
+
+  it('the close of the run names both, each once, and the tests that found a case are sent', () => {
+    const closes = platform.received.filter((r) => r.path.endsWith('/events')).map((r) => r.body);
+    expect(closes).toHaveLength(1);
+    expect(closes[0]?.['event']).toBe('finish');
+    // The workers run at the same time, so which one is read first is not fixed.
+    expect([...(closes[0]?.['unmatched'] as string[])].sort()).toEqual(['cart › adds an item', 'login › signs in']);
+    expect(sentIn(platform.received).map((r) => r.testCaseId).sort()).toEqual(
+      [`tc:${CART}#cart#checkout#pays with a card`, `tc:${CART}#cart#removes an item`].sort(),
     );
   });
 });
