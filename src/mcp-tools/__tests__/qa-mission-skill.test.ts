@@ -497,6 +497,15 @@ describe('the qa-mission skill', () => {
       expect(onboarding).toMatch(/without `--create`/);
     });
 
+    it('lists the documents before reading them, and writes no requirement without its source', () => {
+      const step = onboarding.slice(onboarding.indexOf('## 4. Requirements and links'), onboarding.indexOf('## 5. The project'));
+      expect(step).toMatch(/list the documents[^]*?before reading/);
+      expect(step).toMatch(/key, requirement, acceptance criteria, priority, source/);
+      expect(step).toMatch(/A row without a source is not written/);
+      expect(step).toMatch(/answer to question <id>/);
+      expect(step).toMatch(/marked as an assumption/);
+    });
+
     it('ends by suggesting the manager is invited read-only, with the page that says how', () => {
       const summary = onboarding.slice(onboarding.indexOf('## 7. Summary'));
       expect(summary).toMatch(/invites the manager[^]*?`reader` role/);
