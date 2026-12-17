@@ -86,7 +86,8 @@ describe('the qa-mission skill', () => {
       ...all.matchAll(/<!-- input: (plune_[a-z_]+) -->\r?\n```json\r?\n([\s\S]*?)\r?\n```/g),
     ];
     expect(examples.map((m) => m[1]).sort()).toEqual([
-      'plune_api_request',
+      'plune_api_request', // a memory rule (tool-calls.md)
+      'plune_api_request', // the memory rules from the onboarding answers (onboarding.md, step 2b)
       'plune_case_propose',
       'plune_endpoint_propose',
       'plune_question_ask',
@@ -471,11 +472,42 @@ describe('the qa-mission skill', () => {
       expect(start).toMatch(/review queue/);
     });
 
+    const interview = onboarding.slice(onboarding.indexOf('## 2. Start interview'), onboarding.indexOf('## 3a. Tests already there'));
+
+    it('closes every interview topic, roles and accounts and access included, with a question or a cited source', () => {
+      expect(interview).toMatch(/Every topic is mandatory/);
+      for (const topic of ['roles, and one test account per role', 'access (a running environment, the repository, an API description)'])
+        expect(interview, topic).toContain(topic);
+      expect(interview).toMatch(/ends either with a question to the person or with a cited source/);
+      // A plan draft or the agent's own guess is not a source: the live run named a test account only in its plan.
+      expect(interview).toMatch(/A plan draft[^.]*is not an answer/);
+      expect(interview).toMatch(/answer of the person is kept in Plune as a question with its answer/);
+      expect(interview).toContain('plune_question_ask(template, text, options)');
+      // The plan's roles take their account from an answer or a cited source, never from the agent's guess.
+      const plan = onboarding.slice(onboarding.indexOf('## 5. The project'), onboarding.indexOf('## 6. Reports'));
+      expect(plan).toMatch(/account[^.]*comes from an answer[^.]*or a cited source/);
+    });
+
+    it('proposes a memory rule from each answer that states a lasting rule, with the real tool and source answer', () => {
+      const step = onboarding.slice(onboarding.indexOf('## 2b. Memory rules from the answers'), onboarding.indexOf('## 3a. Tests already there'));
+      expect(step.length).toBeGreaterThan(0);
+      expect(step).toMatch(/Do not skip this step/);
+      for (const kind of ['forbidden action', 'role', 'test account', 'access']) expect(step, kind).toContain(kind);
+      expect(isPluneToolName('plune_api_request')).toBe(true);
+      expect(step).toContain('plune_api_request');
+      expect(step).toContain('POST');
+      expect(step).toContain('/v1/memory/candidates');
+      expect(step).toMatch(/"source": \{ "kind": "answer", "id": "<question id>" \}/);
+      // The summary reports the candidates, so a run that proposed none says so instead of passing silently.
+      expect(onboarding.slice(onboarding.indexOf('## 7. Summary'))).toMatch(/none proposed[^.]*say why/);
+    });
+
     it('runs the one start in order: resume, interview, branch, requirements, plan, reports, summary', () => {
       let from = 0;
       for (const heading of [
         '## 1. Resume check',
         '## 2. Start interview',
+        '## 2b. Memory rules from the answers',
         '## 3a. Tests already there',
         '## 3b. From scratch',
         '## 4. Requirements and links',

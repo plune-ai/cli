@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Changed
+
+- **The `qa-mission` onboarding interview no longer skips the roles and access topics, and proposes memory rules from the answers.** Every topic, the roles with one test account per role and the access included, ends with a question to the person or a cited source (a file and its section, an answered question, a memory rule); a plan draft or the agent's own guess is not an answer, and the person's answer is kept in Plune as a question with its answer. A new step 2b, right after the interview, proposes each answer that states a lasting rule (a forbidden action, a role, a test account, an access) as a memory-rule candidate with `plune_api_request` (`POST /v1/memory/candidates`, source `answer`); the summary names the candidates, or says why there are none.
+
 ## [0.53.1] - 2026-12-17
 
 ### Changed

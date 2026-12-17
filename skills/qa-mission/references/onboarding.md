@@ -31,10 +31,43 @@ and writes nothing twice:
 
 Skip each step whose result is already there, and say which you skipped.
 
-## 2. Start interview
+## 2. Start interview, then the memory rules its answers give
 
 Stage 0 of the skill: language, project state, the interview. The answer "tests already there" leads to
 3a, "from scratch" to 3b.
+
+Every topic is mandatory, these two as much as the others: the roles, and one test account per role,
+and the access (a running environment, the repository, an API description). Each topic ends either with
+a question to the person or with a cited source: a file and its section, the id of a question already
+answered, or the id of a memory rule. A plan draft, an earlier proposal, or your own guess is not an
+answer: a test account that only a plan names is still a question. Before step 3, list the topics, each
+with its question id or its source; a topic with neither is asked now.
+
+The answer of the person is kept in Plune as a question with its answer: send the question with
+`plune_question_ask(template, text, options)` even when the person already answered it in the chat,
+and read the answer back with `plune_question_list(state)`. An answer given only in the chat is lost.
+
+## 2b. Memory rules from the answers
+
+Do not skip this step. Read the answers with `plune_question_list(state)`. Each answer that states a
+lasting rule (a forbidden action, a role, a test account, an access, an environment) is proposed as a
+candidate memory rule, one per answer, with the answer as its source:
+
+<!-- input: plune_api_request -->
+```json
+{
+  "method": "POST",
+  "path": "/v1/memory/candidates",
+  "body": {
+    "source": { "kind": "answer", "id": "<question id>" },
+    "text": "The rule in your words, with the account's name and never a secret"
+  }
+}
+```
+
+It is `plune_api_request` (switch it on with `plune_discover_tools(names)` when it is not in your tool
+list). The candidate waits in the review queue; it is a rule only once a person accepts it there.
+Propose only what the person said. Not connected: list the rules you would propose in the summary.
 
 ## 3a. Tests already there
 
@@ -108,7 +141,8 @@ Build it from the interview, the requirements and the tests already there, in th
 strategy (see [tool-calls.md](tool-calls.md)), plus the product map:
 
 - `productMap`: up to 30 areas, each with `text`, `kind` (`screen`, `api` or `job`), `roles` (each a
-  `name` and its test `account`, a login or e-mail, never a secret) and `risk`. Like every item, an
+  `name` and its test `account`, a login or e-mail, never a secret) and `risk`. A role's account
+  comes from an answer (step 2) or a cited source, never from your own guess. Like every item, an
   area rests on exactly one of `source`, `assumption` or `waitingOn`. An item that waits for a question
   of no mission rests on an assumption that names the question's id.
 - Send it with `plune_strategy_propose(content, dry_run)` and no `missionId`. The platform has no
@@ -142,7 +176,8 @@ End with the numbers, read from Plune, not counted from what you sent:
   the `reader` role, which takes no seat that writes, with the steps at
   https://docs.plune.ai/platform/team/members/#invite-a-manager-to-read;
 - the time from start to plan;
-- the questions still waiting, and the candidate memory rules you proposed.
+- the questions still waiting, and the candidate memory rules you proposed in step 2b, with their
+  question ids; none proposed: say why (no answer stated a lasting rule).
 
 Plune holds the result. A copy as files in the project's repository (for example
 `docs/testing/`) only when the person asks for it.
