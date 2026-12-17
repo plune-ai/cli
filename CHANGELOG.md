@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.53.1] - 2026-12-17
+
 ### Changed
 
 - **The `qa-mission` onboarding lists the requirement documents first and gives every requirement its source.** Before reading, the agent lists to the person the documents it found. The requirements table has a source column (the file and its section, or the interview question that gave it); a row without a source is not written, and an inferred requirement is marked as an assumption.
