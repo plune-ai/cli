@@ -34,7 +34,7 @@ interface Call {
   headers: Record<string, string>;
 }
 
-type Route = (call: Call) => { status: number; body?: unknown };
+type Route = (call: Call) => { status: number; body?: unknown; headers?: Record<string, string> };
 
 /** A platform stub: every request recorded, each answered by `route`. */
 function platform(route: Route) {
@@ -48,8 +48,8 @@ function platform(route: Route) {
       headers: (init?.headers ?? {}) as Record<string, string>,
     };
     calls.push(call);
-    const { status, body } = route(call);
-    return new Response(body === undefined ? '' : JSON.stringify(body), { status });
+    const { status, body, headers } = route(call);
+    return new Response(body === undefined ? '' : JSON.stringify(body), { status, ...(headers === undefined ? {} : { headers }) });
   }) as typeof fetch;
   const writes = () => calls.filter((c) => c.path !== '/v1/test-cases/resolve' && c.method !== 'GET');
   return { calls, writes, deps: { apiUrl: 'https://api.test', loadToken: () => TOKEN, fetchImpl, write: (l: string) => lines.push(l) } };
@@ -159,6 +159,43 @@ describe('cases link: find by key, create with the key, or add the key', () => {
     const p = platform((call) => (call.path === '/v1/test-cases/resolve' ? { status, body: { error: 'error code: 1010' } } : { status: 201, body: { id: 'dup' } }));
     await expect(handleCasesLink({ ...p.deps, file: REPORT, from: casesFile(entries), yes: true })).rejects.toBeInstanceOf(PlatformAnswerError);
     expect(p.writes()).toEqual([]);
+  });
+
+  // 17.12: a link of 541 tests stopped at the create route's 120 a minute, and every rerun again before its first write.
+  it('a throttle (429 with Retry-After, no quota object) is waited out and the request sent again', async () => {
+    lines = [];
+    const waits: number[] = [];
+    let refused = 0;
+    const p = platform((call) => {
+      if (call.path === '/v1/test-cases' && refused++ < 2) return { status: 429, body: { error: 'rate limit exceeded' }, headers: { 'retry-after': '3' } };
+      return call.path === '/v1/test-cases' ? { status: 201, body: { id: 'case-b' } } : resolveFrom({ [KEY_A]: 'case-a' })(call);
+    });
+    await handleCasesLink({ ...p.deps, sleep: async (ms) => void waits.push(ms), file: REPORT, from: casesFile(entries), yes: true });
+    expect(waits).toEqual([3000, 3000]);
+    expect(p.writes()).toHaveLength(3);
+    expect(lines).toContain(`created    ${KEY_B}  -> case case-b`);
+  });
+
+  it.each([
+    ['a quota object', { error: 'plan limit', quota: { kind: 'cases', limit: 5, used: 5 } }, { 'retry-after': '3' }],
+    ['no Retry-After', { error: 'rate limit exceeded' }, undefined],
+  ])('a 429 with %s stops at once, with no wait', async (_name, body, headers) => {
+    const waits: number[] = [];
+    const p = platform((call) => (call.path === '/v1/test-cases' ? { status: 429, body, headers } : resolveFrom({ [KEY_A]: 'case-a' })(call)));
+    await expect(
+      handleCasesLink({ ...p.deps, sleep: async (ms) => void waits.push(ms), file: REPORT, from: casesFile(entries), yes: true }),
+    ).rejects.toBeInstanceOf(PlatformAnswerError);
+    expect(waits).toEqual([]);
+    expect(p.writes()).toHaveLength(1);
+  });
+
+  it('a throttle that does not lift stops after a bounded number of waits', async () => {
+    const waits: number[] = [];
+    const p = platform((call) => (call.path === '/v1/test-cases' ? { status: 429, body: { error: 'slow down' }, headers: { 'retry-after': '1' } } : resolveFrom({ [KEY_A]: 'case-a' })(call)));
+    await expect(
+      handleCasesLink({ ...p.deps, sleep: async (ms) => void waits.push(ms), file: REPORT, from: casesFile(entries), yes: true }),
+    ).rejects.toBeInstanceOf(PlatformAnswerError);
+    expect(waits).toHaveLength(5);
   });
 
   it('a 200 lookup without a result per key stops too', async () => {
