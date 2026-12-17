@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Changed
+
+- **The `qa-mission` onboarding lists the requirement documents first and gives every requirement its source.** Before reading, the agent lists to the person the documents it found. The requirements table has a source column (the file and its section, or the interview question that gave it); a row without a source is not written, and an inferred requirement is marked as an assumption.
+
 ### Fixed
 
 - **`plune cases link` waits out a throttle instead of stopping.** A `429` that carries `Retry-After` and no `quota` object is waited out (at most 60 s a wait, five waits a request) and the request is sent again, so a link of several hundred tests finishes in one run. A quota, or a `429` with no `Retry-After`, still stops at once. Before, the command stopped at the first throttle, and on a large report every rerun stopped again before its first write.
