@@ -90,11 +90,11 @@ A second run on the same repository changes no case count and meets no 409.
 
 1. Write the requirements as a Markdown table, one row each: key, requirement, acceptance criteria,
    priority. Take them from the interview and the repository's documents; cite where each came from.
-2. `plune requirements import <file>` lists the tables. Then
-   `plune requirements import <file> --table 1 --key-column Key --text-column Requirement --criteria-column "Acceptance criteria"`
+2. `plune requirements import <file>` lists the tables, numbered from `#0`. Then, for the first one,
+   `plune requirements import <file> --table 0 --key-column Key --text-column Requirement --criteria-column "Acceptance criteria"`
    is a dry run: show it, and add `--yes` after the person's yes.
 3. Links: a table of requirement key and test (an exact case title or the test's source path), then
-   `plune requirements links <file> --table 1 --requirement-column Key --test-column Test` as a dry
+   `plune requirements links <file> --table 0 --requirement-column Key --test-column Test` as a dry
    run, and the same with `--yes`. `--fail-on-unmatched` makes a link that matched nothing fail the
    command.
 

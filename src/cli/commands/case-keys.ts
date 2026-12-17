@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolveApiUrl } from '../api-url.js';
 import { loadToken } from '../credentials.js';
+import { parseRetryAfter } from '../../reporter-core/client.js';
 import { printable } from '../../reporter-core/failure-detail.js';
 import type { ImportFormat } from '../../importers/index.js';
 import type { KeyRef } from '../../reporter-core/types.js';
@@ -28,7 +29,12 @@ export interface CaseKeysDeps {
   /** Sent on every request: a proxy in front of the platform can refuse a client that names none. */
   userAgent?: string;
   write?: (line: string) => void;
+  /** The pause before a throttled request is sent again; a test passes one that returns at once. */
+  sleep?: (ms: number) => Promise<void>;
 }
+
+/** How many times one request waits out a throttle before the command stops. */
+const THROTTLE_RETRIES = 5;
 
 /** A test of the report, by the key the import sends for it. */
 export interface ReportTest {
@@ -69,8 +75,19 @@ function platform(deps: CaseKeysDeps): Request {
   const token = (deps.loadToken ?? loadToken)();
   if (token === null) throw new NotLoggedInError();
   const doFetch = deps.fetchImpl ?? fetch;
+  const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const headers = { authorization: `Bearer ${token}`, accept: 'application/json', 'user-agent': deps.userAgent ?? 'plune-cli' };
   return async <T>(method: string, path: string, body?: unknown) => {
+    for (let attempt = 0; ; attempt++) {
+      const answer = await once<T>(method, path, body);
+      // A throttle (a 429 with Retry-After and no `quota` object) frees within the minute: wait and send again.
+      // A quota, or a 429 that names no wait, stops at once: waiting frees nothing.
+      if (answer.wait === null || attempt >= THROTTLE_RETRIES) return answer.done();
+      await sleep(answer.wait);
+    }
+  };
+
+  async function once<T>(method: string, path: string, body?: unknown) {
     let res: Response;
     try {
       res = await doFetch(`${apiUrl}${path}`, {
@@ -89,10 +106,16 @@ function platform(deps: CaseKeysDeps): Request {
     } catch {
       parsed = text;
     }
-    if (res.status === 401) throw new TokenRejectedError(apiUrl);
-    if (res.status < 200 || res.status > 299) throw new PlatformAnswerError(res.status, `${method} ${path}`, bodyError(parsed), parsed);
-    return { status: res.status, body: parsed as T };
-  };
+    const status = res.status;
+    const quota = parsed !== null && typeof parsed === 'object' && 'quota' in parsed;
+    const wait = status === 429 && !quota ? parseRetryAfter(res.headers.get('retry-after')) : null;
+    const done = (): { status: number; body: T } => {
+      if (status === 401) throw new TokenRejectedError(apiUrl);
+      if (status < 200 || status > 299) throw new PlatformAnswerError(status, `${method} ${path}`, bodyError(parsed), parsed);
+      return { status, body: parsed as T };
+    };
+    return { wait, done };
+  }
 }
 
 /** The report's tests, one per key: a test that ran twice (a retry) is one case. */

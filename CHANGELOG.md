@@ -11,6 +11,11 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **`plune cases link` waits out a throttle instead of stopping.** A `429` that carries `Retry-After` and no `quota` object is waited out (at most 60 s a wait, five waits a request) and the request is sent again, so a link of several hundred tests finishes in one run. A quota, or a `429` with no `Retry-After`, still stops at once. Before, the command stopped at the first throttle, and on a large report every rerun stopped again before its first write.
+- **The `qa-mission` onboarding steps give `--table 0` for the first table.** The table list counts from `#0`; the steps said `--table 1`, which reads the second table or none.
+
 ## [0.53.0] - 2026-12-14
 
 ### Added
