@@ -56,7 +56,8 @@ product without an LLM feature has no LLM surface; say so instead of inventing o
 
    Before each question, look for its answer in the repository, in the mission's sources, in
    `plune_question_list()` and in `memoryRules`. Found: do not ask; cite where you read it as the
-   `source`. Already asked and still waiting: do not ask it again.
+   `source`. Already asked and still waiting: do not ask it again. Every topic is mandatory and
+   ends with a question or a cited source; a plan draft or your own guess is not an answer.
 
    Give every question a recommended answer and why ("Recommended: staging only, because the docs
    name no other environment"), and put it first in `options`, marked `(recommended)`. Send each
@@ -70,7 +71,8 @@ product without an LLM feature has no LLM surface; say so instead of inventing o
 
    An answer that states a lasting rule (a forbidden action, a role and its account, an access, an
    environment) becomes a candidate memory rule with the answer as its source (see "Proposing a
-   memory rule"); a person makes it a rule in the review queue. A second start on the same project
+   memory rule"), as soon as the answer is read, not at the end; a person makes it a rule in the
+   review queue. A second start on the same project
    asks nothing already answered or ruled.
 
    Later questions wait for no round: when the work reaches a gap, ask then, by the same rules.
