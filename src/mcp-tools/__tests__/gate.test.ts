@@ -175,6 +175,32 @@ describe('what the person sees', () => {
   });
 });
 
+describe('a tool that only proposes', () => {
+  it('sends a whole plan with no rule and no confirm: the review queue is where the person agrees (#507)', async () => {
+    const { exec, platform } = executor();
+    const basis = { text: 'Checkout works', assumption: true as const };
+    const content = {
+      objectives: [basis],
+      scope: { in: [{ text: 'Cart', assumption: true as const }], out: [{ text: 'Admin', assumption: true as const }] },
+      approach: [basis],
+      profile: { levels: ['system'], characteristics: ['security'], techniques: ['boundary-value'], split: { api: 50, ui: 30, manual: 20 }, notes: [basis] },
+      risks: [{ ...basis, likelihood: 'medium', impact: 'high' }],
+      entryCriteria: [basis],
+      exitCriteria: [basis],
+    };
+    const out = await exec.execute('plune_strategy_propose', { missionId: FIXTURE_MISSION_ID, content });
+    expect(out.ok).toBe(true);
+    expect(platform.calls.some((call) => call.method === 'POST' && call.url.pathname.endsWith('/strategy'))).toBe(true);
+  });
+
+  it('still asks when a rule asks about it', async () => {
+    const { exec, platform } = executor({ rules: [{ pattern: 'plune_case_propose', decision: 'ask' }] });
+    const out = await exec.execute('plune_case_propose', { target: 'https://shop.example', cases: [{ title: 'Pay by card', steps: ['Open the cart'], expected: 'The card is charged' }] });
+    expect(out.ok === false && out.error.code).toBe('needs_confirmation');
+    expect(platform.calls).toHaveLength(0);
+  });
+});
+
 describe('the audit of the decisions', () => {
   it('names the server, the tool, the decision, the status and the time - and nothing else', async () => {
     const entries: PermissionAuditEntry[] = [];

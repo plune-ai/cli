@@ -3,6 +3,7 @@ import {
   DESTRUCTIVE_TOOLS,
   MASK,
   PREVIEW_LIMITS,
+  PROPOSAL_TOOLS,
   decidePermission,
   looksLikeToken,
   parsePolicy,
@@ -16,6 +17,16 @@ describe('the permission rules', () => {
     expect(decision.decision).toBe('ask');
     expect(decision.reason).toContain('writes');
     expect(decidePermission('plune_get', false, { rules: [] }).decision).toBe('allow');
+  });
+
+  it('lets a tool that only proposes go without asking, and a rule can still ask or forbid it', () => {
+    for (const tool of PROPOSAL_TOOLS) {
+      const free = decidePermission(tool, true, { rules: [] });
+      expect(free.decision).toBe('allow');
+      expect(free.reason).toContain('review queue');
+      expect(decidePermission(tool, true, { rules: [{ pattern: tool, decision: 'ask' }] }).decision).toBe('ask');
+      expect(decidePermission(tool, true, { rules: [{ pattern: 'plune_*', decision: 'deny' }] }).decision).toBe('deny');
+    }
   });
 
   it('holds the order deny → ask → allow', () => {
