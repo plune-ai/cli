@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.53.2] - 2026-12-18
+
 ### Changed
 
 - **An agent can send a whole test plan, cases or endpoints through MCP under the default rules.** `plune_case_propose`, `plune_strategy_propose` and `plune_endpoint_propose` only put proposals into the review queue, and nothing in them acts until a person approves it in Plune, so they are no longer asked about when no rule names them. Before, they were asked about like any write, and a real plan or case list is too deep for the preview to show whole: the cut preview gave no `confirm` value, so the call could never be sent. A rule that says `ask` or `deny` of them still holds.
