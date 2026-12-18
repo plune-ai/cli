@@ -951,7 +951,9 @@ claude mcp add plune -- npx -y @plune-ai/cli mcp serve --enable-tool plune_cases
 
 #### What an agent may do without a person
 
-Every call goes through one gate. A tool that only reads runs. A tool that writes is asked about: the
+Every call goes through one gate. A tool that only reads runs. A tool that only proposes into the review
+queue (`plune_case_propose`, `plune_strategy_propose`, `plune_endpoint_propose`) runs too: nothing it sends
+acts until a person approves it in Plune, and a rule can still ask about it or forbid it. A tool that writes is asked about: the
 first call changes nothing and answers with a tool error that carries a preview of the action and a
 `confirm` value, and the same call with that value does the work. The error is the answer of the gate,
 not of the tool: a tool's own output has no room for a question about a person, and the protocol asks a

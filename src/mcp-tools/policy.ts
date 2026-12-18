@@ -4,7 +4,7 @@
  *
  * The order is `deny` → `ask` → `allow`: a rule that forbids wins over a rule that asks, and a rule that asks wins
  * over one that allows. What is left over is decided by the tool itself: a tool that only reads is allowed, a tool
- * that writes is asked about. A rule whose pattern means nothing, and a configuration that cannot be read, only
+ * that only proposes into the review queue is allowed, a tool that writes is asked about. A rule whose pattern means nothing, and a configuration that cannot be read, only
  * ever narrow the permission - they never widen it.
  *
  * The "ask" is the mechanism the tools already use: the first call changes nothing and answers with a preview and
@@ -19,6 +19,14 @@ export type PermissionDecision = 'deny' | 'ask' | 'allow';
 
 /** The tools that overwrite or remove something of the project: a rule for the family of tools never covers them. */
 export const DESTRUCTIVE_TOOLS = ['plune_api_request', 'plune_mission_update', 'plune_cases_update'] as const;
+
+/**
+ * The tools that only put a proposal into the review queue: nothing they send acts until a person approves it in
+ * Plune, so that approval is the person's gate and the call itself is not asked about. A rule can still ask about
+ * them or forbid them. Their arguments are a whole plan or a list of cases, which no preview shows whole, so asking
+ * would only ever refuse them.
+ */
+export const PROPOSAL_TOOLS = ['plune_case_propose', 'plune_strategy_propose', 'plune_endpoint_propose'] as const;
 
 /** A rule: which tools it speaks of (`plune_*` is the family), and what it says about them. */
 export interface PermissionRule {
@@ -227,6 +235,8 @@ export function decidePermission(
   }
 
   if (!writes) return { decision: 'allow', tool, reason: `${tool} only reads` };
+  if ((PROPOSAL_TOOLS as readonly string[]).includes(tool))
+    return { decision: 'allow', tool, reason: `${tool} only proposes: a person approves it in the review queue` };
   return { decision: 'ask', tool, reason: `${tool} writes and no rule allows it` };
 }
 
