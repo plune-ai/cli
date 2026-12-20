@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.53.3] - 2026-12-21
+
 ### Added
 
 - **`plune automate` hands Cairn the case's browser recording.** When the case in Plune carries a recording (the pages, shared components and recorded locators the browser extension saw), it is written as `recording.json` in the temporary run folder, where Cairn reads it to lay the code out as Page Objects. No new flag reaches Cairn, so an older Cairn simply ignores the file. A case without a recording runs as before.
