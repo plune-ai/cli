@@ -50,6 +50,7 @@ fs.writeFileSync(at('--dump'), JSON.stringify({
   dotenv: fs.readFileSync(process.env.DOTENV_PATH, 'utf8'),
   testcase: fs.readFileSync(path.join(run, 'testcases', 'ATC-PLUNE-001.md'), 'utf8'),
   report: JSON.parse(fs.readFileSync(path.join(run, 'report.json'), 'utf8')),
+  recording: fs.existsSync(path.join(run, 'recording.json')) ? JSON.parse(fs.readFileSync(path.join(run, 'recording.json'), 'utf8')) : null,
 }));
 const mode = process.env.STUB_MODE ?? 'ok';
 if (mode === 'fail') process.exit(3);
@@ -108,7 +109,7 @@ const run = (
     env: { PATH: process.env['PATH'] ?? '', STUB_MODE: over.mode ?? 'ok', ...over.env },
   });
 
-const dumped = (): { argv: string[]; cwd: string; env: Record<string, string>; dotenv: string; testcase: string; report: { url: string; mode: string } } =>
+const dumped = (): { argv: string[]; cwd: string; env: Record<string, string>; dotenv: string; testcase: string; report: { url: string; mode: string }; recording: unknown } =>
   JSON.parse(fs.readFileSync(dump, 'utf8'));
 
 describe('plune automate', () => {
@@ -128,6 +129,19 @@ describe('plune automate', () => {
     // The run folder is temporary: nothing is left behind, and nothing is written into the repo.
     expect(fs.existsSync(path.dirname(d.argv[2]!))).toBe(false);
     expect(fs.readdirSync(repo)).toEqual([]);
+  });
+
+  it('hands the case recording to Cairn as recording.json in the run folder, with no new flag', async () => {
+    const recording = { schemaVersion: 1, steps: [{ action: 'Add an item to the cart', page: { route: '/cart' } }] };
+    await run({ fetch: stubFetch(200, { ...CASE, recording }) });
+    const d = dumped();
+    expect(d.recording).toEqual(recording);
+    expect(d.argv).not.toContain('--recording');
+  });
+
+  it('writes no recording.json for a case without one', async () => {
+    await run();
+    expect(dumped().recording).toBeNull();
   });
 
   it('starts Cairn with no PLUNE_ key and no value holding the token, and hides them in the .env it reads', async () => {

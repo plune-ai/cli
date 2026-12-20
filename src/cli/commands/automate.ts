@@ -86,6 +86,8 @@ export interface PlatformCaseDetail {
   expected?: string;
   /** sha256 of the case's `codeSnapshot`, when it has one: the proposal's `baseHash`. */
   codeSnapshotHash?: string;
+  /** The browser recording of the case's steps (pages, components, recorded locators), when the platform has one. */
+  recording?: unknown;
 }
 
 export interface GeneratedFile {
@@ -301,6 +303,10 @@ export async function handleAutomate(deps: AutomateDeps): Promise<AutomateResult
     fs.mkdirSync(path.join(runDir, 'testcases'), { recursive: true });
     fs.writeFileSync(path.join(runDir, 'report.json'), JSON.stringify({ url: deps.url ?? '', mode: 'design' }, null, 2));
     fs.writeFileSync(path.join(runDir, 'testcases', 'ATC-PLUNE-001.md'), caseToAtcMarkdown(detail));
+    // Cairn reads the recording from the run folder itself, so no new flag reaches an older Cairn. It checks the
+    // shape; a file it cannot read is left out there, not here.
+    if (detail.recording && typeof detail.recording === 'object' && !Array.isArray(detail.recording))
+      fs.writeFileSync(path.join(runDir, 'recording.json'), JSON.stringify(detail.recording));
 
     const dotenvSource = env['DOTENV_PATH'] ?? env['DOTENV_CONFIG_PATH'] ?? path.join(repo, '.env');
     const dotenvCopy = path.join(tmp, 'cairn.env');
