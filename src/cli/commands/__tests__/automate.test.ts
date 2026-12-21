@@ -175,6 +175,14 @@ describe('plune automate', () => {
     expect(JSON.stringify(d)).not.toContain(TOKEN);
   });
 
+  it('starts Cairn with NODE_PATH led by the repo node_modules, so a spec in the temp run folder imports what the repo installed', async () => {
+    // --validate runs the spec in the run folder, which is in the system temp directory: without this its imports find nothing.
+    await run({ env: { NODE_PATH: 'elsewhere' } });
+    expect(dumped().env['NODE_PATH']).toBe([path.join(repo, 'node_modules'), 'elsewhere'].join(path.delimiter));
+    await run();
+    expect(dumped().env['NODE_PATH']).toBe(path.join(repo, 'node_modules'));
+  });
+
   it('says Cairn is missing before it asks the platform anything', async () => {
     const f = stubFetch(200, CASE);
     await expect(run({ fetch: f, cairn: path.join(dir, 'no-cairn-here.mjs') })).rejects.toBeInstanceOf(CairnMissingError);
