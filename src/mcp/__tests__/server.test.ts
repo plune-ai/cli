@@ -10,6 +10,7 @@ import { MAX_VISIBLE_TOOLS, PLUNE_TOOLS, defaultVisibleTools, offeredTo } from '
 import { createPluneMcpServer, unsupportedClaim } from '../server.js';
 import { CREATED, REFUSAL, fakeFetch, platformAnswer, type AnswerFn } from './fixtures/platform.js';
 import { allowAll } from './fixtures/policy.js';
+import type { PermissionRule } from '../../mcp-tools/policy.js';
 import { FIXTURE_MISSION_ID } from '../../mcp-testing/__tests__/plune-budget.fixtures.js';
 
 type Era = 'legacy' | 'modern';
@@ -26,7 +27,7 @@ const MODERN_META = {
   'io.modelcontextprotocol/clientCapabilities': {},
 };
 
-async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools?: readonly string[]; enabledTools?: readonly string[]; answer?: AnswerFn } = {}) {
+async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools?: readonly string[]; enabledTools?: readonly string[]; answer?: AnswerFn; policy?: { rules: readonly PermissionRule[] } } = {}) {
   const platform = fakeFetch(opts.answer ?? (() => undefined));
   const [client, serverSide] = InMemoryTransport.createLinkedPair();
   open.push(
@@ -37,7 +38,7 @@ async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools
             token: 'plt_test',
             apiUrl: 'https://api.test',
             fetchImpl: platform.fetchImpl,
-            policy: allowAll,
+            policy: opts.policy ?? allowAll,
             version: '0.0.0-test',
             ...(opts.scope === undefined ? {} : { scope: opts.scope }),
             ...(opts.disabledTools === undefined ? {} : { disabledTools: opts.disabledTools }),
@@ -164,6 +165,21 @@ describe.each(['legacy', 'modern'] as const)('plune mcp serve, %s era', (era) =>
     expect(r.isError).toBeFalsy();
     expect(r.content).toHaveLength(1);
     expect(text(r)).toBe(JSON.stringify(r.structuredContent));
+  });
+
+  it('CLI · mcp serve · default rules: a write the gate asks about goes through when the same call comes back with its confirm value', async () => {
+    const c = await connect(era, { answer: platformAnswer, policy: { rules: [] } });
+    const args = { template: 'plain', text: 'Which test account does the owner role use?' };
+    const asked = await c.callTool('plune_question_ask', args);
+    expect(asked.structuredContent).toMatchObject({ error: { code: 'needs_confirmation' } });
+    expect(c.platform.calls).toHaveLength(0);
+    const confirm = /confirm: (plune_perm_[\w-]+)/.exec(text(asked))?.[1];
+    expect(confirm).toBeDefined();
+    const sent = await c.callTool('plune_question_ask', { ...args, confirm });
+    expect(sent.isError).toBeFalsy();
+    expect(c.platform.calls.map((call) => `${call.method} ${call.url.pathname}`)).toEqual(['POST /v1/review-items/questions']);
+    // Only the gate's confirm is let in: any other unknown key is still refused before the gate.
+    await expect(c.callTool('plune_question_ask', { ...args, confirmed: true })).resolves.toMatchObject({ isError: true });
   });
 
   it('sends X-Plune-Session on every call, the same one for the whole process', async () => {

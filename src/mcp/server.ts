@@ -58,11 +58,25 @@ const annotationsOf = (tool: PluneToolDefinition) => ({
  * A `tools/list` entry as McpServer builds it from the same registration. McpServer lists every enabled tool, and a
  * disabled one cannot be called, so the fixed list of the 2026-07-28 era is answered here instead.
  */
+/**
+ * A tool's input as a client sends it: the tool's own arguments, and the gate's `confirm`. The gate asks about a call no
+ * rule allows (a write, under the default rules) and answers it with a value to repeat the same call with; the tool runner
+ * takes that value out before it reads the arguments. The SDK checks the arguments against this schema before the
+ * tool runner runs, so a tool whose own input has no `confirm` (most writers) would refuse the repeat as an unknown key,
+ * and no write the gate asks about could ever go through. A tool with a `confirm` of its own keeps it.
+ */
+// Writers only, which is what the gate asks about under the default rules; a reader under a rule of the
+// person's own that asks about it still has no confirm in its schema - give it one here when such a rule is needed.
+const callInput = (tool: PluneToolDefinition): z.ZodObject =>
+  !tool.write || 'confirm' in tool.input.shape
+    ? tool.input
+    : tool.input.safeExtend({ confirm: z.string().min(1).optional().describe('The confirm value the preview of this same call gave') });
+
 const listed = (tool: PluneToolDefinition): Tool => ({
   name: tool.name,
   title: tool.title,
   description: tool.description,
-  inputSchema: z.toJSONSchema(tool.input, { target: 'draft-2020-12', io: 'input' }) as Tool['inputSchema'],
+  inputSchema: z.toJSONSchema(callInput(tool), { target: 'draft-2020-12', io: 'input' }) as Tool['inputSchema'],
   outputSchema: z.toJSONSchema(tool.output, { target: 'draft-2020-12', io: 'output' }) as Tool['outputSchema'],
   annotations: annotationsOf(tool),
 });
@@ -145,7 +159,7 @@ export function createPluneMcpServer(opts: PluneMcpServerOptions, era: ProtocolE
       {
         title: tool.title,
         description: tool.description,
-        inputSchema: tool.input,
+        inputSchema: callInput(tool),
         outputSchema: tool.output,
         annotations: annotationsOf(tool),
       },
