@@ -311,7 +311,11 @@ export async function handleAutomate(deps: AutomateDeps): Promise<AutomateResult
     const dotenvSource = env['DOTENV_PATH'] ?? env['DOTENV_CONFIG_PATH'] ?? path.join(repo, '.env');
     const dotenvCopy = path.join(tmp, 'cairn.env');
     fs.writeFileSync(dotenvCopy, fs.existsSync(dotenvSource) ? filteredDotenv(fs.readFileSync(dotenvSource, 'utf8'), token) : '');
-    const childEnv = { ...cairnEnv(env, token), DOTENV_PATH: dotenvCopy, DOTENV_CONFIG_PATH: dotenvCopy };
+    // The run folder is in the system temp directory: `--validate` runs the spec there, and its imports (`@playwright/test`) must
+    // resolve to what the repo installed, so the repo's node_modules leads NODE_PATH. Nothing is written into the repo.
+    const clean = cairnEnv(env, token);
+    const nodePath = [path.join(repo, 'node_modules'), clean['NODE_PATH']].filter((p) => p !== undefined && p !== '').join(path.delimiter);
+    const childEnv = { ...clean, DOTENV_PATH: dotenvCopy, DOTENV_CONFIG_PATH: dotenvCopy, NODE_PATH: nodePath };
 
     const isScript = /\.[cm]?js$/i.test(executable);
     const viaShell = process.platform === 'win32' && /\.(cmd|bat)$/i.test(executable);

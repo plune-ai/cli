@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- **`plune automate -- --validate` runs the test Cairn wrote, instead of reporting `0% green` for a test that never loaded.** Cairn validates the spec in the run folder, which `plune automate` makes in the system temp directory; there `import { test, expect } from '@playwright/test'` found no package, Playwright loaded no test, and the repair calls were spent on nothing. Cairn now starts with `NODE_PATH` led by the repo's `node_modules` (a `NODE_PATH` you set comes after it), so the spec imports what the repo installed. Nothing is written into the repo.
+
 ## [0.53.3] - 2026-12-21
 
 ### Added

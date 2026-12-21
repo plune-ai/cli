@@ -546,6 +546,9 @@ Plune knows about Cairn; Cairn does not know about Plune. Cairn starts with **no
 and no variable whose value holds your token**. It loads `.env` from its working directory, so it is
 pointed (`DOTENV_PATH`, `DOTENV_CONFIG_PATH`) at a copy of the repo's `.env` without those lines. Your
 provider keys go through as they are.
+The run folder is in the system temp directory, so Cairn also gets `NODE_PATH` led by the repo's
+`node_modules` (any `NODE_PATH` you set comes after it): a spec that `--validate` runs there imports
+`@playwright/test` and the rest from what the repo installed.
 
 The command writes nothing into your repo. The main copy of the code is the repo's: apply the diff, open
 the branch or the PR yourself or in CI. Without `--send`, **nothing is sent to the review queue**, and the
