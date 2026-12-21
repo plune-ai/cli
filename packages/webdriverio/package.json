@@ -28,7 +28,7 @@
   "devDependencies": {
     "@plune-ai/cli": "workspace:*",
     "@types/node": "^26.6.12",
-    "@wdio/cli": "9.33.1",
+    "@wdio/cli": "10.2.0",
     "@wdio/local-runner": "9.33.1",
     "@wdio/mocha-framework": "10.2.0",
     "@wdio/reporter": "10.2.0",
