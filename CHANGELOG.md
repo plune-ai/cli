@@ -11,6 +11,12 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.53.5] - 2026-12-21
+
+### Fixed
+
+- **`plune mcp serve` lets a write through once the person confirms it, under the default rules (#519).** A write no rule allows is answered with a preview and a `confirm` value to repeat the same call with. The repeat was refused before the gate saw it (`Unrecognized key: "confirm"`), because the input schema of most writers has no `confirm`, so `plune_question_ask`, `plune_mission_create`, `plune_source_add`, `plune_run_create`, `plune_results_write` and the other writers could never be sent. Every writer now takes the gate's `confirm`, over stdio and HTTP, in both protocol eras; any other unknown argument is still refused.
+
 ## [0.53.4] - 2026-12-21
 
 ### Fixed

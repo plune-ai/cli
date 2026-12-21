@@ -249,6 +249,11 @@
             "minItems": 1,
             "type": "array"
           },
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
@@ -383,6 +388,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "confirmDuplicates": {
             "description": "true: go ahead although cases or proposals from this text exist (the platform answers 409 duplicate_source first)",
             "type": "boolean"
@@ -670,6 +680,11 @@
             "minItems": 1,
             "type": "array"
           },
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
@@ -876,6 +891,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
@@ -1125,6 +1145,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "documentation": {
             "description": "Is there documentation: provided (it is among the sources), none, or unknown",
             "enum": [
@@ -1287,6 +1312,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "documentation": {
             "description": "Is there documentation: provided (it is among the sources), none, or unknown",
             "enum": [
@@ -1551,6 +1581,11 @@
             "minItems": 1,
             "type": "array"
           },
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
@@ -1727,6 +1762,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
@@ -1820,6 +1860,11 @@
               "type": "string"
             },
             "type": "object"
+          },
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
           },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
@@ -2158,6 +2203,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
@@ -2241,6 +2291,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
@@ -2350,6 +2405,11 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
           "content": {
             "additionalProperties": false,
             "properties": {
