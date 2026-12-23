@@ -32,7 +32,7 @@
     "@wdio/local-runner": "10.2.0",
     "@wdio/mocha-framework": "10.2.0",
     "@wdio/reporter": "10.2.0",
-    "tsup": "^8.0.0",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
   },
