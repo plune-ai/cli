@@ -206,6 +206,8 @@ describe('CLI · run · exit code when the run did not start', () => {
     expect(await codeOf(...flags)).toBe(2);
     expect(stderr).toContain(`\`plune run\` takes no arguments, but got: ${named}\n`);
     expect(stderr).toContain('start, finish, exec, delete, grep, report, import');
+    // The parser's error would end a real process before the hint; here `process.exit` is a stub, so both would print.
+    expect(stderr).not.toContain('too many arguments');
     expect(handleRunMock).not.toHaveBeenCalled();
   });
 
@@ -239,6 +241,7 @@ describe('CLI · every command · exit code of the option parser', () => {
     ['run import · an unknown option', ['run', 'import', 'report.xml', '--no-such-flag'], /^error: unknown option/],
     ['run import · an option value that is not a number', ['run', 'import', 'report.xml', '--timeout', 'abc'], /^error: option '--timeout <seconds>' argument 'abc' is invalid/],
     ['run import · an option value out of range', ['run', 'import', 'report.xml', '--upload-concurrency', '99'], /^error: option '--upload-concurrency <n>' argument '99' is invalid/],
+    ['run import · a second report', ['run', 'import', 'a.xml', 'b.xml'], /^error: too many arguments for 'import'/],
     ['mcp check · an unknown option', ['mcp', 'check', '--no-such-flag'], /^error: unknown option/],
     ['mcp · a subcommand the group does not have', ['mcp', 'bogus'], /^error: unknown command 'bogus'/],
     ['plan · a subcommand the group does not have', ['plan', 'bogus'], /^error: unknown command 'bogus'/],

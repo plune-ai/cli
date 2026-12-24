@@ -21,3 +21,7 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-patch
+      # commander 15 is ESM only and needs Node 22.12; the CLI bundle is CommonJS and package.json promises Node 22.0.
+      # Drop this when `engines` moves to 22.12 or later.
+      - dependency-name: commander
+        versions: [">=15"]

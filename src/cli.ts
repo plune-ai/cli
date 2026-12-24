@@ -699,6 +699,10 @@ export function createProgram(): Command {
       },
     );
 
+  // The action of `run` refuses a stray word itself, naming the subcommands; the parser's own error would hide that.
+  // After the subcommands on purpose: one created later would inherit it and drop an extra word without telling.
+  runCommand.allowExcessArguments();
+
   program
     .command('report')
     .description('Render the most recent run in a chosen format')

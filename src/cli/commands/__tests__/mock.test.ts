@@ -330,6 +330,8 @@ describe('CLI · mock · help', () => {
     let help = '';
     command.configureOutput({ writeOut: (text) => (help += text) });
     command.outputHelp();
+    // Where a line breaks is the help formatter's choice, not what this test is about.
+    help = help.replace(/\s+/g, ' ');
     expect(help).toContain('--record');
     expect(help).toContain('--target <origin>');
     expect(help).toMatch(
