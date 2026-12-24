@@ -159,3 +159,18 @@ jobs:
         run: |
           node dist/cli.cjs --version
           node -e "const m = require('./dist/index.cjs'); if (typeof m.run !== 'function') throw new Error('index.cjs did not export run()');"
+
+      # The steps above run on the newest Node 22. package.json promises 22.0, where require() of an ES module still
+      # throws, so a dependency that turned ESM only would pass everything above and break the CLI at its start.
+      - name: Setup Node.js 22.0.0, the oldest promised
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.0.0
+          package-manager-cache: false
+
+      - name: Smoke — built binary + library entry on Node.js 22.0.0
+        run: |
+          test "$(node --version)" = v22.0.0
+          node dist/cli.cjs --version
+          node dist/cli.cjs run --help > /dev/null
+          node -e "const m = require('./dist/index.cjs'); if (typeof m.run !== 'function') throw new Error('index.cjs did not export run()');"

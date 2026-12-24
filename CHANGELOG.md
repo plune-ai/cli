@@ -11,6 +11,11 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Changed
+
+- **A word a command does not take is refused, with exit 2.** `plune run import a.xml b.xml` imported `a.xml` and dropped `b.xml` without a word; it now stops with `too many arguments` before anything is read. To import several JUnit files at once, name their folder. A script that passes extra words to any command needs them removed.
+- `commander` moves from 12 to 14. The CLI still starts on Node.js 22.0, and CI now checks that on 22.0.0.
+
 ## [0.53.5] - 2026-12-21
 
 ### Fixed
