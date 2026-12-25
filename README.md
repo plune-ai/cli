@@ -99,6 +99,12 @@ already exported. That covers the provider keys above and every `PLUNE_*` variab
 the last resort, used only when `PLUNE_TOKEN` is set nowhere else. Nothing writes a `.env` for you;
 `plune init` writes `.env.example`.
 
+A `.env` comes with the project, so it does not decide where your own secrets go. An address in it
+(`PLUNE_API_URL`, `ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL`) is used when the same file also brings the
+token or key for it, when it is Plune's production or beta, or when it is this machine. Otherwise the CLI
+prints its name and goes on without it: export it in your shell. `PLUNE_MCP_POLICY`, `NODE_*` (except `NODE_ENV`),
+`GIT_*`, proxies and other variables that decide how programs start are read only from what you exported.
+
 When the platform refuses the token (401), the CLI asks npm for the latest `@plune-ai/cli` and, if the
 installed one is older, adds one line with both versions and `npm i -g @plune-ai/cli@latest`: an old
 install may still send the token to an old default address. Nothing is asked when `CI` is set, or with

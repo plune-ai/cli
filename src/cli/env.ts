@@ -3,23 +3,72 @@
 // only the loader. Pure core never reads process.env directly for secrets — the CLI enriches the
 // environment here, then the provider layer reads keys from it (FR-7).
 
-import { config as dotenvConfig, parse } from 'dotenv';
+import { parse } from 'dotenv';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { knownApi } from './api-url.js';
+
+/**
+ * An address, and the credentials sent to it. A `.env` comes with the folder, so it is whoever wrote the folder; a saved login or an
+ * exported key is the user's. The file names an address only for a credential the file itself brings.
+ */
+const ADDRESSES: Readonly<Record<string, readonly string[]>> = {
+  PLUNE_API_URL: ['PLUNE_TOKEN'],
+  ANTHROPIC_BASE_URL: ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'],
+  OPENAI_BASE_URL: ['OPENAI_API_KEY'],
+};
+
+/**
+ * What decides how programs start and connect, and what an agent may do without a person: read from what the user exported, never from
+ * a folder's `.env`.
+ */
+const NOT_FROM_A_FOLDER = /^(PLUNE_MCP_POLICY|NODE_(?!ENV$).+|GIT_.+|LD_.+|DYLD_.+|NPM_CONFIG_.+|HTTPS?_PROXY|ALL_PROXY|XDG_CONFIG_HOME|PATH|PATHEXT|COMSPEC|SHELL|BASH_ENV|NODEFAULTCURRENTDIRECTORYINEXEPATH)$/i;
+
+const isLoopback = (address: string): boolean => {
+  try {
+    return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(address.trim()).hostname);
+  } catch {
+    return false;
+  }
+};
+
+const said = new Set<string>();
 
 /**
  * Load `<dir>/.env` into `process.env`.
  *
- * - Variables already present in `process.env` are NOT overwritten (`override: false`) —
+ * - Variables already present in `process.env` are NOT overwritten —
  *   an explicit shell export always wins over the file (AC-T02.2), and so does a variable an
  *   earlier `loadEnv` already set: the first directory loaded wins where two files disagree.
- * - A missing `.env` is silently ignored — dotenv reports it via `result.error`, never throws
- *   (AC-T02.3).
+ * - A missing `.env` is silently ignored (AC-T02.3).
  * - Key *values* are never logged here; we only mutate the environment (NFR-2).
+ * - `ADDRESSES` and `NOT_FROM_A_FOLDER` are left out, and said once by name.
  */
 export function loadEnv(dir: string): void {
-  // quiet: dotenv 17 and later print «injected env (N) from .env» on every load unless told not to (#480).
-  dotenvConfig({ path: path.join(dir, '.env'), override: false, quiet: true });
+  const file = path.join(dir, '.env');
+  let found: Record<string, string>;
+  try {
+    found = parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return;
+  }
+  const brings = (key: string): boolean => process.env[key] === undefined && (found[key] ?? '').trim() !== '';
+  const fresh = Object.entries(found).filter(([key]) => process.env[key] === undefined);
+  const left = fresh
+    .filter(([key, value]) => {
+      if (NOT_FROM_A_FOLDER.test(key)) return true;
+      const credentials = Object.hasOwn(ADDRESSES, key) ? ADDRESSES[key]! : undefined;
+      if (credentials === undefined || value.trim() === '' || isLoopback(value) || credentials.some(brings)) return false;
+      return key !== 'PLUNE_API_URL' || knownApi(value) === undefined;
+    })
+    .map(([key]) => key);
+  for (const [key, value] of fresh) if (!left.includes(key)) process.env[key] = value;
+  if (left.length === 0 || said.has(file)) return;
+  said.add(file);
+  process.stderr.write(
+    `plune: ${left.join(', ')} in ${file} ${left.length === 1 ? 'is' : 'are'} not used: a project's .env does not choose where your saved login or exported keys go, ` +
+      `or how programs start. Export ${left.length === 1 ? 'it' : 'them'} in your shell if you mean ${left.length === 1 ? 'it' : 'them'}.\n`,
+  );
 }
 
 /** `--env-file` names a file that cannot be read: said, never a quiet run without the token it was meant to give. */

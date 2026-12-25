@@ -1,8 +1,8 @@
-import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { resolveApiUrl } from '../api-url.js';
 import { loadToken } from '../credentials.js';
+import { gitSync } from '../git.js';
 import {
   NotLoggedInError,
   SyncFileError,
@@ -60,7 +60,7 @@ export interface CasesDeps {
 /** `git status --porcelain -- <file>`: any line means the file is modified, added or untracked. Not a repo → clean. */
 function gitDirty(file: string): boolean {
   try {
-    const out = execFileSync('git', ['status', '--porcelain', '--', file], {
+    const out = gitSync(['status', '--porcelain', '--', file], {
       cwd: path.dirname(file),
       stdio: ['ignore', 'pipe', 'ignore'],
       encoding: 'utf8',

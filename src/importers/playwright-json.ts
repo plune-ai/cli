@@ -13,6 +13,7 @@
  */
 
 import { existsSync } from 'node:fs';
+import * as path from 'node:path';
 import {
   errorContextFields,
   failureOf,
@@ -25,6 +26,7 @@ import {
 } from '../reporter-core/failure-detail.js';
 import { resultKey } from '../reporter-core/result-key.js';
 import type { DeclaredStep, FailedAttempt, KeyRef, PendingResult, ResultStatus } from '../reporter-core/types.js';
+import { reportFolders, resolveAttachment, type MissingAttachment } from './attachments.js';
 import { traceUrlOf } from './trace-url.js';
 
 const SOURCE = 'playwright';
@@ -275,7 +277,8 @@ export function readPlaywrightJson(
 
   const report = parsed as JsonReport;
   const { config, suites } = report;
-  const rootDir = typeof config?.rootDir === 'string' ? config.rootDir : undefined;
+  // `\\\\host\\share` is not looked at: that alone makes a Windows machine talk to the host (see `resolveAttachment`).
+  const rootDir = typeof config?.rootDir === 'string' && !/^[\\/]{2}/.test(config.rootDir) ? config.rootDir : undefined;
   const buildHref = config?.metadata?.ci?.buildHref;
   // Looked up once per report. A root dir this machine does not have is another machine's run.
   const repoRoot = rootDir !== undefined && existsSync(rootDir) ? repoRootOf(rootDir) : undefined;
@@ -295,6 +298,30 @@ export function readPlaywrightJson(
     ...(ci !== undefined ? { ci } : {}),
     ...(isFailuresOnly(report, out.length) ? { failuresOnly: true as const } : {}),
   };
+}
+
+/**
+ * The files the results name, held to the report's folder and the folder the import runs in: the report may be somebody else's, and a
+ * path in it is not a leave to send any file of this machine. Playwright writes absolute paths, often beside the report's folder, so
+ * that folder alone would lose real files. A file that is not there stays, as before: the upload counts it.
+ */
+export function holdFiles(results: PendingResult[], file: string, missing: MissingAttachment[], cwd: string = process.cwd()): PendingResult[] {
+  const folders = [reportFolders(file), reportFolders(path.join(cwd, 'report'))];
+  return results.map((r) => {
+    if (r.files === undefined) return r;
+    const files = r.files.filter((f) => {
+      if (f.path === undefined) return true;
+      const ref = f.path;
+      // A hidden file (`.env`, `.npmrc`) is no attachment: Playwright names the ones it writes after the test and a hash.
+      const outside = path.basename(ref).startsWith('.') || folders.every(({ real, lexical }) => {
+        const found = resolveAttachment(real, ref, lexical);
+        return 'why' in found && found.why === 'outside';
+      });
+      if (outside) missing.push({ title: r.title ?? '', path: ref, ...(r.resultKey !== undefined ? { resultKey: r.resultKey } : {}) });
+      return !outside;
+    });
+    return { ...r, files };
+  });
 }
 
 /**

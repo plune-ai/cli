@@ -11,6 +11,12 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Security
+
+- **A project's `.env` no longer chooses where a saved login or an exported key is sent.** `PLUNE_API_URL`, `ANTHROPIC_BASE_URL` and `OPENAI_BASE_URL` from a `.env` found in the project are used only with a token or key from the same file, for Plune's production or beta, or for this machine. `PLUNE_MCP_POLICY`, `NODE_*` (except `NODE_ENV`), `GIT_*` and proxy variables are read only from what is exported. The CLI prints the names it left out; export them if you mean them.
+- `plune run import` of a Playwright JSON report sends only files from the report's folder and the current folder, and no hidden files. A path to anywhere else is listed as «attachment not found».
+- On Windows, `git` is no longer looked for in the project's own folder.
+
 ### Changed
 
 - **A word a command does not take is refused, with exit 2.** `plune run import a.xml b.xml` imported `a.xml` and dropped `b.xml` without a word; it now stops with `too many arguments` before anything is read. To import several JUnit files at once, name their folder. A script that passes extra words to any command needs them removed.

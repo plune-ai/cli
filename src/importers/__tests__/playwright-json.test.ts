@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { readReport } from '../index.js';
 import { readPlaywrightJson, looksLikePlaywrightJson, JsonReportError } from '../playwright-json.js';
 
 /**
@@ -527,5 +528,39 @@ describe('CLI · run import · Playwright JSON · what a parse error may print',
     }
     expect(message).toMatch(/not JSON/);
     expect(message.split('\n').some((l) => l.startsWith('::'))).toBe(false);
+  });
+});
+
+describe('a report somebody else wrote names files of this machine', () => {
+  let home: string;
+  beforeEach(() => {
+    home = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-json-files-'));
+  });
+  afterEach(() => fs.rmSync(home, { recursive: true, force: true }));
+
+  const read = (paths: string[]) => {
+    const report = path.join(home, 'reports', 'report.json');
+    fs.mkdirSync(path.dirname(report), { recursive: true });
+    const attachments = paths.map((p, i) => ({ name: `a${i}`, contentType: 'text/plain', path: p }));
+    const source = JSON.stringify({ config: {}, suites: [{ title: 'a.spec.ts', file: 'a.spec.ts', specs: [{ title: 't', file: 'a.spec.ts', line: 1, tests: [{ id: 'i', results: [{ status: 'passed', retry: 0, attachments }] }] }] }] });
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(home, 'project'));
+    try {
+      const { results, missing } = readReport(source, report);
+      return { files: (results[0]!.files ?? []).map((f) => f.path), missing: missing.map((m) => m.path) };
+    } finally {
+      cwd.mockRestore();
+    }
+  };
+
+  it('keeps the files of the report folder and of the current folder, and lists every other as not found', () => {
+    const put = (...at: string[]): string => {
+      const file = path.join(home, ...at);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, 'x');
+      return file;
+    };
+    const kept = [put('reports', 'data', 'a.txt'), put('project', 'test-results', 'b.txt')];
+    const refused = [put('secret.txt'), put('project', '.env'), '\\\\elsewhere.test\\share\\x.txt', '//elsewhere.test/share/x.txt', path.join(home, 'project', '..', 'secret.txt')];
+    expect(read([...kept, ...refused])).toEqual({ files: kept, missing: refused });
   });
 });

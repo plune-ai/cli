@@ -45,7 +45,7 @@ export function resolveApiUrl(explicit?: string): string {
  * host are the deployment they reach. An address that cannot be read is neither, and never a throw: this
  * runs while an error is being written.
  */
-function knownApi(apiUrl: string): string | undefined {
+export function knownApi(apiUrl: string): string | undefined {
   try {
     const origin = new URL(apiUrl.trim()).origin;
     return DASHBOARDS.has(origin) ? origin : undefined;
