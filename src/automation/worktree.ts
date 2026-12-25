@@ -9,9 +9,9 @@
 //   in the worktree, which nobody pushes without saying so (`pushTaskBranch`).
 // - Cleanup removes the worktree only when nothing would be lost; otherwise it keeps it and says why.
 
-import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { GitConfigRefusedError, gitSync } from '../cli/git.js';
 
 /** The worktree was not made, a write was refused, or a push was not confirmed; the message says why. (exit 2) */
 export class WorktreeRefusedError extends Error {
@@ -56,13 +56,14 @@ export interface CleanupResult {
 /** Raw stdout of git, kept as it is (a diff ends with its newline). */
 function gitRaw(cwd: string, args: string[]): string {
   try {
-    return execFileSync('git', ['-c', 'core.quotePath=false', ...args], {
+    return gitSync(['-c', 'core.quotePath=false', ...args], {
       cwd,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
       maxBuffer: 64 * 1024 * 1024,
     });
   } catch (err) {
+    if (err instanceof GitConfigRefusedError) throw new WorktreeRefusedError(err.message);
     const stderr = (err as { stderr?: string }).stderr?.toString().trim();
     throw new WorktreeRefusedError(`git ${args.join(' ')} failed${stderr ? `: ${stderr}` : ''}`);
   }

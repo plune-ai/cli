@@ -13,10 +13,12 @@ import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { GitConfigRefusedError, gitSync } from '../cli/git.js';
 import { readJUnit } from '../importers/junit.js';
 import { maskCredentials } from '../reporter-core/code-snapshot.js';
 import type { PlatformClient } from '../reporter-core/client.js';
 import { resolveInWorktree, taskWorktreeDefault } from './worktree.js';
+import { systemProgram } from '../util/system-program.js';
 
 /** The platform's `AutomationRunConfig`: the fields this reads. */
 export interface RunConfig {
@@ -70,7 +72,7 @@ export interface Bounded {
 /** Stop `pid` and every process under it. */
 export function killTree(pid: number): void {
   try {
-    if (process.platform === 'win32') execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
+    if (process.platform === 'win32') execFileSync(systemProgram('taskkill.exe'), ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
     else process.kill(-pid, 'SIGKILL');
   } catch {
     // Gone already.
@@ -148,7 +150,7 @@ const TEST_FILE = /\.(?:spec|test)\.[cm]?[jt]sx?$/;
 
 /** sha256 of each test file git tracks in the worktree: under `tests/`, or named `*.spec.*` / `*.test.*`. */
 export function hashTestFiles(worktree: string): Map<string, string> {
-  const listed = execFileSync('git', ['-c', 'core.quotePath=false', 'ls-files', '-z'], { cwd: worktree, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const listed = gitSync(['-c', 'core.quotePath=false', 'ls-files', '-z'], { cwd: worktree, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const hashes = new Map<string, string>();
   for (const rel of listed.split('\0')) {
     if (rel === '' || !(rel.startsWith('tests/') || TEST_FILE.test(rel))) continue;
@@ -251,8 +253,9 @@ export async function handleAutomationRun(deps: AutomationRunDeps): Promise<Auto
   const own = `automation/${taskId}`;
   let branch: string;
   try {
-    branch = execFileSync('git', ['branch', '--show-current'], { cwd: worktree, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
+    branch = gitSync(['branch', '--show-current'], { cwd: worktree, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch (err) {
+    if (err instanceof GitConfigRefusedError) throw new AutomationRunRefusedError(err.message);
     throw new AutomationRunRefusedError(`${worktree} is not a git worktree: task ${taskId} runs only in its own (${own}).`);
   }
   if (branch !== own)

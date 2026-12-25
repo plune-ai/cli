@@ -190,9 +190,11 @@ async function importReport(
   file: string,
   env: Record<string, string>,
   format: 'playwright-json' | 'junit' = 'playwright-json',
+  project?: string,
 ): Promise<Received[]> {
   const platform = await stub(false);
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-import-'));
+  // A folder of nobody's, so that nothing of this repository is read - or the project the tests ran in, whose files the import may send.
+  const cwd = project ?? fs.mkdtempSync(path.join(os.tmpdir(), 'plune-import-'));
   try {
     await new Promise<void>((resolve, reject) => {
       const child = spawn(process.execPath, [cli, 'run', 'import', file, '--format', format], {
@@ -207,7 +209,7 @@ async function importReport(
     return platform.received;
   } finally {
     platform.close();
-    fs.rmSync(cwd, { recursive: true, force: true });
+    if (project === undefined) fs.rmSync(cwd, { recursive: true, force: true });
   }
 }
 
@@ -409,13 +411,15 @@ describe('a JSON and a log a test kept reach its result', () => {
   const LOG = 'GET /cart 200 привіт\nGET /cart/pay 402\n';
   let live: FixtureRun;
   let imported: Received[] = [];
+  let elsewhere: Received[] = [];
 
   beforeAll(async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-texts-'));
     const report = path.join(dir, 'report.json');
     try {
       live = await runFixture(false, [], { PLUNE_TEST_DIR: './texts', PLUNE_JSON_REPORT: report });
-      imported = await importReport(report, {});
+      imported = await importReport(report, {}, 'playwright-json', fixture);
+      elsewhere = await importReport(report, {});
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
@@ -449,6 +453,10 @@ describe('a JSON and a log a test kept reach its result', () => {
 
   it('plune run import of the JSON report of the same run uploads the same two, and not the long one', () => {
     expect(uploadsOf(imported)).toEqual(BOTH);
+  });
+
+  it('run from a folder that is not the project, it sends what the report holds and no file of this machine it names', () => {
+    expect(uploadsOf(elsewhere)).toEqual([BOTH[0]]);
   });
 });
 

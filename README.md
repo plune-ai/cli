@@ -99,6 +99,14 @@ already exported. That covers the provider keys above and every `PLUNE_*` variab
 the last resort, used only when `PLUNE_TOKEN` is set nowhere else. Nothing writes a `.env` for you;
 `plune init` writes `.env.example`.
 
+A `.env` comes with the project, so it does not decide where your own secrets go. An address in it
+(`PLUNE_API_URL`, `ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL`) is used when the same file also brings the
+token or key for it, when it is Plune's production or beta, or when it is this machine. For `plune login`,
+which takes the token from you, only the last two count. A file it names (`PLUNE_FALLBACK`, `PLUNE_IDS_FILE`)
+must lie in the same folder. Otherwise the CLI prints the name of the variable and goes on without it: export it
+in your shell. `PLUNE_MCP_POLICY`, `NODE_*` (except `NODE_ENV`),
+`GIT_*`, proxies and other variables that decide how programs start are read only from what you exported.
+
 When the platform refuses the token (401), the CLI asks npm for the latest `@plune-ai/cli` and, if the
 installed one is older, adds one line with both versions and `npm i -g @plune-ai/cli@latest`: an old
 install may still send the token to an old default address. Nothing is asked when `CI` is set, or with
@@ -432,7 +440,9 @@ Imported 120 results · 34 files uploaded · 2 files not found
 
 A CI step that should go red for it passes `--fail-on-missing-attachments`: exit code 1, with the
 results already sent. A path that leaves the folder of the report (`../../etc/passwd`, an absolute path
-elsewhere, a link that points outside) is refused with the same line, and the file is never read.
+elsewhere, a link that points outside) is refused with the same line, and the file is never read. So is a
+hidden file (`.env`), a file of a hidden folder below the report's (`.git/config`; pictures, videos and
+Playwright's own `trace.zip` are taken), and a private key (`id_rsa`, `*.pem`, `*.key`, `*.p12`, `*.kdbx`…).
 Console output kept per suite rather than per test (`jest-junit`) names no test, so nothing is read from it.
 For Jest, use Allure below.
 

@@ -3270,3 +3270,22 @@ describe('a token refused by production', () => {
     }
   });
 });
+
+describe('the fallback file nobody named', () => {
+  it('is not written through a link that leads out of the folder: the run is refused before anything is sent', async () => {
+    fs.mkdirSync(path.join(dir, 'project'));
+    fs.mkdirSync(path.join(dir, 'outside'));
+    fs.symlinkSync(path.join(dir, 'outside'), path.join(dir, 'project', '.plune'), 'junction');
+    vi.stubEnv('PLUNE_FALLBACK', '');
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(dir, 'project'));
+    const fetchImpl = vi.fn().mockRejectedValue(new Error('offline'));
+    try {
+      await expect((async () => startRun({ token: TOKEN, fetchImpl, log: () => {} }))()).rejects.toThrow(/PLUNE_FALLBACK/);
+      expect(fetchImpl).not.toHaveBeenCalled();
+      await startRun({ token: TOKEN, fetchImpl, log: () => {}, fallbackPath: path.join(dir, 'outside', 'mine.jsonl') });
+    } finally {
+      cwd.mockRestore();
+      vi.unstubAllEnvs();
+    }
+  });
+});

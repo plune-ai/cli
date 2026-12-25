@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -106,6 +107,18 @@ describe('handlePull', () => {
     expect(readFileSync(join(tmp, 'plune', 'cases.md'), 'utf8')).toBe('edited by hand');
     await handlePull({ ...deps, force: true });
     expect(readFileSync(join(tmp, 'plune', 'cases.md'), 'utf8')).toBe(DOC);
+  });
+
+  it('does not take a file for clean when git was not run because of the repository’s config', async () => {
+    mkdirSync(join(tmp, 'plune'), { recursive: true });
+    writeFileSync(join(tmp, 'plune', 'cases.md'), 'edited by hand');
+    execFileSync('git', ['init', '--quiet'], { cwd: tmp });
+    execFileSync('git', ['config', 'remote.origin.uploadpack', './x'], { cwd: tmp });
+    const { fn, calls } = stubFetch(200, DOC, markdown);
+    const err = await handlePull({ cwd: tmp, apiUrl: 'https://api.test', loadToken: () => TOKEN, fetchImpl: fn }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(SyncFileError);
+    expect((err as Error).message).toContain('remote.origin.uploadpack');
+    expect(calls).toHaveLength(0);
   });
 
   it('a file git does not know is not dirty: absent file → no guard, clean file → written', async () => {

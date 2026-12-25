@@ -15,7 +15,7 @@ import type { PendingResult } from '../reporter-core/types.js';
 import { AllureReportError, RESULT, isFolder, namesIn, readAllure } from './allure.js';
 import type { MissingAttachment } from './attachments.js';
 import { looksLikeJUnit, readJUnit } from './junit.js';
-import { JsonReportError, looksLikePlaywrightJson, readPlaywrightJson } from './playwright-json.js';
+import { holdFiles, JsonReportError, looksLikePlaywrightJson, readPlaywrightJson } from './playwright-json.js';
 import { isK6Summary, readK6 } from './k6.js';
 import { isLighthouseReport, readLighthouse } from './lighthouse.js';
 import { looksLikeE2eReport, readE2eReport, type E2eUsage } from './e2e-report.js';
@@ -169,6 +169,6 @@ export function readReport(
   if (chosen === 'lighthouse') {
     return { format: chosen, results: readLighthouse(source, file, options.minScores), missing, notes };
   }
-  // A Playwright JSON report names its files itself; nothing in it can be announced and then absent.
-  return { format: chosen, ...readPlaywrightJson(source, file, notes), missing, notes };
+  const read = readPlaywrightJson(source, file, notes);
+  return { format: chosen, ...read, results: holdFiles(read.results, file, missing), missing, notes };
 }

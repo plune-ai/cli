@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { readReport } from '../index.js';
 import { readPlaywrightJson, looksLikePlaywrightJson, JsonReportError } from '../playwright-json.js';
 
 /**
@@ -527,5 +528,108 @@ describe('CLI · run import · Playwright JSON · what a parse error may print',
     }
     expect(message).toMatch(/not JSON/);
     expect(message.split('\n').some((l) => l.startsWith('::'))).toBe(false);
+  });
+});
+
+describe('a report somebody else wrote names files of this machine', () => {
+  let home: string;
+  beforeEach(() => {
+    home = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-json-files-'));
+  });
+  afterEach(() => fs.rmSync(home, { recursive: true, force: true }));
+
+  const read = (paths: string[], spec: { file: string; rootDir?: string } = { file: 'a.spec.ts' }, folder = 'reports') => {
+    const report = path.join(home, folder, 'report.json');
+    fs.mkdirSync(path.dirname(report), { recursive: true });
+    const attachments = paths.map((p, i) => ({ name: `a${i}`, contentType: 'text/plain', path: p }));
+    const source = JSON.stringify({ config: { rootDir: spec.rootDir }, suites: [{ title: 'a.spec.ts', file: spec.file, specs: [{ title: 't', file: spec.file, line: 1, tests: [{ id: 'i', results: [{ status: 'passed', retry: 0, attachments }] }] }] }] });
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(home, 'project'));
+    try {
+      const { results, missing } = readReport(source, report);
+      return { files: (results[0]!.files ?? []).map((f) => f.path), missing: missing.map((m) => m.path), code: results[0]!.codeAt?.file };
+    } finally {
+      cwd.mockRestore();
+    }
+  };
+
+  const put = (...at: string[]): string => {
+    const file = path.join(home, ...at);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, 'x');
+    return fs.realpathSync(file);
+  };
+
+  it('keeps the files of the report folder and of the current folder, and lists every other as not found', () => {
+    const kept = [put('reports', 'data', 'a.txt'), put('project', 'test-results', 'b.txt')];
+    const refused = [put('secret.txt'), put('project', '.env'), '\\\\elsewhere.test\\share\\x.txt', '//elsewhere.test/share/x.txt', path.join(home, 'project', '..', 'secret.txt')];
+    expect(read([...kept, ...refused])).toMatchObject({ files: kept, missing: refused });
+  });
+
+  it('refuses a hidden folder, and a link that leads out of the folder or to a hidden file', () => {
+    const shot = put('project', '.playwright', 'out', 'shot.png');
+    const refused = [put('project', '.git', 'config'), put('project', '.aws', 'credentials'), path.join('link', 'id_rsa')];
+    put('project', '.env');
+    put('outside', 'id_rsa');
+    fs.symlinkSync(path.join(home, 'outside'), path.join(home, 'project', 'link'), 'junction');
+    try {
+      fs.symlinkSync(path.join(home, 'project', '.env'), path.join(home, 'project', 'notes.txt'), 'file');
+      refused.push('notes.txt');
+    } catch {
+      // Windows lets only some people make a link to a file.
+    }
+    expect(read([shot, ...refused])).toMatchObject({ files: [shot], missing: refused });
+  });
+
+  it('gives the upload the file that was checked: a relative path is read from the current folder', () => {
+    const file = put('project', 'test-results', 'b.txt');
+    expect(read([path.join('test-results', 'b.txt')])).toMatchObject({ files: [file], missing: [] });
+  });
+
+  it('refuses private keys by their usual names, and a hidden folder’s files that are not test output', () => {
+    const keys = ['id_rsa', 'id_ed25519', 'ID_ECDSA', 'server.pem', 'tls.key', 'cert.p12', 'cert.pfx', 'putty.ppk', 'all.kdbx'].map((name) => put('project', name));
+    const refused = [...keys, put('project', '.ssh', 'backup.zip'), put('project', '.aws', 'dump.md'), put('project', '.config', 'x.txt')];
+    const kept = [put('project', '.playwright', 'trace.zip'), put('project', '.playwright', 'trace-1.zip'), put('project', '.playwright', 'error-context.md'), put('project', 'data.zip')];
+    expect(read([...kept, ...refused])).toMatchObject({ files: kept, missing: refused });
+  });
+
+  it('keeps a file at the root of the repository the import runs in, though it runs in a package of it', () => {
+    fs.mkdirSync(path.join(home, '.git'));
+    const shot = put('test-results', 'shot.png');
+    expect(read([shot])).toMatchObject({ files: [shot], missing: [] });
+  });
+
+  it('does not take the home folder for the repository of a project in it', () => {
+    fs.mkdirSync(path.join(home, '.git'));
+    const file = put('Documents', 'taxes.pdf');
+    vi.stubEnv('HOME', home);
+    vi.stubEnv('USERPROFILE', home);
+    try {
+      expect(read([file])).toMatchObject({ files: [], missing: [file] });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('keeps files and code named through a link when the report is opened by its real path', () => {
+    const shot = put('project', 'test-results', 'shot.png');
+    put('project', 'own.spec.ts');
+    fs.symlinkSync(path.join(home, 'project'), path.join(home, 'alias'), 'junction');
+    const got = read([path.join(home, 'alias', 'test-results', 'shot.png')], { file: 'own.spec.ts', rootDir: path.join(home, 'alias') });
+    expect(got).toMatchObject({ files: [shot], missing: [] });
+    expect(got.code).toContain('own.spec.ts');
+  });
+
+  it('keeps any file of a hidden folder the report itself lies in', () => {
+    const kept = [put('project', '.results', 'out', 'log.txt'), put('project', '.results', 'out', 'net.har')];
+    const refused = [put('project', '.results', '.env'), put('project', '.other', 'log.txt')];
+    expect(read([...kept, ...refused], undefined, path.join('project', '.results', 'json'))).toMatchObject({ files: kept, missing: refused });
+  });
+
+  it('reads the code of a test only from the repository, the current folder and the report’s', () => {
+    const own = put('project', 'tests', 'own.spec.ts');
+    const strange = put('elsewhere', 'keys.ts');
+    expect(read([], { file: 'own.spec.ts', rootDir: path.dirname(own) }).code).toBe(`${path.dirname(own)}/own.spec.ts`);
+    expect(read([], { file: 'keys.ts', rootDir: path.dirname(strange) }).code).toBeUndefined();
+    expect(read([], { file: '//elsewhere.test/share/x.ts' }).code).toBeUndefined();
   });
 });

@@ -12,7 +12,9 @@
  * are the same two the adapter builds, from the same fields.
  */
 
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
+import { homedir } from 'node:os';
+import * as path from 'node:path';
 import {
   errorContextFields,
   failureOf,
@@ -25,6 +27,8 @@ import {
 } from '../reporter-core/failure-detail.js';
 import { resultKey } from '../reporter-core/result-key.js';
 import type { DeclaredStep, FailedAttempt, KeyRef, PendingResult, ResultStatus } from '../reporter-core/types.js';
+import { reportFolders, resolveAttachment, type MissingAttachment, type NotFoundWhy } from './attachments.js';
+import { landsInside } from '../cli/inside.js';
 import { traceUrlOf } from './trace-url.js';
 
 const SOURCE = 'playwright';
@@ -275,7 +279,8 @@ export function readPlaywrightJson(
 
   const report = parsed as JsonReport;
   const { config, suites } = report;
-  const rootDir = typeof config?.rootDir === 'string' ? config.rootDir : undefined;
+  // `\\\\host\\share` is not looked at: that alone makes a Windows machine talk to the host (see `resolveAttachment`).
+  const rootDir = typeof config?.rootDir === 'string' && !/^[\\/]{2}/.test(config.rootDir) ? config.rootDir : undefined;
   const buildHref = config?.metadata?.ci?.buildHref;
   // Looked up once per report. A root dir this machine does not have is another machine's run.
   const repoRoot = rootDir !== undefined && existsSync(rootDir) ? repoRootOf(rootDir) : undefined;
@@ -295,6 +300,55 @@ export function readPlaywrightJson(
     ...(ci !== undefined ? { ci } : {}),
     ...(isFailuresOnly(report, out.length) ? { failuresOnly: true as const } : {}),
   };
+}
+
+type Held = { file: string } | { why: NotFoundWhy };
+
+/** Where a path of the report leads, read once as the upload reads it: from the folder the import runs in. */
+function heldBy(folders: readonly { real: string; lexical: string }[], ref: string, cwd: string): Held {
+  if (/^[\\/]{2}/.test(ref) || ref.includes('\0')) return { why: 'outside' };
+  let at = path.resolve(cwd, ref);
+  try {
+    // Playwright writes absolute paths, and they may go through a link to the folder that was opened by its real path.
+    at = realpathSync(at);
+  } catch {
+    // Not there: judged as it is written.
+  }
+  let why: NotFoundWhy = 'outside';
+  for (const { real, lexical } of folders) {
+    const found = resolveAttachment(real, at, lexical, folders[0]!.real);
+    if ('file' in found) return found;
+    if (found.why !== 'outside') why = found.why;
+  }
+  return { why };
+}
+
+/**
+ * The files the results name, held to the report's folder, the folder the import runs in and its repository: the report may be somebody
+ * else's, and a path in it is not a leave to send any file of this machine. Playwright writes absolute paths, often beside the report's
+ * folder or at the root of a monorepo, so that folder alone would lose real files. A file that is not there stays, as before: the upload
+ * counts it.
+ */
+export function holdFiles(results: PendingResult[], file: string, missing: MissingAttachment[], cwd: string = process.cwd()): PendingResult[] {
+  const root = repoRootOf(cwd);
+  // A home folder kept in git is not the repository of what was unpacked in it.
+  const roots = root === undefined || landsInside(root, homedir()) ? [cwd] : [cwd, root];
+  const folders = [reportFolders(file), ...roots.map((r) => reportFolders(path.join(r, 'report')))];
+  return results.map((read) => {
+    const { codeAt, ...rest } = read;
+    const code = codeAt === undefined ? undefined : heldBy(folders, codeAt.file, cwd);
+    const r: PendingResult = code !== undefined && ('file' in code || code.why === 'hidden') ? read : rest;
+    if (r.files === undefined) return r;
+    const files = r.files.flatMap((f) => {
+      if (f.path === undefined) return [f];
+      const found = heldBy(folders, f.path, cwd);
+      if ('file' in found) return [{ ...f, path: found.file }];
+      if (found.why === 'absent' && !existsSync(path.resolve(cwd, f.path))) return [f];
+      missing.push({ title: r.title ?? '', path: f.path, ...(r.resultKey !== undefined ? { resultKey: r.resultKey } : {}) });
+      return [];
+    });
+    return { ...r, files };
+  });
 }
 
 /**

@@ -347,7 +347,7 @@ line of its own (to `system-out` or `system-err`) has that file uploaded to its 
 the folder of the report. A file that is not there is named in the output, always, and counted in the last
 line (`Imported 120 results · 34 files uploaded · 2 files not found`); the import still succeeds. Pass
 `--fail-on-missing-attachments` to exit 1 in that case, with the results already sent. A path outside the
-folder of the report is refused the same way and never read. Examples for pytest and Java are in the README.
+folder of the report, a hidden file and a private key are refused the same way and never read. Examples for pytest and Java are in the README.
 
 **`import` reads an Allure `allure-results` folder.** Give it the folder instead of a file
 (`plune run import allure-results`; `--format allure` is the same). A folder is Allure when a `*-result.json` is

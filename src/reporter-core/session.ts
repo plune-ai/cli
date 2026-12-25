@@ -10,6 +10,7 @@ import { isTextType, mediaTypeOf, printable, TEXT_TYPES } from './failure-detail
 import { BATCH_PIPELINES, BUCKET_CODES, DIRECT_BATCH_BYTES, FILES_BATCH_MAX, sha256Bytes, sha256File, type BatchVerdict } from './files-batch.js';
 import { appendBatch, DEFAULT_FALLBACK_PATH, type DeferredResult } from './fallback.js';
 import { credentialsIn, snapshotAt } from './code-snapshot.js';
+import { landsInside } from '../cli/inside.js';
 import type {
   CodeSkip,
   DiscoveredTest,
@@ -980,6 +981,9 @@ export async function startRun(
 
   const log = cfg.log ?? ((line: string) => void process.stderr.write(`${line}\n`));
   const fallbackPath = cfg.fallbackPath ?? DEFAULT_FALLBACK_PATH;
+  // The folder may be somebody else's, and a link in it would have the results of its tests written to any file of this machine.
+  if (cfg.fallbackPath === undefined && !landsInside(process.cwd(), fallbackPath))
+    throw new Error(`${fallbackPath} is a link that leads out of this folder, so unsent results are not written there - nothing was sent. Set PLUNE_FALLBACK to the file you want.`);
   const externalKey = cfg.externalKey ?? null;
   /** Made once, and written on every line this session defers: what tells `plune run report` that they are one run's (cli#45). */
   const sessionMarker = randomUUID();

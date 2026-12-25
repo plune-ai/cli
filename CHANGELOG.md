@@ -11,6 +11,18 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-25
+
+### Security
+
+- **A project's `.env` no longer chooses where a saved login or an exported key is sent.** `PLUNE_API_URL`, `ANTHROPIC_BASE_URL` and `OPENAI_BASE_URL` from a `.env` found in the project are used only with a token or key from the same file (and nothing that would go to that address exported: a key, an organisation or project id, custom headers), for Plune's production or beta, or for this machine. `PLUNE_MCP_POLICY`, `NODE_*` (except `NODE_ENV`), `GIT_*`, `SSH_*`, the home and temporary folders and proxy variables are read only from what is exported. The CLI prints the names it left out; export them if you mean them.
+- **`plune login` does not send the token you give it to an address from a project's `.env`,** unless that is Plune's production or beta or this machine. It names the address it left out. To log in to your own copy of Plune, export `PLUNE_API_URL` or put it in the file you pass with `--env-file`.
+- A variable of a project's `.env` that names a file (`PLUNE_FALLBACK`, `PLUNE_IDS_FILE`, `PLUNE_MOCK_SCRIPT`, `DOTENV_PATH`, `DOTENV_CONFIG_PATH`) is used only when the file lies in that folder, links followed. The default `.plune/pending-results.jsonl` is not written through a link that leads out of the current folder. An exported variable works as before.
+- **`git` is started without the programs a repository's own config or hooks name:** file monitors, hooks, filters, diff and signing programs, credential helpers and SSH commands. What you set in your global config still applies. A few settings cannot be switched off from outside (`remote.<name>.uploadpack` and `receivepack`, `core.gitProxy`); with one of those the command stops and names it. This needs git 2.26 or newer.
+- **`plune run import` never sends a hidden file, a file of a hidden folder or a private key** (`id_rsa`, `*.pem`, `*.key` and the like), whatever the format of the report. Screenshots, videos, `trace.zip` and `error-context.md` in a hidden folder are still sent, and so is any other file of a hidden folder that holds the report itself.
+- `plune run import` of a Playwright JSON report sends only files from the report's folder, the current folder and the repository the import runs in, and reads a test's code only from there. A path to anywhere else is listed as «attachment not found».
+- On Windows, `git`, `taskkill` and `powershell` are no longer looked for in the project's own folder.
+
 ### Changed
 
 - **A word a command does not take is refused, with exit 2.** `plune run import a.xml b.xml` imported `a.xml` and dropped `b.xml` without a word; it now stops with `too many arguments` before anything is read. To import several JUnit files at once, name their folder. A script that passes extra words to any command needs them removed.

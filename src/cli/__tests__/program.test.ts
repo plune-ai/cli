@@ -162,7 +162,7 @@ describe('.env auto-load (AC-T02.1)', () => {
   it('loads .env from the resolved config directory before handleRun', async () => {
     const cfg = path.join('some', 'nested', 'plune.yaml');
     await createProgram().parseAsync(['node', 'plune', '-c', cfg, 'run']);
-    expect(loadEnvMock).toHaveBeenCalledWith(path.resolve('some', 'nested'));
+    expect(loadEnvMock).toHaveBeenCalledWith(path.resolve('some', 'nested'), false);
     // loadEnv must run BEFORE handleRun (provider reads keys from process.env).
     expect(loadEnvMock.mock.invocationCallOrder[0]!).toBeLessThan(
       handleRunMock.mock.invocationCallOrder[0]!,
@@ -171,7 +171,7 @@ describe('.env auto-load (AC-T02.1)', () => {
 
   it('loads .env from cwd when no -c is given', async () => {
     await createProgram().parseAsync(['node', 'plune', 'run']);
-    expect(loadEnvMock).toHaveBeenCalledWith(process.cwd());
+    expect(loadEnvMock).toHaveBeenCalledWith(process.cwd(), false);
   });
 });
 

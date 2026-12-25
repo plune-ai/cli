@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
+import { systemProgram } from '../../util/system-program.js';
 
 // Everything about ending server processes lives here, so the way it is done can be replaced in one file.
 //
@@ -39,7 +40,7 @@ const WINDOWS_TABLE =
 function processTable(): Proc[] {
   if (process.platform === 'win32') {
     const out = spawnSync(
-      'powershell.exe',
+      systemProgram('WindowsPowerShell', 'v1.0', 'powershell.exe'),
       ['-NoProfile', '-NonInteractive', '-Command', WINDOWS_TABLE],
       {
         encoding: 'utf8',

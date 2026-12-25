@@ -502,6 +502,32 @@ describe('CLI · run import · JUnit · the summary line is for JUnit', () => {
   });
 });
 
+describe('CLI · run import · a report names a hidden file or a key', () => {
+  it('JUnit: listed as not found, and nothing of it is sent', async () => {
+    const refused = ['.env', '.git/config', 'id_rsa', 'tls.key', '.ssh/backup.zip'];
+    const report = lay(path.join(dir, 'ci'), suite([['nosy', [...refused, 'a.png'].map(mark)]]), ['a.png']);
+    for (const name of refused) {
+      fs.mkdirSync(path.dirname(path.join(dir, 'ci', name)), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'ci', name), 'SECRET');
+    }
+
+    const out = await importIt(report);
+
+    expect(putNames()).toEqual(['a.png']);
+    expect(notFound(out)).toHaveLength(refused.length);
+  });
+
+  it('every format asks resolveAttachment, and it says «hidden»', () => {
+    const base = fs.realpathSync(dir);
+    fs.writeFileSync(path.join(base, '.env'), 'x');
+    expect(resolveAttachment(base, '.env')).toEqual({ why: 'hidden' });
+    if (process.platform !== 'win32') return;
+    // Another spelling of the same file on Windows.
+    fs.writeFileSync(path.join(base, 'id_rsa'), 'x');
+    expect(resolveAttachment(base, 'id_rsa::$DATA')).toEqual({ why: 'hidden' });
+  });
+});
+
 describe('CLI · run import · JUnit · resolveAttachment says why a path is not a file', () => {
   it('a file, an absent path, a folder, and a path that leaves the folder', () => {
     const base = fs.realpathSync(fs.mkdtempSync(path.join(dir, 'r-')));
