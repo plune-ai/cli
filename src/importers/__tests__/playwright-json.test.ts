@@ -538,8 +538,8 @@ describe('a report somebody else wrote names files of this machine', () => {
   });
   afterEach(() => fs.rmSync(home, { recursive: true, force: true }));
 
-  const read = (paths: string[], spec: { file: string; rootDir?: string } = { file: 'a.spec.ts' }) => {
-    const report = path.join(home, 'reports', 'report.json');
+  const read = (paths: string[], spec: { file: string; rootDir?: string } = { file: 'a.spec.ts' }, folder = 'reports') => {
+    const report = path.join(home, folder, 'report.json');
     fs.mkdirSync(path.dirname(report), { recursive: true });
     const attachments = paths.map((p, i) => ({ name: `a${i}`, contentType: 'text/plain', path: p }));
     const source = JSON.stringify({ config: { rootDir: spec.rootDir }, suites: [{ title: 'a.spec.ts', file: spec.file, specs: [{ title: 't', file: spec.file, line: 1, tests: [{ id: 'i', results: [{ status: 'passed', retry: 0, attachments }] }] }] }] });
@@ -583,6 +583,46 @@ describe('a report somebody else wrote names files of this machine', () => {
   it('gives the upload the file that was checked: a relative path is read from the current folder', () => {
     const file = put('project', 'test-results', 'b.txt');
     expect(read([path.join('test-results', 'b.txt')])).toMatchObject({ files: [file], missing: [] });
+  });
+
+  it('refuses private keys by their usual names, and a hidden folder’s files that are not test output', () => {
+    const keys = ['id_rsa', 'id_ed25519', 'ID_ECDSA', 'server.pem', 'tls.key', 'cert.p12', 'cert.pfx', 'putty.ppk', 'all.kdbx'].map((name) => put('project', name));
+    const refused = [...keys, put('project', '.ssh', 'backup.zip'), put('project', '.aws', 'dump.md'), put('project', '.config', 'x.txt')];
+    const kept = [put('project', '.playwright', 'trace.zip'), put('project', '.playwright', 'trace-1.zip'), put('project', '.playwright', 'error-context.md'), put('project', 'data.zip')];
+    expect(read([...kept, ...refused])).toMatchObject({ files: kept, missing: refused });
+  });
+
+  it('keeps a file at the root of the repository the import runs in, though it runs in a package of it', () => {
+    fs.mkdirSync(path.join(home, '.git'));
+    const shot = put('test-results', 'shot.png');
+    expect(read([shot])).toMatchObject({ files: [shot], missing: [] });
+  });
+
+  it('does not take the home folder for the repository of a project in it', () => {
+    fs.mkdirSync(path.join(home, '.git'));
+    const file = put('Documents', 'taxes.pdf');
+    vi.stubEnv('HOME', home);
+    vi.stubEnv('USERPROFILE', home);
+    try {
+      expect(read([file])).toMatchObject({ files: [], missing: [file] });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('keeps files and code named through a link when the report is opened by its real path', () => {
+    const shot = put('project', 'test-results', 'shot.png');
+    put('project', 'own.spec.ts');
+    fs.symlinkSync(path.join(home, 'project'), path.join(home, 'alias'), 'junction');
+    const got = read([path.join(home, 'alias', 'test-results', 'shot.png')], { file: 'own.spec.ts', rootDir: path.join(home, 'alias') });
+    expect(got).toMatchObject({ files: [shot], missing: [] });
+    expect(got.code).toContain('own.spec.ts');
+  });
+
+  it('keeps any file of a hidden folder the report itself lies in', () => {
+    const kept = [put('project', '.results', 'out', 'log.txt'), put('project', '.results', 'out', 'net.har')];
+    const refused = [put('project', '.results', '.env'), put('project', '.other', 'log.txt')];
+    expect(read([...kept, ...refused], undefined, path.join('project', '.results', 'json'))).toMatchObject({ files: kept, missing: refused });
   });
 
   it('reads the code of a test only from the repository, the current folder and the report’s', () => {

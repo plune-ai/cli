@@ -12,6 +12,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { printable } from '../reporter-core/failure-detail.js';
 import type { ResultFile } from '../reporter-core/types.js';
+import { within } from '../cli/inside.js';
 import type { XmlElement } from './xml.js';
 
 /** A marker on a line of its own: other text on the line means somebody quoted it, not announced a file. */
@@ -78,21 +79,35 @@ export function reportFolders(report: string): { lexical: string; real: string }
 /** At most this many markers of a test are read; the rest are counted and said once. */
 export const MARKERS_PER_TEST = 100;
 
-/** Whether `target` is `folder` or lies below it. */
-function within(folder: string, target: string): boolean {
-  const rel = path.relative(folder, target);
-  return rel === '' || (rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
-}
+/** Why a marker's path gives no file: `outside` the report's folder (by its face or after links), `absent`, `not-a-file`, or `hidden`. */
+export type NotFoundWhy = 'outside' | 'absent' | 'not-a-file' | 'hidden';
 
-/** Why a marker's path gives no file: `outside` the report's folder (by its face or after links), `absent`, or `not-a-file`. */
-export type NotFoundWhy = 'outside' | 'absent' | 'not-a-file';
+/** Private keys and password stores, by the names they usually have. */
+const KEYS = /^id_(rsa|dsa|ecdsa|ed25519)\w*$|\.(pem|key|p12|pfx|ppk|kdbx|jks|keystore)$/i;
+
+/** What a browser runner writes itself, by its own names: a project may keep it in a folder like `.playwright`. */
+const TEST_OUTPUT = /\.(png|jpe?g|webp|gif|webm|mp4)$|^trace(-\d+)?\.zip$|^error-context(-\d+)?\.md$/i;
+
+/**
+ * A key, a hidden file (`.env`, `.npmrc`), or a file in a hidden folder (`.git/config`, `.ssh/backup.zip`) is no attachment, whatever
+ * the format of the report. A hidden folder the report itself lies in is where the tests write.
+ */
+function isHidden(folder: string, file: string, report: string): boolean {
+  const name = path.basename(file);
+  if (name.startsWith('.') || KEYS.test(name)) return true;
+  if (TEST_OUTPUT.test(name)) return false;
+  for (let at = path.dirname(file); at !== folder && within(folder, at); at = path.dirname(at)) {
+    if (path.basename(at).startsWith('.') && !within(at, report)) return true;
+  }
+  return false;
+}
 
 /**
  * The whole check of one marker path (the same for every format that carries one): the real file it names
  * inside the report's folder, or why it is "not found". `folder` is the report's real folder, `lexical` it
- * as written (default: the same).
+ * as written (default: the same); `report` the report's real folder, where `folder` is another one.
  */
-export function resolveAttachment(folder: string, ref: string, lexical: string = folder): { file: string } | { why: NotFoundWhy } {
+export function resolveAttachment(folder: string, ref: string, lexical: string = folder, report: string = folder): { file: string } | { why: NotFoundWhy } {
   // Judged on its face first, with no I/O: opening `\\host\share\x` makes a Windows machine talk SMB (and hand
   // over an NTLM hash) and `\\.\pipe\x` opens a pipe. A UNC or device path, another drive and `..` fail here.
   if (/^[\\/]{2}/.test(ref) || ref.includes('\0')) return { why: 'outside' };
@@ -108,7 +123,10 @@ export function resolveAttachment(folder: string, ref: string, lexical: string =
   }
   if (!within(folder, real)) return { why: 'outside' };
   try {
-    return fs.statSync(real).isFile() ? { file: real } : { why: 'not-a-file' };
+    if (!fs.statSync(real).isFile()) return { why: 'not-a-file' };
+    // By the names the disk has: a link, a short name (`ENV~1`) and a stream (`id_rsa::$DATA`) of Windows read as another.
+    const [top, file, at] = [folder, real, report].map((p) => fs.realpathSync.native(p)) as [string, string, string];
+    return isHidden(top, file, at) ? { why: 'hidden' } : { file: real };
   } catch {
     return { why: 'absent' };
   }

@@ -13,6 +13,7 @@
  */
 
 import { existsSync, realpathSync } from 'node:fs';
+import { homedir } from 'node:os';
 import * as path from 'node:path';
 import {
   errorContextFields,
@@ -27,6 +28,7 @@ import {
 import { resultKey } from '../reporter-core/result-key.js';
 import type { DeclaredStep, FailedAttempt, KeyRef, PendingResult, ResultStatus } from '../reporter-core/types.js';
 import { reportFolders, resolveAttachment, type MissingAttachment, type NotFoundWhy } from './attachments.js';
+import { landsInside } from '../cli/inside.js';
 import { traceUrlOf } from './trace-url.js';
 
 const SOURCE = 'playwright';
@@ -300,54 +302,49 @@ export function readPlaywrightJson(
   };
 }
 
-type Held = { file: string; folder: string } | { why: NotFoundWhy };
+type Held = { file: string } | { why: NotFoundWhy };
 
 /** Where a path of the report leads, read once as the upload reads it: from the folder the import runs in. */
 function heldBy(folders: readonly { real: string; lexical: string }[], ref: string, cwd: string): Held {
   if (/^[\\/]{2}/.test(ref) || ref.includes('\0')) return { why: 'outside' };
+  let at = path.resolve(cwd, ref);
+  try {
+    // Playwright writes absolute paths, and they may go through a link to the folder that was opened by its real path.
+    at = realpathSync(at);
+  } catch {
+    // Not there: judged as it is written.
+  }
   let why: NotFoundWhy = 'outside';
   for (const { real, lexical } of folders) {
-    const found = resolveAttachment(real, path.resolve(cwd, ref), lexical);
-    if ('file' in found) return { file: found.file, folder: real };
+    const found = resolveAttachment(real, at, lexical, folders[0]!.real);
+    if ('file' in found) return found;
     if (found.why !== 'outside') why = found.why;
   }
   return { why };
 }
 
-/** What Playwright writes itself. A project may keep it in a folder like `.playwright`. */
-const PLAYWRIGHTS_OWN = /\.(png|jpe?g|webp|gif|webm|mp4|zip|md)$/i;
-
 /**
- * A hidden file (`.env`, `.npmrc`), or one in a hidden folder (`.git/config`, `.aws/credentials`), is no attachment. By the name the
- * disk has: a link and a short name of Windows (`ENV~1`) read as another.
- */
-function isHidden({ file, folder }: { file: string; folder: string }): boolean {
-  const parts = path.relative(realpathSync.native(folder), realpathSync.native(file)).split(path.sep).filter((part) => part !== '..');
-  const name = parts.pop() ?? '';
-  return name.startsWith('.') || (parts.some((part) => part.startsWith('.')) && !PLAYWRIGHTS_OWN.test(name));
-}
-
-/**
- * The files the results name, held to the report's folder and the folder the import runs in: the report may be somebody else's, and a
- * path in it is not a leave to send any file of this machine. Playwright writes absolute paths, often beside the report's folder, so
- * that folder alone would lose real files. A file that is not there stays, as before: the upload counts it.
+ * The files the results name, held to the report's folder, the folder the import runs in and its repository: the report may be somebody
+ * else's, and a path in it is not a leave to send any file of this machine. Playwright writes absolute paths, often beside the report's
+ * folder or at the root of a monorepo, so that folder alone would lose real files. A file that is not there stays, as before: the upload
+ * counts it.
  */
 export function holdFiles(results: PendingResult[], file: string, missing: MissingAttachment[], cwd: string = process.cwd()): PendingResult[] {
-  const folders = [reportFolders(file), reportFolders(path.join(cwd, 'report'))];
   const root = repoRootOf(cwd);
-  // A test may lie beside the folder the import runs in, but in its repository.
-  const code = root === undefined ? folders : [...folders, reportFolders(path.join(root, 'report'))];
+  // A home folder kept in git is not the repository of what was unpacked in it.
+  const roots = root === undefined || landsInside(root, homedir()) ? [cwd] : [cwd, root];
+  const folders = [reportFolders(file), ...roots.map((r) => reportFolders(path.join(r, 'report')))];
   return results.map((read) => {
     const { codeAt, ...rest } = read;
-    const r: PendingResult = codeAt === undefined || !('file' in heldBy(code, codeAt.file, cwd)) ? rest : read;
+    const code = codeAt === undefined ? undefined : heldBy(folders, codeAt.file, cwd);
+    const r: PendingResult = code !== undefined && ('file' in code || code.why === 'hidden') ? read : rest;
     if (r.files === undefined) return r;
     const files = r.files.flatMap((f) => {
       if (f.path === undefined) return [f];
-      const ref = f.path;
-      const found = heldBy(folders, ref, cwd);
-      if ('file' in found && !isHidden(found)) return [{ ...f, path: found.file }];
-      if ('why' in found && found.why !== 'outside' && !path.basename(ref).startsWith('.')) return [f];
-      missing.push({ title: r.title ?? '', path: ref, ...(r.resultKey !== undefined ? { resultKey: r.resultKey } : {}) });
+      const found = heldBy(folders, f.path, cwd);
+      if ('file' in found) return [{ ...f, path: found.file }];
+      if (found.why === 'absent' && !existsSync(path.resolve(cwd, f.path))) return [f];
+      missing.push({ title: r.title ?? '', path: f.path, ...(r.resultKey !== undefined ? { resultKey: r.resultKey } : {}) });
       return [];
     });
     return { ...r, files };
