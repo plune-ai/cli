@@ -35,8 +35,14 @@ describe('gitSync', () => {
     let mine: string;
     /** A command for the config that leaves a file behind when it runs. */
     let bait: string;
-    const opts = () => ({ cwd: repo, encoding: 'utf8' as const, stdio: ['pipe', 'pipe', 'ignore'] as ['pipe', 'pipe', 'ignore'], input: 'protocol=https\nhost=x.invalid\n\n' });
-    const git = (...args: string[]): string => execFileSync('git', args, opts());
+    // Input only for a command that reads it: one that ends first gives EPIPE.
+    const opts = (args: string[] = []) => ({
+      cwd: repo,
+      encoding: 'utf8' as const,
+      stdio: ['pipe', 'pipe', 'ignore'] as ['pipe', 'pipe', 'ignore'],
+      ...(args[0] === 'credential' || args[0] === 'hash-object' ? { input: 'protocol=https\nhost=x.invalid\n\n' } : {}),
+    });
+    const git = (...args: string[]): string => execFileSync('git', args, opts(args));
     const personal = (...args: string[]): string => execFileSync('git', ['config', '--file', mine, ...args], opts());
     let turn = 1000;
     /** What each command needs to have work to do: a tracked file that changed, of the same size, or git need not read it. */
@@ -94,7 +100,7 @@ describe('gitSync', () => {
       expect(fs.existsSync(ran), 'plain git runs it').toBe(true);
       fs.rmSync(ran);
       touch();
-      tryTo(() => gitSync(args, opts()));
+      tryTo(() => gitSync(args, opts(args)));
       expect(fs.existsSync(ran)).toBe(false);
     });
 
@@ -118,8 +124,8 @@ describe('gitSync', () => {
       personal('filter.x.clean', 'echo mine');
       git('config', 'credential.helper', `!${bait}`);
       git('config', 'filter.x.clean', bait);
-      expect(gitSync(['credential', 'fill'], opts())).toContain('password=mine');
-      expect(gitSync(['hash-object', '--path=a.txt', '--stdin'], opts())).toBe(execFileSync('git', ['hash-object', '--stdin'], { ...opts(), input: 'mine\n' }));
+      expect(gitSync(['credential', 'fill'], opts(['credential']))).toContain('password=mine');
+      expect(gitSync(['hash-object', '--path=a.txt', '--stdin'], opts(['hash-object']))).toBe(execFileSync('git', ['hash-object', '--stdin'], { ...opts(), input: 'mine\n' }));
       expect(fs.existsSync(ran)).toBe(false);
     });
 
