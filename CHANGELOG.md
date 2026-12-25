@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-25
+
 ### Security
 
 - **A project's `.env` no longer chooses where a saved login or an exported key is sent.** `PLUNE_API_URL`, `ANTHROPIC_BASE_URL` and `OPENAI_BASE_URL` from a `.env` found in the project are used only with a token or key from the same file (and nothing that would go to that address exported: a key, an organisation or project id, custom headers), for Plune's production or beta, or for this machine. `PLUNE_MCP_POLICY`, `NODE_*` (except `NODE_ENV`), `GIT_*`, `SSH_*`, the home and temporary folders and proxy variables are read only from what is exported. The CLI prints the names it left out; export them if you mean them.
