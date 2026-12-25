@@ -2,7 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { resolveApiUrl } from '../api-url.js';
 import { loadToken } from '../credentials.js';
-import { gitSync } from '../git.js';
+import { GitConfigRefusedError, gitSync } from '../git.js';
 import {
   NotLoggedInError,
   SyncFileError,
@@ -66,7 +66,9 @@ function gitDirty(file: string): boolean {
       encoding: 'utf8',
     });
     return out.trim() !== '';
-  } catch {
+  } catch (err) {
+    // Not «clean»: nobody looked, and the file would be written over.
+    if (err instanceof GitConfigRefusedError) throw new SyncFileError(`${err.message} Or pass --force to overwrite ${path.basename(file)} without the check.`);
     return false;
   }
 }

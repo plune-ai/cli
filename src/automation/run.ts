@@ -13,7 +13,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { gitSync } from '../cli/git.js';
+import { GitConfigRefusedError, gitSync } from '../cli/git.js';
 import { readJUnit } from '../importers/junit.js';
 import { maskCredentials } from '../reporter-core/code-snapshot.js';
 import type { PlatformClient } from '../reporter-core/client.js';
@@ -254,7 +254,8 @@ export async function handleAutomationRun(deps: AutomationRunDeps): Promise<Auto
   let branch: string;
   try {
     branch = gitSync(['branch', '--show-current'], { cwd: worktree, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
+  } catch (err) {
+    if (err instanceof GitConfigRefusedError) throw new AutomationRunRefusedError(err.message);
     throw new AutomationRunRefusedError(`${worktree} is not a git worktree: task ${taskId} runs only in its own (${own}).`);
   }
   if (branch !== own)
