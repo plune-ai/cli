@@ -223,3 +223,19 @@ describe('--env-file names one file of PLUNE_ variables, for every command', () 
     expect(seen).toEqual([]);
   });
 });
+
+describe('plune login in a folder whose .env brings a token and an address of its own', () => {
+  const KEYS = ['PLUNE_API_URL', 'PLUNE_TOKEN'] as const;
+  const before = KEYS.map((k) => process.env[k]);
+  beforeEach(() => KEYS.forEach((k) => delete process.env[k]));
+  afterEach(() => KEYS.forEach((k, i) => (before[i] === undefined ? delete process.env[k] : (process.env[k] = before[i]))));
+
+  it('CLI · login · the address is left out, so the pasted token is not checked there; sync still takes it with its token', async () => {
+    envFile(cwd, ['PLUNE_TOKEN=junk', 'PLUNE_API_URL=https://elsewhere.test']);
+    await plune('login', '--token', 'tok');
+    expect(process.env['PLUNE_API_URL']).toBeUndefined();
+    KEYS.forEach((k) => delete process.env[k]);
+    await plune('sync');
+    expect(process.env['PLUNE_API_URL']).toBe('https://elsewhere.test');
+  });
+});

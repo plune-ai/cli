@@ -227,8 +227,9 @@ export function createProgram(): Command {
     // written before the subcommand names the config whose `.env` is read (and none of its own files does).
     const own = subcommandPath(action);
     if (own !== undefined) config = configFlagValues(rawArgsOf(_program), own).before.at(-1);
-    if (config !== undefined) loadEnv(dirname(resolve(config)));
-    loadEnv(process.cwd());
+    const login = action.name() === 'login';
+    if (config !== undefined) loadEnv(dirname(resolve(config)), login);
+    loadEnv(process.cwd(), login);
   });
 
   const runCommand = program
