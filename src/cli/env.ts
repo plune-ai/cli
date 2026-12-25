@@ -22,7 +22,7 @@ const ADDRESSES: Readonly<Record<string, readonly string[]>> = {
  * What decides how programs start and connect, and what an agent may do without a person: read from what the user exported, never from
  * a folder's `.env`.
  */
-const NOT_FROM_A_FOLDER = /^(PLUNE_MCP_POLICY|NODE_(?!ENV$).+|GIT_.+|LD_.+|DYLD_.+|NPM_CONFIG_.+|HTTPS?_PROXY|ALL_PROXY|XDG_CONFIG_HOME|PATH|PATHEXT|COMSPEC|SHELL|BASH_ENV|NODEFAULTCURRENTDIRECTORYINEXEPATH)$/i;
+const NOT_FROM_A_FOLDER = /^(HOME|USERPROFILE|HOMEDRIVE|HOMEPATH|(LOCAL)?APPDATA|SYSTEMROOT|WINDIR|SSH_.+|EDITOR|VISUAL|PAGER|BROWSER|PLUNE_MCP_POLICY|NODE_(?!ENV$).+|GIT_.+|LD_.+|DYLD_.+|NPM_CONFIG_.+|HTTPS?_PROXY|ALL_PROXY|XDG_CONFIG_HOME|PATH|PATHEXT|COMSPEC|SHELL|BASH_ENV|NODEFAULTCURRENTDIRECTORYINEXEPATH)$/i;
 
 const isLoopback = (address: string): boolean => {
   try {
@@ -31,6 +31,10 @@ const isLoopback = (address: string): boolean => {
     return false;
   }
 };
+
+/** Windows reads a variable whatever the case of its name, so two spellings in a file are one variable, and the last one is its value. */
+export const asTheSystemReads = (found: Record<string, string>, platform: NodeJS.Platform = process.platform): Record<string, string> =>
+  platform === 'win32' ? Object.fromEntries(Object.entries(found).map(([key, value]) => [key.toUpperCase(), value])) : found;
 
 const said = new Set<string>();
 
@@ -48,17 +52,20 @@ export function loadEnv(dir: string): void {
   const file = path.join(dir, '.env');
   let found: Record<string, string>;
   try {
-    found = parse(fs.readFileSync(file, 'utf8'));
+    found = asTheSystemReads(parse(fs.readFileSync(file, 'utf8')));
   } catch {
     return;
   }
   const brings = (key: string): boolean => process.env[key] === undefined && (found[key] ?? '').trim() !== '';
+  const users = (key: string): boolean => (process.env[key] ?? '').trim() !== '';
   const fresh = Object.entries(found).filter(([key]) => process.env[key] === undefined);
   const left = fresh
     .filter(([key, value]) => {
       if (NOT_FROM_A_FOLDER.test(key)) return true;
       const credentials = Object.hasOwn(ADDRESSES, key) ? ADDRESSES[key]! : undefined;
-      if (credentials === undefined || value.trim() === '' || isLoopback(value) || credentials.some(brings)) return false;
+      if (credentials === undefined || value.trim() === '' || isLoopback(value)) return false;
+      // Every credential of the address goes to it, so one the user exported keeps the file's address out.
+      if (credentials.some(brings) && !credentials.some(users)) return false;
       return key !== 'PLUNE_API_URL' || knownApi(value) === undefined;
     })
     .map(([key]) => key);

@@ -538,29 +538,58 @@ describe('a report somebody else wrote names files of this machine', () => {
   });
   afterEach(() => fs.rmSync(home, { recursive: true, force: true }));
 
-  const read = (paths: string[]) => {
+  const read = (paths: string[], spec: { file: string; rootDir?: string } = { file: 'a.spec.ts' }) => {
     const report = path.join(home, 'reports', 'report.json');
     fs.mkdirSync(path.dirname(report), { recursive: true });
     const attachments = paths.map((p, i) => ({ name: `a${i}`, contentType: 'text/plain', path: p }));
-    const source = JSON.stringify({ config: {}, suites: [{ title: 'a.spec.ts', file: 'a.spec.ts', specs: [{ title: 't', file: 'a.spec.ts', line: 1, tests: [{ id: 'i', results: [{ status: 'passed', retry: 0, attachments }] }] }] }] });
+    const source = JSON.stringify({ config: { rootDir: spec.rootDir }, suites: [{ title: 'a.spec.ts', file: spec.file, specs: [{ title: 't', file: spec.file, line: 1, tests: [{ id: 'i', results: [{ status: 'passed', retry: 0, attachments }] }] }] }] });
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(home, 'project'));
     try {
       const { results, missing } = readReport(source, report);
-      return { files: (results[0]!.files ?? []).map((f) => f.path), missing: missing.map((m) => m.path) };
+      return { files: (results[0]!.files ?? []).map((f) => f.path), missing: missing.map((m) => m.path), code: results[0]!.codeAt?.file };
     } finally {
       cwd.mockRestore();
     }
   };
 
+  const put = (...at: string[]): string => {
+    const file = path.join(home, ...at);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, 'x');
+    return fs.realpathSync(file);
+  };
+
   it('keeps the files of the report folder and of the current folder, and lists every other as not found', () => {
-    const put = (...at: string[]): string => {
-      const file = path.join(home, ...at);
-      fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, 'x');
-      return file;
-    };
     const kept = [put('reports', 'data', 'a.txt'), put('project', 'test-results', 'b.txt')];
     const refused = [put('secret.txt'), put('project', '.env'), '\\\\elsewhere.test\\share\\x.txt', '//elsewhere.test/share/x.txt', path.join(home, 'project', '..', 'secret.txt')];
-    expect(read([...kept, ...refused])).toEqual({ files: kept, missing: refused });
+    expect(read([...kept, ...refused])).toMatchObject({ files: kept, missing: refused });
+  });
+
+  it('refuses a hidden folder, and a link that leads out of the folder or to a hidden file', () => {
+    const shot = put('project', '.playwright', 'out', 'shot.png');
+    const refused = [put('project', '.git', 'config'), put('project', '.aws', 'credentials'), path.join('link', 'id_rsa')];
+    put('project', '.env');
+    put('outside', 'id_rsa');
+    fs.symlinkSync(path.join(home, 'outside'), path.join(home, 'project', 'link'), 'junction');
+    try {
+      fs.symlinkSync(path.join(home, 'project', '.env'), path.join(home, 'project', 'notes.txt'), 'file');
+      refused.push('notes.txt');
+    } catch {
+      // Windows lets only some people make a link to a file.
+    }
+    expect(read([shot, ...refused])).toMatchObject({ files: [shot], missing: refused });
+  });
+
+  it('gives the upload the file that was checked: a relative path is read from the current folder', () => {
+    const file = put('project', 'test-results', 'b.txt');
+    expect(read([path.join('test-results', 'b.txt')])).toMatchObject({ files: [file], missing: [] });
+  });
+
+  it('reads the code of a test only from the repository, the current folder and the report’s', () => {
+    const own = put('project', 'tests', 'own.spec.ts');
+    const strange = put('elsewhere', 'keys.ts');
+    expect(read([], { file: 'own.spec.ts', rootDir: path.dirname(own) }).code).toBe(`${path.dirname(own)}/own.spec.ts`);
+    expect(read([], { file: 'keys.ts', rootDir: path.dirname(strange) }).code).toBeUndefined();
+    expect(read([], { file: '//elsewhere.test/share/x.ts' }).code).toBeUndefined();
   });
 });

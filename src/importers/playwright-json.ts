@@ -12,7 +12,7 @@
  * are the same two the adapter builds, from the same fields.
  */
 
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import * as path from 'node:path';
 import {
   errorContextFields,
@@ -26,7 +26,7 @@ import {
 } from '../reporter-core/failure-detail.js';
 import { resultKey } from '../reporter-core/result-key.js';
 import type { DeclaredStep, FailedAttempt, KeyRef, PendingResult, ResultStatus } from '../reporter-core/types.js';
-import { reportFolders, resolveAttachment, type MissingAttachment } from './attachments.js';
+import { reportFolders, resolveAttachment, type MissingAttachment, type NotFoundWhy } from './attachments.js';
 import { traceUrlOf } from './trace-url.js';
 
 const SOURCE = 'playwright';
@@ -300,6 +300,33 @@ export function readPlaywrightJson(
   };
 }
 
+type Held = { file: string; folder: string } | { why: NotFoundWhy };
+
+/** Where a path of the report leads, read once as the upload reads it: from the folder the import runs in. */
+function heldBy(folders: readonly { real: string; lexical: string }[], ref: string, cwd: string): Held {
+  if (/^[\\/]{2}/.test(ref) || ref.includes('\0')) return { why: 'outside' };
+  let why: NotFoundWhy = 'outside';
+  for (const { real, lexical } of folders) {
+    const found = resolveAttachment(real, path.resolve(cwd, ref), lexical);
+    if ('file' in found) return { file: found.file, folder: real };
+    if (found.why !== 'outside') why = found.why;
+  }
+  return { why };
+}
+
+/** What Playwright writes itself. A project may keep it in a folder like `.playwright`. */
+const PLAYWRIGHTS_OWN = /\.(png|jpe?g|webp|gif|webm|mp4|zip|md)$/i;
+
+/**
+ * A hidden file (`.env`, `.npmrc`), or one in a hidden folder (`.git/config`, `.aws/credentials`), is no attachment. By the name the
+ * disk has: a link and a short name of Windows (`ENV~1`) read as another.
+ */
+function isHidden({ file, folder }: { file: string; folder: string }): boolean {
+  const parts = path.relative(realpathSync.native(folder), realpathSync.native(file)).split(path.sep).filter((part) => part !== '..');
+  const name = parts.pop() ?? '';
+  return name.startsWith('.') || (parts.some((part) => part.startsWith('.')) && !PLAYWRIGHTS_OWN.test(name));
+}
+
 /**
  * The files the results name, held to the report's folder and the folder the import runs in: the report may be somebody else's, and a
  * path in it is not a leave to send any file of this machine. Playwright writes absolute paths, often beside the report's folder, so
@@ -307,18 +334,21 @@ export function readPlaywrightJson(
  */
 export function holdFiles(results: PendingResult[], file: string, missing: MissingAttachment[], cwd: string = process.cwd()): PendingResult[] {
   const folders = [reportFolders(file), reportFolders(path.join(cwd, 'report'))];
-  return results.map((r) => {
+  const root = repoRootOf(cwd);
+  // A test may lie beside the folder the import runs in, but in its repository.
+  const code = root === undefined ? folders : [...folders, reportFolders(path.join(root, 'report'))];
+  return results.map((read) => {
+    const { codeAt, ...rest } = read;
+    const r: PendingResult = codeAt === undefined || !('file' in heldBy(code, codeAt.file, cwd)) ? rest : read;
     if (r.files === undefined) return r;
-    const files = r.files.filter((f) => {
-      if (f.path === undefined) return true;
+    const files = r.files.flatMap((f) => {
+      if (f.path === undefined) return [f];
       const ref = f.path;
-      // A hidden file (`.env`, `.npmrc`) is no attachment: Playwright names the ones it writes after the test and a hash.
-      const outside = path.basename(ref).startsWith('.') || folders.every(({ real, lexical }) => {
-        const found = resolveAttachment(real, ref, lexical);
-        return 'why' in found && found.why === 'outside';
-      });
-      if (outside) missing.push({ title: r.title ?? '', path: ref, ...(r.resultKey !== undefined ? { resultKey: r.resultKey } : {}) });
-      return !outside;
+      const found = heldBy(folders, ref, cwd);
+      if ('file' in found && !isHidden(found)) return [{ ...f, path: found.file }];
+      if ('why' in found && found.why !== 'outside' && !path.basename(ref).startsWith('.')) return [f];
+      missing.push({ title: r.title ?? '', path: ref, ...(r.resultKey !== undefined ? { resultKey: r.resultKey } : {}) });
+      return [];
     });
     return { ...r, files };
   });

@@ -13,9 +13,9 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ### Security
 
-- **A project's `.env` no longer chooses where a saved login or an exported key is sent.** `PLUNE_API_URL`, `ANTHROPIC_BASE_URL` and `OPENAI_BASE_URL` from a `.env` found in the project are used only with a token or key from the same file, for Plune's production or beta, or for this machine. `PLUNE_MCP_POLICY`, `NODE_*` (except `NODE_ENV`), `GIT_*` and proxy variables are read only from what is exported. The CLI prints the names it left out; export them if you mean them.
-- `plune run import` of a Playwright JSON report sends only files from the report's folder and the current folder, and no hidden files. A path to anywhere else is listed as «attachment not found».
-- On Windows, `git` is no longer looked for in the project's own folder.
+- **A project's `.env` no longer chooses where a saved login or an exported key is sent.** `PLUNE_API_URL`, `ANTHROPIC_BASE_URL` and `OPENAI_BASE_URL` from a `.env` found in the project are used only with a token or key from the same file (and none for that address exported), for Plune's production or beta, or for this machine. `PLUNE_MCP_POLICY`, `NODE_*` (except `NODE_ENV`), `GIT_*`, `SSH_*`, the home folder and proxy variables are read only from what is exported. The CLI prints the names it left out; export them if you mean them.
+- `plune run import` of a Playwright JSON report sends only files from the report's folder and the current folder, and no hidden files. A path to anywhere else is listed as «attachment not found». A test's code is read only from there and from the repository the import runs in.
+- On Windows, `git`, `taskkill` and `powershell` are no longer looked for in the project's own folder.
 
 ### Changed
 

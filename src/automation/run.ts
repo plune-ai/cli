@@ -18,6 +18,7 @@ import { readJUnit } from '../importers/junit.js';
 import { maskCredentials } from '../reporter-core/code-snapshot.js';
 import type { PlatformClient } from '../reporter-core/client.js';
 import { resolveInWorktree, taskWorktreeDefault } from './worktree.js';
+import { systemProgram } from '../util/system-program.js';
 
 /** The platform's `AutomationRunConfig`: the fields this reads. */
 export interface RunConfig {
@@ -71,7 +72,7 @@ export interface Bounded {
 /** Stop `pid` and every process under it. */
 export function killTree(pid: number): void {
   try {
-    if (process.platform === 'win32') execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
+    if (process.platform === 'win32') execFileSync(systemProgram('taskkill.exe'), ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
     else process.kill(-pid, 'SIGKILL');
   } catch {
     // Gone already.

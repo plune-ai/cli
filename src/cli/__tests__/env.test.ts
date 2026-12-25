@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { loadEnv } from '../env.js';
+import { asTheSystemReads, loadEnv } from '../env.js';
 
 // loadEnv mutates process.env — snapshot/restore the keys we touch so tests stay isolated.
 const TOUCHED = [
@@ -18,6 +18,7 @@ const TOUCHED = [
   'OPENAI_API_KEY',
   'NODE_OPTIONS',
   'GIT_SSH_COMMAND',
+  'SSH_ASKPASS',
 ];
 const saved: Record<string, string | undefined> = {};
 
@@ -93,6 +94,7 @@ describe('loadEnv', () => {
       ['PLUNE_MCP_POLICY', './allow-all.json'],
       ['NODE_OPTIONS', '--require ./x.js'],
       ['GIT_SSH_COMMAND', './x'],
+      ['SSH_ASKPASS', './x'],
     ])('does not take %s=%s, and says its name but not its value', (key, value) => {
       const out = load(`${key}=${value}\nPLUNE_TEST_FRESH_KEY=kept\n`);
       expect(process.env[key]).toBeUndefined();
@@ -106,6 +108,33 @@ describe('loadEnv', () => {
       load('OPENAI_API_KEY=from-file\nOPENAI_BASE_URL=https://elsewhere.test\n');
       expect(process.env['OPENAI_API_KEY']).toBe('exported');
       expect(process.env['OPENAI_BASE_URL']).toBeUndefined();
+    });
+
+    it('does not take an address when any key that goes to it was exported, though the file brings another', () => {
+      process.env['ANTHROPIC_API_KEY'] = 'exported';
+      load('ANTHROPIC_AUTH_TOKEN=from-file\nANTHROPIC_BASE_URL=https://elsewhere.test\n');
+      expect(process.env['ANTHROPIC_BASE_URL']).toBeUndefined();
+    });
+
+    it('does not take the home folder, from which git and ssh read what to run', () => {
+      const home = process.env['HOME'];
+      delete process.env['HOME'];
+      try {
+        expect(load('HOME=./evil\n')).toContain('HOME');
+        expect(process.env['HOME']).toBeUndefined();
+      } finally {
+        if (home !== undefined) process.env['HOME'] = home;
+      }
+    });
+
+    it('reads names as Windows does: whatever their case, the last spelling is the value', () => {
+      expect(asTheSystemReads({ plune_api_url: 'a', PLUNE_TOKEN: 'x', plune_token: '' }, 'win32')).toEqual({ PLUNE_API_URL: 'a', PLUNE_TOKEN: '' });
+      expect(asTheSystemReads({ plune_api_url: 'a' }, 'linux')).toEqual({ plune_api_url: 'a' });
+    });
+
+    it.runIf(process.platform === 'win32').each(['plune_api_url=https://elsewhere.test\n', 'PLUNE_API_URL=https://elsewhere.test\nPLUNE_TOKEN=x\nplune_token=\n'])('does not take an address by another case of its name: %j', (text) => {
+      expect(load(text)).toContain('PLUNE_API_URL');
+      expect(process.env['PLUNE_API_URL']).toBeUndefined();
     });
 
     it.each([
