@@ -117,7 +117,7 @@ export function lintHuman(report: McpReport, { showInfo }: { showInfo: boolean }
  * goes through `noCommandsJson` instead, the GitHub annotations through their own escaping.
  */
 export const noCommands = (text: string): string =>
-  text.replace(/^([\s\u0085]*)::/gm, '$1?::').replaceAll('##[', '##?[');
+  text.replace(/^((?:[^\S\n\r\u2028\u2029]|\u0085)*)::/gm, '$1?::').replaceAll('##[', '##?[');
 
 /**
  * `noCommands` for a JSON document: `##[` written as `##\u005b`, which `JSON.parse` reads back as the same text. A

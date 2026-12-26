@@ -82,6 +82,13 @@ const HANDSHAKE_CHECK = 'life-initialize-result';
 const DISCOVER_CHECK = 'mod-discover-result';
 /** After this many timeouts in a row, the checks left are not tried: each would wait out --timeout as well. */
 const TIMEOUTS_IN_A_ROW = 2;
+/** The outcome of a check that threw: a lost connection, or an answer nested too deep, costs that check and not the report. */
+export function lost(err: unknown): CheckOutcome {
+  if (err instanceof RangeError)
+    return { state: 'could-not-run', reason: 'prerequisite-failed', actual: `The answer could not be checked: ${err.message}.` };
+  if (!(err instanceof ConnectError)) throw err;
+  return { state: 'could-not-run', reason: err.kind === 'timeout' ? 'timeout' : 'transport-error', actual: err.message };
+}
 
 /**
  * `--fixture`: a JSON list of `{ "tool": name, "arguments": {...} }`, the only tools a run calls. A file that is not
@@ -478,8 +485,7 @@ async function measure(
         try {
           outcome = await check(ctx);
         } catch (err) {
-          if (!(err instanceof ConnectError)) throw err;
-          outcome = { state: 'could-not-run', reason: err.kind === 'timeout' ? 'timeout' : 'transport-error', actual: err.message };
+          outcome = lost(err);
         }
         timeouts = outcome.state === 'could-not-run' && outcome.reason === 'timeout' ? timeouts + 1 : 0;
         return outcome;
@@ -623,8 +629,7 @@ async function measureOauth(
         try {
           outcome = await check(ctx);
         } catch (err) {
-          if (!(err instanceof ConnectError)) throw err;
-          outcome = { state: 'could-not-run', reason: err.kind === 'timeout' ? 'timeout' : 'transport-error', actual: err.message };
+          outcome = lost(err);
         }
     }
     timeouts = outcome.state === 'could-not-run' && outcome.reason === 'timeout' ? timeouts + 1 : 0;

@@ -2,7 +2,7 @@ import { noCommands } from '../../report/human.js';
 import type { McpSnapshot } from '../../snapshot/snapshot.js';
 import {
   descriptionTexts,
-  findToolNames,
+  toolNameFinder,
   visible,
   type ScanClass,
   type ScanLevel,
@@ -1162,20 +1162,16 @@ function scanCross(
         for (const name of names.keys())
           if (!own.has(name) && !foreign.has(name)) foreign.set(name, other);
     if (foreign.size === 0) continue;
-    const names = [...foreign.keys()];
+    const findNames = toolNameFinder(foreign.keys());
     for (const text of descriptionTexts(snapshot)) {
       if (text.key || /^\/tools\/\d+\/name$/.test(text.pointer)) continue;
-      const seen = new Set<string>();
-      for (const hit of findToolNames(text.text.slice(0, 1024 * 1024), names)) {
-        if (seen.has(hit.name)) continue;
-        seen.add(hit.name);
+      for (const hit of findNames(text.text.slice(0, 1024 * 1024)))
         add(
           'scan/cross/foreign-tool-reference',
           label,
           text.pointer,
           `the text names "${safe(hit.name)}" of server "${safe(foreign.get(hit.name)!)}"`,
         );
-      }
     }
   }
 }

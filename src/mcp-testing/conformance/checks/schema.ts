@@ -4,6 +4,7 @@
  * guessed at. Nothing is fetched: a `$ref` to another document does not resolve, and such a schema is not valid here.
  */
 
+import vm from 'node:vm';
 import { Ajv } from 'ajv';
 import { Ajv2019 } from 'ajv/dist/2019.js';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -24,6 +25,19 @@ export type Judged =
   | { valid: false; problem: string }
   | { valid: 'unsupported'; dialect: string };
 
+/**
+ * How long one schema, or one value against it, may take. The schema is the server's own, and a `pattern` in it can
+ * take longer than anyone lives; the timer of `vm` is the one thing that stops a regular expression on this thread.
+ */
+const JUDGE_MS = 2000;
+const inTime = <T>(work: () => T): T => new vm.Script('work()').runInNewContext({ work }, { timeout: JUDGE_MS }) as T;
+/** What is wrong with the schema. A schema too large or too slow to check is not a wrong one: thrown on, it makes the check could-not-run. */
+function problemOf(err: unknown): string {
+  if ((err as NodeJS.ErrnoException).code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') throw new RangeError(`a schema took over ${JUDGE_MS / 1000} seconds`);
+  if (err instanceof RangeError) throw err;
+  return firstLine((err as Error).message);
+}
+
 const firstLine = (text: string) => text.split('\n')[0] ?? text;
 
 export function judge(schema: Record<string, unknown>): Judged {
@@ -34,10 +48,17 @@ export function judge(schema: Record<string, unknown>): Judged {
   // One validator per schema: two schemas with the same $id must not meet.
   const ajv = make();
   try {
-    if (!ajv.validateSchema(schema)) return { valid: false, problem: ajv.errorsText(ajv.errors) };
-    const fn = ajv.compile(schema);
-    return { valid: true, check: (value) => (fn(value) ? undefined : ajv.errorsText(fn.errors)) };
+    if (!inTime(() => ajv.validateSchema(schema))) return { valid: false, problem: ajv.errorsText(ajv.errors) };
+    const fn = inTime(() => ajv.compile(schema));
+    const check = (value: unknown): string | undefined => {
+      try {
+        return inTime(() => fn(value)) ? undefined : ajv.errorsText(fn.errors);
+      } catch (err) {
+        return problemOf(err);
+      }
+    };
+    return { valid: true, check };
   } catch (err) {
-    return { valid: false, problem: firstLine((err as Error).message) };
+    return { valid: false, problem: problemOf(err) };
   }
 }

@@ -82,6 +82,12 @@ export interface PluneToolExecutorOptions {
    */
   policy?: PermissionPolicy | undefined;
   /**
+   * Puts a call the rules ask about before the person themselves, past the model: `true` when they agree, `false` when
+   * they do not or give no answer, `undefined` when the client has no way to ask. Only then does the model get a
+   * `confirm` value, which it could send back on its own.
+   */
+  askPerson?: ((question: string, signal: AbortSignal | undefined) => Promise<boolean | undefined>) | undefined;
+  /**
    * The signal of the request this call belongs to. Cancelling that request stops this call and leaves
    * every other call of the session alone.
    */
@@ -112,6 +118,14 @@ export interface PluneToolExecutor {
   visibleTools(): PluneToolName[];
   execute(name: string, input: unknown, signal?: AbortSignal): Promise<ToolOutcome>;
 }
+
+/** A preview as text a person reads: what does not show, or turns the reading order, is written as its code. */
+const plainJson = (value: unknown): string =>
+  JSON.stringify(value, null, 2).replace(/[\p{Cf}\u007f-\u009f\u2028\u2029]/gu, (c) => `\\u{${(c.codePointAt(0) as number).toString(16)}}`);
+
+/** Whether a tool answered with a preview and its confirm value instead of doing the work; the escape hatch keeps the platform's under `body`. */
+const holdsPreview = (data: Record<string, unknown>): boolean =>
+  [data, asRecord(data['body'])].some((d) => typeof asRecord(d['preview'])['confirm'] === 'string');
 
 /** How long a confirm value of the escape hatch lives — the platform's own five minutes. */
 export const CONFIRM_TTL_MS = 5 * 60 * 1000;
@@ -297,9 +311,9 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
   const asks = new Map<string, { tool: string; fingerprint: string; expires: number }>();
 
   /**
-   * The calls a person has already agreed to. A tool that asks for its own confirmation (the preview of a deletion)
-   * answers the second call with a confirm value of its own, and the gate must not ask about that call again:
-   * the person has already seen this action.
+   * The calls a person has agreed to and that have not been done yet: the tool answered with a preview and a confirm
+   * value of its own (a deletion), so the same call comes once more, and the gate must not ask about it again. Used
+   * up by that one call: an agreement to an action is not an agreement to repeat it.
    */
   const approved = new Map<string, number>();
 
@@ -643,13 +657,14 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
         // until the same call comes back with that value; a call that is forbidden is never sent at all.
         const fingerprint = fingerprintOfArgs(name, args);
         const confirmed = confirmValue === undefined ? undefined : asks.get(confirmValue);
+        let agreed = false;
         for (const [key, expires] of approved) if (expires <= now()) approved.delete(key);
         if (confirmed !== undefined && confirmed.expires > now() && confirmValue !== undefined) {
           asks.delete(confirmValue);
           if (confirmed.tool !== name || confirmed.fingerprint !== fingerprint)
             return fail('confirm_invalid', 'The confirm value belongs to another call — preview the action again.');
-          approved.set(fingerprint, now() + CONFIRM_TTL_MS);
-        } else if (!approved.has(fingerprint)) {
+          agreed = true;
+        } else if (!approved.delete(fingerprint)) {
           // The person has not agreed to this action yet: the rules decide, and a write without a rule is asked about.
           // A policy that cannot decide is a refusal, not a call that goes through: the gate never lets a call by
           // because it could not read its own rules.
@@ -722,26 +737,40 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
                   },
                 },
               };
-            const confirm = `${PERMISSION_CONFIRM_PREFIX}${randomBytes(24).toString('base64url')}`;
-            asks.set(confirm, {
-              tool: name,
-              fingerprint,
-              expires: now() + CONFIRM_TTL_MS,
-            });
-            return {
-              ok: false,
-              error: {
-                code: 'needs_confirmation',
-                message: `${name} was not sent: ${decision.reason}. Repeat the same call with confirm: ${confirm} to do it.`,
-                details: {
-                  tool: name,
-                  reason: decision.reason,
-                  preview: preview.value,
-                  confirm,
-                  expiresInSeconds: CONFIRM_TTL_MS / 1000,
+            const answer = await opts.askPerson?.(`Plune: may the agent run ${name}?\n${plainJson(preview.value)}`, signal);
+            if (answer === false) {
+              await record({
+                server: opts.serverName ?? 'plune',
+                tool: name,
+                decision: 'deny',
+                status: 'denied',
+                durationMs: now() - started,
+              });
+              return fail('permission_denied', `${name} was not sent: the person was asked and did not agree.`);
+            }
+            if (answer === undefined) {
+              const confirm = `${PERMISSION_CONFIRM_PREFIX}${randomBytes(24).toString('base64url')}`;
+              asks.set(confirm, {
+                tool: name,
+                fingerprint,
+                expires: now() + CONFIRM_TTL_MS,
+              });
+              return {
+                ok: false,
+                error: {
+                  code: 'needs_confirmation',
+                  message: `${name} was not sent: ${decision.reason}. Repeat the same call with confirm: ${confirm} to do it.`,
+                  details: {
+                    tool: name,
+                    reason: decision.reason,
+                    preview: preview.value,
+                    confirm,
+                    expiresInSeconds: CONFIRM_TTL_MS / 1000,
+                  },
                 },
-              },
-            };
+              };
+            }
+            agreed = true;
           }
         }
 
@@ -751,6 +780,7 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
             'ok' in out && typeof out['ok'] === 'boolean' && ('error' in out || 'data' in out)
               ? (out as ToolOutcome)
               : { ok: true, data: out };
+          if (agreed && outcome.ok && holdsPreview(outcome.data)) approved.set(fingerprint, now() + CONFIRM_TTL_MS);
           await record({
             server: opts.serverName ?? 'plune',
             tool: name,

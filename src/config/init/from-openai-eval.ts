@@ -7,6 +7,7 @@
 // gets a line in the report.
 
 import { stringify } from 'yaml';
+import { safeLine } from '../../reporters/helpers.js';
 
 export class OpenAiEvalImportError extends Error {
   constructor(message: string) {
@@ -45,7 +46,7 @@ type Var = string | number | boolean;
 
 const isObj = (v: unknown): v is Obj => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-const ITEM_REF = /\{\{\s*item\.([^{}]*?)\s*\}\}/g;
+const ITEM_REF = /\{\{\s*item\.([^{}]*)\}\}/g;
 const ANY_REF = /\{\{[^{}]*\}\}/g;
 /** A name a row here can hold and a placeholder here can name: one flat field. */
 const FLAT = /^\w+$/;
@@ -64,7 +65,8 @@ function rewriteItemRefs(
   seen: Set<string>,
   bad: Set<string>,
 ): string {
-  return text.replace(ITEM_REF, (match, name: string) => {
+  return text.replace(ITEM_REF, (match, field: string) => {
+    const name = field.trimEnd();
     if (!FLAT.test(name)) {
       bad.add(name);
       return match;
@@ -463,7 +465,7 @@ export function convertOpenAiEval({ evalObject, run, rows }: ConvertInput): Conv
 export function formatReport(report: ReportLine[]): string {
   const count = (s: ReportStatus): number => report.filter((l) => l.status === s).length;
   return (
-    report.map((l) => `  ${l.status.padEnd(13)} ${l.subject}: ${l.note}`).join('\n') +
+    report.map((l) => `  ${l.status.padEnd(13)} ${safeLine(l.subject)}: ${safeLine(l.note)}`).join('\n') +
     `\n\n${count('converted')} converted · ${count('approximate')} approximate · ${count('not converted')} not converted\n`
   );
 }

@@ -17,6 +17,7 @@ import { z } from 'zod';
 // This module is itself loaded lazily, only by `plune mcp serve`.
 import { serveStdio, StdioServerTransport } from '@modelcontextprotocol/server/stdio';
 import {
+  CONFIRM_TTL_MS,
   PLUNE_TOOLS,
   createPluneToolExecutor,
   offeredTo,
@@ -114,6 +115,26 @@ export interface PluneMcpTransportTraits {
   listChanged?: boolean;
 }
 
+/**
+ * Asks the person through the client (elicitation, https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation).
+ * `undefined` when the client announced no form elicitation. Anything but an `accept` is a no: a closed window and a
+ * question nobody answered too.
+ */
+async function askPerson(server: McpServer, message: string, signal: AbortSignal | undefined): Promise<boolean | undefined> {
+  const can = server.server.getClientCapabilities()?.elicitation;
+  // `elicitation: {}` is a form too: the modes came later than the capability.
+  if (can === undefined || (can.form === undefined && can.url !== undefined)) return undefined;
+  try {
+    const answer = await server.server.elicitInput(
+      { message, requestedSchema: { type: 'object', properties: {} } },
+      { timeout: CONFIRM_TTL_MS, ...(signal === undefined ? {} : { signal }) },
+    );
+    return answer.action === 'accept';
+  } catch {
+    return false;
+  }
+}
+
 export function createPluneMcpServer(opts: PluneMcpServerOptions, era: ProtocolEra, traits: PluneMcpTransportTraits = {}): McpServer {
   const { version, ...executorOptions } = opts;
   const listChanged = traits.listChanged ?? true;
@@ -123,6 +144,8 @@ export function createPluneMcpServer(opts: PluneMcpServerOptions, era: ProtocolE
     userAgent: executorOptions.userAgent ?? `plune-cli/${version} mcp`,
     fixedToolList: fixed,
     oneRequest: !listChanged,
+    // 2026-07-28 has no request from a server to its client, so the model carries the confirm value there.
+    askPerson: era === 'modern' ? undefined : (question, signal) => askPerson(server, question, signal),
   });
   const server = new McpServer({ name: 'plune', version }, { capabilities: { tools: { listChanged } } });
   const registered = new Map<string, RegisteredTool>();

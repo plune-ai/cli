@@ -881,6 +881,8 @@ const PLAIN_KEYS = new Set([
 ]);
 /** A value shorter than this is not searched for: it would mask words. */
 const MIN_ISSUED = 4;
+/** More values to mask than any server issues in one run; each is searched for in every text of the report. */
+const MAX_ISSUED = 1000;
 const MAX_ISSUED_DEPTH = 8;
 
 /**
@@ -894,8 +896,10 @@ export function collectIssued(ctx: OauthContext, value: unknown, key = '', depth
     if (
       value.length >= MIN_ISSUED &&
       (key === 'registration_client_uri' || (ISSUED_KEY.test(key) && !PLAIN_KEYS.has(key)))
-    )
+    ) {
+      if (ctx.secrets.size >= MAX_ISSUED) throw new RangeError(`the authorization server issued over ${MAX_ISSUED} values`);
       ctx.secrets.add(value);
+    }
     return;
   }
   if (Array.isArray(value)) for (const v of value) collectIssued(ctx, v, key, depth + 1);

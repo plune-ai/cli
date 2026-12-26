@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { renderConsole } from '../console.js';
 import { renderMarkdown } from '../markdown.js';
 import { renderDiff } from '../diff.js';
+import { safeLine } from '../helpers.js';
+import { noCommands } from '../../mcp-testing/report/human.js';
 import { adviceFor } from '../../diff/advice.js';
 import { diffRuns } from '../../diff/diff.js';
 import type { AgentRecord, EvalResult, RowResult, RunResult } from '../../types/results.js';
@@ -119,4 +121,13 @@ describe('CLI · diff · advice · text from a server in the report of a diff', 
         /descriptions of the tools differed between the runs/,
       );
   });
+});
+
+it('a text of a hundred thousand spaces or line breaks is made safe at once', () => {
+  const started = performance.now();
+  expect(safeLine(`a${' '.repeat(100_000)}b`)).toHaveLength(100_002);
+  expect(safeLine(`a \r\n\n  b${'\n '.repeat(100_000)}`)).toBe('a b');
+  expect(noCommands(`${'\n'.repeat(100_000)}  ::x`).endsWith('\n  ?::x')).toBe(true);
+  expect(noCommands('a\u2028\u0085::x')).toBe('a\u2028\u0085?::x');
+  expect(performance.now() - started).toBeLessThan(1000);
 });

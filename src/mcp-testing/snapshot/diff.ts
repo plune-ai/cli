@@ -495,7 +495,11 @@ function compareSection(out: ContractChange[], section: SectionName, before: rea
   const { entity, removed } = ENTITIES[section];
   const group = (list: readonly Rec[]) => {
     const map = new Map<string, Rec[]>();
-    for (const e of list) map.set(e[key] as string, [...(map.get(e[key] as string) ?? []), e]);
+    for (const e of list) {
+      const same = map.get(e[key] as string);
+      if (same === undefined) map.set(e[key] as string, [e]);
+      else same.push(e);
+    }
     return map;
   };
   const b = group(before);

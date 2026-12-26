@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { noCommands, noCommandsJson } from '../report/human.js';
+import { xmlNoCommands } from '../report/index.js';
 import type { ScanClass, ScanLevel } from './descriptions.js';
 import type { ImportedConformance } from './import.js';
 import { PROBE_REASONS, type ProbeRow } from './probes/types.js';
@@ -612,9 +613,7 @@ function junit(r: ScanReport): string {
     '  </testsuite>',
     '</testsuites>',
   );
-  return `${lines.join('\n')}\n`
-    .replace(/^([\s\u0085]*)::/gm, '$1?::')
-    .replaceAll('##[', '##&#91;');
+  return xmlNoCommands(`${lines.join('\n')}\n`);
 }
 
 export type ScanFormat = 'human' | 'json' | 'github' | 'sarif' | 'junit-xml';

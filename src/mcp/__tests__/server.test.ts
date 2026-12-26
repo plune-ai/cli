@@ -27,7 +27,7 @@ const MODERN_META = {
   'io.modelcontextprotocol/clientCapabilities': {},
 };
 
-async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools?: readonly string[]; enabledTools?: readonly string[]; answer?: AnswerFn; policy?: { rules: readonly PermissionRule[] } } = {}) {
+async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools?: readonly string[]; enabledTools?: readonly string[]; answer?: AnswerFn; policy?: { rules: readonly PermissionRule[] }; capabilities?: Record<string, unknown>; person?: (params: Record<string, unknown>) => Record<string, unknown> | undefined } = {}) {
   const platform = fakeFetch(opts.answer ?? (() => undefined));
   const [client, serverSide] = InMemoryTransport.createLinkedPair();
   open.push(
@@ -54,6 +54,15 @@ async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools
   const waiters: (() => void)[] = [];
   client.onmessage = (m) => {
     got.push(m as Msg);
+    const asked = m as Msg;
+    if (asked.method === 'elicitation/create') {
+      const answer = opts.person?.(asked.params ?? {});
+      void client.send(
+        answer === undefined
+          ? { jsonrpc: '2.0', id: asked.id as number, error: { code: -32603, message: 'no window' } }
+          : { jsonrpc: '2.0', id: asked.id as number, result: answer },
+      );
+    }
     for (const w of waiters.splice(0)) w();
   };
   await client.start();
@@ -84,7 +93,7 @@ async function connect(era: Era, opts: { scope?: 'read' | 'write'; disabledTools
   };
 
   if (era === 'legacy') {
-    await request('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
+    await request('initialize', { protocolVersion: '2025-11-25', capabilities: opts.capabilities ?? {}, clientInfo: { name: 'test', version: '1' } });
     await client.send({ jsonrpc: '2.0', method: 'notifications/initialized' });
   } else {
     await send('subscriptions/listen', { notifications: { toolsListChanged: true } });
@@ -461,5 +470,37 @@ describe('plune mcp serve: the revision a request claims', () => {
     expect(unsupportedClaim({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).toBeUndefined();
     expect(unsupportedClaim({ jsonrpc: '2.0', id: 3, method: 'initialize', params: { protocolVersion: '1900-01-01' } })).toBeUndefined();
     expect(unsupportedClaim({ jsonrpc: '2.0', method: 'notifications/cancelled', params: claim('1900-01-01') })).toBeUndefined();
+  });
+});
+
+describe('plune mcp serve, a client that can ask the person', () => {
+  const ARGS = { template: 'plain', text: 'Which test account does the owner role use?' };
+  const run = async (capabilities: Record<string, unknown>, person: (params: Record<string, unknown>) => Record<string, unknown> | undefined) => {
+    const c = await connect('legacy', { answer: platformAnswer, policy: { rules: [] }, capabilities, person });
+    return { result: await c.callTool('plune_question_ask', ARGS), sent: c.platform.calls.length };
+  };
+
+  it.each([{ elicitation: {} }, { elicitation: { form: {} } }])('asks the person, not the model, with %j', async (capabilities) => {
+    const seen: string[] = [];
+    const { result, sent } = await run(capabilities, (p) => (seen.push(String(p['message'])), { action: 'accept', content: {} }));
+    expect(result.isError).toBeFalsy();
+    expect(sent).toBe(1);
+    expect(seen).toEqual([expect.stringContaining('Which test account')]);
+  });
+
+  it.each([
+    ['declines', { action: 'decline' }],
+    ['closes the window', { action: 'cancel' }],
+    ['has no window', undefined],
+  ])('sends nothing when the person %s', async (_what, answer) => {
+    const { result, sent } = await run({ elicitation: {} }, () => answer);
+    expect(result.structuredContent).toMatchObject({ error: { code: 'permission_denied' } });
+    expect(sent).toBe(0);
+  });
+
+  it('gives the confirm value to a client that can only open an address', async () => {
+    const { result, sent } = await run({ elicitation: { url: {} } }, () => ({ action: 'accept' }));
+    expect(result.structuredContent).toMatchObject({ error: { code: 'needs_confirmation' } });
+    expect(sent).toBe(0);
   });
 });

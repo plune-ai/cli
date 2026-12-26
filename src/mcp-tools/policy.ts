@@ -4,8 +4,8 @@
  *
  * The order is `deny` → `ask` → `allow`: a rule that forbids wins over a rule that asks, and a rule that asks wins
  * over one that allows. What is left over is decided by the tool itself: a tool that only reads is allowed, a tool
- * that only proposes into the review queue is allowed, a tool that writes is asked about. A rule whose pattern means nothing, and a configuration that cannot be read, only
- * ever narrow the permission - they never widen it.
+ * that only proposes into the review queue is allowed, a tool that writes is asked about. Rules that cannot be read
+ * whole are refused, never read in part: a `deny` left out without a word is a call the person believes forbidden.
  *
  * The "ask" is the mechanism the tools already use: the first call changes nothing and answers with a preview and
  * a `confirm` value, and the call is repeated with that value to act. The preview is what the person sees, so it
@@ -30,10 +30,10 @@ export const PROPOSAL_TOOLS = ['plune_case_propose', 'plune_strategy_propose', '
 
 /** A rule: which tools it speaks of (`plune_*` is the family), and what it says about them. */
 export interface PermissionRule {
-  /** A tool name, or a family of them: `plune_cases_*`. A name that is no tool is ignored. */
+  /** A tool name, or a family of them: `plune_cases_*`. */
   pattern: string;
   decision: PermissionDecision;
-  /** Who the rule is about: a session or a project. A rule of no session is a rule of the project. */
+  /** Who the rule is about: a session or a project. A rule of no session is a rule of the project. It limits `allow` alone. */
   scope?: 'session' | 'project';
 }
 
@@ -97,9 +97,11 @@ export function looksLikeToken(value: string): boolean {
 }
 
 /** A token of some service standing among other words: the forms of `TOKEN_LIKE`, unanchored. */
-const TOKEN_INSIDE = /\b(?:sk|pk|ghp|gho|xox[baprs]|AKIA|ASIA)[-_][A-Za-z0-9_-]{8,}|\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+|\bBearer\s+\S+/gi;
-/** A `key=value` or `key: value` pair inside a string: a query string, a connection string, a sentence. */
-const PAIR_INSIDE = /([A-Za-z][A-Za-z0-9_-]*)(\s*[=:]\s*)([^\s&;,'"]+)/g;
+const TOKEN_INSIDE = /\b(?:sk|pk|ghp|gho|xox[baprs]|AKIA|ASIA)[-_][A-Za-z0-9_-]{8,}|\beyJ[A-Za-z0-9_-]{8,4096}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+|\bBearer\s+\S+/gi;
+/** The key of a `key=value`, `key: value` or `"key":"value"` pair inside a string, up to where its value starts. */
+const KEY_INSIDE = /(?<![A-Za-z0-9_-])([A-Za-z0-9_-]+)["']?\s*[=:]\s*["']?/g;
+/** Where that value ends: at the quote that opened it, else at the first character that ends a pair. */
+const VALUE_AT = { '"': /(?:[^"\\]|\\[^])+/y, "'": /(?:[^'\\]|\\[^])+/y, bare: /[^\s&;,'"]+/y };
 
 /**
  * A string with the secrets written inside it hidden (#3510): the value of a pair whose key names a secret
@@ -107,9 +109,22 @@ const PAIR_INSIDE = /([A-Za-z][A-Za-z0-9_-]*)(\s*[=:]\s*)([^\s&;,'"]+)/g;
  */
 function maskInside(value: string): string {
   if (looksLikeToken(value)) return MASK;
-  return value
-    .replace(TOKEN_INSIDE, MASK)
-    .replace(PAIR_INSIDE, (pair, key: string, sep: string) => (isSecretKey(key) ? `${key}${sep}${MASK}` : pair));
+  const text = value.replace(TOKEN_INSIDE, MASK);
+  let out = '';
+  let from = 0;
+  // The value of a key that is no secret is read on: `https://host/?token=x` is the value of `https`, with a pair in it.
+  for (const pair of text.matchAll(KEY_INSIDE)) {
+    if (pair.index < from || !isSecretKey(pair[1] as string)) continue;
+    const start = pair.index + pair[0].length;
+    const quote = text[start - 1];
+    const end = quote === '"' || quote === "'" ? VALUE_AT[quote] : VALUE_AT.bare;
+    end.lastIndex = start;
+    const secret = end.exec(text)?.[0];
+    if (secret === undefined) continue;
+    out += text.slice(from, start) + MASK;
+    from = start + secret.length;
+  }
+  return out + text.slice(from);
 }
 
 /** The limits of a preview, as the settings name them: how long a string may be, how deep, how many items. */
@@ -197,7 +212,8 @@ export function isWildcard(pattern: string): boolean {
  * overwrite or remove something - they are asked about whatever the family says. A rule that names one of them
  * is about that tool, and speaks of it.
  *
- * A rule of a session that is not this session does not speak of this call.
+ * An `allow` of a session speaks only when the session is known. A `deny` or an `ask` holds whatever its scope: a rule
+ * that narrows is never left out because nobody named the session.
  */
 export function decidePermission(
   tool: string,
@@ -207,7 +223,7 @@ export function decidePermission(
   const applicable = policy.rules.filter(
     (rule) =>
       patternMatches(rule.pattern, tool) &&
-      (rule.scope !== 'session' || (policy.sessionId !== undefined && rule.scope === 'session')),
+      (rule.decision !== 'allow' || rule.scope !== 'session' || policy.sessionId !== undefined),
   );
 
   for (const decision of ['deny', 'ask', 'allow'] as const) {
@@ -240,36 +256,39 @@ export function decidePermission(
   return { decision: 'ask', tool, reason: `${tool} writes and no rule allows it` };
 }
 
+/** The rules are not rules: what is wrong with them, in words a person can act on. */
+export class PolicyError extends Error {
+  override name = 'PolicyError';
+}
+
 /**
- * The rules as they are read from a file or an environment variable. A configuration that cannot be read, a rule
- * that means nothing, and a pattern that speaks of no tool of the contract at all, only narrow: the permission
- * becomes `ask`, never `allow`.
+ * The rules as they are read from a file or an environment variable. Anything that is not a rule is refused with a
+ * `PolicyError` that names it: a person who wrote `deny` must not learn from a lost record that the rule was dropped.
  */
 export function parsePolicy(raw: string, sessionId?: string): PermissionPolicy {
-  const empty: PermissionPolicy = { rules: [], sessionId };
   let parsed: unknown;
   try {
-    parsed = JSON.parse(raw);
+    // Windows PowerShell writes a byte order mark, which is no part of the JSON.
+    parsed = JSON.parse(raw.replace(/^\uFEFF/, ''));
   } catch {
-    return empty;
+    throw new PolicyError('they are not JSON');
   }
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return empty;
-  const list = (parsed as { rules?: unknown }).rules;
-  if (!Array.isArray(list)) return empty;
-  const rules: PermissionRule[] = [];
-  for (const item of list) {
-    if (typeof item !== 'object' || item === null) continue;
-    const rule = item as { pattern?: unknown; decision?: unknown; scope?: unknown };
-    if (typeof rule.pattern !== 'string' || rule.pattern === '') continue;
-    if (rule.decision !== 'deny' && rule.decision !== 'ask' && rule.decision !== 'allow') continue;
-    // A pattern that speaks of no tool of the contract means nothing: it is dropped, so it can never widen.
-    if (!PLUNE_TOOLS.some((tool) => patternMatches(rule.pattern as string, tool.name))) continue;
-    rules.push({
-      pattern: rule.pattern,
-      decision: rule.decision,
-      ...(rule.scope === 'session' || rule.scope === 'project' ? { scope: rule.scope } : {}),
-    });
-  }
+  const list = typeof parsed === 'object' && parsed !== null ? (parsed as { rules?: unknown }).rules : undefined;
+  if (!Array.isArray(list)) throw new PolicyError('they hold no "rules" list');
+  const rules = list.map((item: unknown, i): PermissionRule => {
+    const { pattern, decision, scope, ...rest } = (item ?? {}) as Record<string, unknown>;
+    const at = `rule ${i + 1}`;
+    // `scopes` for `scope` would leave an `allow` wider than it was written.
+    const [extra] = Object.keys(rest);
+    if (extra !== undefined) throw new PolicyError(`${at} has a key that is not pattern, decision or scope: ${JSON.stringify(extra)}`);
+    if (typeof pattern !== 'string' || !PLUNE_TOOLS.some((tool) => patternMatches(pattern, tool.name)))
+      throw new PolicyError(`${at} has a "pattern" that names no tool: ${JSON.stringify(pattern) ?? 'none'}`);
+    if (decision !== 'deny' && decision !== 'ask' && decision !== 'allow')
+      throw new PolicyError(`${at} has a "decision" that is not deny, ask or allow: ${JSON.stringify(decision) ?? 'none'}`);
+    if (scope !== undefined && scope !== 'session' && scope !== 'project')
+      throw new PolicyError(`${at} has a "scope" that is not session or project: ${JSON.stringify(scope)}`);
+    return { pattern, decision, ...(scope === undefined ? {} : { scope }) };
+  });
   const limits = (parsed as { limits?: unknown }).limits;
   return {
     rules,

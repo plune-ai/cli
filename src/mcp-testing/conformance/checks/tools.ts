@@ -51,8 +51,8 @@ function schemas(
   list: unknown[],
   pick: (t: Record<string, unknown>) => unknown,
   root: (schema: Record<string, unknown>) => string | undefined,
-): { judged: number; bad: string[]; unsupported: string[] } {
-  const out = { judged: 0, bad: [] as string[], unsupported: [] as string[] };
+): { judged: number; bad: string[]; unsupported: string[]; unchecked: string[] } {
+  const out = { judged: 0, bad: [] as string[], unsupported: [] as string[], unchecked: [] as string[] };
   list.forEach((t, i) => {
     if (!isObject(t)) return;
     const schema = pick(t);
@@ -62,7 +62,14 @@ function schemas(
     if (!isObject(schema)) return void out.bad.push(`${name}: not an object`);
     const wrongRoot = root(schema);
     if (wrongRoot !== undefined) return void out.bad.push(`${name}: ${wrongRoot}`);
-    const j = judge(schema);
+    let j: ReturnType<typeof judge>;
+    try {
+      j = judge(schema);
+    } catch (err) {
+      // Too large or too slow to check: kept apart, so that a wrong schema beside it is still named.
+      if (!(err instanceof RangeError)) throw err;
+      return void out.unchecked.push(`${name}: ${err.message}`);
+    }
     if (j.valid === 'unsupported') out.unsupported.push(`${name} (${j.dialect})`);
     else if (!j.valid) out.bad.push(`${name}: ${j.problem}`);
   });
@@ -71,6 +78,8 @@ function schemas(
 
 function schemaOutcome(r: ReturnType<typeof schemas>, what: string, fix: string): CheckOutcome {
   if (r.bad.length > 0) return failed(`${what}: ${some(r.bad, 3)}.`, fix);
+  if (r.unchecked.length > 0)
+    return { state: 'could-not-run', reason: 'prerequisite-failed', actual: `${what} that could not be checked: ${some(r.unchecked, 3)}.` };
   if (r.unsupported.length > 0)
     return {
       state: 'could-not-run',

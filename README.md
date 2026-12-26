@@ -963,9 +963,18 @@ claude mcp add plune -- npx -y @plune-ai/cli mcp serve --enable-tool plune_cases
 
 Every call goes through one gate. A tool that only reads runs. A tool that only proposes into the review
 queue (`plune_case_propose`, `plune_strategy_propose`, `plune_endpoint_propose`) runs too: nothing it sends
-acts until a person approves it in Plune, and a rule can still ask about it or forbid it. A tool that writes is asked about: the
-first call changes nothing and answers with a tool error that carries a preview of the action and a
-`confirm` value, and the same call with that value does the work. The error is the answer of the gate,
+acts until a person approves it in Plune, and a rule can still ask about it or forbid it. A tool that writes is asked about.
+
+A client that supports form elicitation and speaks a 2025 revision of MCP over stdio shows the question to the
+person itself, with a preview of the action, and the call goes on only when the person accepts. A question nobody
+answers in five minutes is a no.
+
+Any other client cannot be asked past the model. There the first call changes nothing and answers with a tool
+error that carries the preview and a `confirm` value, and the same call with that value does the work. **The model
+receives that value and can send it back without showing you anything.** So with such a client an `ask` is a
+reminder to the model, not a barrier: to stop a write for certain, use a `deny` rule, `--read-only`,
+`--disable-tool`, or the client's own approval of tool calls. One agreement covers one call: a repeat of the same
+call is asked about again. The error is the answer of the gate,
 not of the tool: a tool's own output has no room for a question about a person, and the protocol asks a
 server not to answer a call with a structured content that does not fit the tool's schema. The preview is
 what a person sees, so it is masked — a value under a
@@ -978,8 +987,11 @@ A rule may allow a tool, ask about it, or forbid it. The rules are read in the o
 `allow`, and a tool that only reads needs no rule. A rule for a family of tools (`plune_*`) never covers
 the tools that overwrite or remove something — `plune_api_request`, `plune_mission_update`,
 `plune_cases_update`: those are asked about whatever the family says, and only a rule that names one of
-them speaks of it. A rules file that cannot be read, and a pattern that speaks of no tool at all, only
-narrow the permission: every write is asked about.
+them speaks of it. A rule with `"scope": "session"` limits an `allow` only: a `deny` or an `ask` always holds.
+Rules that cannot be read stop the server with the reason: a file that is missing or is not JSON, no `rules`
+list, or a rule whose `pattern` names no tool or whose `decision` is none of the three, or
+a rule with a key other than `pattern`, `decision` and `scope`. The server never runs on
+without a rule you wrote.
 
 ```json
 {

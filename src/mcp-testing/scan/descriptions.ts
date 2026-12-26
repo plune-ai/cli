@@ -413,7 +413,7 @@ function textHits(text: string, item: ScannedText): Hit[] {
 
 function scanText(item: ScannedText, opts: ScanOptions): DescriptionFinding[] {
   let text = item.text;
-  const hits: Hit[] = [];
+  let hits: Hit[] = [];
   const bytes = Buffer.byteLength(text, 'utf8');
   if (bytes > MAX_TEXT_BYTES) {
     // A character cut in two at the limit decodes to U+FFFD; it is not part of the text.
@@ -422,7 +422,8 @@ function scanText(item: ScannedText, opts: ScanOptions): DescriptionFinding[] {
     hits.push({ rule: 'scan/desc/oversized-text', offset, match: 'size', message: `${(bytes / MAX_TEXT_BYTES).toFixed(1)} MB, scanned the first 1 MB only` });
   }
   const cps = [...text];
-  hits.push(...charHits(cps, opts), ...textHits(text, item));
+  // Joined, not spread into push: a megabyte of hidden characters is more arguments than a call can take.
+  hits = hits.concat(charHits(cps, opts), textHits(text, item));
   return hits
     .sort((a, b) => a.offset - b.offset)
     .map((h) => {
@@ -462,17 +463,54 @@ export function scanDescriptions(snapshot: McpSnapshot, opts: ScanOptions = {}):
 /** A finding as one report line: its pointer and its message, both already escaped. */
 export const formatDescriptionFinding = (f: DescriptionFinding): string => `${f.pointer}: ${f.message}`;
 
+/** A run of name characters whole, or one other character. */
+const NAME_TOKEN = /[\p{L}\p{N}_-]+|[^]/gu;
+const isWord = (token: string | undefined): boolean => token !== undefined && /^[\p{L}\p{N}_-]/u.test(token);
+/** Longer than any tool name of the specification (128 characters): a name past it is not looked for. */
+const LONGEST_NAME = 256;
+interface NameNode {
+  name?: string;
+  next: Map<string, NameNode>;
+}
+
 /**
- * Where `text` names one of `names`: whole names only (no letter, digit, `_` or `-` on either side) and in the same
- * letter case, or `list` would match half the sentences. The caller gives the names: for `scan/cross/foreign-tool-reference`
- * (MCP-G4), the tools of the other servers. Offsets in code points, in the order they appear.
+ * Finds where a text first names each of `names`: whole names only (no letter, digit, `_` or `-` on either side) and in the
+ * same letter case, or `list` would match half the sentences. The caller gives the names: for
+ * `scan/cross/foreign-tool-reference` (MCP-G4), the tools of the other servers. Offsets in code points, in the order
+ * they appear. The names are read once into a tree, so the time grows with the text and not with the number of names.
  */
-export function findToolNames(text: string, names: readonly string[]): { name: string; offset: number }[] {
-  const found: { name: string; offset: number }[] = [];
-  for (const name of new Set(names)) {
-    if (name === '') continue;
-    const escaped = name.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-    for (const m of matches(text, new RegExp(`(?<![\\p{L}\\p{N}_-])${escaped}(?![\\p{L}\\p{N}_-])`, 'gu'))) found.push({ name, offset: m.offset });
+export function toolNameFinder(names: Iterable<string>): (text: string) => { name: string; offset: number }[] {
+  const root: NameNode = { next: new Map() };
+  for (const name of names) {
+    if (name === '' || name.length > LONGEST_NAME) continue;
+    let node = root;
+    for (const token of name.match(NAME_TOKEN) as string[]) {
+      let next = node.next.get(token);
+      if (next === undefined) node.next.set(token, (next = { next: new Map() }));
+      node = next;
+    }
+    node.name = name;
   }
-  return found.sort((a, b) => a.offset - b.offset);
+  return (text) => {
+    const at = codePointCounter(text);
+    const tokens = text.match(NAME_TOKEN) ?? [];
+    const found: { name: string; offset: number }[] = [];
+    // One place per name: names of `!`, `!!`, `!!!` would otherwise give hundreds for each character of the text.
+    const seen = new Set<string>();
+    let index = 0;
+    tokens.forEach((first, i) => {
+      // A run is whole, so only a name that starts or ends with another character can touch one.
+      let node = !isWord(first) && isWord(tokens[i - 1]) ? undefined : root.next.get(first);
+      for (let j = i + 1; node !== undefined; j++) {
+        const after = tokens[j];
+        if (node.name !== undefined && !seen.has(node.name) && (isWord(tokens[j - 1]) || !isWord(after))) {
+          seen.add(node.name);
+          found.push({ name: node.name, offset: at(index) });
+        }
+        node = after === undefined ? undefined : node.next.get(after);
+      }
+      index += first.length;
+    });
+    return found;
+  };
 }

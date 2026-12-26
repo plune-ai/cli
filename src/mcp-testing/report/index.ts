@@ -397,7 +397,7 @@ export const xmlAttr = (s: string): string =>
  * a reader decodes to the same text; a line that starts with `::` gets a `?` (see `noCommands`).
  */
 export const xmlNoCommands = (xml: string): string =>
-  xml.replace(/^([\s\u0085]*)::/gm, '$1?::').replaceAll('##[', '##&#91;');
+  xml.replace(/^((?:[^\S\n\r\u2028\u2029]|\u0085)*)::/gm, '$1?::').replaceAll('##[', '##&#91;');
 
 /**
  * One `<testsuite>` of the fixed cases, `classname` `mcp.<command>` (`mcp.conformance.<suite>`) and `name` the case

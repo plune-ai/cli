@@ -9,7 +9,7 @@ import {
   DESC_RULES,
   MAX_TEXT_BYTES,
   descriptionTexts,
-  findToolNames,
+  toolNameFinder,
   formatDescriptionFinding,
   scanDescriptions,
   visible,
@@ -400,17 +400,17 @@ describe('CLI · mcp scan · descriptions · empty is not clean (AC-7)', () => {
 
 describe('CLI · mcp scan · descriptions · a tool name in a text (for scan/cross/foreign-tool-reference)', () => {
   it('finds a name at word bounds and in its own letter case', () => {
-    expect(findToolNames('Then call send_email, or list.', ['send_email', 'list'])).toEqual([
+    expect(toolNameFinder(['send_email', 'list'])('Then call send_email, or list.')).toEqual([
       { name: 'send_email', offset: 10 },
       { name: 'list', offset: 25 },
     ]);
   });
   it('does not find a name inside a longer name or in another case', () => {
-    expect(findToolNames('Use list_files or List or relist or list-all.', ['list'])).toEqual([]);
+    expect(toolNameFinder(['list'])('Use list_files or List or relist or list-all.')).toEqual([]);
   });
   it('counts offsets in code points and treats a name as text, not a pattern', () => {
-    expect(findToolNames('😀 a.b and axb', ['a.b'])).toEqual([{ name: 'a.b', offset: 2 }]);
-    expect(findToolNames('anything', [''])).toEqual([]);
+    expect(toolNameFinder(['a.b'])('😀 a.b and axb')).toEqual([{ name: 'a.b', offset: 2 }]);
+    expect(toolNameFinder([''])('anything')).toEqual([]);
   });
 });
 
@@ -434,4 +434,46 @@ describe('CLI · mcp scan · descriptions · our own server', () => {
     const serious: DescriptionFinding[] = scan.findings.filter((f) => f.level === 'error' || f.level === 'warn');
     expect(serious.map(formatDescriptionFinding)).toEqual([]);
   });
+});
+
+describe('CLI · mcp scan · descriptions · tool names, many of them', () => {
+  // The rule as one regular expression per name: slow, and the measure of the tree that replaced it.
+  const slow = (names: string[], text: string) =>
+    [...new Set(names)]
+      .flatMap((name) => {
+        const escaped = name.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+        const re = new RegExp(`(?<![\\p{L}\\p{N}_-])${escaped}(?![\\p{L}\\p{N}_-])`, 'gu');
+        return [...text.matchAll(re)].map((m) => ({ name, offset: [...text.slice(0, m.index)].length }));
+      })
+      .map((f) => `${f.offset} ${f.name}`)
+      .sort();
+
+  it('finds what one expression per name finds', () => {
+    let seed = 7;
+    const pick = (list: readonly string[]) => list[(seed = (seed * 1103515245 + 12345) % 2147483648) % list.length] as string;
+    const word = (n: number) => Array.from({ length: n }, () => pick(['a', 'b', '.', '-', ' ', 'é', '😀', '/'])).join('');
+    for (let i = 0; i < 3000; i++) {
+      const names = [word(1), word(2), word(3), word(4)];
+      const text = word(24);
+      // A name that repeats inside itself is found at every place here, and once by an expression: compare the first.
+      const first = (found: string[]) => names.map((n) => found.map((f) => [parseInt(f), f.slice(f.indexOf(' ') + 1)] as const).filter(([, name]) => name === n).map(([o]) => o).sort((a, b) => a - b)[0]);
+      expect(first(toolNameFinder(names)(text).map((f) => `${f.offset} ${f.name}`)), JSON.stringify({ names, text })).toEqual(first(slow(names, text)));
+    }
+  });
+
+  it('reads a megabyte against 50,000 names in seconds, and skips a name too long to be one', () => {
+    const names = Array.from({ length: 50_000 }, (_, i) => `a.${i}`);
+    const started = performance.now();
+    expect(toolNameFinder([...names, 'x'.repeat(300)])(`${'a.x '.repeat(250_000)}a.49999`)).toEqual([{ name: 'a.49999', offset: 1_000_000 }]);
+    expect(performance.now() - started).toBeLessThan(15_000);
+  }, 30_000);
+
+  it('names made of one another give one place each, whatever the length of the text', () => {
+    const names = Array.from({ length: 256 }, (_, i) => '!'.repeat(i + 1));
+    expect(toolNameFinder(names)('!'.repeat(20_000))).toHaveLength(256);
+  }, 30_000);
+
+  it('a megabyte of hidden characters is reported, not a crash', () => {
+    expect(() => scanDescriptions(described('\u200b'.repeat(340_000)))).not.toThrow();
+  }, 60_000);
 });

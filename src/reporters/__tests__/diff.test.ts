@@ -135,7 +135,7 @@ describe('CLI · diff · gates · report', () => {
     expect(md).toContain('| cost-increase | ❌ failed | 12.5% | 10% |');
     expect(md).toContain('| tokens | ✅ passed | 2000 | 5000 |');
     expect(md).toContain('- pass-rate: eval "x" added');
-    expect(md).toContain('Waived: regression of `reg` until 2026-11-20: known | flake fix soon');
+    expect(md).toContain('Waived: regression of `reg` until 2026-11-20: known \\| flake fix soon');
     expect(md).toContain('Expired: regression of `old` on 2026-11-12');
     expect(md).toContain('Unused: cost until 2026-11-20: spare');
   });

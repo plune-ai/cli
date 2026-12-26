@@ -449,3 +449,16 @@ expires: "2026-11-20"`;
     expect(parseWaivers(file(ok), new Date('2027-01-01T00:00:00Z'))).toHaveLength(1);
   });
 });
+
+describe('CLI · diff · gates · evals that repeat an id or are gone', () => {
+  it('a failure is not hidden by a second eval of the same id that passed', () => {
+    const r = gates(run([ev('a', 10)]), run([ev('a', 0), ev('a', 10)]), { failOnRegression: true });
+    expect(gate(r, 'regression')).toMatchObject({ state: 'failed', reason: 'passed → failed: a' });
+    expect(r.exitCode).toBe(1);
+  });
+
+  it('a passed gate says how many evals of the baseline did not run', () => {
+    const r = gates(run([ev('a', 10), ev('b', 10)]), run([ev('a', 10)]), { failOnRegression: true });
+    expect(gate(r, 'regression')).toMatchObject({ state: 'passed', reason: 'no eval went from passed to failed; 1 eval(s) of the baseline did not run' });
+  });
+});

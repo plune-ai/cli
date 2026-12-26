@@ -136,7 +136,8 @@ export function createRedactor(
   const forms = new Set<string>();
   const add = (secret: string) => {
     forms.add(secret);
-    forms.add(encodeURIComponent(secret));
+    // Half of a surrogate pair has no URL form, and encodeURIComponent throws on it.
+    forms.add(encodeURIComponent(secret.replace(/\p{Surrogate}/gu, '\uFFFD')));
     forms.add(JSON.stringify(secret).slice(1, -1));
   };
   for (const secret of secrets) if (secret.length >= MIN_SECRET_LENGTH) add(secret);
