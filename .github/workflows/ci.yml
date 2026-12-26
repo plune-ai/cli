@@ -155,6 +155,11 @@ jobs:
           pnpm typecheck:mcp-server
           pnpm test:mcp-server
 
+      # Only while a release is being cut (the CLI's version is not on npm yet): a package that compiles the CLI's source
+      # into itself and kept its version would be skipped by the publish job without a word. Every package is built above.
+      - name: Adapters — a changed bundle has a new version
+        run: node scripts/adapter-versions.mjs
+
       - name: Smoke — built binary + library entry
         run: |
           node dist/cli.cjs --version
