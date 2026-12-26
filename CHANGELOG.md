@@ -11,10 +11,6 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
-### Security
-
-- The adapters for Playwright, Cypress, Mocha and WebdriverIO get the same two fixes the CLI has: a long line made to look like credentials no longer keeps them busy for minutes, and `.plune` is not written through a link that leads out of the folder. They ship with each adapter's next version.
-
 ## [0.55.0] - 2026-12-26
 
 ### Security
@@ -32,6 +28,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 - `plune mcp conformance` and `plune mcp scan` finish in bounded time on a server made to stall them: a schema that takes over 2 seconds, or an answer too deep to check, makes that one check could-not-run and does not lose the report. A valid schema with thousands of properties is no longer called wrong.
 - `plune diff` compares two evals of one id as one: a failure of the first is no longer hidden by a pass of the second. A passed regression gate says how many evals of the baseline did not run.
 - In the Markdown of `plune run` and `plune diff`, names, variables, reasons and errors render as text: no link, image, mention or HTML of theirs, and no CI workflow command.
+- **`@plune-ai/playwright` 0.11.1, `@plune-ai/cypress` 0.2.1, `@plune-ai/mocha` 0.2.1 and `@plune-ai/webdriverio` 0.2.1 bundle the reporter core with three fixes:** a long line made to look like credentials no longer keeps a run busy for minutes, a text with many of them gets 20 lines in the log and a count, and `.plune` is not written through a link that leads out of the folder.
+- **`@plune-ai/mcp-server` 0.6.0 carries the gate above.** One agreement covers one call, and the preview hides the secrets named above. For a host that reads its rules with `parsePolicy`: it now throws a `PolicyError` on rules it cannot read, where it used to return none, so catch it and do not serve the tools.
 
 ## [0.54.0] - 2026-12-25
 
