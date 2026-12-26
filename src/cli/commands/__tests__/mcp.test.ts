@@ -54,10 +54,12 @@ describe('plune mcp serve', () => {
     expect(b.calls[0]?.policy?.rules).toEqual([{ pattern: 'plune_mission_get', decision: 'deny' }]);
   });
 
-  it('#3510: a policy that cannot be read only narrows: every write is asked about', async () => {
+  it('plune mcp serve · a policy that cannot be read stops the server and says why', async () => {
     const { serve, calls } = capture();
-    await handleMcpServe({ policy: 'no/such/file.json' }, { loadToken: () => 'tok', apiUrl: 'https://x', serve, version: '1' });
-    expect(calls[0]?.policy?.rules).toEqual([]);
+    const start = (policy: string) => handleMcpServe({ policy }, { loadToken: () => 'tok', apiUrl: 'https://x', serve, version: '1' });
+    await expect(start('no/such/file.json')).rejects.toThrow(/permission rules of no\/such\/file\.json could not be read, so the server did not start: ENOENT/);
+    await expect(start('{"rules":[{"pattern":"plune_mission_get","decision":"Deny"}]}')).rejects.toThrow('rule 1 has a "decision" that is not deny, ask or allow: "Deny"');
+    expect(calls).toHaveLength(0);
   });
 
   it('on production, hands the server the two ways on for a token of a beta account', async () => {

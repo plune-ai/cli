@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderMarkdown } from '../markdown.js';
 import { mixed, allPass, inconclusive, dryRun } from './fixtures.js';
-import type { RunResult } from '../../types/results.js';
+import type { RowResult, RunResult } from '../../types/results.js';
 
 const ESC = String.fromCharCode(27);
 const TICK = String.fromCharCode(96); // backtick
@@ -107,5 +107,22 @@ describe('renderMarkdown (AC-4, AC-9)', () => {
     for (const out of [renderMarkdown(dryRun, {}), renderMarkdown(none, {})]) {
       expect(out).not.toMatch(/All evals passed|Passed|Failed|Errored|skipped/);
     }
+  });
+});
+
+describe('markdown: text of a model, a server or a file', () => {
+  const EVIL = '<!-- [x](https://evil.example) @team | `a`\n::set-output name=a::b';
+  const evil = (over: Partial<RowResult>): RunResult => ({
+    ...mixed,
+    evals: mixed.evals.map((ev) => ({ ...ev, id: EVIL, rows: ev.rows.map((row) => ({ ...row, vars: { q: EVIL }, ...over })) })),
+  });
+
+  it.each([
+    ['an error', { error: { message: EVIL } }],
+    ['an assertion', { output: '::warning::x', assertions: [{ type: EVIL, passed: false, reason: EVIL }] }],
+  ])('%s renders as text and starts no CI command', (_what, over) => {
+    const md = renderMarkdown(evil(over as unknown as Partial<RowResult>));
+    expect(md).toContain('&lt;');
+    expect(md).not.toMatch(/<!--|\]\(https|@team|^\s*::/m);
   });
 });

@@ -20,6 +20,11 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 - `plune verify` and `plune ids` start Playwright without `PLUNE_*` variables, only if it is installed, and on Windows never from an `npx` lying in the project's folder.
 - A long line made to look like credentials no longer keeps `plune run import` or the Playwright adapter busy for minutes.
 - `plune init` does not write through a link that leads out of the folder, and the texts of models, errors and test titles that `plune run`, `verify` and `ids` print no longer read as CI workflow commands or as escape codes of the terminal.
+- **`plune mcp serve` does not start with permission rules it cannot read** (`--policy`, `PLUNE_MCP_POLICY`), and says what is wrong: a missing file, text that is not JSON, no `rules` list, a `pattern` that names no tool, another word in `decision` or `scope`. Until now such a file, or one rule of it, was dropped without a word, a `deny` too. A file saved with a byte order mark (Windows PowerShell) is read. A `deny` or an `ask` with `"scope": "session"` now holds; until now it never did.
+- **A write is agreed to by the person and not by the model, when the client can ask** (form elicitation, a 2025 revision of MCP over stdio): the person gets the question with the preview, and no `confirm` value goes to the model. A client run with nobody to answer needs an `allow` rule for each tool that writes. With any other client `ask` works as before, and the README now says what it does not protect from. One agreement covers one call: a repeat within five minutes is asked about again.
+- The preview of a call hides a secret inside an address (`https://host/?token=abc`) and inside quoted JSON.
+- `plune mcp conformance` and `plune mcp scan` finish in bounded time on a server made to stall them: a schema or a value that takes over 2 seconds is reported as a problem, and an answer nested too deep costs one check, not the report.
+- In the Markdown of `plune run` and `plune diff`, names, variables, reasons and errors render as text: no link, image, mention or HTML of theirs, and no CI workflow command.
 
 ## [0.54.0] - 2026-12-25
 

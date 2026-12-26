@@ -979,6 +979,7 @@ export function createProgram(): Command {
       ) => {
         const verbose = (command.optsWithGlobals() as { verbose?: boolean }).verbose === true;
         const { handleMcpServe, NoSuchToolError } = await import('./cli/commands/mcp.js');
+        const { PolicyError } = await import('./mcp-tools/index.js');
         const { NotLoggedInError } = await import('./cli/commands/sync.js');
         try {
           await handleMcpServe(
@@ -992,7 +993,7 @@ export function createProgram(): Command {
             { version: pkg.version },
           );
         } catch (err) {
-          if (err instanceof NotLoggedInError || err instanceof NoSuchToolError) {
+          if (err instanceof NotLoggedInError || err instanceof NoSuchToolError || err instanceof PolicyError) {
             process.stderr.write(`plune: ${err.message}\n`);
             process.exitCode = 2;
             return;

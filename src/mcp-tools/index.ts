@@ -32,6 +32,7 @@ export {
   DESTRUCTIVE_TOOLS,
   MASK,
   PREVIEW_LIMITS,
+  PolicyError,
   decidePermission,
   isWildcard,
   looksLikeToken,

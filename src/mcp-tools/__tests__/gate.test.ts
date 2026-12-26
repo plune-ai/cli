@@ -11,6 +11,7 @@ const MISSION = { name: 'Checkout', summary: 'The checkout of the shop' };
 function executor(
   policy?: { rules: { pattern: string; decision: 'deny' | 'ask' | 'allow' }[] },
   audit?: (entry: PermissionAuditEntry) => void,
+  askPerson?: (question: string) => Promise<boolean | undefined>,
 ): { exec: PluneToolExecutor; platform: ReturnType<typeof fakeFetch> } {
   const platform = fakeFetch(platformAnswer);
   const exec = createPluneToolExecutor({
@@ -19,6 +20,7 @@ function executor(
     fetchImpl: platform.fetchImpl,
     ...(policy === undefined ? {} : { policy }),
     ...(audit === undefined ? {} : { audit }),
+    ...(askPerson === undefined ? {} : { askPerson }),
   });
   return { exec, platform };
 }
@@ -138,6 +140,60 @@ describe('the gate of a call', () => {
     expect(platform.calls[0]?.method).toBe('DELETE');
     expect(sent.ok === false && sent.error.code).toBe('agent_cannot_delete');
   });
+});
+
+describe('a person the client can ask', () => {
+  it('sends the call the person agreed to, and gives the model no confirm value', async () => {
+    const asked: string[] = [];
+    const { exec, platform } = executor(undefined, undefined, async (q) => (asked.push(q), true));
+    const out = await exec.execute('plune_mission_create', { ...MISSION, name: 'Check\u202Eout\n::x' });
+    expect(out.ok).toBe(true);
+    expect(platform.calls).toHaveLength(1);
+    // What hides or turns the text is written out, and a line break stays inside its string.
+    expect(asked).toEqual([expect.stringContaining('"name": "Check\\u{202e}out\\n::x"')]);
+    expect(asked[0]).toContain('may the agent run plune_mission_create?');
+    // One agreement, one call.
+    await exec.execute('plune_mission_create', { ...MISSION, name: 'Check\u202Eout\n::x' });
+    expect(asked).toHaveLength(2);
+  });
+
+  it('sends nothing when the person does not agree, and writes the refusal down', async () => {
+    const audit: PermissionAuditEntry[] = [];
+    const { exec, platform } = executor(undefined, (e) => void audit.push(e), async () => false);
+    const out = await exec.execute('plune_mission_create', MISSION);
+    expect(out).toMatchObject({ ok: false, error: { code: 'permission_denied', message: expect.stringContaining('did not agree') } });
+    expect(JSON.stringify(out)).not.toContain('plune_perm_');
+    expect(platform.calls).toHaveLength(0);
+    expect(audit.map((e) => e.status)).toEqual(['asked', 'denied']);
+  });
+
+  it('falls back to the confirm value when the client cannot ask', async () => {
+    const { exec } = executor(undefined, undefined, async () => undefined);
+    const out = await exec.execute('plune_mission_create', MISSION);
+    expect(out.ok === false && out.error.code).toBe('needs_confirmation');
+  });
+
+  it('asks once about a deletion the tool previews itself, and again about the next one', async () => {
+    let asked = 0;
+    const { exec } = executor(undefined, undefined, async () => (asked++, true));
+    const call = { method: 'DELETE', path: '/v1/test-cases/case-1' };
+    const preview = await exec.execute('plune_api_request', call);
+    const confirm = (preview.ok ? (preview.data as { preview: { confirm: string } }) : { preview: { confirm: '' } }).preview.confirm;
+    await exec.execute('plune_api_request', { ...call, confirm });
+    expect(asked).toBe(1);
+    await exec.execute('plune_api_request', call);
+    expect(asked).toBe(2);
+  });
+});
+
+it('one confirm value lets one call through: the same call is asked about again', async () => {
+  const { exec, platform } = executor();
+  const asked = await exec.execute('plune_mission_create', MISSION);
+  const confirm = asked.ok ? '' : (asked.error.details as { confirm: string }).confirm;
+  await exec.execute('plune_mission_create', { ...MISSION, confirm });
+  const again = await exec.execute('plune_mission_create', MISSION);
+  expect(again.ok === false && again.error.code).toBe('needs_confirmation');
+  expect(platform.calls).toHaveLength(1);
 });
 
 describe('what the person sees', () => {

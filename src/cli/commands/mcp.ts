@@ -50,7 +50,7 @@ export async function handleMcpServe(flags: McpServeFlags, deps: McpServeDeps): 
   const projectId = flags.project?.trim() || process.env['PLUNE_PROJECT']?.trim() || undefined;
   const serve = deps.serve ?? (await import('../../mcp/server.js')).serveMcpStdio;
   // The rules of what may be done without a person. They are read from the flag, else from the environment;
-  // a file that cannot be read narrows the permission to `ask`, it never widens it.
+  // rules that cannot be read stop the server here.
   const policy = await readPolicy(flags.policy ?? process.env['PLUNE_MCP_POLICY']);
 
   await serve({

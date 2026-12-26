@@ -33,7 +33,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
     lines.push('');
     if (matrix !== undefined) lines.push(s.bold('Estimated cost per model'), ...matrixConsole(matrix, true), '');
     for (const ev of result.evals) {
-      const tags = ev.tags.length > 0 ? s.dim(` (${ev.tags.join(', ')})`) : '';
+      const tags = ev.tags.length > 0 ? s.dim(` (${safeLine(ev.tags.join(', '))})`) : '';
       lines.push(`${s.dim('PRICED')} ${s.bold(safeLine(ev.id))}${tags}`);
       for (const row of ev.rows) {
         // Only a repeated row is named: its estimate is one run times `runs`.
@@ -74,7 +74,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
 
   for (const ev of result.evals) {
     const mark = ev.passed ? s.green('PASS') : s.red('FAIL');
-    const tags = ev.tags.length > 0 ? s.dim(` (${ev.tags.join(', ')})`) : '';
+    const tags = ev.tags.length > 0 ? s.dim(` (${safeLine(ev.tags.join(', '))})`) : '';
     lines.push(`${mark} ${s.bold(safeLine(ev.id))}${tags}`);
 
     let passedCount = 0;
@@ -106,7 +106,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
       for (const a of failed) {
         const scoreTxt = a.score !== undefined ? s.dim(` (score ${a.score})`) : '';
         const reasonTxt = a.reason !== undefined ? `: ${safeLine(a.reason)}` : '';
-        lines.push(`  ${s.red('x')} ${a.type}${reasonTxt}${scoreTxt}`);
+        lines.push(`  ${s.red('x')} ${safeLine(a.type)}${reasonTxt}${scoreTxt}`);
       }
     }
     if (passedCount > 0) {

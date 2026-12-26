@@ -10,9 +10,9 @@ import {
   NOT_MEASURED_STABILITY,
   noRepeats,
   repeatsText,
-  safeLine,
   truncate,
 } from './helpers.js';
+import { noCommands } from '../mcp-testing/report/human.js';
 import { buildMatrix, matrixMarkdown } from './matrix.js';
 
 const DEFAULT_MAX_OUTPUT = 500;
@@ -30,7 +30,10 @@ function fence(content: string): string {
   return `${bar}\n${content}\n${bar}`;
 }
 
-export function renderMarkdown(result: RunResult, opts: MarkdownOptions = {}): string {
+/** The report as Markdown. A name, a reason and an output come from a file or a server: none starts a CI command. */
+export const renderMarkdown = (result: RunResult, opts: MarkdownOptions = {}): string => noCommands(render(result, opts));
+
+function render(result: RunResult, opts: MarkdownOptions): string {
   const maxOut = opts.maxOutputChars ?? DEFAULT_MAX_OUTPUT;
   const { summary } = result;
   const out: string[] = [];
@@ -54,7 +57,7 @@ export function renderMarkdown(result: RunResult, opts: MarkdownOptions = {}): s
     const repeated = result.evals.flatMap((ev) =>
       ev.rows.flatMap((row) => {
         const repeats = repeatsText(row);
-        return repeats === undefined ? [] : [`- ${safeLine(ev.id)} ${JSON.stringify(row.vars)}: ${repeats}`];
+        return repeats === undefined ? [] : [`- ${mdCell(ev.id)} ${mdCell(JSON.stringify(row.vars))}: ${repeats}`];
       }),
     );
     if (repeated.length > 0) out.push('', ...repeated);
@@ -93,7 +96,7 @@ export function renderMarkdown(result: RunResult, opts: MarkdownOptions = {}): s
     out.push('| Eval | Vars | Passed | pass_threshold | Status |');
     out.push('| --- | --- | --- | --- | --- |');
     for (const { id, row, a } of repeated) {
-      const vars = JSON.stringify(row.vars).replace(/\|/g, '\\|');
+      const vars = mdCell(JSON.stringify(row.vars));
       const dry = a.results.length === 0;
       const passed = dry ? `dry run × ${a.runs}` : `${a.passed}/${a.runs}`;
       const flaky = dry ? '' : flakyText(a);
@@ -114,7 +117,7 @@ export function renderMarkdown(result: RunResult, opts: MarkdownOptions = {}): s
     out.push('Heuristic findings: they do not change any status.');
     out.push('');
     for (const { id, row, a } of advice)
-      out.push(`- ${safeLine(id)} ${JSON.stringify(row.vars)}: ${safeLine(a.type)}: ${safeLine(a.reason)}`);
+      out.push(`- ${mdCell(id)} ${mdCell(JSON.stringify(row.vars))}: ${mdCell(a.type)}: ${mdCell(a.reason)}`);
     out.push('');
   }
 
@@ -137,16 +140,16 @@ export function renderMarkdown(result: RunResult, opts: MarkdownOptions = {}): s
   out.push('## Failures');
   out.push('');
   for (const f of failures) {
-    out.push(`### ${safeLine(f.id)} — ${f.state}`);
-    out.push(`- vars: ${JSON.stringify(f.row.vars)}`);
+    out.push(`### ${mdCell(f.id)} — ${f.state}`);
+    out.push(`- vars: ${mdCell(JSON.stringify(f.row.vars))}`);
     if (f.row.error !== undefined) {
-      out.push(`- error: ${f.row.error.message}`);
+      out.push(`- error: ${mdCell(f.row.error.message)}`);
     } else {
       for (const a of f.row.assertions) {
         if (a.passed) continue;
-        const reasonTxt = a.reason !== undefined ? ` — ${a.reason}` : '';
+        const reasonTxt = a.reason !== undefined ? ` — ${mdCell(a.reason)}` : '';
         const scoreTxt = a.score !== undefined ? ` (score ${a.score})` : '';
-        out.push(`- ${a.type}${reasonTxt}${scoreTxt}`);
+        out.push(`- ${mdCell(a.type)}${reasonTxt}${scoreTxt}`);
       }
       if (f.row.output !== null) {
         out.push('');

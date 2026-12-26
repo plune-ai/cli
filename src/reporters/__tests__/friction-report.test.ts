@@ -88,7 +88,7 @@ describe('CLI · run · friction · in the report of a row', () => {
     const md = renderMarkdown(r);
     for (const s of SIGNALS) {
       expect(text).toContain(`advice ${s.type}: ${s.reason}`);
-      expect(md).toContain(`${s.type}: ${s.reason}`);
+      expect(md).toContain(`${s.type}: ${s.reason.replace('[]', '&#91;&#93;')}`);
     }
     expect(text).toContain('PASS agentic');
     expect(md).toContain('All evals passed.');

@@ -11,7 +11,7 @@ import { MIN_ATTEMPTS } from '../diff/stats.js';
 import type { DiffAdvice } from '../diff/advice.js';
 import { noCommands, noCommandsJson } from '../mcp-testing/report/human.js';
 import type { RunResult } from '../types/results.js';
-import { unsteadyRows } from './helpers.js';
+import { mdCell, safeLine, unsteadyRows } from './helpers.js';
 
 /** How a gate, or a cell of the model matrix, says a value could not be measured. */
 export const NOT_MEASURED = 'not measured';
@@ -64,8 +64,10 @@ function amount(gate: GateName, n: number | undefined): string {
 }
 
 // A waiver's reason is the repository's own text: kept on one line.
-const oneLine = (t: string): string => t.replace(/\s*[\r\n]+\s*/g, ' ');
-const cell = (t: string): string => oneLine(t).replace(/\|/g, '\\|');
+const oneLine = safeLine;
+const cell = mdCell;
+/** A name as a code span: a backtick of its own would end the span and let the rest render. */
+const code = (t: string): string => `\`${safeLine(t).replaceAll('`', "'")}\``;
 const target = (w: Waiver, quote: (t: string) => string): string =>
   w.eval === undefined ? w.gate : `${w.gate} of ${quote(w.eval)}`;
 
@@ -88,8 +90,8 @@ function gatesMarkdown(d: RunDiff): string[] {
     );
   }
   out.push('');
-  const details = d.gates.gates.flatMap((g) => (g.details ?? []).map((x) => `- ${g.gate}: ${x}`));
-  const [applied, expired, unused] = waiverLines(d, (t) => `\`${t}\``, oneLine);
+  const details = d.gates.gates.flatMap((g) => (g.details ?? []).map((x) => `- ${g.gate}: ${cell(x)}`));
+  const [applied, expired, unused] = waiverLines(d, code, cell);
   const lines = [
     ...details,
     ...applied!.map((l) => `- Waived: ${l}`),
@@ -106,10 +108,10 @@ function gatesConsole(d: RunDiff): string[] {
   for (const g of d.gates.gates) {
     const value = g.value === undefined ? '' : `: ${amount(g.gate, g.value)}`;
     const limit = g.threshold === undefined ? '' : ` (limit ${amount(g.gate, g.threshold)})`;
-    out.push(`  ${g.gate}: ${GATE_STATE[g.state].text}, ${g.reason}${value}${limit}`);
-    for (const x of g.details ?? []) out.push(`    ${x}`);
+    out.push(`  ${g.gate}: ${GATE_STATE[g.state].text}, ${oneLine(g.reason)}${value}${limit}`);
+    for (const x of g.details ?? []) out.push(`    ${oneLine(x)}`);
   }
-  const [applied, expired, unused] = waiverLines(d, (t) => t, oneLine);
+  const [applied, expired, unused] = waiverLines(d, oneLine, oneLine);
   out.push(
     ...applied!.map((l) => `  waived: ${l}`),
     ...expired!.map((l) => `  expired waiver: ${l}`),
@@ -184,7 +186,7 @@ function adviceMarkdown(d: RunDiff): string[] {
   if (d.advice === undefined) return [];
   const out = ['### Advice (does not affect the exit code)', '', d.advice.note, ''];
   for (const s of adviceLines(d.advice))
-    out.push(`**${s.heading}**`, '', ...s.lines.map((l) => `- ${l}`), '');
+    out.push(`**${s.heading}**`, '', ...s.lines.map((l) => `- ${cell(l)}`), '');
   return out;
 }
 
@@ -279,7 +281,7 @@ const UNSTEADY_LISTED = 10;
 function unsteadyLine(current: RunResult | undefined): string[] {
   const rows = current === undefined ? [] : unsteadyRows(current);
   if (rows.length === 0) return [];
-  const named = rows.slice(0, UNSTEADY_LISTED).map((r) => `\`${oneLine(r.id)}\`${r.mark}`);
+  const named = rows.slice(0, UNSTEADY_LISTED).map((r) => `${code(r.id)}${r.mark}`);
   const more = rows.length > UNSTEADY_LISTED ? `, and ${rows.length - UNSTEADY_LISTED} more` : '';
   return ['', `Unsteady in this run: ${named.join(', ')}${more}`];
 }
@@ -299,7 +301,7 @@ export function renderDiffMarkdown(d: RunDiff, budget: number = COMMENT_BUDGET, 
     out.push('| Eval | Baseline → Current | Change |');
     out.push('| --- | --- | --- |');
     for (const e of notable) {
-      out.push(`| ${e.id} | ${e.baseline} → ${e.current} | ${BADGE[e.status]} |`);
+      out.push(`| ${cell(e.id)} | ${e.baseline} → ${e.current} | ${BADGE[e.status]} |`);
     }
     out.push('');
   }
@@ -315,7 +317,7 @@ function renderDiffConsole(d: RunDiff): string {
   const out: string[] = [`Plune eval diff: ${head ? head.text : 'no regressions'}`];
   for (const e of d.evals) {
     if (e.status === 'stable-pass') continue;
-    out.push(`  ${e.id}: ${e.baseline} -> ${e.current} [${e.status}]`);
+    out.push(`  ${oneLine(e.id)}: ${e.baseline} -> ${e.current} [${e.status}]`);
   }
   out.push(...gatesConsole(d));
   out.push(...adviceConsole(d));

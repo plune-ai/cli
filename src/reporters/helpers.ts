@@ -3,19 +3,21 @@
 import type { RowResult, RunResult } from '../types/results.js';
 import { rowStatus } from '../types/results.js';
 import { noCommands } from '../mcp-testing/report/human.js';
+import { markdownCell } from '../mcp-testing/snapshot/diff.js';
 import { printable } from '../reporter-core/failure-detail.js';
 
 /**
  * A text that came from a server or a file, as one plain line: line breaks become a space, so it cannot start a
  * heading or a list item of its own, no escape code of a terminal, and a leading `::` or `##[` cannot read as a CI workflow command.
  */
-export const safeLine = (t: string): string => noCommands(printable(t.replace(/\s*[\r\n]+\s*|\t/g, ' ').trim()));
+export const safeLine = (t: string): string =>
+  noCommands(printable(t.split(/[\r\n]+/).map((line) => line.trim()).filter((line) => line !== '').join(' ').replace(/\t/g, ' ')));
 
 /** A text of several lines as it may be printed: no escape code and no CI workflow command; its line breaks stay. */
 export const safeText = (t: string): string => noCommands(t.replace(/\r\n/g, '\n').replace(/\t/g, '  ').split('\n').map(printable).join('\n'));
 
-/** `safeLine` for a cell of a Markdown table: a `|` in it does not split the cell. */
-export const mdCell = (t: string): string => safeLine(t).replace(/\|/g, '\\|');
+/** `safeLine` for Markdown, a table cell too: it reads as text, with no link, image, mention, HTML or new cell in it. */
+export const mdCell = (t: string): string => markdownCell(safeLine(t));
 
 /** Shorten `s` to at most `maxChars`, appending a marker when it was cut. */
 export function truncate(s: string, maxChars: number): string {

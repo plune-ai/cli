@@ -66,27 +66,31 @@ describe('the permission rules', () => {
     expect(decision.decision).toBe('deny');
   });
 
-  it('narrows a rule that means nothing, and never widens one', () => {
-    const broken = parsePolicy('{ not json');
-    expect(broken.rules).toEqual([]);
-    // A rule of a name that is no tool speaks of nothing, so the tool is asked about.
-    const policy = parsePolicy(JSON.stringify({ rules: [{ pattern: 'no_such_tool', decision: 'allow' }] }));
-    expect(decidePermission('plune_cases_update', true, policy).decision).toBe('ask');
+  it.each([
+    ['text that is not JSON', '{ not json', 'they are not JSON'],
+    ['null', 'null', 'they hold no "rules" list'],
+    ['a list on its own', '[]', 'they hold no "rules" list'],
+    ['a misspelled key', '{"rule":[]}', 'they hold no "rules" list'],
+    ['a rule that is null', '{"rules":[null]}', 'rule 1 has a "pattern" that names no tool: none'],
+    ['a misspelled tool', '{"rules":[{"pattern":"plune_case_update","decision":"deny"}]}', 'names no tool: "plune_case_update"'],
+    ['no decision', '{"rules":[{"pattern":"plune_*"}]}', 'rule 1 has a "decision" that is not deny, ask or allow: none'],
+    ['another word', '{"rules":[{"pattern":"plune_*","decision":"ask"},{"pattern":"plune_*","decision":"block"}]}', 'rule 2 has a "decision" that is not deny, ask or allow: "block"'],
+    ['another scope', '{"rules":[{"pattern":"plune_*","decision":"deny","scope":"user"}]}', 'rule 1 has a "scope" that is not session or project: "user"'],
+  ])('refuses rules that hold %s, and says what is wrong', (_what, raw, said) => {
+    expect(() => parsePolicy(raw)).toThrow(said);
   });
 
-  it('keeps only the rules it understands', () => {
-    const policy = parsePolicy(
-      JSON.stringify({
-        rules: [
-          { pattern: 'plune_cases_update', decision: 'deny' },
-          { pattern: '', decision: 'allow' },
-          { pattern: 'plune_get', decision: 'perhaps' },
-          // A pattern that speaks of no tool of the contract means nothing: it is dropped, so it can never widen.
-          { pattern: 'no_such_tool', decision: 'allow' },
-        ],
-      }),
-    );
-    expect(policy.rules).toEqual([{ pattern: 'plune_cases_update', decision: 'deny' }]);
+  it('reads a file that Windows PowerShell saved with a byte order mark', () => {
+    const policy = parsePolicy('\uFEFF{"rules":[{"pattern":"plune_cases_update","decision":"deny"}]}');
+    expect(decidePermission('plune_cases_update', true, policy).decision).toBe('deny');
+  });
+
+  it('holds a deny and an ask of a session when nobody named the session, and leaves out its allow', () => {
+    const of = (decision: string) => parsePolicy(JSON.stringify({ rules: [{ pattern: 'plune_question_ask', decision, scope: 'session' }] }));
+    expect(decidePermission('plune_question_ask', true, of('deny')).decision).toBe('deny');
+    expect(decidePermission('plune_question_ask', false, of('ask')).decision).toBe('ask');
+    expect(decidePermission('plune_question_ask', true, of('allow')).decision).toBe('ask');
+    expect(decidePermission('plune_question_ask', true, { ...of('allow'), sessionId: 's1' }).decision).toBe('allow');
   });
 
   it('reads the limits of the preview from the settings, not from magic numbers', () => {
@@ -98,6 +102,15 @@ describe('the permission rules', () => {
 });
 
 describe('the preview a person sees', () => {
+  it('hides a secret in an address, in a pair of a pair and in quoted JSON', () => {
+    const shown = (text: string) => previewOf(text).value;
+    expect(shown('https://host/?token=abc&page=2')).toBe(`https://host/?token=${MASK}&page=2`);
+    expect(shown('see: https://host/?a=1&api_key=abc')).toBe(`see: https://host/?a=1&api_key=${MASK}`);
+    expect(shown('{"password":"hunter2","title":"Pay"}')).toBe(`{"password":"${MASK}","title":"Pay"}`);
+    expect(shown('password=token=abc')).toBe(`password=${MASK}`);
+    expect(shown('the token: ')).toBe('the token: ');
+  });
+
   it('hides a value under a secret key', () => {
     const preview = previewOf({ password: 'hunter2', apiKey: 'abc', title: 'Pay' });
     expect(preview.value).toEqual({ password: MASK, apiKey: MASK, title: 'Pay' });

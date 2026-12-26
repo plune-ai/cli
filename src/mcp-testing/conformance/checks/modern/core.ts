@@ -217,7 +217,10 @@ const listStable: ConformanceCheck = async (ctx) => {
       return prerequisite(`${method} answered ${said(refused as Answer)}.`);
     }
     if (a.join('\n') !== b.join('\n')) {
-      const only = (x: string[], y: string[]) => x.filter((e) => !y.includes(e));
+      const only = (x: string[], y: string[]) => {
+        const other = new Set(y);
+        return x.filter((e) => !other.has(e));
+      };
       differ.push(`${method}: only on the run's connection ${some(only(a, b)) || 'none'}, only on a new one ${some(only(b, a)) || 'none'}`);
     }
   }
