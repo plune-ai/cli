@@ -2,6 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { platformGet, type PlanGrepDeps } from './plan.js';
 import { SyncFileError } from './sync.js';
+import { cairnEnv } from './automate.js';
+import { cmdLine } from '../cmd-line.js';
+import { safeLine } from '../../reporters/helpers.js';
 
 /**
  * `plune verify` (AC-07): the project's automated cases against the tests the code has now,
@@ -103,14 +106,21 @@ export interface VerifyDeps extends Omit<PlanGrepDeps, 'planId'> {
   list?: (args: string[], cwd: string) => string;
 }
 
+/**
+ * Playwright loads the project's config and tests to list them, so that code runs: without the Plune token, which it has no use for, with
+ * the Playwright the project has installed (`--no-install`: never one fetched now), and with no `npx` lying in the project's own folder.
+ */
 function runPlaywrightList(args: string[], cwd: string): string {
+  const argv = ['npx', '--no-install', 'playwright', 'test', ...args];
+  const shell = process.platform === 'win32';
   try {
-    return execFileSync('npx', ['playwright', 'test', ...args], {
+    return execFileSync(shell ? cmdLine(argv) : argv[0]!, shell ? [] : argv.slice(1), {
       cwd,
+      env: { ...cairnEnv(process.env, process.env['PLUNE_TOKEN'] ?? ''), NoDefaultCurrentDirectoryInExePath: '1' },
       encoding: 'utf8',
       maxBuffer: 256 * 1024 * 1024,
       stdio: ['ignore', 'pipe', 'pipe'],
-      shell: process.platform === 'win32',
+      shell,
     });
   } catch (err) {
     const stderr = (err as { stderr?: string }).stderr?.trim();
@@ -169,13 +179,13 @@ export function formatVerify(r: VerifyReport): string {
     lines.push(`In Plune, not in the code (${r.onlyInPlatform.length}):`);
     for (const c of r.onlyInPlatform) {
       lines.push(
-        `  ${c.id}  ${c.title}  [${c.detached ? 'already detached' : `${c.state} — a full run would detach it`}]`,
+        `  ${c.id}  ${safeLine(c.title)}  [${c.detached ? 'already detached' : `${c.state} — a full run would detach it`}]`,
       );
     }
   }
   if (r.onlyInCode.length > 0) {
     lines.push(`In the code, not in Plune (${r.onlyInCode.length}):`);
-    for (const t of r.onlyInCode) lines.push(`  ${t.pathTitle}`);
+    for (const t of r.onlyInCode) lines.push(`  ${safeLine(t.pathTitle)}`);
   }
   lines.push(
     r.onlyInPlatform.length + r.onlyInCode.length === 0

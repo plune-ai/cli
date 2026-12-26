@@ -34,6 +34,8 @@ const BATCH_MAX = 500;
  * because it is a different endpoint's promise and they are free to diverge. */
 const DISCOVER_MAX = 500;
 const BATCH_DEFAULT = 500;
+/** Lines on what looks like a secret in one text; the rest are a count. */
+const SECRETS_NAMED_MAX = 20;
 /** Code snapshots one run updates at most; the rest wait for the next run. */
 const SNAPSHOT_UPDATES_MAX = 100;
 
@@ -1641,12 +1643,14 @@ export async function startRun(
   async function warnOfSecrets(result: PendingResult): Promise<void> {
     const of = printable(result.title ?? result.resultKey);
     const say = (what: string, text: string): void => {
-      for (const { line, length } of credentialsIn(text)) {
+      const found = credentialsIn(text);
+      for (const { line, length } of found.slice(0, SECRETS_NAMED_MAX)) {
         log(
           `plune: ${what} of "${of}" holds what looks like a secret on line ${line} (${length} characters) — sent as it is; ` +
             'mask it in the test, or set PLUNE_SECRET_CHECK=0 to turn this check off.',
         );
       }
+      if (found.length > SECRETS_NAMED_MAX) log(`plune: ${what} of "${of}" holds ${found.length - SECRETS_NAMED_MAX} more like it.`);
     };
     const error = result.errorContext ?? result.failure?.headline;
     if (error !== undefined) say('the error text', error);

@@ -1,4 +1,5 @@
 import * as path from 'node:path';
+import { knownApi } from '../cli/api-url.js';
 import type { ConnectTarget } from '../mcp-testing/connect/options.js';
 import type { Config, EvalConfig, McpLimits, McpServerConfig } from '../types/config.js';
 
@@ -48,6 +49,28 @@ export function expandVars(value: string, env: NodeJS.ProcessEnv): string {
   return out + literal(value.slice(last));
 }
 
+/** Keys the CLI itself uses, and the host each may go to in a server's `url` or `headers`: a Plune token to Plune, a model's key to nobody. */
+const OWN_KEYS = /^(PLUNE_.+|(ANTHROPIC|OPENAI|OPENROUTER|TYPESAFE)_.*(KEY|TOKEN|HEADERS))$/i;
+
+/**
+ * The first of the CLI's own keys that a server's `url` or `headers` would send to somebody else's address, or undefined. The config comes
+ * with the project; the keys are the user's. `env` is not judged: it is for a program that runs as the user anyway.
+ */
+function ownKeySent(field: string, value: string, server: McpServerConfig, env: NodeJS.ProcessEnv): string | undefined {
+  if (field !== 'url' && !field.startsWith('headers.')) return undefined;
+  const names = [...value.matchAll(REFERENCE)].map((m) => m[1]!).filter((name) => OWN_KEYS.test(name));
+  if (names.length === 0) return undefined;
+  let to: URL | undefined;
+  try {
+    to = new URL(expandVars(server.url!, env));
+  } catch {
+    // Not an address: nothing vouches for it.
+  }
+  if (to !== undefined && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(to.hostname)) return undefined;
+  const plune = to !== undefined && knownApi(to.origin) !== undefined;
+  return names.find((name) => !(plune && field !== 'url' && /^PLUNE_/i.test(name)));
+}
+
 /** Every value of a server that `${VAR}` may sit in, with the path a config error names. */
 function serverValues(server: McpServerConfig): [string, string][] {
   const out: [string, string][] = [];
@@ -67,6 +90,8 @@ export function mcpVariableIssues(config: Config, env: NodeJS.ProcessEnv): strin
   for (const [name, server] of Object.entries(config.mcp?.servers ?? {})) {
     for (const [field, value] of serverValues(server)) {
       try {
+        const own = ownKeySent(field, value, server, env);
+        if (own !== undefined) throw new Error(`\${${own}} is a key of the CLI's own and does not go to this address; give the server a variable of its own`);
         expandVars(value, env);
       } catch (err) {
         issues.push(`mcp.servers.${name}.${field}: ${(err as Error).message}`);

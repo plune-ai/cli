@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { loadSources, type CodeTest, type PlatformCase, type VerifyDeps } from './verify.js';
 import { SyncFileError } from './sync.js';
+import { safeLine } from '../../reporters/helpers.js';
 
 /**
  * `plune ids` (AC-01/AC-05): writes the Plune case id of each Playwright test that does not
@@ -119,15 +120,15 @@ export function formatIds(r: IdsReport, write: boolean): string {
   const lines: string[] = [];
   if (n > 0) {
     lines.push(`${write ? 'Added to' : 'Would add to'} ${r.file} (${n}):`);
-    for (const k of Object.keys(r.added).sort(compareKeys)) lines.push(`  ${k}  ->  ${r.added[k]}`);
+    for (const k of Object.keys(r.added).sort(compareKeys)) lines.push(`  ${safeLine(k)}  ->  ${r.added[k]}`);
   }
   if (r.noCase.length > 0) {
     lines.push(`In the code, no case in Plune yet, nothing to write (${r.noCase.length}):`);
-    for (const k of r.noCase) lines.push(`  ${k}`);
+    for (const k of r.noCase) lines.push(`  ${safeLine(k)}`);
   }
   if (r.orphaned.length > 0) {
     lines.push(`In ${r.file}, test no longer in the code, kept (${r.orphaned.length}):`);
-    for (const k of r.orphaned) lines.push(`  ${k}`);
+    for (const k of r.orphaned) lines.push(`  ${safeLine(k)}`);
   }
   lines.push(
     n === 0

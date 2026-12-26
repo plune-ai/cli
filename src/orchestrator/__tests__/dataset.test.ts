@@ -28,6 +28,23 @@ describe('loadDataset', () => {
     expect(loadDataset({ examples }, '/base')).toEqual(examples);
   });
 
+  it('a file outside the folder of the config and the current one is refused; one beside the config, in the current folder, is read', () => {
+    const outside = path.join(tmpDir(), 'secret');
+    fs.writeFileSync(outside, '{"vars":{}}');
+    const dir = tmpDir();
+    expect(() => loadDataset(outside, dir)).toThrow(/inside the folder of the config or the current one/);
+    expect(() => loadDataset(path.relative(dir, outside), dir)).toThrow(RunConfigError);
+    for (const secret of ['.env', '.dev.vars', 'prod.env', '.git/config', 'deploy.key']) {
+      fs.mkdirSync(path.dirname(path.join(dir, secret)), { recursive: true });
+      fs.writeFileSync(path.join(dir, secret), '{"vars":{}}');
+      expect(() => loadDataset(secret, dir), secret).toThrow(/not one that holds secrets/);
+    }
+    fs.mkdirSync(path.join(dir, '.config'));
+    fs.writeFileSync(path.join(dir, '.config', 'data.jsonl'), '{"vars":{}}');
+    expect(loadDataset('.config/data.jsonl', dir)).toHaveLength(1);
+    expect(() => loadDataset('../package.json', path.resolve('src'))).toThrow(/not valid JSON/);
+  });
+
   it('ignores blank lines', () => {
     const dir = tmpDir();
     fs.writeFileSync(path.join(dir, 'd.jsonl'), '{"vars":{}}\n\n  \n{"vars":{}}\n');

@@ -1562,7 +1562,7 @@ export function createProgram(): Command {
   program
     .command('verify')
     .description(
-      "Compare the project's automated cases with the Playwright tests in the code, read-only — both sides of the drift, nothing written",
+      "Compare the project's automated cases with the Playwright tests in the code, read-only — both sides of the drift, nothing written; Playwright loads the project's config and tests to list them",
     )
     .option('--from <file>', 'A saved `playwright test --list --reporter=json` document instead of running Playwright')
     .option('--playwright-config <path>', 'Passed to `playwright test --config`')

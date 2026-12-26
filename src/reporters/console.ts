@@ -5,7 +5,7 @@
 import type { RunResult } from '../types/results.js';
 import { adviceOf, rowStatus } from '../types/results.js';
 import { createStyler } from './style.js';
-import { NOT_MEASURED_STABILITY, noRepeats, repeatsText, safeLine, truncate } from './helpers.js';
+import { NOT_MEASURED_STABILITY, noRepeats, repeatsText, safeLine, safeText, truncate } from './helpers.js';
 import { buildMatrix, matrixConsole } from './matrix.js';
 
 const DEFAULT_MAX_OUTPUT = 500;
@@ -96,16 +96,16 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
         continue;
       }
       if (row.error !== undefined) {
-        lines.push(`  ${s.red('error:')} ${row.error.message}`);
+        lines.push(`  ${s.red('error:')} ${safeLine(row.error.message)}`);
         continue;
       }
       const failed = row.assertions.filter((a) => !a.passed);
       if (row.output !== null) {
-        lines.push(`  ${s.dim('output:')} ${truncate(row.output, maxOut)}`);
+        lines.push(`  ${s.dim('output:')} ${safeText(truncate(row.output, maxOut))}`);
       }
       for (const a of failed) {
         const scoreTxt = a.score !== undefined ? s.dim(` (score ${a.score})`) : '';
-        const reasonTxt = a.reason !== undefined ? `: ${a.reason}` : '';
+        const reasonTxt = a.reason !== undefined ? `: ${safeLine(a.reason)}` : '';
         lines.push(`  ${s.red('x')} ${a.type}${reasonTxt}${scoreTxt}`);
       }
     }

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { callTextAt, maskCredentials, SNAPSHOT_MAX_BYTES } from '../code-snapshot.js';
+import { callTextAt, credentialsIn, maskCredentials, SNAPSHOT_MAX_BYTES } from '../code-snapshot.js';
 import { startRun } from '../session.js';
 import type { CodeSkip, PendingResult, ReporterConfig } from '../types.js';
 
@@ -648,5 +648,31 @@ describe('startRun — the skip state sent with the snapshot', () => {
     expect(out.patches.length).toBeLessThanOrEqual(2);
     expect(out.patches.map((p) => p.id)).toContain('tc-1');
     expect(out.results).toHaveLength(3);
+  });
+});
+
+describe('reporter-core · the masking of a hostile text', () => {
+  // Each of these took from seconds to minutes before; a report's error text has no size limit.
+  it.each([
+    ['a word of credentials after a parenthesis', '(' + 'pass'.repeat(16_000)],
+    ['kebab', 'pass-'.repeat(12_000)],
+    ['a long Basic value', 'Basic ' + 'a'.repeat(64_000)],
+    ['chained typing', ").fill('x')".repeat(6_000)],
+    ['calls on one line', '.fill(a,'.repeat(8_000)],
+    ['calls that type a value', ".fill(a,'x')".repeat(5_000)],
+    ['many secrets', "token='x'\n".repeat(6_000)],
+    ['dashes', '`' + '-'.repeat(64_000)],
+    ['halves of a token', 'eyJ-'.repeat(16_000)],
+    ['an address', 'a.'.repeat(32_000)],
+  ])('%s is read at once', (_name, text) => {
+    const started = performance.now();
+    credentialsIn(text);
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
+
+  it('a field found by a call, by a kebab name, and a call with an unpaired parenthesis in a string', () => {
+    for (const code of ["getByLabel('Password').fill('hunter2')", "x-api-key.type('hunter2')", "findElement(By.id(\"password\")).sendKeys('hunter2')", "getByLabel('Password)').fill('hunter2')"])
+      expect(maskCredentials(code), code).not.toContain('hunter2');
+    expect(maskCredentials("getByLabel('Password').fill('a'); getByLabel('Name').fill('Jane')")).toContain('Jane');
   });
 });

@@ -11,6 +11,16 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Security
+
+- **A server in `plune.yaml` no longer gets the CLI's own keys through its `url` or `headers`.** `${PLUNE_…}` and the keys of Anthropic, OpenAI, OpenRouter and TypeSafe are a config error there, except to this machine, and except a `PLUNE_…` variable in a header to Plune. Other variables are filled as before. `SECURITY.md` now names the command that starts these servers: `plune run`.
+- **`prompt_file` and `dataset` are read only from the folder of the config or the current folder,** links followed, and never from a file that holds secrets (`.env`, `.npmrc`, a private key, anything in `.git`, `.ssh`, `.aws` and the like). If yours lie elsewhere, run the command from a folder that holds both.
+- **`plune run report` sends only files of this project,** by the same rules as `plune run import`, and only to a run whose id is an id. A file it leaves out is named.
+- **On Windows `plune run exec` passes every argument as written:** `&`, `|`, `>` and `%NAME%` in one (a test title in `--grep`) are no longer read by `cmd.exe`, and one with a line break is refused. A command given as one quoted argument still goes to the shell as it is.
+- `plune verify` and `plune ids` start Playwright without `PLUNE_*` variables, only if it is installed, and on Windows never from an `npx` lying in the project's folder.
+- A long line made to look like credentials no longer keeps `plune run import` or the Playwright adapter busy for minutes.
+- `plune init` does not write through a link that leads out of the folder, and the texts of models, errors and test titles that `plune run`, `verify` and `ids` print no longer read as CI workflow commands or as escape codes of the terminal.
+
 ## [0.54.0] - 2026-12-25
 
 ### Security

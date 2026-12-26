@@ -83,7 +83,7 @@ export const MARKERS_PER_TEST = 100;
 export type NotFoundWhy = 'outside' | 'absent' | 'not-a-file' | 'hidden';
 
 /** Private keys and password stores, by the names they usually have. */
-const KEYS = /^id_(rsa|dsa|ecdsa|ed25519)\w*$|\.(pem|key|p12|pfx|ppk|kdbx|jks|keystore)$/i;
+export const KEYS = /^id_(rsa|dsa|ecdsa|ed25519)\w*$|\.(pem|key|p12|pfx|ppk|kdbx|jks|keystore)$/i;
 
 /** What a browser runner writes itself, by its own names: a project may keep it in a folder like `.playwright`. */
 const TEST_OUTPUT = /\.(png|jpe?g|webp|gif|webm|mp4)$|^trace(-\d+)?\.zip$|^error-context(-\d+)?\.md$/i;

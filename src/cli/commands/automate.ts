@@ -13,6 +13,7 @@
 // `automation/<id>` from `origin/<default>`, outside the user's checkout, as a draft commit; the diff is then git's,
 // from the fork point. The user's checkout is still not touched, and nothing is pushed without `--push`.
 
+import { cmdLine } from '../cmd-line.js';
 import { spawn } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
@@ -319,8 +320,7 @@ export async function handleAutomate(deps: AutomateDeps): Promise<AutomateResult
 
     const isScript = /\.[cm]?js$/i.test(executable);
     const viaShell = process.platform === 'win32' && /\.(cmd|bat)$/i.test(executable);
-    // A `.cmd` shim (what npm installs on Windows) runs only through cmd.exe; one quoted string, so no arg is split.
-    const quoted = (s: string): string => `"${s.replace(/"/g, '""')}"`;
+    // A `.cmd` shim (what npm installs on Windows) runs only through cmd.exe (`cmdLine`).
     const spawnImpl = deps.spawnImpl ?? spawn;
     // Every start of Cairn goes through here, so every one gets `childEnv` and nothing else.
     const runCairn = (args: string[], capture: boolean) =>
@@ -330,7 +330,7 @@ export async function handleAutomate(deps: AutomateDeps): Promise<AutomateResult
         const child = isScript
           ? spawnImpl(process.execPath, [executable, ...args], opts)
           : viaShell
-            ? spawnImpl([executable, ...args].map(quoted).join(' '), { ...opts, shell: true })
+            ? spawnImpl(cmdLine([executable, ...args]), { ...opts, shell: true })
             : spawnImpl(executable, args, opts);
         let out = '';
         child.stdout?.on('data', (chunk: Buffer) => void (out += chunk.toString('utf8')));

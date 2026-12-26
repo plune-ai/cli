@@ -5,12 +5,14 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type { DatasetRef, DatasetRow } from '../types/config.js';
 import { RunConfigError } from './run.js';
+import { inProject } from '../cli/inside.js';
 
 export function loadDataset(ref: DatasetRef, baseDir: string): DatasetRow[] {
   if (typeof ref !== 'string') {
     return ref.examples;
   }
   const file = path.resolve(baseDir, ref);
+  if (!inProject(baseDir, file)) throw new RunConfigError(`${ref}: a dataset must be a file inside the folder of the config or the current one, and not one that holds secrets`);
   let content: string;
   try {
     content = fs.readFileSync(file, 'utf8');

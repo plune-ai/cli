@@ -6,6 +6,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { landsInside } from '../inside.js';
 
 /** The variable each provider type reads its key from; `.env.example` and the hint after `init` are built from it. */
 export const PROVIDER_KEY_VARS: Readonly<Record<string, string>> = {
@@ -67,6 +68,8 @@ export function writeTemplateFile(
   force: boolean,
 ): 'written' | 'skipped' {
   const target = path.join(cwd, rel);
+  // A link that leads out of the folder, or nowhere, is not written through: `existsSync` says «no» of the second.
+  if (!landsInside(cwd, target)) throw new Error(`${rel} is a link that leads out of this folder: nothing was written there.`);
   if (!force && fs.existsSync(target)) {
     return 'skipped';
   }

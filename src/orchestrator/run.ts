@@ -4,6 +4,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { inProject } from '../cli/inside.js';
 import { cacheKey, configHash, sha256 } from '../util/hash.js';
 import { canonicalJson } from '../util/canonical-json.js';
 import { extractJson } from '../assertions/json-extract.js';
@@ -576,8 +577,10 @@ function selectEvals(evals: EvalConfig[], only: string[] | undefined): EvalConfi
 function resolveTemplate(ev: EvalConfig, baseDir: string): string {
   if (ev.prompt !== undefined) return ev.prompt;
   if (ev.prompt_file !== undefined) {
+    const file = path.resolve(baseDir, ev.prompt_file);
+    if (!inProject(baseDir, file)) throw new RunConfigError(`Eval "${ev.id}": prompt_file must be a file inside the folder of the config or the current one, and not one that holds secrets: ${ev.prompt_file}`);
     try {
-      return fs.readFileSync(path.resolve(baseDir, ev.prompt_file), 'utf8');
+      return fs.readFileSync(file, 'utf8');
     } catch {
       throw new RunConfigError(`Eval "${ev.id}": prompt_file not found: ${ev.prompt_file}`);
     }
