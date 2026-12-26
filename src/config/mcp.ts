@@ -62,7 +62,7 @@ function ownKeySent(field: string, value: string, server: McpServerConfig, env: 
   if (names.length === 0) return undefined;
   let to: URL | undefined;
   try {
-    to = new URL(expandVars(server.url ?? '', env));
+    to = new URL(expandVars(server.url!, env));
   } catch {
     // Not an address: nothing vouches for it.
   }
