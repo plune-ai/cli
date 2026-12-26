@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-26
+
 ### Security
 
 - **A server in `plune.yaml` no longer gets the CLI's own keys through its `url` or `headers`.** `${PLUNE_…}` and the keys of Anthropic, OpenAI, OpenRouter and TypeSafe are a config error there, except to this machine, and except a `PLUNE_…` variable in a header to Plune. Other variables are filled as before. `SECURITY.md` now names the command that starts these servers: `plune run`.
@@ -18,7 +20,7 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 - **`plune run report` sends only files of this project,** by the same rules as `plune run import`, and only to a run whose id is an id. A file it leaves out is named.
 - **On Windows `plune run exec` passes every argument as written:** `&`, `|`, `>` and `%NAME%` in one (a test title in `--grep`) are no longer read by `cmd.exe`, and one with a line break is refused. A command given as one quoted argument still goes to the shell as it is.
 - `plune verify` and `plune ids` start Playwright without `PLUNE_*` variables, only if it is installed, and on Windows never from an `npx` lying in the project's folder.
-- A long line made to look like credentials no longer keeps `plune run import` or the Playwright adapter busy for minutes.
+- A long line made to look like credentials no longer keeps `plune run import` busy for minutes.
 - `plune init` does not write through a link that leads out of the folder, and the texts of models, errors and test titles that `plune run`, `verify` and `ids` print no longer read as CI workflow commands or as escape codes of the terminal.
 - **`plune mcp serve` does not start with permission rules it cannot read** (`--policy`, `PLUNE_MCP_POLICY`), and says what is wrong: a missing file, text that is not JSON, no `rules` list, a `pattern` that names no tool, another word in `decision` or `scope`, a key a rule does not have. Until now such a file, or one rule of it, was dropped without a word, a `deny` too. A file saved with a byte order mark (Windows PowerShell) is read. A `deny` or an `ask` with `"scope": "session"` now holds; until now it never did.
 - **A write is agreed to by the person and not by the model, when the client can ask** (form elicitation, a 2025 revision of MCP over stdio): the person gets the question with the preview, and no `confirm` value goes to the model. A client run with nobody to answer needs an `allow` rule for each tool that writes. With any other client `ask` works as before, and the README now says what it does not protect from. One agreement covers one call: a repeat within five minutes is asked about again.
@@ -26,6 +28,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 - `plune mcp conformance` and `plune mcp scan` finish in bounded time on a server made to stall them: a schema that takes over 2 seconds, or an answer too deep to check, makes that one check could-not-run and does not lose the report. A valid schema with thousands of properties is no longer called wrong.
 - `plune diff` compares two evals of one id as one: a failure of the first is no longer hidden by a pass of the second. A passed regression gate says how many evals of the baseline did not run.
 - In the Markdown of `plune run` and `plune diff`, names, variables, reasons and errors render as text: no link, image, mention or HTML of theirs, and no CI workflow command.
+- **`@plune-ai/playwright` 0.11.1, `@plune-ai/cypress` 0.2.1, `@plune-ai/mocha` 0.2.1 and `@plune-ai/webdriverio` 0.2.1 bundle the reporter core with three fixes:** a long line made to look like credentials no longer keeps a run busy for minutes, a text with many of them gets 20 lines in the log and a count, and `.plune` is not written through a link that leads out of the folder.
+- **`@plune-ai/mcp-server` 0.6.0 carries the gate above.** One agreement covers one call, and the preview hides the secrets named above. For a host that reads its rules with `parsePolicy`: it now throws a `PolicyError` on rules it cannot read, where it used to return none, so catch it and do not serve the tools.
 
 ## [0.54.0] - 2026-12-25
 
