@@ -11,6 +11,12 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.55.1] - 2026-12-26
+
+### Fixed
+
+- The reason of a failed check, and the error of a row, keep their lines again in the report of `plune run`: 0.55.0 joined them, so the mismatches of `json-verify` read as one long line. In Markdown each line follows a line break.
+
 ## [0.55.0] - 2026-12-26
 
 ### Security

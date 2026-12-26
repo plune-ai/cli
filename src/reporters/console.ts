@@ -10,6 +10,9 @@ import { buildMatrix, matrixConsole } from './matrix.js';
 
 const DEFAULT_MAX_OUTPUT = 500;
 
+/** A reason, or an error, keeps its lines (`json-verify` lists one mismatch per line); each is set in unless it is already, so none reads as a row of the report. */
+const reasonLines = (reason: string): string => safeText(reason.trim()).replace(/\n(?! {4})/g, '\n    ');
+
 export interface ConsoleOptions {
   color?: boolean;
   maxOutputChars?: number;
@@ -96,7 +99,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
         continue;
       }
       if (row.error !== undefined) {
-        lines.push(`  ${s.red('error:')} ${safeLine(row.error.message)}`);
+        lines.push(`  ${s.red('error:')} ${reasonLines(row.error.message)}`);
         continue;
       }
       const failed = row.assertions.filter((a) => !a.passed);
@@ -105,7 +108,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
       }
       for (const a of failed) {
         const scoreTxt = a.score !== undefined ? s.dim(` (score ${a.score})`) : '';
-        const reasonTxt = a.reason !== undefined ? `: ${safeLine(a.reason)}` : '';
+        const reasonTxt = a.reason !== undefined ? `: ${reasonLines(a.reason)}` : '';
         lines.push(`  ${s.red('x')} ${safeLine(a.type)}${reasonTxt}${scoreTxt}`);
       }
     }
