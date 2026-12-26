@@ -10,6 +10,9 @@ import { buildMatrix, matrixConsole } from './matrix.js';
 
 const DEFAULT_MAX_OUTPUT = 500;
 
+/** A reason keeps its lines (`json-verify` lists one mismatch per line); each is set in, so none reads as a row of the report. */
+const reasonLines = (reason: string): string => safeText(reason.trim()).split('\n').join('\n    ');
+
 export interface ConsoleOptions {
   color?: boolean;
   maxOutputChars?: number;
@@ -105,7 +108,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
       }
       for (const a of failed) {
         const scoreTxt = a.score !== undefined ? s.dim(` (score ${a.score})`) : '';
-        const reasonTxt = a.reason !== undefined ? `: ${safeLine(a.reason)}` : '';
+        const reasonTxt = a.reason !== undefined ? `: ${reasonLines(a.reason)}` : '';
         lines.push(`  ${s.red('x')} ${safeLine(a.type)}${reasonTxt}${scoreTxt}`);
       }
     }

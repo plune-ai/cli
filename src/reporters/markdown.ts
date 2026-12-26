@@ -147,7 +147,7 @@ function render(result: RunResult, opts: MarkdownOptions): string {
     } else {
       for (const a of f.row.assertions) {
         if (a.passed) continue;
-        const reasonTxt = a.reason !== undefined ? ` — ${mdCell(a.reason)}` : '';
+        const reasonTxt = a.reason !== undefined ? ` — ${a.reason.trim().split(/\r?\n/).map(mdCell).join('<br>')}` : '';
         const scoreTxt = a.score !== undefined ? ` (score ${a.score})` : '';
         out.push(`- ${mdCell(a.type)}${reasonTxt}${scoreTxt}`);
       }

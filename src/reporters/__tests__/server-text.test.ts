@@ -131,3 +131,18 @@ it('a text of a hundred thousand spaces or line breaks is made safe at once', ()
   expect(noCommands('a\u2028\u0085::x')).toBe('a\u2028\u0085?::x');
   expect(performance.now() - started).toBeLessThan(1000);
 });
+
+it('a reason of several lines keeps them, and none of them reads as a row or a CI command', () => {
+  const reason = '2 mismatches\nPASS other\n::error::x\n\u001b[2J<b>';
+  const run = {
+    schemaVersion: 1,
+    summary: { total: 1, passed: 0, failed: 1, errored: 0, cost_usd: 0, duration_ms: 0 },
+    evals: [{ id: 'a', tags: [], passed: false, rows: [{ vars: {}, output: null, cached: false, assertions: [{ type: 'json-verify', passed: false, reason }] }] }],
+  } as unknown as RunResult;
+  const text = renderConsole(run);
+  expect(text).toMatch(/^ {2}x json-verify: 2 mismatches$/m);
+  expect(text).toMatch(/^ {4}PASS other$/m);
+  expect(text).not.toMatch(/^\s*::|^PASS|\u001b/m);
+  expect(renderMarkdown(run)).toContain('- json-verify — 2 mismatches<br>PASS other<br>?::error::x<br>');
+  expect(renderMarkdown(run)).not.toContain('<b>');
+});
