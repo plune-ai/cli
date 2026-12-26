@@ -145,4 +145,7 @@ it('a reason of several lines keeps them, and none of them reads as a row or a C
   expect(text).not.toMatch(/^\s*::|^PASS|\u001b/m);
   expect(renderMarkdown(run)).toContain('- json-verify — 2 mismatches<br>PASS other<br>?::error::x<br>');
   expect(renderMarkdown(run)).not.toContain('<b>');
+  const errored = { ...run, evals: run.evals.map((e) => ({ ...e, rows: e.rows.map((r) => ({ ...r, error: { code: 'x', message: reason } })) })) } as RunResult;
+  expect(renderConsole(errored)).toMatch(/^ {2}error: 2 mismatches\n {4}PASS other$/m);
+  expect(renderMarkdown(errored)).toContain('- error: 2 mismatches<br>PASS other<br>');
 });

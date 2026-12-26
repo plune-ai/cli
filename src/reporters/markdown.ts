@@ -18,6 +18,9 @@ import { buildMatrix, matrixMarkdown } from './matrix.js';
 const DEFAULT_MAX_OUTPUT = 500;
 const TICK = String.fromCharCode(96); // backtick
 
+/** A reason or an error of several lines as one list item, each line on its own. */
+const mdLines = (t: string): string => t.trim().split(/\r?\n/).map(mdCell).join('<br>');
+
 export interface MarkdownOptions {
   maxOutputChars?: number;
 }
@@ -143,11 +146,11 @@ function render(result: RunResult, opts: MarkdownOptions): string {
     out.push(`### ${mdCell(f.id)} — ${f.state}`);
     out.push(`- vars: ${mdCell(JSON.stringify(f.row.vars))}`);
     if (f.row.error !== undefined) {
-      out.push(`- error: ${mdCell(f.row.error.message)}`);
+      out.push(`- error: ${mdLines(f.row.error.message)}`);
     } else {
       for (const a of f.row.assertions) {
         if (a.passed) continue;
-        const reasonTxt = a.reason !== undefined ? ` — ${a.reason.trim().split(/\r?\n/).map(mdCell).join('<br>')}` : '';
+        const reasonTxt = a.reason !== undefined ? ` — ${mdLines(a.reason)}` : '';
         const scoreTxt = a.score !== undefined ? ` (score ${a.score})` : '';
         out.push(`- ${mdCell(a.type)}${reasonTxt}${scoreTxt}`);
       }

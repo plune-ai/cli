@@ -10,7 +10,7 @@ import { buildMatrix, matrixConsole } from './matrix.js';
 
 const DEFAULT_MAX_OUTPUT = 500;
 
-/** A reason keeps its lines (`json-verify` lists one mismatch per line); each is set in, so none reads as a row of the report. */
+/** A reason, or an error, keeps its lines (`json-verify` lists one mismatch per line); each is set in, so none reads as a row of the report. */
 const reasonLines = (reason: string): string => safeText(reason.trim()).split('\n').join('\n    ');
 
 export interface ConsoleOptions {
@@ -99,7 +99,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
         continue;
       }
       if (row.error !== undefined) {
-        lines.push(`  ${s.red('error:')} ${safeLine(row.error.message)}`);
+        lines.push(`  ${s.red('error:')} ${reasonLines(row.error.message)}`);
         continue;
       }
       const failed = row.assertions.filter((a) => !a.passed);
