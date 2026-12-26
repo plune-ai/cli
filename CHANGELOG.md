@@ -13,12 +13,18 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ### Security
 
+- The adapters for Playwright, Cypress, Mocha and WebdriverIO get the same two fixes the CLI has: a long line made to look like credentials no longer keeps them busy for minutes, and `.plune` is not written through a link that leads out of the folder. They ship with each adapter's next version.
+
+## [0.55.0] - 2026-12-26
+
+### Security
+
 - **A server in `plune.yaml` no longer gets the CLI's own keys through its `url` or `headers`.** `${PLUNE_…}` and the keys of Anthropic, OpenAI, OpenRouter and TypeSafe are a config error there, except to this machine, and except a `PLUNE_…` variable in a header to Plune. Other variables are filled as before. `SECURITY.md` now names the command that starts these servers: `plune run`.
 - **`prompt_file` and `dataset` are read only from the folder of the config or the current folder,** links followed, and never from a file that holds secrets (`.env`, `.npmrc`, a private key, anything in `.git`, `.ssh`, `.aws` and the like). If yours lie elsewhere, run the command from a folder that holds both.
 - **`plune run report` sends only files of this project,** by the same rules as `plune run import`, and only to a run whose id is an id. A file it leaves out is named.
 - **On Windows `plune run exec` passes every argument as written:** `&`, `|`, `>` and `%NAME%` in one (a test title in `--grep`) are no longer read by `cmd.exe`, and one with a line break is refused. A command given as one quoted argument still goes to the shell as it is.
 - `plune verify` and `plune ids` start Playwright without `PLUNE_*` variables, only if it is installed, and on Windows never from an `npx` lying in the project's folder.
-- A long line made to look like credentials no longer keeps `plune run import` or the Playwright adapter busy for minutes.
+- A long line made to look like credentials no longer keeps `plune run import` busy for minutes.
 - `plune init` does not write through a link that leads out of the folder, and the texts of models, errors and test titles that `plune run`, `verify` and `ids` print no longer read as CI workflow commands or as escape codes of the terminal.
 - **`plune mcp serve` does not start with permission rules it cannot read** (`--policy`, `PLUNE_MCP_POLICY`), and says what is wrong: a missing file, text that is not JSON, no `rules` list, a `pattern` that names no tool, another word in `decision` or `scope`, a key a rule does not have. Until now such a file, or one rule of it, was dropped without a word, a `deny` too. A file saved with a byte order mark (Windows PowerShell) is read. A `deny` or an `ask` with `"scope": "session"` now holds; until now it never did.
 - **A write is agreed to by the person and not by the model, when the client can ask** (form elicitation, a 2025 revision of MCP over stdio): the person gets the question with the preview, and no `confirm` value goes to the model. A client run with nobody to answer needs an `allow` rule for each tool that writes. With any other client `ask` works as before, and the README now says what it does not protect from. One agreement covers one call: a repeat within five minutes is asked about again.
