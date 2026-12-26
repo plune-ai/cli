@@ -133,7 +133,7 @@ it('a text of a hundred thousand spaces or line breaks is made safe at once', ()
 });
 
 it('a reason of several lines keeps them, and none of them reads as a row or a CI command', () => {
-  const reason = '2 mismatches\nPASS other\n::error::x\n\u001b[2J<b>';
+  const reason = '2 mismatches\n    $.a: extra key\nPASS other\n::error::x\n\u001b[2J<b>';
   const run = {
     schemaVersion: 1,
     summary: { total: 1, passed: 0, failed: 1, errored: 0, cost_usd: 0, duration_ms: 0 },
@@ -141,11 +141,11 @@ it('a reason of several lines keeps them, and none of them reads as a row or a C
   } as unknown as RunResult;
   const text = renderConsole(run);
   expect(text).toMatch(/^ {2}x json-verify: 2 mismatches$/m);
-  expect(text).toMatch(/^ {4}PASS other$/m);
+  expect(text).toMatch(/^ {4}\$\.a: extra key\n {4}PASS other$/m);
   expect(text).not.toMatch(/^\s*::|^PASS|\u001b/m);
-  expect(renderMarkdown(run)).toContain('- json-verify — 2 mismatches<br>PASS other<br>?::error::x<br>');
+  expect(renderMarkdown(run)).toContain('- json-verify — 2 mismatches<br>$.a: extra key<br>PASS other<br>?::error::x<br>');
   expect(renderMarkdown(run)).not.toContain('<b>');
   const errored = { ...run, evals: run.evals.map((e) => ({ ...e, rows: e.rows.map((r) => ({ ...r, error: { code: 'x', message: reason } })) })) } as RunResult;
-  expect(renderConsole(errored)).toMatch(/^ {2}error: 2 mismatches\n {4}PASS other$/m);
-  expect(renderMarkdown(errored)).toContain('- error: 2 mismatches<br>PASS other<br>');
+  expect(renderConsole(errored)).toMatch(/^ {2}error: 2 mismatches\n {4}\$\.a: extra key\n {4}PASS other$/m);
+  expect(renderMarkdown(errored)).toContain('- error: 2 mismatches<br>$.a: extra key<br>PASS other<br>');
 });
