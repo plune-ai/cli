@@ -245,7 +245,7 @@ a field this table does not name: a misspelt field is refused, not dropped.
 
 **What the server process gets.** Only the variables named in `env`, plus a short list of safe ones
 such as `PATH` and `HOME`. Nothing else of the environment `plune` runs in reaches the server, and
-the model provider's API key never does. If the server needs a variable, name it in `env`
+the model provider's API key does only if `env` names it. If the server needs a variable, name it in `env`
 (`API_TOKEN: "${API_TOKEN}"` passes it on).
 
 ### An eval's `mcp`
@@ -359,6 +359,8 @@ set in the environment wins.
 - An unset or empty `${VAR}` without a default is a config error, exit `2`, that names the field and
   the variable, never a value. An empty value is refused, so an empty credential never goes out.
 - A `${` that is neither form (`${TOKEN`, `${1X}`) is a config error too.
+- In `url` and `headers`, the CLI's own keys (`PLUNE_*`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and the like) are a
+  config error, unless the address is this machine, or Plune's for a `PLUNE_*` variable in a header. Give the server a variable of its own.
 - Every server is checked, also one that no eval selected with `--only` uses.
 - `plune.yaml` is kept as written: `config_hash` in the run result covers `${VAR}`, not its value,
   so two machines with different tokens get the same hash, and the value is not in `last-run.json`

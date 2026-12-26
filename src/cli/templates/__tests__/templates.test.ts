@@ -41,6 +41,15 @@ describe('writeTemplateFile', () => {
     expect(result).toBe('written');
     expect(fs.readFileSync(path.join(tmp, rel), 'utf8')).toBe(ENV_EXAMPLE_TPL);
   });
+
+  it('writes nothing through a folder that is a link out of the project', () => {
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-tpl-out-'));
+    // A junction needs no rights on Windows; elsewhere the type is not looked at.
+    fs.symlinkSync(outside, path.join(tmp, 'datasets'), 'junction');
+    expect(() => writeTemplateFile(tmp, 'datasets/example.jsonl', EXAMPLE_JSONL_TPL, true)).toThrow(/leads out of this folder/);
+    expect(fs.readdirSync(outside)).toEqual([]);
+    fs.rmSync(outside, { recursive: true });
+  });
 });
 
 describe('template content', () => {

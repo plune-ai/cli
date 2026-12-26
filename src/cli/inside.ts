@@ -26,3 +26,9 @@ export function landsInside(folder: string, file: string): boolean {
     return false;
   }
 }
+
+/**
+ * Whether a file a config names lies in the config's folder or in the current one, links followed: what the file holds goes to the model
+ * and into the report, and the config may be somebody else's.
+ */
+export const inProject = (baseDir: string, file: string): boolean => landsInside(baseDir, file) || landsInside(process.cwd(), file);

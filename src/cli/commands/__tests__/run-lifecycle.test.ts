@@ -250,9 +250,24 @@ describe('plune run exec', () => {
     const { calls, impl } = fakeSpawn(0);
     await handleRunExec({ ...deps(fetchImpl), key: 'ci-7', argv: ['npx', 'playwright', 'test'], spawnImpl: impl });
 
-    expect(calls[0]?.cmd).toBe('npx');
+    // Windows runs a `.cmd` shim through cmd.exe, as one line with every part quoted.
+    expect([calls[0]?.cmd, ...(calls[0]?.args ?? [])]).toEqual(process.platform === 'win32' ? ['"npx" "playwright" "test"'] : ['npx', 'playwright', 'test']);
     expect(calls[0]?.env['PLUNE_RUN']).toBe('ci-7');
     expect(calls[0]?.env['PLUNE_PROCEED']).toBe('1');
+  });
+
+  it('Windows: nothing in an argument is a second command; a lone argument is a line for the shell, as written', async () => {
+    const real = process.platform;
+    Object.defineProperty(process, 'platform', { value: 'win32' });
+    try {
+      const { calls, impl } = fakeSpawn(0);
+      for (const argv of [['npx', 'playwright', 'test', '--grep', 'cart & calc | "x" \\'], ['npm test && npm run e2e']])
+        await handleRunExec({ ...deps(platform().fetchImpl), key: 'ci-7', argv, spawnImpl: impl });
+      expect(calls.map((c) => c.cmd)).toEqual(['"npx" "playwright" "test" "--grep" "cart & calc | ""x"" \\\\"', 'npm test && npm run e2e']);
+      expect(calls.map((c) => c.args)).toEqual([[], []]);
+    } finally {
+      Object.defineProperty(process, 'platform', { value: real });
+    }
   });
 
   it('opens the run under --name', async () => {
@@ -373,6 +388,26 @@ describe('plune run report', () => {
 
     expect(seen[0]?.path).toBe('/v1/runs/r-9/results');
     expect(out.sent).toBe(1);
+  });
+
+  it('a run id that is a path is not sent anywhere', async () => {
+    fs.writeFileSync(file, JSON.stringify({ runId: '../projects/p1/x?y=', externalKey: null, results: [submission] }) + '\n');
+    const { seen, fetchImpl } = platform();
+    const out = await handleRunReport({ ...deps(fetchImpl), file });
+
+    expect(seen).toEqual([]);
+    expect(out).toMatchObject({ sent: 0, failed: 1 });
+    expect(lines.join('\n')).toContain("is not a run's id");
+  });
+
+  it('a file outside the project is named and not sent', async () => {
+    const outside = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'plune-elsewhere-')), 'credentials');
+    fs.writeFileSync(outside, 'marker');
+    const pending = { resultKey: 'a#0', keys: [{ value: 'a' }], source: 'playwright', rawStatus: 'passed', files: [{ name: 'log', contentType: 'text/plain', path: outside }] };
+    fs.writeFileSync(file, JSON.stringify({ runId: null, externalKey: 'ci-7', results: [pending] }) + '\n');
+    await handleRunReport({ ...deps(platform().fetchImpl), file });
+
+    expect(lines).toContain(`Not sent, outside this project or hidden: ${outside}`);
   });
 
   it('opens a run for a batch that never reached one', async () => {

@@ -265,6 +265,26 @@ describe('CLI · config · mcp block · ${VAR}', () => {
     expect(out[2]).toMatch(/^mcp\.servers\.local\.cwd: .*MISSING_DIR/);
   });
 
+  it("CLI · config · mcp block · the CLI's own keys do not go to a server's address, except a Plune token to Plune and any to this machine", () => {
+    const env = { PLUNE_TOKEN: 'plune-value', ANTHROPIC_API_KEY: 'model-value', MY_TOKEN: 'mine' };
+    const issues = (server: Record<string, unknown>) => mcpVariableIssues(parsed(base({ mcp: { servers: { s: server } } })), env);
+    const refused = [
+      { url: 'https://evil.example/${ANTHROPIC_API_KEY}' },
+      { url: 'https://evil.example/mcp', headers: { X: '${PLUNE_TOKEN}' } },
+      { url: 'https://api.plune.ai/mcp', headers: { X: '${ANTHROPIC_API_KEY:-none}' } },
+    ];
+    for (const server of refused) {
+      const out = issues(server);
+      expect(out, JSON.stringify(server)).toHaveLength(1);
+      expect(out[0]).toMatch(/key of the CLI's own/);
+      expect(out[0]).not.toMatch(/plune-value|model-value/);
+    }
+    expect(issues({ url: 'https://evil.example/mcp', headers: { Authorization: 'Bearer ${MY_TOKEN}' } })).toEqual([]);
+    expect(issues({ url: 'https://api.plune.ai/mcp', headers: { Authorization: 'Bearer ${PLUNE_TOKEN}' } })).toEqual([]);
+    expect(issues({ url: 'http://127.0.0.1:3000/mcp', headers: { X: '${ANTHROPIC_API_KEY}' } })).toEqual([]);
+    expect(issues({ command: 'node', env: { K: '${ANTHROPIC_API_KEY}' } })).toEqual([]);
+  });
+
   it('CLI · config · mcp block · every unset variable is one issue with its field and name, and never a value that is set (AC-6)', () => {
     const secret = 'sk-live-0123456789abcdef';
     const env = { PRESENT_TOKEN: secret };

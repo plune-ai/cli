@@ -20,6 +20,10 @@ import { DEFAULT_FALLBACK_PATH, type DeferredBatch } from '../../reporter-core/f
 import { startRun } from '../../reporter-core/session.js';
 import type { FrozenSummary, PendingResult, ResultSubmission } from '../../reporter-core/types.js';
 import { gateExit } from '../gate.js';
+import { cmdLine } from '../cmd-line.js';
+import { safeLine } from '../../reporters/helpers.js';
+import { holdFiles } from '../../importers/playwright-json.js';
+import type { MissingAttachment } from '../../importers/attachments.js';
 
 /** No token anywhere. Exit 2 — the user can fix it. */
 export class NoTokenError extends Error {
@@ -225,9 +229,11 @@ export async function handleRunExec(options: ExecOptions): Promise<number> {
   const spawnImpl = options.spawnImpl ?? spawn;
 
   const code = await new Promise<number>((resolve) => {
-    const child = spawnImpl(command, args, {
+    const shell = process.platform === 'win32';
+    // A lone argument is a command line the user wrote for the shell themselves (`-- "npm test && npm run e2e"`).
+    const child = spawnImpl(shell && args.length > 0 ? cmdLine(options.argv) : command, shell ? [] : args, {
       stdio: 'inherit',
-      shell: process.platform === 'win32',
+      shell,
       env: { ...process.env, PLUNE_RUN: run.externalKey, PLUNE_PROCEED: '1' },
     });
     child.on('close', (exitCode) => resolve(exitCode ?? 1));
@@ -308,6 +314,12 @@ export async function handleRunReport(options: ReportOptions = {}): Promise<Repo
     for (const line of group) {
       const ready = line.results.filter((r): r is ResultSubmission => !isPending(r));
       if (line.runId !== null && ready.length > 0) {
+        // The file may have come with the repository: a run's id is an id, not a way to another route.
+        if (typeof line.runId !== 'string' || !/^[\w-]{1,100}$/.test(line.runId)) {
+          result.failed += ready.length;
+          write(`Did not send ${ready.length} result(s): ${safeLine(JSON.stringify(line.runId))} is not a run's id.`);
+          continue;
+        }
         // Into the combination the job named, as the line recorded it.
         const out = await client.post(`/v1/runs/${line.runId}/results`, {
           results: ready,
@@ -340,7 +352,10 @@ export async function handleRunReport(options: ReportOptions = {}): Promise<Repo
         // The replay does not know whether the run is complete, so it must not say that it is.
         log: write,
       });
-      for (const r of pending) await session.add(r);
+      // Nor is a path in it a leave to send any file of this machine: the same folders as an imported report's.
+      const missing: MissingAttachment[] = [];
+      for (const r of holdFiles(pending, file, missing)) await session.add(r);
+      for (const m of missing) write(`Not sent, outside this project or hidden: ${safeLine(m.path)}`);
       await session.leaveOpen();
       result.sent += session.stats.accepted + session.stats.duplicate;
       result.failed += session.stats.deferred + session.stats.unresolved;

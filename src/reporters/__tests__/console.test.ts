@@ -14,6 +14,18 @@ describe('renderConsole', () => {
     expect(out).toContain('$0.0123');
   });
 
+  it('a line of a model or of an error does not read as a CI workflow command', () => {
+    const run = structuredClone(mixed);
+    for (const row of run.evals.flatMap((e) => e.rows)) {
+      if (row.output !== null) row.output = 'ok\n::add-mask::x';
+      if (row.error !== undefined) row.error.message = 'no\n::error::x';
+      for (const a of row.assertions) a.reason = 'why\n::warning::x';
+    }
+    const out = renderConsole(run, { color: false });
+    expect(out).toContain('::error::x');
+    expect(out).not.toMatch(/^\s*::/m);
+  });
+
   it('lists each eval with its status', () => {
     const out = renderConsole(mixed, { color: false });
     expect(out).toContain('e-pass');
