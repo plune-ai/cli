@@ -251,7 +251,7 @@ describe('plune run exec', () => {
     await handleRunExec({ ...deps(fetchImpl), key: 'ci-7', argv: ['npx', 'playwright', 'test'], spawnImpl: impl });
 
     // Windows runs a `.cmd` shim through cmd.exe, as one line with every part quoted.
-    expect([calls[0]?.cmd, ...(calls[0]?.args ?? [])]).toEqual(process.platform === 'win32' ? ['npx "playwright" "test"'] : ['npx', 'playwright', 'test']);
+    expect([calls[0]?.cmd, ...(calls[0]?.args ?? [])]).toEqual(process.platform === 'win32' ? ['npx playwright test'] : ['npx', 'playwright', 'test']);
     expect(calls[0]?.env['PLUNE_RUN']).toBe('ci-7');
     expect(calls[0]?.env['PLUNE_PROCEED']).toBe('1');
   });
@@ -263,7 +263,7 @@ describe('plune run exec', () => {
       const { calls, impl } = fakeSpawn(0);
       for (const argv of [['npx', 'playwright', 'test', '--grep', 'cart & calc | "x" \\'], ['npm test && npm run e2e']])
         await handleRunExec({ ...deps(platform().fetchImpl), key: 'ci-7', argv, spawnImpl: impl });
-      expect(calls.map((c) => c.cmd)).toEqual(['npx "playwright" "test" "--grep" "cart & calc | ""x"" \\\\"', 'npm test && npm run e2e']);
+      expect(calls.map((c) => c.cmd)).toEqual(['npx playwright test --grep "cart & calc | ""x"" \\\\"', 'npm test && npm run e2e']);
       expect(calls.map((c) => c.args)).toEqual([[], []]);
     } finally {
       Object.defineProperty(process, 'platform', { value: real });

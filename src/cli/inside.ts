@@ -1,4 +1,5 @@
 import * as fs from 'node:fs';
+import { homedir } from 'node:os';
 import * as path from 'node:path';
 import { KEYS } from '../importers/attachments.js';
 
@@ -28,8 +29,8 @@ export function landsInside(folder: string, file: string): boolean {
   }
 }
 
-const SECRET_FILE = /^\.(env(\..*)?|npmrc|yarnrc(\.yml)?|netrc|git-credentials|pypirc|pgpass)$|^_netrc$/i;
-const SECRET_FOLDER = /^\.(git|ssh|aws|azure|kube|docker|gnupg|config|auth)$/i;
+const SECRET_FILE = /^\.(env(\..*)?|envrc|dev\.vars(\..*)?|npmrc|yarnrc(\.yml)?|netrc|git-credentials|pypirc|pgpass|dockercfg)$|^_netrc$|\.env$/i;
+const SECRET_FOLDER = /^\.(git|ssh|aws|azure|kube|docker|gnupg|cargo|m2|auth)$/i;
 
 /**
  * Whether a file a config names lies in the config's folder or in the current one, links followed: what the file holds goes to the model
@@ -43,5 +44,7 @@ export function inProject(baseDir: string, file: string): boolean {
   const real = fs.existsSync(file) ? fs.realpathSync.native(file) : path.resolve(file);
   // Below that folder only: the project itself may live in `~/.config`.
   const [name, ...folders] = path.relative(fs.realpathSync.native(root), real).split(path.sep).reverse() as [string, ...string[]];
+  // A project may keep its tools' files in `.config`; in the home folder that is where programs keep their logins.
+  if (folders.at(-1) === '.config' && within(fs.realpathSync.native(root), homedir())) return false;
   return !SECRET_FILE.test(name) && !KEYS.test(name) && !folders.some((f) => SECRET_FOLDER.test(f));
 }

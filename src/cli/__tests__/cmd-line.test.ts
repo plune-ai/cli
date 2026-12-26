@@ -5,7 +5,7 @@ import * as path from 'node:path';
 import { expect, it } from 'vitest';
 import { cmdLine } from '../cmd-line.js';
 
-it('an argument with a line break is refused, a plain program name is not quoted', () => {
+it('an argument with a line break is refused, a plain word is not quoted', () => {
   expect(() => cmdLine(['npx', 'a\nb'])).toThrow(/line break/);
   expect(cmdLine(['npx', 'a & b', '%S%'])).toBe('npx "a & b" ""^%"S"^%""');
 });
@@ -25,5 +25,8 @@ it.skipIf(process.platform !== 'win32')('cmd.exe hands every argument over as wr
     expect({ name, err: r.stderr, out: JSON.parse(r.stdout) }).toEqual({ name, err: '', out: hostile });
   }
   expect(spawnSync(cmdLine(['npm', '--version']), [], { shell: true, cwd: dir, encoding: 'utf8' }).status).toBe(0);
+  for (const argv of [['cmd', '/c', 'echo hi && echo there'], ['cmd', '/d', '/s', '/c', 'echo hi && echo there']])
+    expect(spawnSync(cmdLine(argv), [], { shell: true, encoding: 'utf8' }).stdout.split(/\s+/)).toEqual(['hi', 'there', '']);
+  expect(spawnSync(cmdLine(['call', 'npm', '--version']), [], { shell: true, cwd: dir, encoding: 'utf8' }).status).toBe(0);
   fs.rmSync(dir, { recursive: true });
 }, 120_000);
