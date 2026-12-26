@@ -441,7 +441,15 @@ async function register(
   }
   const made = isObject(doc) ? doc : {};
   // Before anything is written: what the server issued must not appear in the exchange.
-  collectIssued(ctx, doc);
+  try {
+    collectIssued(ctx, doc);
+  } catch (err) {
+    // Too many values to mask, so nothing of the answer is shown; the client it made is still taken back.
+    const id = made['client_id'];
+    if (!(err instanceof RangeError)) throw err;
+    await remove(ctx, endpoint, made, typeof id === 'string' && id !== '' ? id : undefined);
+    throw new RangeError(`${err.message}; the client ${maskedCut(ctx, String(id), 60)} may remain registered there`);
+  }
   const d = detail();
   const { status } = res;
   if (status >= 200 && status < 300) {

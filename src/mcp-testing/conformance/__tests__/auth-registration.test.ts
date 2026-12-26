@@ -478,6 +478,16 @@ describe('CLI · mcp conformance · oauth registration · a client that may exis
     expect(actual(report, 'oauth-reg-dcr')).toContain(MAY);
   });
 
+  it('an answer with more secrets than can be masked: the client is deleted all the same, and named', async () => {
+    const s = await serve({ as: { registration: true }, dcr: { flood: 1100 } });
+    const { report, out } = await run(s.url, { config: dcr() });
+    expect(verdict(report, 'oauth-reg-dcr')).toBe('could-not-run (prerequisite-failed)');
+    expect(s.registered.length).toBeGreaterThan(0);
+    expect(s.deleted).toEqual(s.registered);
+    expect(actual(report, 'oauth-reg-dcr')).toContain(`the client ${s.registered[0]} may remain registered there`);
+    expect(out).not.toContain('flood-1099');
+  });
+
   it('a 201 without client_id but with the means to delete: the client is deleted all the same', async () => {
     const s = await serve({ as: { registration: true }, dcr: { mode: 'no-client-id-deletable' } });
     const { report } = await run(s.url, { config: dcr() });

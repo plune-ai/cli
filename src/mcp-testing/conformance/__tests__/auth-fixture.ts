@@ -55,6 +55,8 @@ export interface AuthOpts {
       | 'big';
     /** The answer also has an `initial_access_token`, and a secret in the query of registration_client_uri. */
     extras?: boolean;
+    /** The answer also holds this many values under a name that says they are secrets. */
+    flood?: number;
     /** The base of registration_client_uri, instead of this server's origin. */
     uriBase?: string;
     /** `ok`: DELETE answers 204; `405`: DELETE is not supported; `none`: no registration_client_uri is returned. */
@@ -408,6 +410,7 @@ export async function authFixture(o: AuthOpts = {}, seen: Seen[] = []): Promise<
         return json(res, 201, { registration_client_uri: uri, registration_access_token: token });
       return json(res, 201, {
         client_id: id,
+        ...(o.dcr?.flood === undefined ? {} : { x_tokens: Array.from({ length: o.dcr.flood }, (_, i) => `flood-${i}`) }),
         ...(o.dcr?.extras === true
           ? {
               initial_access_token: 'iat-4d8f21b6a09c7e53',

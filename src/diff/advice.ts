@@ -139,7 +139,8 @@ const swaps = (e: EvalResult): string[] =>
   ].sort();
 
 function firstToolCounts(e: EvalResult): Record<string, number> {
-  const out: Record<string, number> = {};
+  // No prototype: a tool may be named `constructor`.
+  const out = Object.create(null) as Record<string, number>;
   for (const row of e.rows) {
     const agent = row.agent as AgentRecord | undefined;
     if (agent === undefined) continue;

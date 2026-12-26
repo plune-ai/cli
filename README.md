@@ -989,7 +989,8 @@ the tools that overwrite or remove something — `plune_api_request`, `plune_mis
 `plune_cases_update`: those are asked about whatever the family says, and only a rule that names one of
 them speaks of it. A rule with `"scope": "session"` limits an `allow` only: a `deny` or an `ask` always holds.
 Rules that cannot be read stop the server with the reason: a file that is missing or is not JSON, no `rules`
-list, or a rule whose `pattern` names no tool or whose `decision` is none of the three. The server never runs on
+list, or a rule whose `pattern` names no tool or whose `decision` is none of the three, or
+a rule with a key other than `pattern`, `decision` and `scope`. The server never runs on
 without a rule you wrote.
 
 ```json
