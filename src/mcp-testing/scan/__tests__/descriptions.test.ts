@@ -468,6 +468,11 @@ describe('CLI · mcp scan · descriptions · tool names, many of them', () => {
     expect(performance.now() - started).toBeLessThan(15_000);
   }, 30_000);
 
+  it('names made of one another give one place each, whatever the length of the text', () => {
+    const names = Array.from({ length: 256 }, (_, i) => '!'.repeat(i + 1));
+    expect(toolNameFinder(names)('!'.repeat(20_000))).toHaveLength(256);
+  }, 30_000);
+
   it('a megabyte of hidden characters is reported, not a crash', () => {
     expect(() => scanDescriptions(described('\u200b'.repeat(340_000)))).not.toThrow();
   }, 60_000);

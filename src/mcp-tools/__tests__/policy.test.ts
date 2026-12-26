@@ -75,6 +75,7 @@ describe('the permission rules', () => {
     ['a misspelled tool', '{"rules":[{"pattern":"plune_case_update","decision":"deny"}]}', 'names no tool: "plune_case_update"'],
     ['no decision', '{"rules":[{"pattern":"plune_*"}]}', 'rule 1 has a "decision" that is not deny, ask or allow: none'],
     ['another word', '{"rules":[{"pattern":"plune_*","decision":"ask"},{"pattern":"plune_*","decision":"block"}]}', 'rule 2 has a "decision" that is not deny, ask or allow: "block"'],
+    ['a misspelled scope', '{"rules":[{"pattern":"plune_*","decision":"allow","scopes":"session"}]}', 'rule 1 has a key that is not pattern, decision or scope: "scopes"'],
     ['another scope', '{"rules":[{"pattern":"plune_*","decision":"deny","scope":"user"}]}', 'rule 1 has a "scope" that is not session or project: "user"'],
   ])('refuses rules that hold %s, and says what is wrong', (_what, raw, said) => {
     expect(() => parsePolicy(raw)).toThrow(said);
@@ -107,6 +108,7 @@ describe('the preview a person sees', () => {
     expect(shown('https://host/?token=abc&page=2')).toBe(`https://host/?token=${MASK}&page=2`);
     expect(shown('see: https://host/?a=1&api_key=abc')).toBe(`see: https://host/?a=1&api_key=${MASK}`);
     expect(shown('{"password":"hunter2","title":"Pay"}')).toBe(`{"password":"${MASK}","title":"Pay"}`);
+    expect(shown('{"password":"pq \\"rs","title":"Pay"}')).toBe(`{"password":"${MASK}","title":"Pay"}`);
     expect(shown('password=token=abc')).toBe(`password=${MASK}`);
     expect(shown('the token: ')).toBe('the token: ');
   });

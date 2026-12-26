@@ -97,10 +97,11 @@ export function looksLikeToken(value: string): boolean {
 }
 
 /** A token of some service standing among other words: the forms of `TOKEN_LIKE`, unanchored. */
-const TOKEN_INSIDE = /\b(?:sk|pk|ghp|gho|xox[baprs]|AKIA|ASIA)[-_][A-Za-z0-9_-]{8,}|\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+|\bBearer\s+\S+/gi;
+const TOKEN_INSIDE = /\b(?:sk|pk|ghp|gho|xox[baprs]|AKIA|ASIA)[-_][A-Za-z0-9_-]{8,}|\beyJ[A-Za-z0-9_-]{8,4096}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+|\bBearer\s+\S+/gi;
 /** The key of a `key=value`, `key: value` or `"key":"value"` pair inside a string, up to where its value starts. */
 const KEY_INSIDE = /(?<![A-Za-z0-9_-])([A-Za-z0-9_-]+)["']?\s*[=:]\s*["']?/g;
-const VALUE_AT = /[^\s&;,'"]+/y;
+/** Where that value ends: at the quote that opened it, else at the first character that ends a pair. */
+const VALUE_AT = { '"': /(?:[^"\\]|\\[^])+/y, "'": /(?:[^'\\]|\\[^])+/y, bare: /[^\s&;,'"]+/y };
 
 /**
  * A string with the secrets written inside it hidden (#3510): the value of a pair whose key names a secret
@@ -115,8 +116,10 @@ function maskInside(value: string): string {
   for (const pair of text.matchAll(KEY_INSIDE)) {
     if (pair.index < from || !isSecretKey(pair[1] as string)) continue;
     const start = pair.index + pair[0].length;
-    VALUE_AT.lastIndex = start;
-    const secret = VALUE_AT.exec(text)?.[0];
+    const quote = text[start - 1];
+    const end = quote === '"' || quote === "'" ? VALUE_AT[quote] : VALUE_AT.bare;
+    end.lastIndex = start;
+    const secret = end.exec(text)?.[0];
     if (secret === undefined) continue;
     out += text.slice(from, start) + MASK;
     from = start + secret.length;
@@ -273,8 +276,11 @@ export function parsePolicy(raw: string, sessionId?: string): PermissionPolicy {
   const list = typeof parsed === 'object' && parsed !== null ? (parsed as { rules?: unknown }).rules : undefined;
   if (!Array.isArray(list)) throw new PolicyError('they hold no "rules" list');
   const rules = list.map((item: unknown, i): PermissionRule => {
-    const { pattern, decision, scope } = (item ?? {}) as Record<string, unknown>;
+    const { pattern, decision, scope, ...rest } = (item ?? {}) as Record<string, unknown>;
     const at = `rule ${i + 1}`;
+    // `scopes` for `scope` would leave an `allow` wider than it was written.
+    const [extra] = Object.keys(rest);
+    if (extra !== undefined) throw new PolicyError(`${at} has a key that is not pattern, decision or scope: ${JSON.stringify(extra)}`);
     if (typeof pattern !== 'string' || !PLUNE_TOOLS.some((tool) => patternMatches(pattern, tool.name)))
       throw new PolicyError(`${at} has a "pattern" that names no tool: ${JSON.stringify(pattern) ?? 'none'}`);
     if (decision !== 'deny' && decision !== 'ask' && decision !== 'allow')

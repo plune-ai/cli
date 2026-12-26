@@ -80,7 +80,10 @@ function regressionGate(diff: RunDiff, current: RunResult, waived: (id: string) 
       value: regressed.length,
       threshold: 0,
     };
-  return { gate: 'regression', state: 'passed', reason: 'no eval went from passed to failed', ...counts };
+  // An eval taken out of the config is not a regression, but the line that says "passed" says it too.
+  const gone = diff.summary.removed;
+  const reason = `no eval went from passed to failed${gone > 0 ? `; ${gone} eval(s) of the baseline did not run` : ''}`;
+  return { gate: 'regression', state: 'passed', reason, ...counts };
 }
 
 /** Every way the two runs measured different things, one line each; empty when the populations match. */

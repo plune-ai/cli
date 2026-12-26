@@ -1,20 +1,31 @@
-// A schema of a server judged in bounded time: a pattern that never ends is a problem to report, not a hang.
+// A schema of a server judged in bounded time: a pattern that never ends is not a hang.
 
 import { expect, it } from 'vitest';
 import { ConnectError } from '../../connect/session.js';
 import { lost } from '../../../cli/commands/mcp-conformance.js';
+import { createRedactor } from '../../connect/redact.js';
+import { collectIssued, type OauthContext } from '../checks/auth.js';
 import { judge } from '../checks/schema.js';
 
-it('CLI · mcp conformance · a pattern that never ends is stopped and named', () => {
+it('CLI · mcp conformance · a pattern that never ends is stopped', () => {
   const j = judge({ type: 'string', pattern: '^(a+)+$' });
   if (j.valid !== true) throw new Error('the schema is valid');
   expect(j.check('aaa')).toBeUndefined();
   expect(j.check('b')).toContain('must match pattern');
-  expect(j.check(`${'a'.repeat(40)}!`)).toBe('it could not be checked in 2 seconds');
+  // Not a wrong schema: the check could not run.
+  expect(() => j.check(`${'a'.repeat(40)}!`)).toThrow(new RangeError('a schema took over 2 seconds'));
+  const properties = Object.fromEntries(Array.from({ length: 5000 }, (_, i) => [`p${i}`, { type: 'string' }]));
+  expect(() => judge({ type: 'object', properties })).toThrow(RangeError);
 }, 20_000);
 
 it('CLI · mcp conformance · a check that threw on a deep answer costs that check alone', () => {
   expect(lost(new RangeError('Maximum call stack size exceeded'))).toMatchObject({ state: 'could-not-run', reason: 'prerequisite-failed' });
   expect(() => lost(new TypeError('a bug'))).toThrow('a bug');
   expect(lost(new ConnectError('timeout', 'no answer', []))).toMatchObject({ reason: 'timeout', actual: 'no answer' });
+});
+
+it('CLI · mcp conformance · a server cannot break the masking with half a character or a flood of values', () => {
+  expect(createRedactor(['\ud800abcdefgh']).text('x \ud800abcdefgh')).toBe('x ***');
+  const ctx = { secrets: new Set<string>() } as unknown as OauthContext;
+  expect(() => collectIssued(ctx, { my_token: Array.from({ length: 5000 }, (_, i) => `value-${i}`) })).toThrow(RangeError);
 });

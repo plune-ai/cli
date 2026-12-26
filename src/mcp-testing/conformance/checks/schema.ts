@@ -31,10 +31,12 @@ export type Judged =
  */
 const JUDGE_MS = 2000;
 const inTime = <T>(work: () => T): T => new vm.Script('work()').runInNewContext({ work }, { timeout: JUDGE_MS }) as T;
-const problemOf = (err: unknown): string =>
-  (err as NodeJS.ErrnoException).code === 'ERR_SCRIPT_EXECUTION_TIMEOUT'
-    ? `it could not be checked in ${JUDGE_MS / 1000} seconds`
-    : firstLine((err as Error).message);
+/** What is wrong with the schema. A schema too large or too slow to check is not a wrong one: thrown on, it makes the check could-not-run. */
+function problemOf(err: unknown): string {
+  if ((err as NodeJS.ErrnoException).code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') throw new RangeError(`a schema took over ${JUDGE_MS / 1000} seconds`);
+  if (err instanceof RangeError) throw err;
+  return firstLine((err as Error).message);
+}
 
 const firstLine = (text: string) => text.split('\n')[0] ?? text;
 

@@ -86,6 +86,16 @@ function evalStatus(e: EvalResult): EvalStatus {
   return statuses.includes('passed') ? 'passed' : 'unjudged';
 }
 
+/** The status of each id. Two evals of one id are one: a pass of the second does not hide a failure of the first. */
+function statusById(run: RunResult): Map<string, EvalStatus> {
+  const byId = new Map<string, EvalResult>();
+  for (const e of run.evals) {
+    const first = byId.get(e.id);
+    byId.set(e.id, first === undefined ? e : { ...e, rows: [...first.rows, ...e.rows] });
+  }
+  return new Map([...byId].map(([id, e]) => [id, evalStatus(e)]));
+}
+
 function classify(baseline: EvalPresence, current: EvalPresence): EvalDiffStatus {
   if (current === 'errored') return 'errored'; // AC-2.6 — infra, never a regression
   if (current === 'unjudged') return 'unmeasured'; // nothing judged — never green
@@ -99,8 +109,8 @@ function classify(baseline: EvalPresence, current: EvalPresence): EvalDiffStatus
 }
 
 export function diffRuns(baseline: RunResult, current: RunResult): RunDiff {
-  const baseMap = new Map<string, EvalStatus>(baseline.evals.map((e) => [e.id, evalStatus(e)]));
-  const curMap = new Map<string, EvalStatus>(current.evals.map((e) => [e.id, evalStatus(e)]));
+  const baseMap = statusById(baseline);
+  const curMap = statusById(current);
   const ids = [...new Set([...baseMap.keys(), ...curMap.keys()])];
 
   // A cell knows its model from whichever run has it; the current run's word wins.

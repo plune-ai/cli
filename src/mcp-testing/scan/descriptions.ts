@@ -474,7 +474,7 @@ interface NameNode {
 }
 
 /**
- * Finds where a text names one of `names`: whole names only (no letter, digit, `_` or `-` on either side) and in the
+ * Finds where a text first names each of `names`: whole names only (no letter, digit, `_` or `-` on either side) and in the
  * same letter case, or `list` would match half the sentences. The caller gives the names: for
  * `scan/cross/foreign-tool-reference` (MCP-G4), the tools of the other servers. Offsets in code points, in the order
  * they appear. The names are read once into a tree, so the time grows with the text and not with the number of names.
@@ -495,13 +495,18 @@ export function toolNameFinder(names: Iterable<string>): (text: string) => { nam
     const at = codePointCounter(text);
     const tokens = text.match(NAME_TOKEN) ?? [];
     const found: { name: string; offset: number }[] = [];
+    // One place per name: names of `!`, `!!`, `!!!` would otherwise give hundreds for each character of the text.
+    const seen = new Set<string>();
     let index = 0;
     tokens.forEach((first, i) => {
       // A run is whole, so only a name that starts or ends with another character can touch one.
       let node = !isWord(first) && isWord(tokens[i - 1]) ? undefined : root.next.get(first);
       for (let j = i + 1; node !== undefined; j++) {
         const after = tokens[j];
-        if (node.name !== undefined && (isWord(tokens[j - 1]) || !isWord(after))) found.push({ name: node.name, offset: at(index) });
+        if (node.name !== undefined && !seen.has(node.name) && (isWord(tokens[j - 1]) || !isWord(after))) {
+          seen.add(node.name);
+          found.push({ name: node.name, offset: at(index) });
+        }
         node = after === undefined ? undefined : node.next.get(after);
       }
       index += first.length;

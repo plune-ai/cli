@@ -123,8 +123,9 @@ export interface PluneToolExecutor {
 const plainJson = (value: unknown): string =>
   JSON.stringify(value, null, 2).replace(/[\p{Cf}\u007f-\u009f\u2028\u2029]/gu, (c) => `\\u{${(c.codePointAt(0) as number).toString(16)}}`);
 
-/** Whether a tool answered with a preview of its own instead of doing the work; the escape hatch keeps the platform's under `body`. */
-const holdsPreview = (data: Record<string, unknown>): boolean => 'preview' in data || 'preview' in asRecord(data['body']);
+/** Whether a tool answered with a preview and its confirm value instead of doing the work; the escape hatch keeps the platform's under `body`. */
+const holdsPreview = (data: Record<string, unknown>): boolean =>
+  [data, asRecord(data['body'])].some((d) => typeof asRecord(d['preview'])['confirm'] === 'string');
 
 /** How long a confirm value of the escape hatch lives — the platform's own five minutes. */
 export const CONFIRM_TTL_MS = 5 * 60 * 1000;
