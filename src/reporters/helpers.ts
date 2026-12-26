@@ -3,12 +3,16 @@
 import type { RowResult, RunResult } from '../types/results.js';
 import { rowStatus } from '../types/results.js';
 import { noCommands } from '../mcp-testing/report/human.js';
+import { printable } from '../reporter-core/failure-detail.js';
 
 /**
  * A text that came from a server or a file, as one plain line: line breaks become a space, so it cannot start a
- * heading or a list item of its own, and a leading `::` or `##[` cannot read as a CI workflow command.
+ * heading or a list item of its own, no escape code of a terminal, and a leading `::` or `##[` cannot read as a CI workflow command.
  */
-export const safeLine = (t: string): string => noCommands(t.replace(/\s*[\r\n]+\s*/g, ' ').trim());
+export const safeLine = (t: string): string => noCommands(printable(t.replace(/\s*[\r\n]+\s*|\t/g, ' ').trim()));
+
+/** A text of several lines as it may be printed: no escape code and no CI workflow command; its line breaks stay. */
+export const safeText = (t: string): string => noCommands(t.replace(/\r\n/g, '\n').replace(/\t/g, '  ').split('\n').map(printable).join('\n'));
 
 /** `safeLine` for a cell of a Markdown table: a `|` in it does not split the cell. */
 export const mdCell = (t: string): string => safeLine(t).replace(/\|/g, '\\|');

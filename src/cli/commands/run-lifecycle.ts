@@ -225,13 +225,23 @@ export async function handleRunExec(options: ExecOptions): Promise<number> {
   const [command, ...args] = options.argv;
   if (command === undefined) throw new RunCommandError('Nothing to run — pass a command after `--`.');
 
+  const shell = process.platform === 'win32';
+  // A lone argument is a command line the user wrote for the shell themselves (`-- "npm test && npm run e2e"`). Made before the run is
+  // opened: an argument it cannot carry leaves no run behind.
+  let line = command;
+  if (shell && args.length > 0) {
+    try {
+      line = cmdLine(options.argv);
+    } catch (err) {
+      throw new RunCommandError((err as Error).message);
+    }
+  }
+
   const run = await handleRunStart(options);
   const spawnImpl = options.spawnImpl ?? spawn;
 
   const code = await new Promise<number>((resolve) => {
-    const shell = process.platform === 'win32';
-    // A lone argument is a command line the user wrote for the shell themselves (`-- "npm test && npm run e2e"`).
-    const child = spawnImpl(shell && args.length > 0 ? cmdLine(options.argv) : command, shell ? [] : args, {
+    const child = spawnImpl(line, shell ? [] : args, {
       stdio: 'inherit',
       shell,
       env: { ...process.env, PLUNE_RUN: run.externalKey, PLUNE_PROCEED: '1' },

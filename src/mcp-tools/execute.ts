@@ -177,7 +177,7 @@ const zodMessage = (error: z.ZodError) =>
 
 const path = (template: string, ...ids: string[]) => {
   let i = 0;
-  return template.replace(/:[a-z]+/gi, () => encodeURIComponent(ids[i++] ?? ''));
+  return template.replace(/:[a-z]+/gi, () => encodeURIComponent(ids[i++] ?? '').replace(/^\.\.?$/, '-'));
 };
 
 const withoutUndefined = <T extends Record<string, unknown>>(o: T): Partial<T> =>

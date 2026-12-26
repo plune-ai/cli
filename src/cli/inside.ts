@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { KEYS } from '../importers/attachments.js';
 
 /** Whether `target` is `folder` or lies below it, by the paths alone. */
 export function within(folder: string, target: string): boolean {
@@ -27,8 +28,20 @@ export function landsInside(folder: string, file: string): boolean {
   }
 }
 
+const SECRET_FILE = /^\.(env(\..*)?|npmrc|yarnrc(\.yml)?|netrc|git-credentials|pypirc|pgpass)$|^_netrc$/i;
+const SECRET_FOLDER = /^\.(git|ssh|aws|azure|kube|docker|gnupg|config|auth)$/i;
+
 /**
  * Whether a file a config names lies in the config's folder or in the current one, links followed: what the file holds goes to the model
- * and into the report, and the config may be somebody else's.
+ * and into the report, and the config may be somebody else's. Where secrets are kept is no place for a prompt, in the project too: the
+ * checkout's token is in `.git/config`. Other hidden folders are fine (`.github/prompts`).
  */
-export const inProject = (baseDir: string, file: string): boolean => landsInside(baseDir, file) || landsInside(process.cwd(), file);
+export function inProject(baseDir: string, file: string): boolean {
+  const root = [baseDir, process.cwd()].find((folder) => landsInside(folder, file));
+  if (root === undefined) return false;
+  // By where it really is: a harmless name may be a link to one of these.
+  const real = fs.existsSync(file) ? fs.realpathSync.native(file) : path.resolve(file);
+  // Below that folder only: the project itself may live in `~/.config`.
+  const [name, ...folders] = path.relative(fs.realpathSync.native(root), real).split(path.sep).reverse() as [string, ...string[]];
+  return !SECRET_FILE.test(name) && !KEYS.test(name) && !folders.some((f) => SECRET_FOLDER.test(f));
+}

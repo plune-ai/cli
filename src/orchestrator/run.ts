@@ -578,7 +578,7 @@ function resolveTemplate(ev: EvalConfig, baseDir: string): string {
   if (ev.prompt !== undefined) return ev.prompt;
   if (ev.prompt_file !== undefined) {
     const file = path.resolve(baseDir, ev.prompt_file);
-    if (!inProject(baseDir, file)) throw new RunConfigError(`Eval "${ev.id}": prompt_file must be a file inside the folder of the config or the current one: ${ev.prompt_file}`);
+    if (!inProject(baseDir, file)) throw new RunConfigError(`Eval "${ev.id}": prompt_file must be a file inside the folder of the config or the current one, and not one that holds secrets: ${ev.prompt_file}`);
     try {
       return fs.readFileSync(file, 'utf8');
     } catch {

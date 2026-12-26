@@ -1,6 +1,7 @@
 import * as clack from '@clack/prompts';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { landsInside } from '../../cli/inside.js';
 import { stringify } from 'yaml';
 import { NonTtyError } from '../errors.js';
 
@@ -52,6 +53,7 @@ export async function runInitWizard(cwd: string): Promise<void> {
 
   const outputPath = path.join(cwd, 'plune.yaml');
 
+  if (!landsInside(cwd, outputPath)) throw new Error('plune.yaml is a link that leads out of this folder: nothing was written there.');
   if (fs.existsSync(outputPath)) {
     const overwrite = await clack.confirm({
       message: 'plune.yaml already exists. Overwrite?',

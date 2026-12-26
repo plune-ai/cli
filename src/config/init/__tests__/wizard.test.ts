@@ -70,6 +70,14 @@ describe('runInitWizard', () => {
     expect(content).not.toContain('expected output');
   });
 
+  it('writes nothing through a plune.yaml that is a link out of the folder', async () => {
+    const outside = path.join(os.tmpdir(), `plune-wizard-out-${process.pid}`);
+    // A link that leads nowhere: `existsSync` says «no» of it. A junction needs no rights on Windows.
+    fs.symlinkSync(outside, path.join(tmpDir, 'plune.yaml'), 'junction');
+    await expect(runInitWizard(tmpDir)).rejects.toThrow(/leads out of this folder/);
+    expect(fs.existsSync(outside)).toBe(false);
+  });
+
   it('calls intro and outro', async () => {
     await runInitWizard(tmpDir);
     expect(vi.mocked(clack.intro)).toHaveBeenCalledOnce();

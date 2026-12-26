@@ -12,7 +12,7 @@ export function loadDataset(ref: DatasetRef, baseDir: string): DatasetRow[] {
     return ref.examples;
   }
   const file = path.resolve(baseDir, ref);
-  if (!inProject(baseDir, file)) throw new RunConfigError(`${ref}: a dataset must be a file inside the folder of the config or the current one`);
+  if (!inProject(baseDir, file)) throw new RunConfigError(`${ref}: a dataset must be a file inside the folder of the config or the current one, and not one that holds secrets`);
   let content: string;
   try {
     content = fs.readFileSync(file, 'utf8');

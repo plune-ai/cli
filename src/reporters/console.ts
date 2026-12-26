@@ -4,9 +4,8 @@
 
 import type { RunResult } from '../types/results.js';
 import { adviceOf, rowStatus } from '../types/results.js';
-import { noCommands } from '../mcp-testing/report/human.js';
 import { createStyler } from './style.js';
-import { NOT_MEASURED_STABILITY, noRepeats, repeatsText, safeLine, truncate } from './helpers.js';
+import { NOT_MEASURED_STABILITY, noRepeats, repeatsText, safeLine, safeText, truncate } from './helpers.js';
 import { buildMatrix, matrixConsole } from './matrix.js';
 
 const DEFAULT_MAX_OUTPUT = 500;
@@ -102,7 +101,7 @@ export function renderConsole(result: RunResult, opts: ConsoleOptions = {}): str
       }
       const failed = row.assertions.filter((a) => !a.passed);
       if (row.output !== null) {
-        lines.push(`  ${s.dim('output:')} ${noCommands(truncate(row.output, maxOut))}`);
+        lines.push(`  ${s.dim('output:')} ${safeText(truncate(row.output, maxOut))}`);
       }
       for (const a of failed) {
         const scoreTxt = a.score !== undefined ? s.dim(` (score ${a.score})`) : '';

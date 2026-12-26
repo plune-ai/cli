@@ -167,18 +167,33 @@ const PLACES: RegExp[] = [
     String.raw`(?<lead>(?<![\w$-])(?=[\w$-]*(?:${CREDENTIAL}))(?<role>[\w$-]+)(?![\w$-])(?:\.${TYPING})?\s*\(\s*)${LITERAL}`,
     'gi',
   ),
-  // `.fill('#pwd', 'x')`, `user.type(passwordInput, 'x')`, `fireEvent.change(passwordInput, { target: { value: 'x' } })`:
-  // the field is named in the first argument. ponytail: a credential word earlier on the line masks too; never a leak.
-  new RegExp(
-    String.raw`(?<lead>\.(?:${TYPING}|change)\(${FIRST_ARG}(?=,)(?<=\.(?:${TYPING}|change)\([^;\n]*(?<role>${CREDENTIAL})[^;\n]*?),\s*(?:\{\s*target\s*:\s*\{\s*value\s*:\s*|value\s*=\s*)?)${LITERAL}`,
-    'gi',
-  ),
   // `{ name: 'session', value: '…' }`: a cookie (or any name/value pair) named for a credential
   new RegExp(
     String.raw`(?<lead>\bname\s*:\s*['"](?=[^'"\n]*?(?<role>${CREDENTIAL}))[^'"\n]*['"]\s*,\s*value\s*:\s*)${LITERAL}`,
     'gi',
   ),
 ];
+
+/**
+ * `.fill('#pwd', 'x')`, `user.type(passwordInput, 'x')`, `fireEvent.change(passwordInput, { target: { value: 'x' } })`: the field is named
+ * in the first argument.
+ */
+const NAMED_FIRST = new RegExp(
+  String.raw`(?<lead>(?<arg>\.(?:${TYPING}|change)\(${FIRST_ARG}),\s*(?:\{\s*target\s*:\s*\{\s*value\s*:\s*|value\s*=\s*)?)${LITERAL}`,
+  'gi',
+);
+
+/**
+ * The credential word in the first argument `arg` of the call at `at`, or in a typing call before it in the same statement and line, up to
+ * `CALL_MAX` back. ponytail: a credential word earlier on the line masks too; never a leak.
+ */
+function roleInFirst(text: string, at: number, arg: string): string | undefined {
+  const own = new RegExp(CREDENTIAL, 'i').exec(arg)?.[0];
+  if (own !== undefined) return own;
+  const before = text.slice(Math.max(0, at - CALL_MAX), at).split(/[;\n]/).at(-1)!;
+  const first = before.search(new RegExp(String.raw`\.(?:${TYPING}|change)\(`, 'i'));
+  return first < 0 ? undefined : new RegExp(CREDENTIAL, 'i').exec(before.slice(first))?.[0];
+}
 
 /** A value typed into what a call found: `getByLabel('Password').fill('…')`. */
 const CHAINED = new RegExp(String.raw`(?<lead>\)\s*\.${TYPING}\(\s*)${LITERAL}`, 'gi');
@@ -229,11 +244,14 @@ export function maskCredentials(text: string): string {
       return `${groups.lead}${groups.q}‹${groups.role.toLowerCase().replace(/^[^a-z]+/, '')}›${groups.q}`;
     });
   }
-  out = out.replace(CHAINED, (whole, ...args) => {
-    const { lead, q } = args.at(-1) as { lead: string; q: string };
-    const role = roleInCall(args.at(-2) as string, args.at(-3) as number);
-    return role === undefined ? whole : `${lead}${q}‹${role.toLowerCase()}›${q}`;
-  });
+  for (const re of [NAMED_FIRST, CHAINED]) {
+    out = out.replace(re, (whole, ...args) => {
+      const { lead, arg, q } = args.at(-1) as { lead: string; arg?: string; q: string };
+      const [at, all] = [args.at(-3) as number, args.at(-2) as string];
+      const role = arg === undefined ? roleInCall(all, at) : roleInFirst(all, at, arg);
+      return role === undefined ? whole : `${lead}${q}‹${role.toLowerCase()}›${q}`;
+    });
+  }
   return (
     out
       .replace(HEADER_LINE, '$1$2$3‹header›')
@@ -259,6 +277,8 @@ export function credentialsIn(text: string): { line: number; length: number }[] 
   if (masked === text) return [];
   const found: { line: number; length: number }[] = [];
   let from = 0; // in `text`
+  let line = 1; // of `counted` in `text`: each part of it is looked at once
+  let counted = 0;
   let at = 0; // in `masked`
   for (let open = masked.indexOf('‹', at); open >= 0; open = masked.indexOf('‹', at)) {
     const start = from + (open - at);
@@ -274,7 +294,9 @@ export function credentialsIn(text: string): { line: number; length: number }[] 
     const marker = masked.slice(open, close + 1);
     // A marker the text already held (a masked log pasted into a test) is not a value.
     if (!(end - start === marker.length && text.startsWith(marker, start))) {
-      found.push({ line: text.slice(0, start).split('\n').length, length: end - start });
+      line += text.slice(counted, start).split('\n').length - 1;
+      counted = start;
+      found.push({ line, length: end - start });
     }
     from = end + tail.length;
     at = close + 1 + tail.length;
