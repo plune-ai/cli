@@ -331,6 +331,72 @@ describe('mission tools', () => {
     expect(seen[0]?.url.searchParams.get('kind')).toBe('improvement');
   });
 
+  const ROWS = [
+    { section: 'api', text: 'Where is the description of the payment API?', addressee: 'developer', unblocks: 'API checks of the payment step' },
+    { section: 'ui', text: 'Which payment methods does the checkout show?', answer: { kind: 'source', id: 's1', note: 'Card and cash on delivery' } },
+    { section: 'data-and-roles', text: 'May the tests place orders?', answer: { kind: 'rule', id: 'mr1' } },
+    { section: 'unseen', text: 'Is a failed delivery retried?', answer: { kind: 'assumption', note: 'Once, the next day' } },
+  ];
+  const NO_ROUTE = { status: 404, body: '404 Not Found' };
+
+  it('reads the survey checklist of a mission by the id of the mission, and proposes rows for it', async () => {
+    const checklist = { missionId: 'm1', enabled: true, maxRows: 20, sections: [], rows: [{ id: 'row1', state: 'unknown' }] };
+    const made = { rows: [{ id: 'row2', state: 'unknown' }], skipped: [{ index: 1, reason: 'dropped' }] };
+    const { exec, seen } = executor((r) => (r.method === 'GET' ? { status: 200, body: checklist } : { status: 201, body: made }));
+    expect(await ok(exec, 'plune_get', { kind: 'mission-checklist', id: 'm1' })).toEqual({ kind: 'mission-checklist', item: checklist });
+    expect(await ok(exec, 'plune_checklist_propose', { missionId: 'm1', rows: ROWS, dry_run: true })).toMatchObject({ dryRun: true, request: { body: { rows: ROWS } } });
+    expect((await ok(exec, 'plune_checklist_propose', { missionId: 'm1', rows: ROWS }))['result']).toEqual(made);
+    expect(seen.map((r) => [r.method, r.url.pathname, r.body])).toEqual([
+      ['GET', '/v1/missions/m1/checklist', undefined],
+      ['POST', '/v1/missions/m1/checklist/rows', { rows: ROWS }],
+    ]);
+  });
+
+  it.each([
+    ['no rows', []],
+    ['twenty-one rows', Array.from({ length: 21 }, (_, i) => ({ section: 'ui', text: `Question ${i}` }))],
+    ['a section outside the list', [{ section: 'payments', text: 'Why?' }]],
+    ['a blank question', [{ section: 'ui', text: ' ' }]],
+    ['a question of 1001 characters', [{ section: 'ui', text: 'x'.repeat(1_001) }]],
+    ['a state of its own', [{ section: 'ui', text: 'Why?', state: 'answered' }]],
+    ['an assumption without words', [{ section: 'ui', text: 'Why?', answer: { kind: 'assumption' } }]],
+    ['a source without an id', [{ section: 'ui', text: 'Why?', answer: { kind: 'source', note: 'README' } }]],
+    ['a question as the answer', [{ section: 'ui', text: 'Why?', answer: { kind: 'question', id: 'q1' } }]],
+  ])('refuses a checklist with %s before any request', async (_name, rows) => {
+    const { exec, seen } = executor();
+    expect(await exec.execute('plune_checklist_propose', { missionId: 'm1', rows })).toMatchObject({ ok: false, error: { code: 'invalid_input', message: expect.stringContaining('rows') } });
+    expect(seen).toEqual([]);
+  });
+
+  it.each([
+    [409, { error: 'the mission has no survey checklist: a person turns it on first', code: 'checklist_off' }, 'plune_question_ask'],
+    [409, { error: 'a checklist holds at most 20 rows, and there is room for 2: nothing was added', code: 'checklist_full', room: 2 }, 'the rows that matter most'],
+    [409, { error: 'another row of this checklist asks the same', code: 'row_repeated' }, 'Do not propose it again'],
+    [409, { error: 'the mission is done: reopen it (state active) before changing its checklist', code: 'mission_done' }, 'Ask the person'],
+    [400, { error: 'a source named as an answer is not a source of this mission', code: 'answer_unknown' }, 'plune_mission_get'],
+  ])('a refused checklist says why and what to do next (%i %j)', async (status, body, next) => {
+    const { exec } = executor(() => ({ status, body }));
+    const out = await exec.execute('plune_checklist_propose', { missionId: 'm1', rows: ROWS });
+    expect(out).toMatchObject({ ok: false, error: { status, code: body.code, message: expect.stringContaining(body.error), details: body } });
+    expect(out).toMatchObject({ ok: false, error: { message: expect.stringContaining(next) } });
+    expect(JSON.stringify(out)).not.toContain('older');
+  });
+
+  it.each([
+    ['plune_get', { kind: 'mission-checklist', id: 'm9' }],
+    ['plune_checklist_propose', { missionId: 'm9', rows: ROWS }],
+  ])('%s tells a platform without checklists from an unknown mission', async (tool, input) => {
+    const old = await executor(() => NO_ROUTE).exec.execute(tool, input);
+    expect(old).toMatchObject({ ok: false, error: { status: 404, message: expect.stringMatching(/older than this tool.*API\. Ask what is open with plune_question_ask/) } });
+    const unknown = await executor(() => ({ status: 404, body: { error: "mission 'm9' not found" } })).exec.execute(tool, input);
+    expect(unknown).toMatchObject({ ok: false, error: { status: 404, message: expect.stringMatching(/mission 'm9' not found$/) } });
+  });
+
+  it('another object on a route the platform does not have is not sent to the questions', async () => {
+    const out = await executor(() => NO_ROUTE).exec.execute('plune_get', { kind: 'run', id: 'r1' });
+    expect(JSON.stringify(out)).not.toContain('plune_question_ask');
+  });
+
   const IMPROVEMENT = {
     title: 'Filter the catalog in place',
     current: 'A filter opens a page of its own.',

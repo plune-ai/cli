@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   BATCH_MAX,
+  CHECKLIST_ROWS_MAX,
   REJECTION_CATEGORIES,
   REVIEW_KINDS,
   REVIEW_STATES,
@@ -8,6 +9,7 @@ import {
   batchOutput,
   bulkPreview,
   caseGenerationBody,
+  checklistRow,
   dryRun,
   entity,
   id,
@@ -92,12 +94,12 @@ export const PLUNE_TOOLS = [
     name: 'plune_get',
     title: 'Read one object',
     description:
-      'Read one test case, run or review queue entry in full when you already hold its id — steps, state, history fields and everything the platform keeps on it. Writing results or proposing cases needs no read first; an edit that replaces a list or a text (tags, steps, a mission summary) needs the current value read first.',
-    input: z.strictObject({ kind: z.enum(['test-case', 'run', 'review-item']), id: id('Its id') }),
+      'Read one test case, run or review queue entry in full when you already hold its id — steps, state, history fields and everything the platform keeps on it — or the survey checklist of a mission. Writing results or proposing cases needs no read first; an edit that replaces a list or a text (tags, steps, a mission summary) needs the current value read first.',
+    input: z.strictObject({ kind: z.enum(['test-case', 'run', 'review-item', 'mission-checklist']), id: id('Its id; of a checklist, the mission id') }),
     output: z.object({ kind: z.string(), item: entity }),
     write: false,
     visibility: 'core',
-    endpoints: ['GET /v1/test-cases/:id', 'GET /v1/runs/:id', 'GET /v1/review-items/:id'],
+    endpoints: ['GET /v1/test-cases/:id', 'GET /v1/runs/:id', 'GET /v1/review-items/:id', 'GET /v1/missions/:id/checklist'],
   }),
   define({
     name: 'plune_cases_search',
@@ -333,7 +335,7 @@ export const PLUNE_TOOLS = [
     name: 'plune_discover_tools',
     title: 'Find more tools',
     description:
-      'Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), suggesting a better product (plune_improvement_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.',
+      'Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), filling the survey checklist of a mission (plune_checklist_propose), suggesting a better product (plune_improvement_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.',
     input: z.strictObject({
       query: z.string().trim().min(1).max(200).optional().describe('Two or three words of the task, e.g. "write results": a tool is listed only when every word is in its name, title or description'),
       names: z.array(z.string().min(1)).min(1).max(MAX_VISIBLE_TOOLS).optional().describe('Tools to switch on'),
@@ -410,6 +412,17 @@ export const PLUNE_TOOLS = [
     write: true,
     visibility: 'discoverable',
     endpoints: ['POST /v1/review-items/endpoints'],
+  }),
+  define({
+    name: 'plune_checklist_propose',
+    title: 'Propose rows of a survey checklist',
+    description:
+      'Propose what must be known about a product before its testing is planned, as rows of the survey checklist of a mission. Look first: a row that a source or a memory rule answers carries that answer, what a person answered or rejected before is no row, the rest stay open. This asks nobody: only a person edits, drops and sends the rows in Plune, so stop and tell them. All rows fit or none is added. A row in skipped is there already (repeated) or a person dropped it (dropped): do not propose it again.',
+    input: z.strictObject({ missionId, rows: z.array(checklistRow).min(1).max(CHECKLIST_ROWS_MAX), dry_run: dryRun }),
+    output: writeOutput,
+    write: true,
+    visibility: 'discoverable',
+    endpoints: ['POST /v1/missions/:id/checklist/rows'],
   }),
   define({
     name: 'plune_improvement_propose',

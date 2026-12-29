@@ -134,6 +134,12 @@ describe('the tool contract', () => {
       expect(pluneTool(name).write, name).toBe(false);
   });
 
+  it('has no tool that sends, edits or drops a row of a checklist, and says that a person does', () => {
+    const doors = PLUNE_TOOLS.flatMap((t) => t.endpoints).filter((e) => e.includes('/checklist'));
+    expect(doors.sort()).toEqual(['GET /v1/missions/:id/checklist', 'POST /v1/missions/:id/checklist/rows']);
+    expect(pluneTool('plune_checklist_propose').description).toMatch(/only a person edits, drops and sends/);
+  });
+
   it('offers dry_run on every tool that writes through a typed call', () => {
     for (const tool of PLUNE_TOOLS.filter((t) => t.write && t.name !== 'plune_review_decide')) {
       expect(Object.keys(tool.input.shape), tool.name).toContain('dry_run');

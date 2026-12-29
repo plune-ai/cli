@@ -29,14 +29,14 @@ const PLUNE_BUDGET = {
   lists: {
     /**
      * 2025 era, write scope, as listed first: 17 tools, measured 10044 on 2026-12-29, after plune_question_ask took the consent template and the
-     * addressee (10399 later that day with its requirement template, inside the same limit; 9389 on 2026-12-08, after plune_strategy_propose took the project's test plan and the product map; 8927 on 2026-11-20; 8853 before the measured-answer lines).
+     * addressee (10439 later that day with its requirement template and the survey checklist, inside the same limit; 9389 on 2026-12-08, after plune_strategy_propose took the project's test plan and the product map; 8927 on 2026-11-20; 8853 before the measured-answer lines).
      */
     writeFirst: 11049,
-    /** 2025 era, write scope, after plune_discover_tools: 23 tools, measured 13196 on 2026-12-29, with plune_improvement_propose (13551 with the requirement template, inside the same limit; 11865 on 2026-12-08, 11403 on 2026-11-20, 11329 before the measured-answer lines). */
+    /** 2025 era, write scope, after plune_discover_tools: 24 tools, measured 14327 on 2026-12-29, with plune_checklist_propose, inside the limit set for 13196 the same day (13551 before it; 11865 on 2026-12-08, 11403 on 2026-11-20, 11329 before the measured-answer lines). */
     writeAll: 14516,
-    /** Read scope, either era: 7 tools, measured 2388 on 2026-12-29, inside the limit set for 2296 on 2026-11-20 (2222 before the measured-answer lines; a read token is not offered plune_discover_tools). */
+    /** Read scope, either era: 7 tools, measured 2411 on 2026-12-29, inside the limit set for 2296 on 2026-11-20 (2222 before the measured-answer lines; a read token is not offered plune_discover_tools). */
     read: 2445,
-    /** 2026-07-28 era, write scope: all 23 tools from the start, since the list cannot grow later; measured 13196 on 2026-12-29, as writeAll. */
+    /** 2026-07-28 era, write scope: all 24 tools from the start, since the list cannot grow later; measured 14327 on 2026-12-29, as writeAll. */
     modernWrite: 14516,
   },
   /** The biggest single tool, plune_strategy_propose, measured 2601 on 2026-12-08 (2177 before the project's test plan and the product map). */

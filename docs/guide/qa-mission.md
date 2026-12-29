@@ -20,7 +20,8 @@ mission with your own agent and the Plune MCP tools. The agent:
    (`plune_endpoint_propose`). It runs no command of another package without asking you first. Then it asks
    at most 5 more questions, only what the interview and the docs left open, through `plune_question_ask`
    when Plune is connected, otherwise in the chat; on a second mission it does not ask again what was
-   answered;
+   answered. On a mission whose [survey checklist](#the-survey-checklist) is on, it fills the checklist
+   instead and stops for you;
 2. **Design.** Writes a test strategy as a Markdown file in your repository
    (`docs/testing/test-strategy.md` by default), and proposes it to the mission with
    `plune_strategy_propose` when there is one;
@@ -69,6 +70,23 @@ as files in your repository only if you ask for it. The steps are in
 
 A local model works only as your own agent: run the skill in an agent that uses that model. The skill
 does not call Plune's AI.
+
+## The survey checklist
+
+A mission can have a survey checklist: what must be known about the product before its testing is planned,
+in six sections (`ui`, `api`, `data-and-roles`, `infrastructure`, `integrations` and `unseen`, for what
+cannot be seen from outside). It is off until a person turns it on in Plune. When it is on, the agent
+
+- looks in the mission's sources, the accepted memory rules and the earlier answers first; a row that a
+  source or a rule answers names it, and what a person answered or rejected before is not asked again;
+- proposes the rest as open rows (`plune_checklist_propose`), says in plain words how much it knows (only
+  from outside, from the API description, from the code), and **stops**. You change or drop rows and send
+  them; the agent cannot;
+- comes back after the answers, reads what is new (`answeredSince`), proposes the strategy and the new cases
+  from it, and lists what stayed an assumption.
+
+When the checklist is off, or the platform has none, the agent asks separate questions as before. The steps
+are in [`references/checklist.md`](../../skills/qa-mission/references/checklist.md).
 
 ## What it covers
 
@@ -130,7 +148,8 @@ with `plune_mission_create` and asks you first.
 ## What it costs
 
 - **Your agent's tokens.** Your agent does the reading and the writing, on your own plan or key. The
-  skill text is about 22 KB, read once when the skill starts (the onboarding steps, 8 KB more, only on a new project); the product docs it reads and the
+  skill text is about 23 KB, read once when the skill starts (the onboarding steps, 11 KB more, only on a new
+  project; the checklist steps, 9 KB more, only on a mission with a checklist); the product docs it reads and the
   cases it writes are most of the rest. The stage log shows what your host reported for each stage.
 - **No Plune AI budget.** The tools the skill calls only read and write records; none of them runs the
   project's AI. (`plune_cases_generate` does, and the skill does not call it.)
