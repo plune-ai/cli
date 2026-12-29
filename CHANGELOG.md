@@ -13,6 +13,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ### Added
 
+- **`plune questions list` and `plune questions wait`:** the questions agents asked people, in a terminal or a CI job. `list` shows the kind, the state, the first line and the link of each; `wait` ends when a person has answered or rejected every one (exit `0`) or the `--timeout` in minutes is over (exit `2`), and any error is exit `1`. Both take `--run`, `--mission`, `--state` and `--json`, and hide secrets in the text of a question. `wait` reads the list at most once in 30 seconds. An answer is given in Plune only.
+- `plune run import --repair` ends with the command that waits for the answers to its questions.
 - The MCP tool `plune_question_list` takes `answeredSince`, an ISO time: only questions answered or rejected after it. With a platform that does not know the filter the tool applies it to each page itself, so a page may hold fewer questions, or none, and still have a `nextCursor`.
 
 ## [0.55.1] - 2026-12-26

@@ -400,6 +400,53 @@ reason the rest disappears.
 Exit codes follow the rest of the CLI: **2** when you can fix it (no token), **1** when the
 platform refused or could not be reached.
 
+## `plune questions list · wait`
+
+The questions agents asked people in the project: the ones [`plune run import --repair`](../../README.md#what-cairns-repair-concluded---repair)
+asks about red tests, and the ones an agent asks over MCP. Both commands only read. A person answers in Plune, at
+the link each question has.
+
+```bash
+plune questions list --run <id>                        # what was asked about this run
+plune questions list --state pending --json            # everything that still waits, for a script
+plune questions wait --run <id> --timeout 30           # until every question has an answer, 30 minutes at most
+```
+
+```text
+[pending] failure: the button was renamed from Sign in to Log in
+  https://app.plune.ai/review/<id>
+```
+
+Secrets in the text of a question are hidden the way they are in a test's code, and so is your token.
+
+| Flag | Meaning |
+| --- | --- |
+| `--run <id>` | Only questions about the results of this run. |
+| `--mission <id>` | Only questions of this mission. |
+| `--state <state>` | `list`: `pending`, `answered` or `rejected`; every state without it. `wait`: only `pending`, which is what it does without it. |
+| `--timeout <minutes>` | `wait` only: a whole number of minutes, from 1. Without it there is no limit. |
+| `--json` | One JSON document on stdout: `{ "questions": [{ "id", "kind", "state", "text", "url" }] }`, and for `wait` an `outcome` too, `settled` or `timeout`. The text is whole, not its first line. |
+
+`wait` reads the list at most once in 30 seconds, and says on stderr what it waits for.
+
+- **A question asked while it waits** is waited for too, as long as another one still waits. When nothing waits the
+  command ends, and what is asked after that is not seen.
+- **Nothing was asked:** it ends at once with exit `0`, but only when the run and the mission are there. An id that
+  names nothing is exit `1`, so a mistyped id does not read as an answer.
+- **A question taken away before an answer** (its run was deleted) is exit `1`.
+- **The platform is away for a moment:** it says so and tries again; after ten readings in a row that failed, about
+  five minutes, it is exit `1`. The very first reading has to succeed.
+
+### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | `list`: the list was read, empty or not. `wait`: no question waits any more, each is answered or rejected. |
+| `1` | An error: not logged in, a mistyped flag, an id that names nothing, the platform refused or could not be reached. |
+| `2` | `wait` only: the time is out and a question still waits. |
+
+---
+
 ## `plune report`
 
 Re-renders the **most recent run** (from `.plune/last-run.json`) without re-running the evals — handy

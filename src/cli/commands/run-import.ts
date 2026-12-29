@@ -416,6 +416,9 @@ function describe(result: ImportResult, apiUrl: string): string[] {
     const r = result.repair;
     lines.push(`Cairn repair: ${r.asked} failure question(s) asked, ${r.already} already waiting, ${r.refused.length} refused, ${r.notAsked.length} test(s) not asked about.`);
     for (const line of [...r.refused.map((x) => `refused ${x}`), ...r.notAsked.map((x) => `not asked: ${x}`)]) lines.push(`  ${printable(line)}`);
+    if (result.runId !== null && r.asked + r.already > 0) {
+      lines.push(`A person answers in Plune. To wait for the answers here: plune questions wait --run ${result.runId}`);
+    }
   }
   if (result.runId !== null) lines.push(runUrl(apiUrl, result.runId));
   return lines;

@@ -55,10 +55,11 @@ export interface RunCommandDeps {
 interface Resolved {
   client: ReturnType<typeof createClient>;
   apiUrl: string;
+  token: string;
   write: (line: string) => void;
 }
 
-function connect(deps: RunCommandDeps): Resolved {
+export function connect(deps: RunCommandDeps): Resolved {
   const env = readEnv();
   const apiUrl = resolveApiUrl(deps.apiUrl ?? env.config.apiUrl);
   const token = deps.token ?? env.config.token ?? loadToken() ?? '';
@@ -70,6 +71,7 @@ function connect(deps: RunCommandDeps): Resolved {
       ...(deps.fetchImpl !== undefined ? { fetchImpl: deps.fetchImpl } : {}),
     }),
     apiUrl,
+    token,
     write: deps.write ?? ((line: string) => void process.stdout.write(`${line}\n`)),
   };
 }
