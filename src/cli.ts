@@ -220,7 +220,8 @@ export function createProgram(): Command {
       } catch (err) {
         if (!(err instanceof envModule.EnvFileError)) throw err;
         process.stderr.write(`plune: ${err.message}\n`);
-        process.exit(2);
+        // For `plune questions` 2 means «the time is out», and nothing else (see the command).
+        process.exit(action.parent?.name() === 'questions' ? 1 : 2);
       }
     }
     // `mcp conformance --config` and `mcp scan --config` are those commands' own files, not a plune.yaml: only a -c
@@ -1525,6 +1526,69 @@ export function createProgram(): Command {
         await failUnexpected(err, verbose);
       }
     });
+
+  // Exit codes of its own: 2 is «the time is out», so every error is 1, those of the option parser too.
+  const questionsCommand = program
+    .command('questions')
+    .description('Questions agents asked people in Plune — read them, or wait for the answers. A person answers in Plune, never from here')
+    .exitOverride((err) => process.exit(err.exitCode === 0 ? 0 : 1));
+  const anId = (v: string): string => {
+    // An unset variable in a script (`--run "$RUN"`) would otherwise select the whole project.
+    if (v.trim() === '') throw new InvalidArgumentError('it is empty.');
+    return v.trim();
+  };
+  const questionsAction = async (command: Command, act: (questions: typeof import('./cli/commands/questions.js')) => Promise<void>): Promise<void> => {
+    const [questions, { NoTokenError, RunCommandError }] = await Promise.all([import('./cli/commands/questions.js'), import('./cli/commands/run-lifecycle.js')]);
+    const verbose = (command.optsWithGlobals() as { verbose?: boolean }).verbose === true;
+    try {
+      await act(questions);
+    } catch (err) {
+      if (!(err instanceof NoTokenError) && !(err instanceof RunCommandError)) return failUnexpected(err, verbose);
+      process.stderr.write(err.message + '\n');
+      maybeStack(err, verbose);
+      process.exitCode = 1;
+    }
+  };
+
+  questionsCommand
+    .command('list')
+    .description('Show the questions, newest first: kind, state, first line and link of each')
+    .option('--run <id>', 'Only questions about the results of this run', anId)
+    .option('--mission <id>', 'Only questions of this mission', anId)
+    .option('--state <state>', 'pending | answered | rejected (default: every state)', (v: string) => {
+      if (v !== 'pending' && v !== 'answered' && v !== 'rejected') throw new InvalidArgumentError('pending, answered or rejected.');
+      return v;
+    })
+    .option('--json', 'Print { "questions": [{ id, kind, state, text, url }] }')
+    .action((options: { run?: string; mission?: string; state?: 'pending' | 'answered' | 'rejected'; json?: boolean }, command: Command) =>
+      questionsAction(command, ({ handleQuestionsList }) => handleQuestionsList(options)),
+    );
+
+  questionsCommand
+    .command('wait')
+    .description('Wait until a person has answered or rejected every question. Exit 0 when nothing waits, 2 when the time is out, 1 on an error')
+    .option('--run <id>', 'Only questions about the results of this run', anId)
+    .option('--mission <id>', 'Only questions of this mission', anId)
+    .option('--state <state>', 'pending, the only state there is to wait for, and the default', (v: string) => {
+      if (v !== 'pending') throw new InvalidArgumentError('only pending questions are waited for; see the others with plune questions list.');
+      return v;
+    })
+    .option('--timeout <minutes>', 'Stop waiting after this many whole minutes (default: no limit)', (v: string) => {
+      if (!/^\d+$/.test(v) || Number(v) < 1 || Number(v) > 43_200) throw new InvalidArgumentError('a whole number of minutes from 1 to 43200.');
+      return Number(v);
+    })
+    .option('--json', 'Print { "outcome": "settled" | "timeout", "questions": [...] } at the end; the progress goes to stderr either way')
+    .action(({ timeout, run, mission, json }: { run?: string; mission?: string; timeout?: number; json?: boolean }, command: Command) =>
+      questionsAction(command, async ({ handleQuestionsWait }) => {
+        const outcome = await handleQuestionsWait({
+          ...(run !== undefined ? { run } : {}),
+          ...(mission !== undefined ? { mission } : {}),
+          ...(json !== undefined ? { json } : {}),
+          ...(timeout !== undefined ? { timeoutMinutes: timeout } : {}),
+        });
+        if (outcome === 'timeout') process.exitCode = 2;
+      }),
+    );
 
   const planCommand = program
     .command('plan')

@@ -168,6 +168,7 @@ describe('plune run import --repair', () => {
     expect(timing).toEqual([{ kind: 'quarantine' }]);
     expect(out.repair).toEqual({ asked: 3, already: 0, refused: [], notAsked: [] });
     expect(lines).toContain('Cairn repair: 3 failure question(s) asked, 0 already waiting, 0 refused, 0 test(s) not asked about.');
+    expect(lines).toContain('A person answers in Plune. To wait for the answers here: plune questions wait --run r-1');
   });
 
   it('CLI · run import --repair · the run’s meta.repair carries the budget, and the quarantined count when Cairn holds tests', async () => {
@@ -201,6 +202,7 @@ describe('plune run import --repair', () => {
     expect(asked).toHaveLength(3);
     expect(again.repair).toEqual({ asked: 0, already: 3, refused: [], notAsked: [] });
     expect(lines).toContain('Cairn repair: 0 failure question(s) asked, 3 already waiting, 0 refused, 0 test(s) not asked about.');
+    expect(lines.filter((l) => l.includes('plune questions wait --run r-1'))).toHaveLength(1);
   });
 
   it('CLI · run import --repair · a test with no known cause, or with no failed result in the run, is named and not asked about', async () => {
@@ -210,6 +212,9 @@ describe('plune run import --repair', () => {
     const out = await importWith(fetchImpl, write('r.json', JSON.stringify(doc)), ['signs in', 'opens the menu']);
 
     expect(asked.map((a) => a.body['category'])).toEqual(['selector']);
+    lines.length = 0;
+    await importWith(platform().fetchImpl, write('none.json', JSON.stringify({ ...doc, causes: [] })), ['signs in']);
+    expect(lines.join('\n')).not.toContain('plune questions wait');
     expect(out.repair?.notAsked).toEqual(['places an order: no single failed result of this test in the run', 'opens the menu: no known cause']);
   });
 

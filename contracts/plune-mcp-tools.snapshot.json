@@ -1690,6 +1690,10 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "answeredSince": {
+            "description": "Only questions answered or rejected after this ISO time",
+            "type": "string"
+          },
           "cursor": {
             "description": "nextCursor of the previous page",
             "minLength": 1,
