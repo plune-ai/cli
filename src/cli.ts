@@ -621,7 +621,7 @@ export function createProgram(): Command {
     )
     .option(
       '--receipt <file>',
-      "Cairn's receipt.json (cairn automate --validate) or report.json (cairn explore): what the validation proved goes to the run's meta.receipt as counts, and the model cost of a report.json to meta.usage. No test name or error is sent. With --repair, also how many tests got a proposed rename and how many passed when run again",
+      "Cairn's receipt.json (cairn automate --validate) or report.json (cairn explore): what the validation proved goes to the run's meta.receipt as counts, and the model cost in the file to meta.usage. No test name or error is sent. With --repair, also how many tests got a proposed rename and how many passed when run again",
     )
     // The one report shape that changes what the import does, said where people look first.
     .addHelpText(

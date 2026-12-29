@@ -44,7 +44,7 @@ export interface ImportOptions extends RunCommandDeps {
   terminateWaitMs?: number;
   /** `--repair`: Cairn's `repair.json` of this suite: its budget goes to `meta.repair`, its causes become questions. */
   repair?: string;
-  /** `--receipt`: Cairn's `receipt.json` or `report.json`: its counts go to `meta.receipt`, a report's model cost to `meta.usage`. */
+  /** `--receipt`: Cairn's `receipt.json` or `report.json`: its counts go to `meta.receipt`, the model cost in it to `meta.usage`. */
   receipt?: string;
 }
 

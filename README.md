@@ -689,7 +689,7 @@ A test is found by its own title, as Cairn names it; two tests with the same tit
 not asked about. A file that is not Cairn's `repair.json` (no `causes`, no `budget`) refuses the import with exit
 1 before anything is sent. A question the platform refuses is a line in the summary and never fails the import.
 
-In CI, after the step that runs your suite with Playwright's JSON reporter:
+In CI, after the step that runs your suite with Playwright's JSON reporter (Cairn releases after 0.19.0 need Node.js 26.13 or newer):
 
 ```yaml
 - name: Repair the red tests against the diff
@@ -719,7 +719,7 @@ plune run import playwright-report.json --receipt runs/<id>/receipt.json
 - With `--repair` too, `heals.proposed` is the number of tests with a proposed rename. `heals.confirmed` is how many of
   them passed when run again; it is sent only when `repair.json` and `receipt.json` both show the result of the second
   run for every one of them (`--apply-repair`, Cairn 0.19.0), so not with a `report.json`, which has no list of tests.
-- The model cost in a `report.json` goes to `meta.usage` as `tokens` and `costUsd`. When Cairn does not know the price
+- The model cost in the file, when it has one, goes to `meta.usage` as `tokens` and `costUsd`. When Cairn does not know the price
   of a model there is no `costUsd`, and a run with no counted tokens sends no usage. The usage an
   [e2e report](#an-e2e-report-report-1) states is not replaced.
 - A file with no receipt, or with a count that is not a whole number from 0 to 100 000, refuses the import with exit 1
