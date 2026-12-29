@@ -10,6 +10,7 @@
 //
 // The file is Cairn's published output, read by shape, never by importing Cairn (the same direction as `ingest`).
 
+import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import { maskLog } from '../../automation/run.js';
 import { snapshotAt } from '../../reporter-core/code-snapshot.js';
@@ -37,15 +38,26 @@ export interface RepairEvidence {
   tried: string[];
 }
 
+interface Rename {
+  test: string;
+  file: string;
+  line: number;
+  from: string;
+  to: string;
+}
+
 export interface RepairReport {
   causes: { test: string; cause: string; signal?: string; evidence?: RepairEvidence }[];
   verdicts: { test: string; diagnosis: string }[];
-  renames: { test: string; file: string; line: number; from: string; to: string }[];
+  /** Absent when the file has no such list: then nothing is known of proposed renames. */
+  renames?: Rename[];
   suiteFailure?: { cause: string; reason: string };
   quarantined: string[];
   budget: { used: number; max: number };
   /** Cairn wrote the renames into the specs (`--apply-repair`): the file holds the fixed code already. */
   applied: boolean;
+  /** The renamed tests ran again after that. */
+  replayed: boolean;
 }
 
 /** `meta.repair` of the run: the repair's model calls, used and allowed, and how many tests Cairn quarantined. */
@@ -55,7 +67,7 @@ export interface RepairMeta {
   quarantined?: number;
 }
 
-export type FailureAction = { kind: 'accept-fix'; code: string } | { kind: 'quarantine' } | { kind: 'file-bug'; title: string };
+export type FailureAction = { kind: 'accept-fix'; code: string; baseHash?: string } | { kind: 'quarantine' } | { kind: 'file-bug'; title: string };
 
 export interface FailureQuestion {
   /** The test as Cairn names it, for the summary; it is not sent. */
@@ -115,21 +127,33 @@ export function readRepairReport(file: string): RepairReport {
       return [{ test: c['test'], cause: c['cause'], ...(isText(c['signal']) ? { signal: c['signal'] } : {}), ...(evidence !== undefined ? { evidence } : {}) }];
     }),
     verdicts: listOf(doc['verdicts']).flatMap((v) => (isText(v['test']) && isText(v['diagnosis']) ? [{ test: v['test'], diagnosis: v['diagnosis'] }] : [])),
-    renames: listOf(doc['renames']).flatMap((r) =>
-      isText(r['test']) && isText(r['file']) && isCount(r['line']) && isText(r['from']) && isText(r['to'])
-        ? [{ test: r['test'], file: r['file'], line: r['line'], from: r['from'], to: r['to'] }]
-        : [],
-    ),
+    ...(Array.isArray(doc['renames'])
+      ? {
+          renames: listOf(doc['renames']).flatMap((r) =>
+            isText(r['test']) && isText(r['file']) && isCount(r['line']) && isText(r['from']) && isText(r['to'])
+              ? [{ test: r['test'], file: r['file'], line: r['line'], from: r['from'], to: r['to'] }]
+              : [],
+          ),
+        }
+      : {}),
     ...(suite !== undefined && isText(suite['cause']) && isText(suite['reason']) ? { suiteFailure: { cause: suite['cause'], reason: suite['reason'] } } : {}),
     quarantined: Array.isArray(doc['quarantined']) ? doc['quarantined'].filter(isText) : [],
     budget: { used: budget['used'], max: budget['max'] },
     applied: doc['applied'] === true,
+    replayed: doc['replayed'] === true,
   };
 }
 
 export function repairMeta(report: RepairReport): RepairMeta {
   return { ...report.budget, ...(report.quarantined.length > 0 ? { quarantined: report.quarantined.length } : {}) };
 }
+
+/** Cairn's note on a renamed test it ran again; its last word is that run's result. */
+const RERUN = /^ran again after the rename: (.+)$/;
+
+/** The result of the second run of a renamed test, as the repair's evidence states it; undefined when it states none. */
+export const rerunStatus = (report: RepairReport, test: string): string | undefined =>
+  report.causes.find((c) => c.test === test)?.evidence?.tried.flatMap((t) => RERUN.exec(t)?.[1] ?? []).at(-1);
 
 const isCause = (c: string): c is Cause => (REPAIR_CAUSES as readonly string[]).includes(c);
 /** Cairn names a test by its own title, with ` [project]` when the suite runs in several projects. */
@@ -158,12 +182,17 @@ const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
  * The test's code with Cairn's renames applied, as Cairn applies them: a quoted literal that is the old text (or its
  * `#id` / `.class` selector) on the line it names. `undefined` when the code cannot be read on this machine or no
  * rename lands in it. Once Cairn wrote the renames (`--apply-repair`), the file already holds the fix, and it is sent.
+ *
+ * `baseHash` is the sha256 of the text the renames were applied to. It is the text the import gives the case as its code
+ * (`snapshotAt`, sent before the questions), and the platform compares the case's code with it when a person accepts the fix.
+ * Absent once the fix is in the file: the code it was written against is then not on this machine.
  */
-function fixedCode(result: PendingResult, renames: RepairReport['renames'], applied: boolean, files: Map<string, string | null>): string | undefined {
+function fixedCode(result: PendingResult, renames: readonly Rename[], applied: boolean, files: Map<string, string | null>): { code: string; baseHash?: string } | undefined {
   const at = result.codeAt;
   if (at === undefined) return undefined;
   const code = snapshotAt(at, files);
-  if (code === undefined || applied) return code;
+  if (code === undefined) return undefined;
+  if (applied) return { code };
   const file = at.file.replace(/\\/g, '/');
   const lines = code.split('\n');
   let touched = false;
@@ -177,7 +206,7 @@ function fixedCode(result: PendingResult, renames: RepairReport['renames'], appl
       return `${q}${sigil}${r.to}${q}`;
     });
   }
-  return touched ? lines.join('\n') : undefined;
+  return touched ? { code: lines.join('\n'), baseHash: createHash('sha256').update(code).digest('hex') } : undefined;
 }
 
 const withoutErrorWord = (error: string): string => error.replace(/^Error: /, '');
@@ -188,7 +217,7 @@ function evidenceText(e: RepairEvidence, line: (text: string, max: number) => st
     ['Last passed step', e.lastPassedStep, 90],
     ['Failed step', e.failedStep, 110],
     ['Error', e.error === undefined ? undefined : withoutErrorWord(e.error), 140],
-    ['The repair', e.tried.map((t) => line(t, TEXT_MAX)).join('; '), TEXT_MAX],
+    ['The repair', e.tried.filter((t) => !RERUN.test(t)).map((t) => line(t, TEXT_MAX)).join('; '), TEXT_MAX],
   ];
   return parts.flatMap(([name, text, max]) => (isText(text) ? [`${name}: ${line(text, max).replace(/\.$/, '')}`] : [])).join('. ');
 }
@@ -199,7 +228,8 @@ function evidenceText(e: RepairEvidence, line: (text: string, max: number) => st
  * Each red test with a known cause: its diagnosis (else the evidence, else the cause and Playwright's signal) as the text;
  * `accept-fix` with the renamed code when Cairn proposed a rename for it; `quarantine` always; `file-bug` when the cause is
  * the app. An `unknown` cause: the evidence as the text, `quarantine` and `file-bug`, for the first `UNKNOWN_MAX` tests; a
- * report without evidence has nothing to ask with. Every text has its secrets, and `secrets`, hidden before it is cut.
+ * report without evidence has nothing to ask with. The result of a renamed test's second run ends the text, whatever else is
+ * cut. Every text has its secrets, and `secrets`, hidden before it is cut.
  *
  * `expectation` does not offer `expected-change`: the platform takes that action only with the new expected result or
  * code, and Cairn proposes neither (its renames never touch an assertion). Without them it refuses the whole question. A suite
@@ -245,18 +275,20 @@ export function failureQuestions(
     }
     const diagnosis = c.cause === 'unknown' ? undefined : report.verdicts.find((v) => v.test === c.test)?.diagnosis;
     const evidence = c.evidence === undefined ? undefined : evidenceText(c.evidence, line);
-    const text = diagnosis ?? evidence ?? `${c.cause}${c.signal !== undefined ? ` (${c.signal})` : ''}`;
+    const text = diagnosis ?? (evidence || `${c.cause}${c.signal !== undefined ? ` (${c.signal})` : ''}`);
+    const status = rerunStatus(report, c.test);
+    const rerun = status === undefined ? '' : `. Ran again after the rename: ${line(status, 40)}`;
     const bug = c.cause === 'unknown' ? withoutErrorWord(c.evidence?.error ?? c.evidence?.failedStep ?? 'failed, the cause is not known') : text;
-    const renames = report.renames.filter((r) => r.test === c.test);
-    const code = renames.length > 0 ? fixedCode(found.result, renames, report.applied, files) : undefined;
+    const renames = (report.renames ?? []).filter((r) => r.test === c.test);
+    const fix = renames.length > 0 ? fixedCode(found.result, renames, report.applied, files) : undefined;
     questions.push({
       test: c.test,
       template: 'failure',
       resultId: found.id,
       category: c.cause,
-      text: line(text, TEXT_MAX),
+      text: rerun === '' ? line(text, TEXT_MAX) : line(text, TEXT_MAX - rerun.length).replace(/\.$/, '') + rerun,
       actions: [
-        ...(code !== undefined ? [{ kind: 'accept-fix' as const, code }] : []),
+        ...(fix !== undefined ? [{ kind: 'accept-fix' as const, ...fix }] : []),
         { kind: 'quarantine' as const },
         ...(c.cause === 'app-bug' || c.cause === 'unknown' ? [{ kind: 'file-bug' as const, title: line(`${ownTitle(c.test)}: ${bug}`, BUG_TITLE_MAX) }] : []),
       ],

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -360,5 +361,145 @@ describe('plune run import --repair', () => {
     const { runs, fetchImpl } = platform();
     await expect(importWith(fetchImpl, write('nope.json', '{"causes": []}'), RED)).rejects.toBeInstanceOf(RunCommandError);
     expect(runs).toHaveLength(0);
+  });
+});
+
+/** What `cairn automate --validate` wrote in `receipt.json` (0.19.0): the counts, one entry per test, and the tests it held back. */
+const RECEIPT = {
+  schemaVersion: 1,
+  verdict: 'failed',
+  planned: 8,
+  passed: 4,
+  failed: 3,
+  incomplete: 1,
+  failures: { assertion: 1, timeout: 2 },
+  weakPasses: { onRetry: 1, withoutReadBack: 2 },
+  tests: [
+    { test: 'signs in', status: 'passed' },
+    { test: 'places an order', status: 'failed', failureClass: 'timeout' },
+  ],
+  heldBack: ['opens the menu'],
+};
+const COUNTS = { verdict: 'failed', planned: 8, passed: 4, failed: 3, incomplete: 1, failures: { assertion: 1, timeout: 2 }, weakPasses: { onRetry: 1, withoutReadBack: 2 } };
+
+describe('plune run import --receipt', () => {
+  const metaOf = (run: Record<string, unknown> | undefined) => run!['meta'] as Record<string, unknown>;
+  const send = async (files: { receipt?: unknown; repair?: unknown }, file?: string) => {
+    const { runs, asked, fetchImpl } = platform();
+    await handleRunImport({
+      apiUrl: 'https://api.test',
+      token: 'tok',
+      fetchImpl,
+      write: (l) => void lines.push(l),
+      file: file ?? write('report.json', report(['signs in'])),
+      ...(files.receipt !== undefined ? { receipt: write('receipt.json', JSON.stringify(files.receipt)) } : {}),
+      ...(files.repair !== undefined ? { repair: write('repair.json', JSON.stringify(files.repair)) } : {}),
+    });
+    return { meta: metaOf(runs[0]), asked };
+  };
+  /** Cairn's repair of `signs in`, applied and run again: `status` is what its evidence says of the second run. */
+  const repaired = (status: string | undefined, over: Record<string, unknown> = {}) => {
+    const doc = JSON.parse(fs.readFileSync(THREE, 'utf8')) as { causes: { test: string }[] };
+    const tried = ['diagnosis against the app diff: drift', 'rename written, login.spec.ts:10: "Sign in" → "Log in"', ...(status === undefined ? [] : [`ran again after the rename: ${status}`])];
+    return { ...doc, applied: true, replayed: true, causes: doc.causes.map((c) => (c.test === 'signs in' ? { ...c, evidence: { tried } } : c)), ...over };
+  };
+
+  it('CLI · run import --receipt · receipt.json → meta.receipt with the counts only, no test, no version, no unknown key', async () => {
+    const { meta } = await send({ receipt: { ...RECEIPT, somethingNew: 7, weakPasses: { ...RECEIPT.weakPasses, somethingNew: 7 } } });
+    expect(meta['receipt']).toEqual(COUNTS);
+    expect(meta).not.toHaveProperty('usage');
+    expect(JSON.stringify(meta)).not.toMatch(/signs in|opens the menu/);
+  });
+
+  it('CLI · run import --receipt · a failure class Plune does not know is added to other', async () => {
+    const { meta } = await send({ receipt: { ...RECEIPT, failures: { assertion: 1, other: 1, crash: 2, constructor: 1 } } });
+    expect((meta['receipt'] as { failures: unknown }).failures).toEqual({ assertion: 1, other: 4 });
+  });
+
+  it('CLI · run import --receipt · the receipt key of report.json, with its model cost as meta.usage', async () => {
+    const { meta } = await send({ receipt: { schemaVersion: 1, testCases: [{ title: 'x' }], receipt: COUNTS, cost: { perRole: [], totalTokens: 1200, totalCostUsd: 0.034 } } });
+    expect(meta['receipt']).toEqual(COUNTS);
+    expect(meta['usage']).toEqual({ costUsd: 0.034, tokens: 1200 });
+  });
+
+  it('CLI · run import --receipt · an unknown price sends the tokens and no costUsd; no tokens counted sends no usage', async () => {
+    const withCost = (totalTokens: number, totalCostUsd: number | null) => send({ receipt: { receipt: COUNTS, cost: { perRole: [], totalTokens, totalCostUsd } } });
+    expect((await withCost(1200, null)).meta['usage']).toEqual({ tokens: 1200 });
+    expect((await withCost(0, 0)).meta).not.toHaveProperty('usage');
+  });
+
+  it('CLI · run import --receipt · the usage an e2e report states stays', async () => {
+    const e2e = {
+      schemaVersion: 'report-1',
+      run: {
+        usage: { modelTokens: 10, estimatedCostUsd: 0.5 },
+        results: [{ test: { id: 't', title: 'signs in', file: 'a.e2e.ts', target: 'web' }, selected: true, status: 'passed', attempts: [{ attempt: 1, status: 'passed', startedAt: '2026-12-01T10:00:00.000Z', durationMs: 5 }] }],
+      },
+    };
+    const { meta } = await send({ receipt: { receipt: COUNTS, cost: { totalTokens: 1200, totalCostUsd: 0.034 } } }, write('e2e.json', JSON.stringify(e2e)));
+    expect(meta['usage']).toEqual({ costUsd: 0.5, tokens: 10 });
+  });
+
+  it.each([
+    ['no receipt in a report.json', { schemaVersion: 1, testCases: [] }],
+    ['a verdict that is none of the three', { ...RECEIPT, verdict: 'green' }],
+    ['a count that is not a whole number', { ...RECEIPT, passed: 1.5 }],
+    ['a count missing', { ...RECEIPT, planned: undefined }],
+    ['a count over the limit of the platform', { ...RECEIPT, planned: 100_001 }],
+    ['no weakPasses', { ...RECEIPT, weakPasses: undefined }],
+    ['an optional count that is not one', { ...RECEIPT, weakPasses: { onRetry: 0, withoutAssertion: null } }],
+    ['a failure class with no count', { ...RECEIPT, failures: { crash: 'two' } }],
+  ])('CLI · run import --receipt · %s refuses the import before anything is sent', async (_what, receipt) => {
+    const { runs, fetchImpl } = platform();
+    const sent = handleRunImport({ apiUrl: 'https://api.test', token: 'tok', fetchImpl, write: () => {}, file: write('report.json', report([])), receipt: write('r.json', JSON.stringify(receipt)) });
+    await expect(sent).rejects.toBeInstanceOf(RunCommandError);
+    expect(runs).toHaveLength(0);
+  });
+
+  it('CLI · run import --receipt --repair · heals: one proposed test however many renames; no re-run → no confirmed', async () => {
+    const doc = JSON.parse(fs.readFileSync(THREE, 'utf8')) as { renames: { line: number }[] };
+    const { meta } = await send({ receipt: RECEIPT, repair: { ...doc, renames: [...doc.renames, { ...doc.renames[0], line: 12 }] } });
+    expect(meta['receipt']).toEqual({ ...COUNTS, heals: { proposed: 1 } });
+  });
+
+  it('CLI · run import --receipt --repair · a renamed test that both files show passed when run again is confirmed; one that failed is not', async () => {
+    expect((await send({ receipt: RECEIPT, repair: repaired('passed') })).meta['receipt']).toMatchObject({ heals: { proposed: 1, confirmed: 1 } });
+    const red = { ...RECEIPT, tests: [{ test: 'signs in', status: 'failed' }] };
+    expect((await send({ receipt: red, repair: repaired('failed') })).meta['receipt']).toMatchObject({ heals: { proposed: 1, confirmed: 0 } });
+  });
+
+  it.each([
+    ['the repair says no re-run', RECEIPT, repaired('passed', { replayed: false })],
+    ['the repair says nothing of the second run', RECEIPT, repaired(undefined)],
+    ['the receipt does not name the test', { ...RECEIPT, tests: [] }, repaired('passed')],
+    ['the two files disagree', RECEIPT, repaired('failed')],
+  ])('CLI · run import --receipt --repair · %s → proposed only', async (_what, receipt, repair) => {
+    expect(((await send({ receipt, repair })).meta['receipt'] as { heals: unknown }).heals).toEqual({ proposed: 1 });
+  });
+
+  it('CLI · run import --receipt --repair · a repair with no list of renames says nothing about heals', async () => {
+    expect((await send({ receipt: RECEIPT, repair: repaired('passed', { renames: undefined }) })).meta['receipt']).toEqual(COUNTS);
+  });
+
+  it('CLI · run import --repair · accept-fix carries the sha256 of the code the import gives the case, and none once the file holds the fix', async () => {
+    const actionOf = (asked: Asked[]) => (asked[0]!.body['actions'] as { kind: string; code: string; baseHash?: string }[])[0]!;
+    const base = LOGIN_SPEC.slice(LOGIN_SPEC.indexOf('test("signs in"'), LOGIN_SPEC.lastIndexOf(');\n});') + 1);
+    // Windows line ends in the file: the case holds LF, and so does the hash.
+    fs.writeFileSync(path.join(dir, 'login.spec.ts'), LOGIN_SPEC.replace(/\n/g, '\r\n'), 'utf8');
+    const proposed = actionOf((await send({ repair: JSON.parse(fs.readFileSync(THREE, 'utf8')) })).asked);
+    expect(proposed).toMatchObject({ kind: 'accept-fix', baseHash: createHash('sha256').update(base).digest('hex') });
+    const written = actionOf((await send({ repair: repaired('passed') })).asked);
+    expect(written.kind).toBe('accept-fix');
+    expect(written).not.toHaveProperty('baseHash');
+  });
+
+  it('CLI · run import --repair · the result of the second run is in the question, however long the diagnosis is', async () => {
+    const short = (await send({ repair: repaired('passed') })).asked[0]!.body['text'];
+    expect(short).toBe('the button was renamed from Sign in to Log in. Ran again after the rename: passed');
+    const long = String((await send({ repair: repaired('failed', { verdicts: [{ test: 'signs in', diagnosis: 'y'.repeat(900) }] }) })).asked[0]!.body['text']);
+    expect(long).toHaveLength(500);
+    expect(long).toMatch(/y…\. Ran again after the rename: failed$/);
+    const evidence = String((await send({ repair: repaired('passed', { verdicts: [] }) })).asked[0]!.body['text']);
+    expect(evidence.match(/ran again/gi)).toHaveLength(1);
   });
 });

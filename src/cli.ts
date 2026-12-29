@@ -619,6 +619,10 @@ export function createProgram(): Command {
       '--repair <file>',
       "Cairn's repair.json of this suite (cairn automate --diff on an ingested suite): each red test with a known cause becomes a failure question on its result, a suite found down one question for the run, and the repair budget goes to the run's meta.repair",
     )
+    .option(
+      '--receipt <file>',
+      "Cairn's receipt.json (cairn automate --validate) or report.json (cairn explore): what the validation proved goes to the run's meta.receipt as counts, and the model cost of a report.json to meta.usage. No test name or error is sent. With --repair, also how many tests got a proposed rename and how many passed when run again",
+    )
     // The one report shape that changes what the import does, said where people look first.
     .addHelpText(
       'after',
@@ -639,6 +643,7 @@ export function createProgram(): Command {
           failOnMissingAttachments: boolean;
           failOnFailures: boolean;
           repair?: string;
+          receipt?: string;
           check: boolean;
         },
         command: Command,
@@ -679,6 +684,7 @@ export function createProgram(): Command {
             ...(options.timeout !== undefined ? { timeoutSec: options.timeout } : {}),
             ...(options.failOnFailures ? { failOnFailures: true } : {}),
             ...(options.repair !== undefined ? { repair: options.repair } : {}),
+            ...(options.receipt !== undefined ? { receipt: options.receipt } : {}),
           });
           // After the run is sent and the summary printed: the flag changes the exit code, never what is reported.
           if (options.failOnMissingAttachments && imported.missingAttachments.length > 0) process.exitCode = 1;
