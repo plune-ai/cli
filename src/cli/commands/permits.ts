@@ -63,6 +63,9 @@ const usedFileSchema = z.object({
         at: z.iso.datetime({ offset: true }),
         method: z.enum(['POST', 'PUT', 'PATCH', 'DELETE']),
         url: z.string().refine((u) => URL.canParse(u) && /^https?:$/.test(new URL(u).protocol), 'must be an http(s) address'),
+        /** The run that took the use and its key within that run; a Cairn from before them names neither. */
+        runId: z.string().optional(),
+        step: z.string().optional(),
       }),
     ]),
   ),
@@ -106,13 +109,17 @@ export async function handlePermitsPull(options: PermitsPullOptions = {}): Promi
   write('The permits expire. Do not commit the file; pull it again before the next run.');
 }
 
+/** What the platform takes as a run and a step. */
+const KEY = /^[A-Za-z0-9._:/#-]{1,200}$/;
+
 /**
- * The run and the step the platform knows a use by: a repeat of both counts once. Cairn's file names neither, so they come from the
- * use itself — its moment, and its method and address — and not from the file's folder: a copied file is the same uses. Two workers
- * may send the same request in the same millisecond; `nth` tells those apart, and Cairn only ever adds uses to a file.
- * ponytail: the same request on one permit in the same millisecond of two separate runs counts once; a run id in Cairn's file would end that.
+ * The run and the step the platform knows a use by: a repeat of both counts once. Cairn's file names them. One that does not (an older
+ * Cairn, or a run folder with a space in its name) is known by the use itself - its moment, method and address - and not by the file's
+ * folder: a copied file is the same uses. `nth` tells apart the same request sent twice in one millisecond.
+ * ponytail: without a run id, such a request in two separate runs counts once.
  */
 function keyOf(use: Use, nth: number): { run: string; step: string } {
+  if ('step' in use && use.runId !== undefined && use.step !== undefined && KEY.test(use.runId) && KEY.test(use.step)) return { run: use.runId, step: use.step };
   return { run: `cairn:${new Date(use.at).toISOString()}`, step: `${use.method}:${createHash('sha256').update(use.url).digest('hex').slice(0, 16)}:${nth}` };
 }
 

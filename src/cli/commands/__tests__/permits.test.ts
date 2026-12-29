@@ -207,6 +207,14 @@ describe('plune permits report', () => {
     expect(permits[0]!.uses).toBe(1);
   });
 
+  it('CLI · permits report · a file that names the run and the step of a use → sent as they are; a name the platform does not take → the key of the use itself', async () => {
+    permits = [permit('p-1', { uses: 5 })];
+    const named = (runId: string, step: string) => ({ ...use('p-1'), runId, step });
+    expect(await run('report', usedFile([named('2026-01-10-a', 'ab12-1'), named('2026-01-10-b', 'ab12-1'), named('my shop run', 'ab12-1')]))).toBe(0);
+    expect(requests.map((r) => [r.body!.run, r.body!.step])).toEqual([['2026-01-10-a', 'ab12-1'], ['2026-01-10-b', 'ab12-1'], [expect.stringMatching(/^cairn:/), expect.stringMatching(/^POST:/)]]);
+    expect(permits[0]!.uses).toBe(2);
+  });
+
   it('CLI · permits report · the file grew by a use, an earlier one of the same moment and address among them → only the new one counts', async () => {
     permits = [permit('p-1', { uses: 5 })];
     await run('report', usedFile([use('p-1'), use('p-1')]));
