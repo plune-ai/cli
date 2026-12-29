@@ -394,7 +394,7 @@ describe('the qa-mission skill', () => {
     });
   });
 
-  describe('the survey checklist', () => {
+  describe('the interview checklist', () => {
     const ref = texts.get('references/checklist.md') ?? '';
     const flat = flatten(ref);
     const part = (n: number): string => flatten(ref.slice(ref.indexOf(`## ${n}. `), ref.includes(`## ${n + 1}. `) ? ref.indexOf(`## ${n + 1}. `) : undefined));
@@ -403,7 +403,7 @@ describe('the qa-mission skill', () => {
     };
 
     it('is read before anything is asked, and takes the place of the questions only when it is on', () => {
-      const step = flatten(stage(1)).slice(flatten(stage(1)).indexOf('7. Read the survey checklist'));
+      const step = flatten(stage(1)).slice(flatten(stage(1)).indexOf('7. Read the interview checklist'));
       expect(step).toContain('`plune_get(kind, id)` with `kind` `mission-checklist`');
       expect(step.indexOf('`enabled` is `true`')).toBeLessThan(step.indexOf('plune_question_ask('));
       expect(step).toContain('[references/checklist.md](references/checklist.md)');

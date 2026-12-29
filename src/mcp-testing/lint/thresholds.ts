@@ -29,7 +29,7 @@ const PLUNE_BUDGET = {
   lists: {
     /**
      * 2025 era, write scope, as listed first: 17 tools, measured 10044 on 2026-12-29, after plune_question_ask took the consent template and the
-     * addressee (10439 later that day with its requirement template and the survey checklist, inside the same limit; 9389 on 2026-12-08, after plune_strategy_propose took the project's test plan and the product map; 8927 on 2026-11-20; 8853 before the measured-answer lines).
+     * addressee (10439 later that day with its requirement template and the interview checklist, inside the same limit; 9389 on 2026-12-08, after plune_strategy_propose took the project's test plan and the product map; 8927 on 2026-11-20; 8853 before the measured-answer lines).
      */
     writeFirst: 11049,
     /** 2025 era, write scope, after plune_discover_tools: 24 tools, measured 14327 on 2026-12-29, with plune_checklist_propose, inside the limit set for 13196 the same day (13551 before it; 11865 on 2026-12-08, 11403 on 2026-11-20, 11329 before the measured-answer lines). */

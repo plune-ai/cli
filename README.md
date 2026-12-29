@@ -959,7 +959,7 @@ person accepts, accepts with a wording of their own, or rejects, and Plune makes
 `plune_question_list` shows the `decision` and, in `outcome.requirementId`, the requirement made or changed; the
 person's own wording is `answer.edited` of the entry, read with `plune_get`.
 
-`plune_checklist_propose` adds rows to **the survey checklist of a mission**: what must be known about the
+`plune_checklist_propose` adds rows to **the interview checklist of a mission**: what must be known about the
 product before its testing is planned, by section (`ui`, `api`, `data-and-roles`, `infrastructure`,
 `integrations`, `unseen`), at most 20 rows. A row that a source of the mission or a memory rule already
 answers names it; the rest stay open. The tool asks nobody: a person turns the checklist on, edits and drops
