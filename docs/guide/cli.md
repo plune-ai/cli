@@ -452,7 +452,7 @@ Secrets in the text of a question are hidden the way they are in a test's code, 
 A permit is a person's word that an agent may do one action that changes data: one host, the exact requests, a number
 of uses and a time. An agent asks for it over MCP (`plune_question_ask`, template `consent`), and an owner or a manager
 allows it in Plune. [Cairn](https://github.com/plune-ai/cairn) does not talk to Plune, so the CLI carries the permits to
-it as a file and the uses back. Cairn needs a version that reads `plune/permits.json`: one after 0.19.0, which needs Node.js 26.13 or newer.
+it as a file and the uses back. Cairn needs a version that reads `plune/permits.json`: 0.20.0 or newer, which needs Node.js 26.13.
 
 ```bash
 plune permits pull                                     # what is allowed now → plune/permits.json
@@ -721,7 +721,7 @@ new file mode 100644
 | Option | Meaning |
 |--------|---------|
 | `--repo <dir>` | Where Cairn runs: its `.env`, `knowledge/` and `.auth/` come from here. Default: the current directory. |
-| `--cairn <path>` | Cairn's executable, or its `.js` entry point (run with this Node). Default: `cairn` on `PATH`. Cairn releases after 0.19.0 need Node.js 26.13 or newer. |
+| `--cairn <path>` | Cairn's executable, or its `.js` entry point (run with this Node). Default: `cairn` on `PATH`. Cairn 0.20.0 and newer need Node.js 26.13. |
 | `--url <url>` | The app's address, for Cairn. A case in Plune does not carry one. |
 | `--send` | Also put the code in the review queue as an automation proposal (see above). |
 | `--task <id>` | Write the code into the task's own worktree and branch `automation/<id>` as a draft commit (see above). |
