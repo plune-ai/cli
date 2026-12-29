@@ -74,6 +74,13 @@ from recorded traffic is `traffic` with `trust` `derived`.
 }
 ```
 
+A question may name who it is for: `addressee` with a `label` of `tester`, `developer` or `product-owner`.
+
+An action that changes data on a stand, such as a test payment, needs a person's word first: ask with the
+template `consent`, which takes `action`, `host`, `requests` (each one exact, `POST /orders`), `data` and
+`effect` in place of `text`. Name the test data in words, never a secret or a card number. Do the action
+only after an owner or a manager has allowed it.
+
 ## The strategy
 
 `plune_strategy_propose`. Each list of items holds 1 to 25 items; risks hold 1 to 50. An item

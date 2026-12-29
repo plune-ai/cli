@@ -98,12 +98,12 @@ function table(findings: readonly LintFinding[]): string {
   return rows.map((r) => r.map((cell, i) => (i < widths.length ? cell.padEnd(widths[i] ?? 0) : cell)).join('  ')).join('\n');
 }
 
-// Counts as the server lists them today: in the 2025 era write scope 17 core tools first and all 22 after discover_tools;
-// in 2026-07-28 the list must not change as a side effect of a request, so all 22 from the start and the very same list
+// Counts as the server lists them today: in the 2025 era write scope 17 core tools first and all 23 after discover_tools;
+// in 2026-07-28 the list must not change as a side effect of a request, so all 23 from the start and the very same list
 // after. A read token gets 7 in either era (every hidden tool writes, so it never sees them, nor plune_discover_tools).
 const VIEWS = (['legacy', 'modern'] as const).flatMap((era) => [
-  { name: `${era} era, write scope, as listed first`, era, scope: 'write', revealHidden: false, count: era === 'legacy' ? 17 : 22, unchanged: false } as const,
-  { name: `${era} era, write scope, after plune_discover_tools`, era, scope: 'write', revealHidden: true, count: 22, unchanged: era === 'modern' } as const,
+  { name: `${era} era, write scope, as listed first`, era, scope: 'write', revealHidden: false, count: era === 'legacy' ? 17 : 23, unchanged: false } as const,
+  { name: `${era} era, write scope, after plune_discover_tools`, era, scope: 'write', revealHidden: true, count: 23, unchanged: era === 'modern' } as const,
   { name: `${era} era, read scope`, era, scope: 'read', revealHidden: false, count: 7, unchanged: false } as const,
 ]);
 

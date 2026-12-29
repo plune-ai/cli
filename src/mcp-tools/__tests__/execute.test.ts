@@ -183,6 +183,99 @@ describe('mission tools', () => {
     expect((listed['questions'] as { id: string }[]).map((x) => x.id)).toEqual(['q1']);
   });
 
+  const CONSENT = {
+    template: 'consent',
+    action: 'Pay for one order',
+    host: 'https://shop.example.com',
+    requests: ['POST /orders'],
+    data: 'the test card from the documentation of the payment provider',
+    effect: 'One paid order appears on the stand',
+  };
+
+  it('asks to allow one action, and says who a question is for, in the body the platform takes', async () => {
+    const { exec, seen } = executor(() => ({ status: 201, body: { id: 'q1', state: 'pending' } }));
+    const consent = { ...CONSENT, uses: 2, expiresInHours: 8, addressee: { label: 'tester', userId: 'u1' } };
+    await ok(exec, 'plune_question_ask', consent);
+    await ok(exec, 'plune_question_ask', { template: 'plain', text: 'Which flow?', addressee: { label: 'product-owner' } });
+    await ok(exec, 'plune_question_ask', { ...CONSENT, data: '' });
+    expect(seen.map((r) => r.body)).toEqual([consent, { template: 'plain', text: 'Which flow?', addressee: { label: 'product-owner' } }, { ...CONSENT, data: '' }]);
+  });
+
+  it.each([
+    ['a text beside it', { text: 'May I?' }, 'text'],
+    ['options', { options: ['yes'] }, 'options'],
+    ['no host', { host: undefined }, 'host'],
+    ['no data, which is said even when there is none', { data: undefined }, 'data'],
+    ['no requests', { requests: [] }, 'requests'],
+    ['eleven requests', { requests: Array.from({ length: 11 }, (_, i) => `POST /orders/${i}`) }, 'requests'],
+    ['the same request twice', { requests: ['POST /orders', 'POST /orders'] }, 'requests'],
+    ['twenty-one uses', { uses: 21 }, 'uses'],
+    ['a week and an hour', { expiresInHours: 169 }, 'expiresInHours'],
+    ['an action of 501 characters', { action: 'x'.repeat(501) }, 'action'],
+    ['an addressee outside the list', { addressee: { label: 'manager' } }, 'addressee'],
+  ])('refuses a consent question with %s before any request, naming the field', async (_name, over, field) => {
+    const { exec, seen } = executor();
+    const out = await exec.execute('plune_question_ask', { ...CONSENT, ...over });
+    expect(out).toMatchObject({ ok: false, error: { code: 'invalid_input', message: expect.stringContaining(field) } });
+    expect(seen).toEqual([]);
+  });
+
+  it('refuses the fields of a consent question on another template, and a plain question without a text', async () => {
+    const { exec, seen } = executor();
+    expect(await exec.execute('plune_question_ask', { template: 'plain', text: 'Why?', host: 'https://shop.example.com' })).toMatchObject({ ok: false, error: { message: expect.stringContaining('host') } });
+    expect(await exec.execute('plune_question_ask', { template: 'plain' })).toMatchObject({ ok: false, error: { message: expect.stringContaining('text') } });
+    expect(seen).toEqual([]);
+  });
+
+  it.each([
+    [400, { error: 'validation failed — host: must be an origin such as https://shop.example.com, with no path and no wildcard' }],
+    [400, { error: 'the addressee must be a member of the project who may answer a question' }],
+    [400, { error: '`data` looks like a secret or a card number - name the test data in words', code: 'secret_in_permit' }],
+    [409, { error: 'this question was asked in the last 30 days: q1 waits for an answer - read it instead of asking again', code: 'question_repeated' }],
+  ])('passes on the platform refusal of a consent question in its own words (%i %j)', async (status, body) => {
+    const { exec } = executor(() => ({ status, body }));
+    const out = await exec.execute('plune_question_ask', { ...CONSENT, addressee: { label: 'tester', userId: 'u9' } });
+    expect(out).toMatchObject({ ok: false, error: { status, message: expect.stringContaining(body.error) } });
+    expect(JSON.stringify(out)).not.toContain('older');
+  });
+
+  it.each([
+    [CONSENT, "validation failed — template: Invalid discriminator value. Expected 'plain' | 'access' | 'failure'"],
+    [{ template: 'plain', text: 'Why?', addressee: { label: 'tester' } }, 'validation failed — (root): Unrecognized key: "addressee"'],
+  ])('says it when the platform is older than the question (%#)', async (input, error) => {
+    const { exec } = executor(() => ({ status: 400, body: { error } }));
+    const out = await exec.execute('plune_question_ask', input);
+    expect(out).toMatchObject({ ok: false, error: { status: 400, message: expect.stringContaining('This Plune is older') } });
+  });
+
+  const IMPROVEMENT = {
+    title: 'Filter the catalog in place',
+    current: 'A filter opens a page of its own.',
+    proposal: 'Show the filters beside the list.',
+    evidence: '7 clicks and 40 s to one filtered list',
+    place: 'Catalog / Filters',
+    runId: 'r1',
+  };
+
+  it('proposes an improvement seen in a run, and only with the run', async () => {
+    const { exec, seen } = executor(() => ({ status: 201, body: { id: 'i1', state: 'pending' } }));
+    expect((await ok(exec, 'plune_improvement_propose', IMPROVEMENT))['result']).toMatchObject({ id: 'i1' });
+    expect(seen.map((r) => [r.method, r.url.pathname, r.body])).toEqual([['POST', '/v1/review-items/improvements', IMPROVEMENT]]);
+    expect(await ok(exec, 'plune_improvement_propose', { ...IMPROVEMENT, dry_run: true })).toMatchObject({ dryRun: true, request: { body: IMPROVEMENT } });
+    for (const over of [{ runId: undefined }, { evidence: ' ' }, { title: 'x'.repeat(201) }, { proposal: 'x'.repeat(2_001) }])
+      expect(await exec.execute('plune_improvement_propose', { ...IMPROVEMENT, ...over })).toMatchObject({ ok: false, error: { code: 'invalid_input' } });
+    expect(seen).toHaveLength(1);
+  });
+
+  it('an unknown run and a platform without improvements are told apart', async () => {
+    const unknown = executor(() => ({ status: 404, body: { error: "run 'r1' not found" } }));
+    const a = await unknown.exec.execute('plune_improvement_propose', IMPROVEMENT);
+    expect(a).toMatchObject({ ok: false, error: { status: 404, message: expect.stringContaining("run 'r1' not found") } });
+    expect(JSON.stringify(a)).not.toContain('older');
+    const old = executor(() => ({ status: 404, body: '404 Not Found' }));
+    expect(await old.exec.execute('plune_improvement_propose', IMPROVEMENT)).toMatchObject({ ok: false, error: { status: 404, message: expect.stringContaining('older than this tool') } });
+  });
+
   it('reads the answers after a moment, also from a platform that does not know the filter', async () => {
     const q = (id: string, state: string, updatedAt: string) => ({ id, kind: 'question', state, updatedAt, question: { template: 'plain', text: 'Why?' } });
     const { exec, seen } = executor(() => ({

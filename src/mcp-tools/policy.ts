@@ -26,7 +26,7 @@ export const DESTRUCTIVE_TOOLS = ['plune_api_request', 'plune_mission_update', '
  * them or forbid them. Their arguments are a whole plan or a list of cases, which no preview shows whole, so asking
  * would only ever refuse them.
  */
-export const PROPOSAL_TOOLS = ['plune_case_propose', 'plune_strategy_propose', 'plune_endpoint_propose'] as const;
+export const PROPOSAL_TOOLS = ['plune_case_propose', 'plune_strategy_propose', 'plune_endpoint_propose', 'plune_improvement_propose'] as const;
 
 /** A rule: which tools it speaks of (`plune_*` is the family), and what it says about them. */
 export interface PermissionRule {

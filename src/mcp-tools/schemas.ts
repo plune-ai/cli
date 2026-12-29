@@ -82,13 +82,26 @@ export const fileSource = z.strictObject({
 
 export const ACCESS_KINDS = ['openapi', 'repo', 'staging', 'har'] as const;
 const questionText = z.string().trim().min(1).max(2_000);
+export const ADDRESSEE_LABELS = ['tester', 'developer', 'product-owner'] as const;
+const consentWords = z.string().trim().min(1).max(500);
+
+/** The fields of one template: what it cannot be asked without, and what it may add. A field of another template is refused by name. */
+export const QUESTION_FIELDS = {
+  plain: { needs: ['text'], takes: ['options'] },
+  access: { needs: ['text', 'access'], takes: [] },
+  consent: { needs: ['action', 'host', 'requests', 'data', 'effect'], takes: ['uses', 'expiresInHours'] },
+} as const;
 
 export const questionInput = z.strictObject({
   template: z
-    .enum(['plain', 'access'])
-    .describe('plain: a question with up to three options; access: ask for an API description, the code, a staging host or a HAR file'),
-  text: questionText,
+    .enum(['plain', 'access', 'consent'])
+    .describe('plain: a question with up to three options; access: ask for an API description, the code, a staging host or a HAR file; consent: ask to allow one action that changes data on a stand'),
+  text: questionText.optional().describe('plain and access: the question'),
   missionId: z.string().min(1).optional(),
+  addressee: z
+    .strictObject({ label: z.enum(ADDRESSEE_LABELS), userId: z.string().min(1).optional().describe('A member of the project; left out, the one its settings name for the label') })
+    .optional()
+    .describe('Who it is for; anybody who may answer still can'),
   options: z
     .array(z.string().trim().min(1).max(200))
     .min(1)
@@ -103,6 +116,33 @@ export const questionInput = z.strictObject({
     .refine((a) => new Set(a).size === a.length, { message: 'an access kind is named once' })
     .optional()
     .describe('access only: what you ask to be given'),
+  action: consentWords.optional().describe('consent: what will be done, in words'),
+  host: z.string().max(500).optional().describe('consent: the only origin it is done on, e.g. https://shop.example.com'),
+  requests: z
+    .array(z.string().max(500))
+    .min(1)
+    .max(10)
+    .refine((r) => new Set(r).size === r.length, { message: 'a request is named once' })
+    .optional()
+    .describe('consent: the exact requests it sends, e.g. POST /orders; no query, no wildcard'),
+  data: z.string().trim().max(500).optional().describe('consent: the test data it types, in words, never a secret or a card number; empty when none'),
+  effect: consentWords.optional().describe('consent: what changes on the server'),
+  uses: z.number().int().min(1).max(20).optional().describe('consent: how many times; 1 when left out'),
+  expiresInHours: z.number().int().min(1).max(168).optional().describe('consent: for how long from the answer; 24 when left out'),
+  dry_run: dryRun,
+});
+
+// --- Improvements -----------------------------------------------------------------------
+
+const improvementText = z.string().trim().min(1).max(2_000);
+
+export const improvementInput = z.strictObject({
+  title: z.string().trim().min(1).max(200),
+  current: improvementText.describe('What is seen now'),
+  proposal: improvementText.describe('What is suggested instead'),
+  evidence: improvementText.describe('What can be measured or shown: a number of steps, a time, a link to a result or a screenshot'),
+  place: z.string().trim().min(1).max(2_048).describe('Where in the product: a page, a screen'),
+  runId: id('The run it was seen in'),
   dry_run: dryRun,
 });
 

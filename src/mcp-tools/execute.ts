@@ -177,6 +177,9 @@ function errorOf(err: unknown, tokenRejectedHint?: string): ToolError {
     // waiting or another token does not lift a plan limit, and a larger plan does not grant a permission.
     const quota = err.status === 429 && asRecord(err.body)['quota'] !== undefined;
     const code = err.code ?? (quota ? 'quota_exceeded' : `http_${err.status}`);
+    // A route the platform does not have answers without an `error` of its own; a missing object is named.
+    if (err.status === 404 && typeof asRecord(err.body)['error'] !== 'string')
+      return { status: 404, code, message: `Plune has no such route (404 ${code}): the server is older than this tool, or the path is not one of its API.`, details: err.body };
     const why = quota ? 'a plan limit is reached, not a missing permission — ' : err.status === 403 ? 'the token or its user lacks the permission, not a plan limit — ' : '';
     return { status: err.status, code, message: `Plune refused (${err.status} ${code}): ${why}${err.message}${detailLines(err.body)}`, details: err.body };
   }
@@ -480,7 +483,14 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
 
     async plune_question_ask(i) {
       const { dry_run, ...body } = i;
-      return write({ method: 'POST', path: '/v1/review-items/questions', body: withoutUndefined(body) }, dry_run as boolean | undefined);
+      try {
+        return await write({ method: 'POST', path: '/v1/review-items/questions', body: withoutUndefined(body) }, dry_run as boolean | undefined);
+      } catch (err) {
+        // A platform from before `consent` and `addressee` refuses them as it refuses a typo.
+        if (!(err instanceof PluneApiError) || err.status !== 400 || !/template: Invalid|Unrecognized key.*addressee/.test(err.message)) throw err;
+        const { message, ...rest } = errorOf(err);
+        return { ok: false, error: { ...rest, message: `${message}. This Plune is older than the consent question and the addressee: ask a plain question without them.` } };
+      }
     },
 
     async plune_question_list(i) {
@@ -585,6 +595,11 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
         i['dry_run'] as boolean | undefined,
         (b) => asRecord(b)['id'] as string | undefined,
       );
+    },
+
+    async plune_improvement_propose(i) {
+      const { dry_run, ...body } = i;
+      return write({ method: 'POST', path: '/v1/review-items/improvements', body }, dry_run as boolean | undefined);
     },
 
     async plune_api_request(i) {

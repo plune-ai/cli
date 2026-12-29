@@ -214,6 +214,8 @@ call, and so is a `timeout` stub without `provider.timeout`. A run that holds a 
 | `plune automate <caseId>` | Run [Cairn](https://github.com/plune-ai/cairn)'s `automate` on **one case from Plune** and print the code it wrote as a diff of new files (#148). Cairn runs in `--repo <dir>` (default: the current directory) with an environment that holds **no `PLUNE_*` variable and no token**, and reads a copy of that directory's `.env` without them. Nothing is written into the repo. With `--send`, the same files go to the **review queue** as an automation proposal (`POST /v1/review-items/automations`), the spec file's `test()` call named as the case's code; the bounds (10 files, 16 KB each, 64 KiB in all) are checked first, and the queue entry's id is printed, new or replacing the one waiting for the case. Flags: `--repo`, `--cairn <path>`, `--url <url>`, `--send`; arguments after `--` go to Cairn. See [the CLI reference](./docs/guide/cli.md#plune-automate). |
 | `plune questions list` | Show the questions agents asked people, newest first: kind, state, first line and link of each. Flags: `--run <id>`, `--mission <id>`, `--state pending\|answered\|rejected`, `--json`. Only reads: a person answers in Plune. |
 | `plune questions wait` | Wait until a person has answered or rejected every question `--run <id>` or `--mission <id>` selects (without them, every question of the project). Exits `0` when nothing waits, `2` when `--timeout <minutes>` is over, `1` on an error. Flags also: `--state pending`, `--json`. See the [CLI guide](docs/guide/cli.md#plune-questions-list--wait). |
+| `plune permits pull` | Write the permits that apply now — what a person allowed in answer to a `consent` question — to the file [Cairn](https://github.com/plune-ai/cairn) reads, `plune/permits.json` (`--out <file>` for another). It replaces the file, with an empty list when no permit applies. The permits expire: pull before each run, and **do not commit the file**. Flags: `--out`, `--json`. |
+| `plune permits report <file>` | Tell Plune which permits a Cairn run used, from its `permits-used.json`. The same file sent again counts once. Exits `1` when a use is not on record (the permit was revoked, has expired or has no uses left) or the platform could not be reached, `2` for a file that is not Cairn's. Needs a token with the write scope. Flag: `--json`. See the [CLI guide](docs/guide/cli.md#plune-permits-pull--report). |
 | `plune plan grep <id>` | Print a [test plan](https://docs.plune.ai/platform/plans/) as **one `--grep` pattern** — `npx playwright test --grep "$(plune plan grep <id>)"` or `npx vitest run -t "$(plune plan grep <id>)"` runs exactly what the plan collects. Each case contributes its title path from the `path-title` key the reporter wrote (the file left out, `[ >#]+` between the segments — a space for Playwright, jest, mocha and vitest ≤ 4, ` > ` for vitest 5), escaped, joined with `\|`; a case without one goes in by title. The pattern is all that reaches stdout; the summary — how many cases, how many keyed — goes to stderr. An empty plan prints `(?!)`, which matches nothing, because an empty `--grep` would run everything. |
 | `plune run grep <run> [--failed]` | Print a run's **automated** cases as one `--grep` pattern, built the way `plan grep` builds a plan's — so the commands Plune shows for a run work as they are: `npx playwright test --grep "$(plune run grep <run-id> --failed)"` re-runs an automated run's failures where your tests run (Plune starts no CI), and `PLUNE_RUN=<key> npx playwright test --grep "$(plune run grep <key>)"` runs the automated half of a mixed run launched without a plan. `<run>` is the run's id (a UUID) or its key (`rk_` and ten hex); anything else is refused with exit `2` before anything is sent, and a key no run carries exits `1`. The cases are the ones the run expected — cases added on its page among them, run or not — or holds a result of; manual cases are left out. `--failed` keeps the cases whose latest result the platform counts as failed or broken, so a muted case's failure stays out, as from **Re-run N failed**. Only the pattern reaches stdout; how many cases were taken and how many left out goes to stderr; nothing taken prints `(?!)`. Needs a Plune that serves `GET /v1/runs/:id/cases`. |
 
@@ -924,7 +926,7 @@ address that issued it). The Markdown format `pull` writes and `push` reads is d
 
 `plune mcp serve` gives an agent the same Plune your token reaches — the review queue, cases,
 missions, questions, strategy, reports — as MCP tools over stdio. The agent is shown 17 tools, 7 with a
-read token or `--read-only`; five more write tools it finds with `plune_discover_tools`, which a read token
+read token or `--read-only`; six more write tools it finds with `plune_discover_tools`, which a read token
 is not offered, as every tool it finds writes. Every write
 tool takes `dry_run`, batches stop at 100 items, and the agent is held to the platform's agent rules: a proposed case lands in the review
 queue, a bulk decision needs a confirm, and nothing is deleted through MCP.
@@ -942,6 +944,19 @@ text. The platform's refusals (409 `duplicate_source` until `confirmDuplicates: 
 too short or too long, 429 limits, 503 / 409 when the project's AI is not set up) come back with
 their `code` as the platform sent them. Both tools work in the server's `--project` unless the call
 names a `projectId`.
+
+`plune_question_ask` takes three templates. `plain` asks in words and `access` asks for something to work
+with. `consent` asks an owner or a manager to allow **one action that changes data** on a stand: the
+action, one host, the exact requests (`POST /orders`), the test data in words, what it changes, how many
+times (1 to 20, 1 by default) and for how many hours (1 to 168, 24 by default). What a person allows is a
+permit; [`plune permits`](docs/guide/cli.md#plune-permits-pull--report) takes it to Cairn. Any question may
+name an `addressee`: `tester`, `developer` or `product-owner`, and the id of a member when it is for one person.
+
+`plune_improvement_propose` suggests a better product where nothing is broken: what is seen now, what to do
+instead, the evidence, the place and the run it was seen in. It waits in the review queue for a person, and
+the platform takes at most five new ones from tokens for one run.
+
+Both need a platform that knows them; an older one is named as the reason of the refusal.
 
 Claude Code:
 
@@ -983,7 +998,7 @@ claude mcp add plune -- npx -y @plune-ai/cli mcp serve --disable-tool plune_api_
 
 A client that speaks MCP 2026-07-28, and every client of the server over HTTP, gets one tool list for
 the whole connection, so that list holds every tool the token may use from the first `tools/list`: all
-22 for a write token (about 11,400 tokens of descriptions and schemas, against about 8,900 for the
+23 for a write token (about 13,200 tokens of descriptions and schemas, against about 10,000 for the
 17 tools a 2025 client sees first), the 7 read tools for a read token. Nothing has to be switched on, so
 `plune_discover_tools` there answers `revealed: []` and a `note` that the list already holds every tool.
 A client that speaks a 2025 revision over stdio still starts with the core tools and adds the others
@@ -1000,7 +1015,8 @@ claude mcp add plune -- npx -y @plune-ai/cli mcp serve --enable-tool plune_cases
 #### What an agent may do without a person
 
 Every call goes through one gate. A tool that only reads runs. A tool that only proposes into the review
-queue (`plune_case_propose`, `plune_strategy_propose`, `plune_endpoint_propose`) runs too: nothing it sends
+queue (`plune_case_propose`, `plune_strategy_propose`, `plune_endpoint_propose`,
+`plune_improvement_propose`) runs too: nothing it sends
 acts until a person approves it in Plune, and a rule can still ask about it or forbid it. A tool that writes is asked about.
 
 A client that supports form elicitation and speaks a 2025 revision of MCP over stdio shows the question to the

@@ -796,7 +796,7 @@
         "readOnlyHint": true,
         "title": "Find more tools"
       },
-      "description": "Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.",
+      "description": "Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), suggesting a better product (plune_improvement_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1132,6 +1132,125 @@
       "x-plune": {
         "visibility": "core",
         "write": false
+      }
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Propose an improvement"
+      },
+      "description": "Suggest how the product could serve people better where it already works as intended, with what you saw in a run as evidence. It waits in the review queue until a person decides, is not a bug and never makes a run red. The same title and place again only marks the first one as seen again. A run takes a few of them, so propose what matters most.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
+          "current": {
+            "description": "What is seen now",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "dry_run": {
+            "description": "true: answer what would be sent, and send nothing",
+            "type": "boolean"
+          },
+          "evidence": {
+            "description": "What can be measured or shown: a number of steps, a time, a link to a result or a screenshot",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "place": {
+            "description": "Where in the product: a page, a screen",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          },
+          "proposal": {
+            "description": "What is suggested instead",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "runId": {
+            "description": "The run it was seen in",
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "current",
+          "evidence",
+          "place",
+          "proposal",
+          "runId",
+          "title"
+        ],
+        "type": "object"
+      },
+      "name": "plune_improvement_propose",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "body": {},
+              "method": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "query": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "method",
+              "path"
+            ],
+            "type": "object"
+          },
+          "result": {
+            "additionalProperties": {},
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "dryRun"
+        ],
+        "type": "object"
+      },
+      "title": "Propose an improvement",
+      "x-plune": {
+        "visibility": "discoverable",
+        "write": true
       }
     },
     {
@@ -1562,7 +1681,7 @@
         "readOnlyHint": false,
         "title": "Ask a person"
       },
-      "description": "Ask a person what you do not know instead of guessing. When the request leaves the target or scope unclear (which product, which cases), call this first, before any write, rather than only asking in your reply: it needs no mission, waits in the review queue, and its answer is read with plune_question_list. A plain question takes up to three options; an access question asks for an API description, the code, staging or a HAR file.",
+      "description": "Ask a person what you do not know instead of guessing. When the request leaves the target or scope unclear (which product, which cases), call this first, before any write, rather than only asking in your reply: it needs no mission, waits in the review queue, and its answer is read with plune_question_list. A plain question takes up to three options; an access question asks for an API description, the code, staging or a HAR file. A consent question asks an owner or a manager to allow one action that changes data on a stand, such as a test payment: ask it before the action, never after.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1581,14 +1700,65 @@
             "minItems": 1,
             "type": "array"
           },
+          "action": {
+            "description": "consent: what will be done, in words",
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "addressee": {
+            "additionalProperties": false,
+            "description": "Who it is for; anybody who may answer still can",
+            "properties": {
+              "label": {
+                "enum": [
+                  "tester",
+                  "developer",
+                  "product-owner"
+                ],
+                "type": "string"
+              },
+              "userId": {
+                "description": "A member of the project; left out, the one its settings name for the label",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "type": "object"
+          },
           "confirm": {
             "description": "The confirm value the preview of this same call gave",
             "minLength": 1,
             "type": "string"
           },
+          "data": {
+            "description": "consent: the test data it types, in words, never a secret or a card number; empty when none",
+            "maxLength": 500,
+            "type": "string"
+          },
           "dry_run": {
             "description": "true: answer what would be sent, and send nothing",
             "type": "boolean"
+          },
+          "effect": {
+            "description": "consent: what changes on the server",
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "expiresInHours": {
+            "description": "consent: for how long from the answer; 24 when left out",
+            "maximum": 168,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "host": {
+            "description": "consent: the only origin it is done on, e.g. https://shop.example.com",
+            "maxLength": 500,
+            "type": "string"
           },
           "missionId": {
             "minLength": 1,
@@ -1605,23 +1775,40 @@
             "minItems": 1,
             "type": "array"
           },
+          "requests": {
+            "description": "consent: the exact requests it sends, e.g. POST /orders; no query, no wildcard",
+            "items": {
+              "maxLength": 500,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
           "template": {
-            "description": "plain: a question with up to three options; access: ask for an API description, the code, a staging host or a HAR file",
+            "description": "plain: a question with up to three options; access: ask for an API description, the code, a staging host or a HAR file; consent: ask to allow one action that changes data on a stand",
             "enum": [
               "plain",
-              "access"
+              "access",
+              "consent"
             ],
             "type": "string"
           },
           "text": {
+            "description": "plain and access: the question",
             "maxLength": 2000,
             "minLength": 1,
             "type": "string"
+          },
+          "uses": {
+            "description": "consent: how many times; 1 when left out",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
           }
         },
         "required": [
-          "template",
-          "text"
+          "template"
         ],
         "type": "object"
       },

@@ -28,16 +28,16 @@ const PLUNE_BUDGET = {
   /** Whole tool lists, outputSchema and annotations included. */
   lists: {
     /**
-     * 2025 era, write scope, as listed first: 17 tools, measured 9389 on 2026-12-08, after plune_strategy_propose took the project's test plan
-     * and the product map (8927 on 2026-11-20; 8853 before the measured-answer lines).
+     * 2025 era, write scope, as listed first: 17 tools, measured 10044 on 2026-12-29, after plune_question_ask took the consent template and the
+     * addressee (9389 on 2026-12-08, after plune_strategy_propose took the project's test plan and the product map; 8927 on 2026-11-20; 8853 before the measured-answer lines).
      */
-    writeFirst: 10328,
-    /** 2025 era, write scope, after plune_discover_tools: 22 tools, measured 11865 on 2026-12-08 (11403 on 2026-11-20, 11329 before the measured-answer lines). */
-    writeAll: 13052,
+    writeFirst: 11049,
+    /** 2025 era, write scope, after plune_discover_tools: 23 tools, measured 13196 on 2026-12-29, with plune_improvement_propose (11865 on 2026-12-08, 11403 on 2026-11-20, 11329 before the measured-answer lines). */
+    writeAll: 14516,
     /** Read scope, either era: 7 tools, measured 2296 on 2026-11-20 (2222 before the measured-answer lines; a read token is not offered plune_discover_tools). */
     read: 2445,
-    /** 2026-07-28 era, write scope: all 22 tools from the start, since the list cannot grow later; measured 11865 on 2026-12-08, as writeAll. */
-    modernWrite: 13052,
+    /** 2026-07-28 era, write scope: all 23 tools from the start, since the list cannot grow later; measured 13196 on 2026-12-29, as writeAll. */
+    modernWrite: 14516,
   },
   /** The biggest single tool, plune_strategy_propose, measured 2601 on 2026-12-08 (2177 before the project's test plan and the product map). */
   largestTool: 2862,
