@@ -167,6 +167,9 @@ function detailLines(body: unknown): string {
   return lines.length === 0 ? '' : '\n' + lines.join('\n');
 }
 
+/** A route the platform does not have answers without an `error` of its own; a missing object is named. */
+const noSuchRoute = (err: PluneApiError): boolean => err.status === 404 && typeof asRecord(err.body)['error'] !== 'string';
+
 function errorOf(err: unknown, tokenRejectedHint?: string): ToolError {
   if (err instanceof PluneApiError) {
     if (err.status === 401)
@@ -177,8 +180,7 @@ function errorOf(err: unknown, tokenRejectedHint?: string): ToolError {
     // waiting or another token does not lift a plan limit, and a larger plan does not grant a permission.
     const quota = err.status === 429 && asRecord(err.body)['quota'] !== undefined;
     const code = err.code ?? (quota ? 'quota_exceeded' : `http_${err.status}`);
-    // A route the platform does not have answers without an `error` of its own; a missing object is named.
-    if (err.status === 404 && typeof asRecord(err.body)['error'] !== 'string')
+    if (noSuchRoute(err))
       return { status: 404, code, message: `Plune has no such route (404 ${code}): the server is older than this tool, or the path is not one of its API.`, details: err.body };
     const why = quota ? 'a plan limit is reached, not a missing permission — ' : err.status === 403 ? 'the token or its user lacks the permission, not a plan limit — ' : '';
     return { status: err.status, code, message: `Plune refused (${err.status} ${code}): ${why}${err.message}${detailLines(err.body)}`, details: err.body };
@@ -188,6 +190,18 @@ function errorOf(err: unknown, tokenRejectedHint?: string): ToolError {
   if (err instanceof PluneCallCancelled) return { code: 'cancelled', message: 'The call was cancelled.' };
   throw err;
 }
+
+/** What to do about a refusal of the survey checklist, by the platform's code. */
+const CHECKLIST_NEXT: Readonly<Record<string, string>> = {
+  checklist_off: 'Only a person turns it on, in Plune; until then ask what is open with plune_question_ask.',
+  checklist_full: 'Send again only the rows that matter most, as many as there is room for, and name the rest to the person, who can drop rows.',
+  row_repeated: 'Do not propose it again: read the row there is with plune_get, kind mission-checklist.',
+  mission_done: 'Ask the person whether to reopen the mission or to start another; change nothing before that.',
+  answer_unknown: 'plune_mission_get lists the sources and plune_project_context the memory rules in force: name one of those ids, or leave answer out.',
+};
+
+const afterRefusedChecklist = (err: PluneApiError): string | undefined =>
+  noSuchRoute(err) ? 'Ask what is open with plune_question_ask instead.' : CHECKLIST_NEXT[err.code ?? ''];
 
 /** What to do about a question the platform refused, where its own words do not say it. */
 function afterRefusedQuestion(err: PluneApiError, template: string): string | undefined {
@@ -199,6 +213,18 @@ function afterRefusedQuestion(err: PluneApiError, template: string): string | un
   if (err.code === 'requirement_archived') return 'Ask a person to restore it, or propose a new one with kind create.';
   if (err.code === 'nothing_to_change') return 'Do not ask again: the requirement has this text, so work from it.';
   return undefined;
+}
+
+/** Runs a call; a refusal that `nextOf` knows ends with what to do next. */
+async function orNext(work: Promise<Record<string, unknown>>, nextOf: (err: PluneApiError) => string | undefined): Promise<Record<string, unknown> | ToolOutcome> {
+  try {
+    return await work;
+  } catch (err) {
+    const next = err instanceof PluneApiError ? nextOf(err) : undefined;
+    if (next === undefined) throw err;
+    const { message, ...rest } = errorOf(err);
+    return { ok: false, error: { ...rest, message: `${message.replace(/\.$/, '')}. ${next}` } };
+  }
 }
 
 const zodMessage = (error: z.ZodError) =>
@@ -380,9 +406,9 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
     },
 
     async plune_get(i) {
-      const route = { 'test-case': '/v1/test-cases/:id', run: '/v1/runs/:id', 'review-item': '/v1/review-items/:id' }[str(i['kind']) as 'run'];
-      const res = await call({ method: 'GET', path: path(route, str(i['id'])) });
-      return { kind: str(i['kind']), item: asRecord(res.body) };
+      const route = { 'test-case': '/v1/test-cases/:id', run: '/v1/runs/:id', 'review-item': '/v1/review-items/:id', 'mission-checklist': '/v1/missions/:id/checklist' }[str(i['kind']) as 'run'];
+      const read = call({ method: 'GET', path: path(route, str(i['id'])) }).then((res) => ({ kind: str(i['kind']), item: asRecord(res.body) }));
+      return orNext(read, (err) => (i['kind'] === 'mission-checklist' ? afterRefusedChecklist(err) : undefined));
     },
 
     async plune_cases_search(i) {
@@ -495,14 +521,8 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
 
     async plune_question_ask(i) {
       const { dry_run, ...body } = i;
-      try {
-        return await write({ method: 'POST', path: '/v1/review-items/questions', body: withoutUndefined(body) }, dry_run as boolean | undefined);
-      } catch (err) {
-        const next = err instanceof PluneApiError ? afterRefusedQuestion(err, str(body['template'])) : undefined;
-        if (next === undefined) throw err;
-        const { message, ...rest } = errorOf(err);
-        return { ok: false, error: { ...rest, message: `${message}. ${next}` } };
-      }
+      const asked = write({ method: 'POST', path: '/v1/review-items/questions', body: withoutUndefined(body) }, dry_run as boolean | undefined);
+      return orNext(asked, (err) => afterRefusedQuestion(err, str(body['template'])));
     },
 
     async plune_question_list(i) {
@@ -607,6 +627,11 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
         i['dry_run'] as boolean | undefined,
         (b) => asRecord(b)['id'] as string | undefined,
       );
+    },
+
+    async plune_checklist_propose(i) {
+      const req: ApiRequest = { method: 'POST', path: path('/v1/missions/:id/checklist/rows', str(i['missionId'])), body: { rows: i['rows'] } };
+      return orNext(write(req, i['dry_run'] as boolean | undefined), afterRefusedChecklist);
     },
 
     async plune_improvement_propose(i) {

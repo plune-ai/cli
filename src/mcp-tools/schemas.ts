@@ -146,6 +146,26 @@ export const questionInput = z.strictObject({
   dry_run: dryRun,
 });
 
+// --- The survey checklist ---------------------------------------------------------------
+
+export const CHECKLIST_SECTIONS = ['ui', 'api', 'data-and-roles', 'infrastructure', 'integrations', 'unseen'] as const;
+export const CHECKLIST_ROWS_MAX = 20;
+const checklistNote = z.string().trim().min(1).max(1_000);
+
+export const checklistRow = z.strictObject({
+  section: z.enum(CHECKLIST_SECTIONS).describe('unseen: what cannot be seen from outside the product'),
+  text: z.string().trim().min(1).max(1_000).describe('The question, as a person will read it'),
+  addressee: z.enum(ADDRESSEE_LABELS).optional(),
+  unblocks: z.string().trim().min(1).max(500).optional().describe('What the answer lets the testing do'),
+  answer: z
+    .discriminatedUnion('kind', [
+      z.strictObject({ kind: z.enum(['source', 'rule']), id: z.string().min(1).max(200), note: checklistNote.optional().describe('What it says, and where') }),
+      z.strictObject({ kind: z.literal('assumption'), note: checklistNote }),
+    ])
+    .optional()
+    .describe('What answers it already: a source of the mission, a memory rule in force, or your assumption'),
+});
+
 // --- Improvements -----------------------------------------------------------------------
 
 const improvementText = z.string().trim().min(1).max(2_000);

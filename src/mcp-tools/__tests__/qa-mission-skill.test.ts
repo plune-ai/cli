@@ -8,6 +8,7 @@ import { createDefaultRegistry } from '../../assertions/registry.js';
 import { createProgram } from '../../cli.js';
 import { pluneConfigSchema } from '../../config/schema.js';
 import { isPluneToolName, pluneTool } from '../index.js';
+import { CHECKLIST_SECTIONS } from '../schemas.js';
 
 const dir = new URL('../../../skills/qa-mission/', import.meta.url);
 const files = [
@@ -89,6 +90,7 @@ describe('the qa-mission skill', () => {
       'plune_api_request', // a memory rule (tool-calls.md)
       'plune_api_request', // the memory rules from the onboarding answers (onboarding.md, step 2b)
       'plune_case_propose',
+      'plune_checklist_propose',
       'plune_endpoint_propose',
       'plune_question_ask',
       'plune_question_ask', // a change of a requirement
@@ -389,6 +391,55 @@ describe('the qa-mission skill', () => {
         .replace(/\s+/g, ' ');
       expect(execution).toMatch(/skipped/);
       expect(execution).toMatch(/do not start a run/i);
+    });
+  });
+
+  describe('the survey checklist', () => {
+    const ref = texts.get('references/checklist.md') ?? '';
+    const flat = flatten(ref);
+    const part = (n: number): string => flatten(ref.slice(ref.indexOf(`## ${n}. `), ref.includes(`## ${n + 1}. `) ? ref.indexOf(`## ${n + 1}. `) : undefined));
+    const example = JSON.parse(/<!-- input: plune_checklist_propose -->\r?\n```json\r?\n([\s\S]*?)\r?\n```/.exec(ref)?.[1] ?? '{}') as {
+      rows: { section: string; text: string; answer?: { kind: string } }[];
+    };
+
+    it('is read before anything is asked, and takes the place of the questions only when it is on', () => {
+      const step = flatten(stage(1)).slice(flatten(stage(1)).indexOf('7. Read the survey checklist'));
+      expect(step).toContain('`plune_get(kind, id)` with `kind` `mission-checklist`');
+      expect(step.indexOf('`enabled` is `true`')).toBeLessThan(step.indexOf('plune_question_ask('));
+      expect(step).toContain('[references/checklist.md](references/checklist.md)');
+      expect(step).toMatch(/`enabled` is `false`, or the call is refused because the server is older than the tool: ask separate questions/);
+      expect(flatten(preamble())).toMatch(/checklist is on[^.]*send none of these with `plune_question_ask`/);
+    });
+
+    it('names every section the tool takes, and shows the kinds of row it writes', () => {
+      for (const section of CHECKLIST_SECTIONS) {
+        expect(flatten(stage(1)), section).toContain(`\`${section}\``);
+        expect(part(2), section).toContain(`| \`${section}\` |`);
+      }
+      expect(example.rows.map((r) => r.answer?.kind)).toEqual(['source', 'rule', undefined, undefined, undefined]);
+      expect(flat).toMatch(/for a shop with payment and delivery/);
+    });
+
+    it('looks in the sources, the rules and the earlier answers before it asks people', () => {
+      const order = ['A source of the mission says it', 'A memory rule in force says it', 'A person answered it before', 'it was rejected', 'Nobody knows it yet'].map((s) => part(2).indexOf(s));
+      expect(order).not.toContain(-1);
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+      expect(flat).toMatch(/Never ask again what was answered or rejected/);
+    });
+
+    it('says how much it knows, then stops for a person to send', () => {
+      for (const level of ['only from outside', 'from the description of the API', 'from the code']) expect(part(3), level).toContain(level);
+      expect(part(4)).toMatch(/\*\*Then stop\.\*\*/);
+      expect(part(4)).toMatch(/Do not send the open rows as questions with `plune_question_ask`, and do not go on to the strategy/);
+      expect(flat).toMatch(/You cannot send, edit or drop a row/);
+      expect(flatten(stage(1))).toMatch(/\*\*stop\*\*: a person sends the open rows, not you/);
+    });
+
+    it('comes back with an overlap of a minute, drops repeats by id, and names what stayed an assumption', () => {
+      expect(part(5)).toContain('plune_question_list(missionId, answeredSince)');
+      expect(part(5)).toMatch(/minus one minute/);
+      expect(part(5)).toMatch(/Drop the entries whose id you have already read/);
+      expect(part(5)).toMatch(/Update the strategy.*Update the cases.*still an assumption, and why/);
     });
   });
 

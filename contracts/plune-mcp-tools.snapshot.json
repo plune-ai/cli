@@ -793,10 +793,195 @@
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Propose rows of a survey checklist"
+      },
+      "description": "Propose what must be known about a product before its testing is planned, as rows of the survey checklist of a mission. Look first: a row that a source or a memory rule answers carries that answer, what a person answered or rejected before is no row, the rest stay open. This asks nobody: only a person edits, drops and sends the rows in Plune, so stop and tell them. All rows fit or none is added. A row in skipped is there already (repeated) or a person dropped it (dropped): do not propose it again.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "The confirm value the preview of this same call gave",
+            "minLength": 1,
+            "type": "string"
+          },
+          "dry_run": {
+            "description": "true: answer what would be sent, and send nothing",
+            "type": "boolean"
+          },
+          "missionId": {
+            "description": "The mission id",
+            "minLength": 1,
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "addressee": {
+                  "enum": [
+                    "tester",
+                    "developer",
+                    "product-owner"
+                  ],
+                  "type": "string"
+                },
+                "answer": {
+                  "description": "What answers it already: a source of the mission, a memory rule in force, or your assumption",
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "kind": {
+                          "enum": [
+                            "source",
+                            "rule"
+                          ],
+                          "type": "string"
+                        },
+                        "note": {
+                          "description": "What it says, and where",
+                          "maxLength": 1000,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "assumption",
+                          "type": "string"
+                        },
+                        "note": {
+                          "maxLength": 1000,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "note"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                "section": {
+                  "description": "unseen: what cannot be seen from outside the product",
+                  "enum": [
+                    "ui",
+                    "api",
+                    "data-and-roles",
+                    "infrastructure",
+                    "integrations",
+                    "unseen"
+                  ],
+                  "type": "string"
+                },
+                "text": {
+                  "description": "The question, as a person will read it",
+                  "maxLength": 1000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "unblocks": {
+                  "description": "What the answer lets the testing do",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "section",
+                "text"
+              ],
+              "type": "object"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "missionId",
+          "rows"
+        ],
+        "type": "object"
+      },
+      "name": "plune_checklist_propose",
+      "outputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "request": {
+            "additionalProperties": false,
+            "properties": {
+              "body": {},
+              "method": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "query": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "method",
+              "path"
+            ],
+            "type": "object"
+          },
+          "result": {
+            "additionalProperties": {},
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "dryRun"
+        ],
+        "type": "object"
+      },
+      "title": "Propose rows of a survey checklist",
+      "x-plune": {
+        "visibility": "discoverable",
+        "write": true
+      }
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Find more tools"
       },
-      "description": "Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), suggesting a better product (plune_improvement_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.",
+      "description": "Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), filling the survey checklist of a mission (plune_checklist_propose), suggesting a better product (plune_improvement_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1081,12 +1266,12 @@
         "readOnlyHint": true,
         "title": "Read one object"
       },
-      "description": "Read one test case, run or review queue entry in full when you already hold its id — steps, state, history fields and everything the platform keeps on it. Writing results or proposing cases needs no read first; an edit that replaces a list or a text (tags, steps, a mission summary) needs the current value read first.",
+      "description": "Read one test case, run or review queue entry in full when you already hold its id — steps, state, history fields and everything the platform keeps on it — or the survey checklist of a mission. Writing results or proposing cases needs no read first; an edit that replaces a list or a text (tags, steps, a mission summary) needs the current value read first.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "id": {
-            "description": "Its id",
+            "description": "Its id; of a checklist, the mission id",
             "minLength": 1,
             "type": "string"
           },
@@ -1094,7 +1279,8 @@
             "enum": [
               "test-case",
               "run",
-              "review-item"
+              "review-item",
+              "mission-checklist"
             ],
             "type": "string"
           }

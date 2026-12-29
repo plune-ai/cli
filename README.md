@@ -926,7 +926,7 @@ address that issued it). The Markdown format `pull` writes and `push` reads is d
 
 `plune mcp serve` gives an agent the same Plune your token reaches — the review queue, cases,
 missions, questions, strategy, reports — as MCP tools over stdio. The agent is shown 17 tools, 7 with a
-read token or `--read-only`; six more write tools it finds with `plune_discover_tools`, which a read token
+read token or `--read-only`; seven more write tools it finds with `plune_discover_tools`, which a read token
 is not offered, as every tool it finds writes. Every write
 tool takes `dry_run`, batches stop at 100 items, and the agent is held to the platform's agent rules: a proposed case lands in the review
 queue, a bulk decision needs a confirm, and nothing is deleted through MCP.
@@ -958,6 +958,13 @@ and the whole new `text`, or `kind: none` for a question answered in words. The 
 person accepts, accepts with a wording of their own, or rejects, and Plune makes the change only when they accept.
 `plune_question_list` shows the `decision` and, in `outcome.requirementId`, the requirement made or changed; the
 person's own wording is `answer.edited` of the entry, read with `plune_get`.
+
+`plune_checklist_propose` adds rows to **the survey checklist of a mission**: what must be known about the
+product before its testing is planned, by section (`ui`, `api`, `data-and-roles`, `infrastructure`,
+`integrations`, `unseen`), at most 20 rows. A row that a source of the mission or a memory rule already
+answers names it; the rest stay open. The tool asks nobody: a person turns the checklist on, edits and drops
+rows, and sends them, and only then do they become questions. No tool does that for an agent. `plune_get`
+with `kind` `mission-checklist` and the id of the mission reads the checklist.
 
 `plune_improvement_propose` suggests a better product where nothing is broken: what is seen now, what to do
 instead, the evidence, the place and the run it was seen in. It waits in the review queue for a person, and
@@ -1005,7 +1012,7 @@ claude mcp add plune -- npx -y @plune-ai/cli mcp serve --disable-tool plune_api_
 
 A client that speaks MCP 2026-07-28, and every client of the server over HTTP, gets one tool list for
 the whole connection, so that list holds every tool the token may use from the first `tools/list`: all
-23 for a write token (about 13,200 tokens of descriptions and schemas, against about 10,000 for the
+24 for a write token (about 14,300 tokens of descriptions and schemas, against about 10,400 for the
 17 tools a 2025 client sees first), the 7 read tools for a read token. Nothing has to be switched on, so
 `plune_discover_tools` there answers `revealed: []` and a `note` that the list already holds every tool.
 A client that speaks a 2025 revision over stdio still starts with the core tools and adds the others
@@ -1022,7 +1029,7 @@ claude mcp add plune -- npx -y @plune-ai/cli mcp serve --enable-tool plune_cases
 #### What an agent may do without a person
 
 Every call goes through one gate. A tool that only reads runs. A tool that only proposes into the review
-queue (`plune_case_propose`, `plune_strategy_propose`, `plune_endpoint_propose`,
+queue, or rows on a checklist (`plune_case_propose`, `plune_strategy_propose`, `plune_endpoint_propose`, `plune_checklist_propose`,
 `plune_improvement_propose`) runs too: nothing it sends
 acts until a person approves it in Plune, and a rule can still ask about it or forbid it. A tool that writes is asked about.
 
