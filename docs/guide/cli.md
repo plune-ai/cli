@@ -403,7 +403,7 @@ platform refused or could not be reached.
 ## `plune questions list · wait`
 
 The questions agents asked people in the project: the ones [`plune run import --repair`](../../README.md#what-cairns-repair-concluded---repair)
-asks about red tests, and the ones an agent asks over MCP. Both commands only read. A person answers in Plune, at
+asks about red tests, those with no known cause too, and the ones an agent asks over MCP. Both commands only read. A person answers in Plune, at
 the link each question has.
 
 ```bash

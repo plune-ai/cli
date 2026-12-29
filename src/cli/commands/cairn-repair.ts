@@ -4,26 +4,41 @@
 // Cairn re-runs the suite against the app's diff and writes `repair.json`: each red test's cause, the locator
 // renames it proposes, the tests it holds in quarantine, and the model calls the repair spent. Here that becomes:
 // - one `failure` question per red test with a known cause, on that test's failed result in this run;
+// - the same for a cause Cairn could not name (`unknown`), when the report says how far the test got (`evidence`);
 // - one question for the whole run when Cairn found the suite down (`suiteFailure`), not one per test;
 // - `meta.repair = { used, max, quarantined? }` on the run.
 //
 // The file is Cairn's published output, read by shape, never by importing Cairn (the same direction as `ingest`).
 
 import * as fs from 'node:fs';
+import { maskLog } from '../../automation/run.js';
 import { snapshotAt } from '../../reporter-core/code-snapshot.js';
 import type { PendingResult } from '../../reporter-core/types.js';
 import { RunCommandError } from './run-lifecycle.js';
 
-/** The causes Cairn names a red test by; the same six words head Plune's list of failure categories. */
-export const REPAIR_CAUSES = ['app-bug', 'selector', 'timing', 'data', 'environment', 'dependency'] as const;
+/** The causes that came with `evidence` (Cairn 0.19.0): a platform older than they are refuses them. */
+const NEWER_CAUSES = ['unknown', 'expectation', 'guard-blocked', 'incomplete'] as const;
+/** The causes Cairn gives a red test; Plune's list of failure categories has the same words. */
+export const REPAIR_CAUSES = ['app-bug', 'selector', 'timing', 'data', 'environment', 'dependency', ...NEWER_CAUSES] as const;
 type Cause = (typeof REPAIR_CAUSES)[number];
+
+/** Questions about `unknown` causes one import asks: a person reads each one from the start. The number is a choice, not a measurement. */
+const UNKNOWN_MAX = 5;
 
 /** What a failure question may carry: its text, and the title of the bug it offers to file. */
 const TEXT_MAX = 500;
 const BUG_TITLE_MAX = 200;
 
+/** What a person can decide by when no cause is known: how far the test got, its error, and what the repair did. */
+export interface RepairEvidence {
+  lastPassedStep?: string;
+  failedStep?: string;
+  error?: string;
+  tried: string[];
+}
+
 export interface RepairReport {
-  causes: { test: string; cause: string; signal?: string }[];
+  causes: { test: string; cause: string; signal?: string; evidence?: RepairEvidence }[];
   verdicts: { test: string; diagnosis: string }[];
   renames: { test: string; file: string; line: number; from: string; to: string }[];
   suiteFailure?: { cause: string; reason: string };
@@ -43,6 +58,8 @@ export interface RepairMeta {
 export type FailureAction = { kind: 'accept-fix'; code: string } | { kind: 'quarantine' } | { kind: 'file-bug'; title: string };
 
 export interface FailureQuestion {
+  /** The test as Cairn names it, for the summary; it is not sent. */
+  test: string;
   template: 'failure';
   resultId: string;
   category: Cause;
@@ -58,6 +75,21 @@ const clip = (s: string, max: number): string => {
   const t = s.trim().replace(/\s+/g, ' ');
   return t.length > max ? `${t.slice(0, max - 1)}…` : t;
 };
+
+/** The evidence of one cause, or nothing for a report without it (an older Cairn) or with none of its texts. */
+function evidenceOf(v: unknown): RepairEvidence | undefined {
+  const [e] = listOf([v]);
+  if (e === undefined) return undefined;
+  const { lastPassedStep, failedStep, error } = e;
+  const tried = Array.isArray(e['tried']) ? e['tried'].filter(isText) : [];
+  if (![lastPassedStep, failedStep, error].some(isText) && tried.length === 0) return undefined;
+  return {
+    ...(isText(lastPassedStep) ? { lastPassedStep } : {}),
+    ...(isText(failedStep) ? { failedStep } : {}),
+    ...(isText(error) ? { error } : {}),
+    tried,
+  };
+}
 
 /**
  * Read `repair.json`, or refuse it by name before anything is sent: a file that is not Cairn's repair report would
@@ -77,9 +109,11 @@ export function readRepairReport(file: string): RepairReport {
   }
   const suite = doc['suiteFailure'] as Record<string, unknown> | undefined;
   return {
-    causes: listOf(doc['causes']).flatMap((c) =>
-      isText(c['test']) && isText(c['cause']) ? [{ test: c['test'], cause: c['cause'], ...(isText(c['signal']) ? { signal: c['signal'] } : {}) }] : [],
-    ),
+    causes: listOf(doc['causes']).flatMap((c) => {
+      if (!isText(c['test']) || !isText(c['cause'])) return [];
+      const evidence = evidenceOf(c['evidence']);
+      return [{ test: c['test'], cause: c['cause'], ...(isText(c['signal']) ? { signal: c['signal'] } : {}), ...(evidence !== undefined ? { evidence } : {}) }];
+    }),
     verdicts: listOf(doc['verdicts']).flatMap((v) => (isText(v['test']) && isText(v['diagnosis']) ? [{ test: v['test'], diagnosis: v['diagnosis'] }] : [])),
     renames: listOf(doc['renames']).flatMap((r) =>
       isText(r['test']) && isText(r['file']) && isCount(r['line']) && isText(r['from']) && isText(r['to'])
@@ -146,11 +180,29 @@ function fixedCode(result: PendingResult, renames: RepairReport['renames'], appl
   return touched ? lines.join('\n') : undefined;
 }
 
+const withoutErrorWord = (error: string): string => error.replace(/^Error: /, '');
+
+/** The evidence as one line. The first three texts have a limit each, so that what the repair did always has room in `TEXT_MAX`. */
+function evidenceText(e: RepairEvidence, line: (text: string, max: number) => string): string {
+  const parts: [string, string | undefined, number][] = [
+    ['Last passed step', e.lastPassedStep, 90],
+    ['Failed step', e.failedStep, 110],
+    ['Error', e.error === undefined ? undefined : withoutErrorWord(e.error), 140],
+    ['The repair', e.tried.map((t) => line(t, TEXT_MAX)).join('; '), TEXT_MAX],
+  ];
+  return parts.flatMap(([name, text, max]) => (isText(text) ? [`${name}: ${line(text, max).replace(/\.$/, '')}`] : [])).join('. ');
+}
+
 /**
  * The questions the report asks of this run's results, and the tests it names that got none.
  *
- * Each red test with a known cause: its diagnosis (else the cause and Playwright's signal) as the text; `accept-fix` with
- * the renamed code when Cairn proposed a rename for it; `quarantine` always; `file-bug` when the cause is the app. A suite
+ * Each red test with a known cause: its diagnosis (else the evidence, else the cause and Playwright's signal) as the text;
+ * `accept-fix` with the renamed code when Cairn proposed a rename for it; `quarantine` always; `file-bug` when the cause is
+ * the app. An `unknown` cause: the evidence as the text, `quarantine` and `file-bug`, for the first `UNKNOWN_MAX` tests; a
+ * report without evidence has nothing to ask with. Every text has its secrets, and `secrets`, hidden before it is cut.
+ *
+ * `expectation` does not offer `expected-change`: the platform takes that action only with the new expected result or
+ * code, and Cairn proposes neither (its renames never touch an assertion). Without them it refuses the whole question. A suite
  * Cairn found down asks once: on the first red test's result, the suite's cause and reason, and only `file-bug` — no test
  * of a suite that did not run is to be fixed or quarantined for it.
  */
@@ -158,19 +210,28 @@ export function failureQuestions(
   report: RepairReport,
   results: readonly PendingResult[],
   ids: ReadonlyMap<string, string>,
+  secrets: string[] = [],
 ): { questions: FailureQuestion[]; notAsked: string[] } {
+  const line = (text: string, max: number): string => clip(maskLog(text, secrets), max);
   const notAsked: string[] = [];
   if (report.suiteFailure !== undefined) {
     const { cause, reason } = report.suiteFailure;
     const first = report.causes.map((c) => failedResultOf(c.test, results, ids)).find((r) => r !== undefined);
     if (!isCause(cause) || first === undefined) return { questions: [], notAsked: [`the suite failure (${cause}): ${!isCause(cause) ? 'a cause Plune does not know' : 'no failed result of its tests in this run'}`] };
-    return { questions: [{ template: 'failure', resultId: first.id, category: cause, text: clip(reason, TEXT_MAX), actions: [{ kind: 'file-bug', title: clip(reason, BUG_TITLE_MAX) }] }], notAsked };
+    return {
+      questions: [{ test: 'the suite failure', template: 'failure', resultId: first.id, category: cause, text: line(reason, TEXT_MAX), actions: [{ kind: 'file-bug', title: line(reason, BUG_TITLE_MAX) }] }],
+      notAsked,
+    };
   }
   const files = new Map<string, string | null>();
   const questions: FailureQuestion[] = [];
   for (const c of report.causes) {
     if (!isCause(c.cause)) {
-      notAsked.push(`${c.test}: ${c.cause === 'unknown' ? 'no known cause' : `a cause Plune does not know (${c.cause})`}`);
+      notAsked.push(`${c.test}: a cause Plune does not know (${c.cause})`);
+      continue;
+    }
+    if (c.cause === 'unknown' && c.evidence === undefined) {
+      notAsked.push(`${c.test}: no known cause`);
       continue;
     }
     const found = failedResultOf(c.test, results, ids);
@@ -178,18 +239,26 @@ export function failureQuestions(
       notAsked.push(`${c.test}: no single failed result of this test in the run`);
       continue;
     }
-    const diagnosis = report.verdicts.find((v) => v.test === c.test)?.diagnosis ?? `${c.cause}${c.signal !== undefined ? ` (${c.signal})` : ''}`;
+    if (c.cause === 'unknown' && questions.filter((q) => q.category === 'unknown').length >= UNKNOWN_MAX) {
+      notAsked.push(`${c.test}: no more than ${UNKNOWN_MAX} questions about unknown causes in one import`);
+      continue;
+    }
+    const diagnosis = c.cause === 'unknown' ? undefined : report.verdicts.find((v) => v.test === c.test)?.diagnosis;
+    const evidence = c.evidence === undefined ? undefined : evidenceText(c.evidence, line);
+    const text = diagnosis ?? evidence ?? `${c.cause}${c.signal !== undefined ? ` (${c.signal})` : ''}`;
+    const bug = c.cause === 'unknown' ? withoutErrorWord(c.evidence?.error ?? c.evidence?.failedStep ?? 'failed, the cause is not known') : text;
     const renames = report.renames.filter((r) => r.test === c.test);
     const code = renames.length > 0 ? fixedCode(found.result, renames, report.applied, files) : undefined;
     questions.push({
+      test: c.test,
       template: 'failure',
       resultId: found.id,
       category: c.cause,
-      text: clip(diagnosis, TEXT_MAX),
+      text: line(text, TEXT_MAX),
       actions: [
         ...(code !== undefined ? [{ kind: 'accept-fix' as const, code }] : []),
         { kind: 'quarantine' as const },
-        ...(c.cause === 'app-bug' ? [{ kind: 'file-bug' as const, title: clip(`${ownTitle(c.test)}: ${diagnosis}`, BUG_TITLE_MAX) }] : []),
+        ...(c.cause === 'app-bug' || c.cause === 'unknown' ? [{ kind: 'file-bug' as const, title: line(`${ownTitle(c.test)}: ${bug}`, BUG_TITLE_MAX) }] : []),
       ],
     });
   }
@@ -202,26 +271,40 @@ export interface AskOutcome {
   already: number;
   /** One line per question the platform refused, with its reason. */
   refused: string[];
+  /** One line per test whose cause this platform does not know yet. */
+  notAsked: string[];
 }
 
 /**
+ * Whether a platform older than the cause refused the question for it. Its 400 names the field, `validation failed —
+ * category: …`, and has no `code`; every other 400 is about something else and stays a refusal with its reason.
+ */
+const causeNotKnownYet = (q: FailureQuestion, status: number, body: { error?: unknown; code?: unknown }): boolean =>
+  status === 400 &&
+  body.code === undefined &&
+  typeof body.error === 'string' &&
+  /^validation failed — (?:.*; )?category: /.test(body.error) &&
+  (NEWER_CAUSES as readonly string[]).includes(q.category);
+
+/**
  * Put the questions in the review queue as an agent (`X-Plune-Session`, one session per run, so a repeat groups with
- * the first). `already_asked` counts as there; any other refusal is a line, never a failure of the import: the run
- * and its results are stored by now.
+ * the first). `already_asked` counts as there; a cause the platform does not know yet is a test not asked about; any
+ * other refusal is a line, never a failure of the import: the run and its results are stored by now.
  */
 export async function askFailureQuestions(
   questions: readonly FailureQuestion[],
   platform: { apiUrl: string; token: string; runId: string; fetchImpl?: typeof fetch },
 ): Promise<AskOutcome> {
   const doFetch = platform.fetchImpl ?? fetch;
-  const out: AskOutcome = { asked: 0, already: 0, refused: [] };
+  const out: AskOutcome = { asked: 0, already: 0, refused: [], notAsked: [] };
   for (const q of questions) {
+    const { test, ...sent } = q;
     let res: Response;
     try {
       res = await doFetch(`${platform.apiUrl}/v1/review-items/questions`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${platform.token}`, 'x-plune-session': `cairn-repair-${platform.runId}` },
-        body: JSON.stringify(q),
+        body: JSON.stringify(sent),
       });
     } catch {
       out.refused.push(`${q.resultId}: the platform could not be reached`);
@@ -234,6 +317,7 @@ export async function askFailureQuestions(
     }
     const body = (await res.json().catch(() => ({}))) as { error?: unknown; code?: unknown };
     if (res.status === 409 && body.code === 'already_asked') out.already += 1;
+    else if (causeNotKnownYet(q, res.status, body)) out.notAsked.push(`${test} (${q.category}): this Plune does not know this cause yet`);
     else out.refused.push(`${q.resultId}: ${res.status}${typeof body.error === 'string' ? ` — ${body.error}` : ''}`);
   }
   return out;

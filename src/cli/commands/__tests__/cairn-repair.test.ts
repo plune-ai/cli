@@ -11,11 +11,17 @@ import { RunCommandError } from '../run-lifecycle.js';
  * concluded into the run. The two repair.json files are what Cairn 0.16.0's `repairExistingSuite` wrote on its own
  * existing-suite fixture (one spec added for three red tests; the Playwright run and the model answer stubbed as in
  * Cairn's unit tests); only `diffFile`, a temporary path of that machine, was shortened.
+ *
+ * The two `repair-evidence` files came the same way from the Cairn that puts `evidence` on every cause (0.19.0), on the
+ * Playwright report its own evidence tests keep, with five green tests beside the four red ones: once with a stubbed
+ * diagnosis, once with no app diff to read. Only temporary paths were shortened.
  */
 
 const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../__tests__/fixtures/cairn-repair');
 const THREE = path.join(FIXTURES, 'repair-three-causes.json');
 const SUITE_DOWN = path.join(FIXTURES, 'repair-suite-failure.json');
+const EVIDENCE = path.join(FIXTURES, 'repair-evidence.json');
+const EVIDENCE_NO_DIFF = path.join(FIXTURES, 'repair-evidence-no-diff.json');
 
 /** `tests/login.spec.ts` of Cairn's existing-suite fixture, the test Cairn proposed a rename for. Written to the run's folder, as a spec beside its report. */
 const LOGIN_SPEC = `import { test, expect } from "@playwright/test";
@@ -35,7 +41,13 @@ test.describe("login", () => {
 `;
 
 /** The seven tests of that suite, as Playwright's JSON report gives them; `red` fail, the rest pass. */
-const TESTS = [
+interface ListedTest {
+  file: string;
+  describe?: string;
+  title: string;
+  line: number;
+}
+const TESTS: ListedTest[] = [
   { file: 'login.spec.ts', describe: 'login', title: 'signs in', line: 4 },
   { file: 'cart.spec.ts', title: 'shows the total', line: 3 },
   { file: 'checkout.spec.ts', title: 'places an order', line: 3 },
@@ -44,11 +56,13 @@ const TESTS = [
   { file: 'checkout.spec.ts', title: 'searches', line: 19 },
   { file: 'checkout.spec.ts', title: 'shows the footer', line: 24 },
 ];
-const report = (red: string[]): string =>
+/** The red tests of the `repair-evidence` files. */
+const SHOP: ListedTest[] = ['places an order', 'shows the total', 'applies a coupon', 'waits for the courier'].map((title, i) => ({ file: 'shop.spec.ts', title, line: 3 + i }));
+const report = (red: string[], tests = TESTS): string =>
   JSON.stringify({
     config: { rootDir: dir },
-    suites: [...new Set(TESTS.map((t) => t.file))].map((file) => {
-      const spec = (t: (typeof TESTS)[number]) => ({
+    suites: [...new Set(tests.map((t) => t.file))].map((file) => {
+      const spec = (t: ListedTest) => ({
         title: t.title,
         file,
         line: t.line,
@@ -62,7 +76,7 @@ const report = (red: string[]): string =>
           },
         ],
       });
-      const here = TESTS.filter((t) => t.file === file);
+      const here = tests.filter((t) => t.file === file);
       return {
         title: file,
         file,
@@ -77,8 +91,15 @@ interface Asked {
   session: string | undefined;
 }
 
-/** A platform that stores every result (a repeat with the same key answers `duplicate` with the stored id) and holds one question a result. */
-function platform() {
+const OLD_CAUSES = ['app-bug', 'selector', 'timing', 'data', 'environment', 'dependency', 'covered-by-overlay', 'ambiguous-locator', 'dead-click'];
+const NEW_CAUSES = ['unknown', 'expectation', 'guard-blocked', 'incomplete'];
+
+/**
+ * A platform that stores every result (a repeat with the same key answers `duplicate` with the stored id) and holds one question a result.
+ * It refuses a question as the real one does: a cause outside its list and a text over 500 characters are a 400 that names the field and has
+ * no `code`. `causes`: the list it knows. `refuse`: what it answers to every question instead.
+ */
+function platform({ causes = [...OLD_CAUSES, ...NEW_CAUSES], refuse }: { causes?: string[]; refuse?: { status: number; body: unknown } } = {}) {
   const asked: Asked[] = [];
   const runs: Record<string, unknown>[] = [];
   const stored = new Map<string, string>();
@@ -107,6 +128,13 @@ function platform() {
       return json(200, { items, counts: { accepted, duplicate: items.length - accepted, conflict: 0, rejected: 0 } });
     }
     if (target === '/v1/review-items/questions') {
+      if (refuse !== undefined) return json(refuse.status, refuse.body);
+      const wrong = [
+        ...(causes.includes(String(body['category'])) ? [] : [`category: Invalid option: expected one of ${causes.map((c) => `"${c}"`).join('|')}`]),
+        ...(String(body['text']).length <= 500 ? [] : ['text: Too big: expected string to have <=500 characters']),
+        ...('test' in body ? ['(root): Unrecognized key: "test"'] : []),
+      ];
+      if (wrong.length > 0) return json(400, { error: `validation failed — ${wrong.join('; ')}` });
       const id = String(body['resultId']);
       if (waiting.has(id)) return json(409, { error: 'this result already has a question waiting for an answer', code: 'already_asked' });
       waiting.add(id);
@@ -129,8 +157,8 @@ const write = (name: string, text: string): string => {
   fs.writeFileSync(file, text, 'utf8');
   return file;
 };
-const importWith = (fetchImpl: typeof fetch, repair: string, red: string[]) =>
-  handleRunImport({ apiUrl: 'https://api.test', token: 'tok', fetchImpl, write: (l) => void lines.push(l), key: 'nightly', file: write('report.json', report(red)), repair });
+const importWith = (fetchImpl: typeof fetch, repair: string, red: string[], tests = TESTS) =>
+  handleRunImport({ apiUrl: 'https://api.test', token: 'tok', fetchImpl, write: (l) => void lines.push(l), key: 'nightly', file: write('report.json', report(red, tests)), repair });
 
 beforeEach(() => {
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plune-repair-'));
@@ -216,6 +244,116 @@ describe('plune run import --repair', () => {
     await importWith(platform().fetchImpl, write('none.json', JSON.stringify({ ...doc, causes: [] })), ['signs in']);
     expect(lines.join('\n')).not.toContain('plune questions wait');
     expect(out.repair?.notAsked).toEqual(['places an order: no single failed result of this test in the run', 'opens the menu: no known cause']);
+  });
+
+  const importShop = (fetchImpl: typeof fetch, repair: string) => importWith(fetchImpl, repair, SHOP.map((t) => t.title), SHOP);
+  const kinds = (a: Asked): string[] => (a.body['actions'] as { kind: string }[]).map((x) => x.kind);
+  /** The real entry of a red test with no known cause, once for each of these tests, changed by `change`. */
+  const unknowns = (titles: string[], change: (evidence: { failedStep?: string; error?: string; tried: string[] }) => object = (e) => e): string => {
+    const doc = JSON.parse(fs.readFileSync(EVIDENCE_NO_DIFF, 'utf8')) as { causes: { test: string; cause: string; evidence: { tried: string[] } }[] };
+    const one = doc.causes.find((c) => c.cause === 'unknown')!;
+    return write('unknowns.json', JSON.stringify({ ...doc, causes: titles.map((test) => ({ ...one, test, evidence: change(one.evidence) })) }));
+  };
+
+  it('CLI · run import --repair · an unknown cause with evidence → a question that says how far the test got, the error and what was tried', async () => {
+    const { asked, fetchImpl } = platform();
+    const out = await importShop(fetchImpl, EVIDENCE_NO_DIFF);
+
+    const question = asked.find((a) => a.body['category'] === 'unknown')!;
+    expect(question.body['text']).toBe(
+      'Last passed step: open the cart. Failed step: read the total › format the sum. Error: expect(received).toBe(expected) // Object.is equality. ' +
+        'The repair: not diagnosed: git diff HEAD~1..HEAD in /work/app: warning: Not a git repository. Use --no-index to compare two paths outside a working tree',
+    );
+    expect(question.body['actions']).toEqual([
+      { kind: 'quarantine' },
+      { kind: 'file-bug', title: 'shows the total: expect(received).toBe(expected) // Object.is equality' },
+    ]);
+    expect(out.repair).toEqual({ asked: 4, already: 0, refused: [], notAsked: [] });
+  });
+
+  it('CLI · run import --repair · guard-blocked, expectation and incomplete reach the platform by the same names, each with quarantine', async () => {
+    const { asked, fetchImpl } = platform();
+    await importShop(fetchImpl, EVIDENCE);
+
+    expect(asked.map((a) => [a.body['category'], a.body['text'], kinds(a)])).toEqual([
+      ['guard-blocked', 'the validation sends no order, so the receipt never comes', ['quarantine']],
+      ['expectation', 'the cart always says 12 and the test expects 10', ['quarantine']],
+      ['incomplete', 'the diff does not touch coupons', ['quarantine']],
+      ['timing', 'the diff does not touch the courier', ['quarantine']],
+    ]);
+  });
+
+  it('CLI · run import --repair · the same report without evidence → the unknown cause is named and not asked about, as before', async () => {
+    const { asked, fetchImpl } = platform();
+    const out = await importWith(fetchImpl, unknowns(['signs in'], () => undefined as never), ['signs in']);
+
+    expect(asked).toEqual([]);
+    expect(out.repair).toEqual({ asked: 0, already: 0, refused: [], notAsked: ['signs in: no known cause'] });
+  });
+
+  it('CLI · run import --repair · six unknown causes → five questions, and the sixth is named with the limit', async () => {
+    const six = TESTS.slice(0, 6).map((t) => t.title);
+    const { asked, fetchImpl } = platform();
+    const out = await importWith(fetchImpl, unknowns(six), six);
+
+    expect(asked).toHaveLength(5);
+    expect(out.repair).toEqual({ asked: 5, already: 0, refused: [], notAsked: ['searches: no more than 5 questions about unknown causes in one import'] });
+    expect(lines).toContain('Cairn repair: 5 failure question(s) asked, 0 already waiting, 0 refused, 1 test(s) not asked about.');
+  });
+
+  it('CLI · run import --repair · a platform that does not know the new causes yet → those tests are not asked about, the others are, and the import goes on', async () => {
+    const { asked, fetchImpl } = platform({ causes: OLD_CAUSES });
+    const out = await importShop(fetchImpl, EVIDENCE_NO_DIFF);
+
+    expect(asked.map((a) => a.body['category'])).toEqual(['timing']);
+    expect(out.repair).toEqual({
+      asked: 1,
+      already: 0,
+      refused: [],
+      notAsked: ['places an order (guard-blocked)', 'shows the total (unknown)', 'applies a coupon (incomplete)'].map((t) => `${t}: this Plune does not know this cause yet`),
+    });
+    expect(lines).toContain('Cairn repair: 1 failure question(s) asked, 0 already waiting, 0 refused, 3 test(s) not asked about.');
+    expect(lines).toContain('  not asked: shows the total (unknown): this Plune does not know this cause yet');
+  });
+
+  it.each([
+    ['another field', { error: 'validation failed — actions.0: file-bug names the title of a new bug or the bugId of one the project has - one of the two' }],
+    ['a refusal with a code', { error: 'validation failed — category: not for this case', code: 'action_not_for_case' }],
+    ['no reason', {}],
+  ])('CLI · run import --repair · a 400 about %s stays a refusal with its reason, for a new cause too', async (_what, body) => {
+    const { fetchImpl } = platform({ refuse: { status: 400, body } });
+    const out = await importWith(fetchImpl, unknowns(['signs in']), ['signs in']);
+
+    expect(out.repair?.notAsked).toEqual([]);
+    expect(out.repair?.refused).toEqual([`res-2: 400${'error' in body ? ` — ${body.error}` : ''}`]);
+  });
+
+  it('CLI · run import --repair · a 400 about the category of a cause every platform knows stays a refusal', async () => {
+    const { fetchImpl } = platform({ causes: [] });
+    const out = await importWith(fetchImpl, THREE, ['signs in']);
+    expect(out.repair?.refused).toEqual([expect.stringContaining('400 — validation failed — category: ')]);
+  });
+
+  it('CLI · run import --repair · secrets are hidden in the text and the bug title before they are cut, and a long text stays within 500 characters', async () => {
+    const key = `ghp_${'a1B2'.repeat(9)}`;
+    // The cut falls inside the key, wherever a part of the text is cut: a key cut first would no longer look like one.
+    for (const pad of [60, 100, 110, 130, 145, 160, 185]) {
+      const { asked, fetchImpl } = platform();
+      const text = `${'y'.repeat(pad)} ${key} ${'z'.repeat(200)}`;
+      await importWith(fetchImpl, unknowns(['signs in'], () => ({ lastPassedStep: text, failedStep: text, error: `Error: ${text}`, tried: [text] })), ['signs in']);
+      const sent = JSON.stringify(asked[0]!.body);
+      expect(sent).not.toContain('ghp_');
+      expect(String(asked[0]!.body['text']).length).toBeLessThanOrEqual(500);
+    }
+  });
+
+  it('CLI · run import --repair · a token in Cairn’s diagnosis, and the import’s own, are hidden in the question', async () => {
+    const { asked, fetchImpl } = platform();
+    const doc = JSON.parse(fs.readFileSync(THREE, 'utf8')) as { verdicts: { test: string; diagnosis: string }[] };
+    doc.verdicts[1]!.diagnosis = 'the order API refuses Bearer abcdef0123456789 and own-plune-token';
+    await handleRunImport({ apiUrl: 'https://api.test', token: 'own-plune-token', fetchImpl, write: () => {}, file: write('report.json', report(RED)), repair: write('secret.json', JSON.stringify(doc)) });
+    expect(asked[1]!.body['text']).toBe('the order API refuses Bearer ‹credential› and [redacted]');
+    expect(JSON.stringify(asked.map((a) => a.body))).not.toMatch(/abcdef0123456789|own-plune-token/);
   });
 
   it('CLI · run import --repair · a file that is not Cairn’s repair report refuses the import before anything is sent', async () => {
