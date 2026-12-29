@@ -1596,6 +1596,41 @@ export function createProgram(): Command {
       }),
     );
 
+  const permitsCommand = program
+    .command('permits')
+    .description('What people allowed an agent to do in Plune — take it to Cairn as a file, and report what was used');
+  const permitsAction = async (command: Command, act: (permits: typeof import('./cli/commands/permits.js')) => Promise<void>): Promise<void> => {
+    const [permits, { NoTokenError, RunCommandError }] = await Promise.all([import('./cli/commands/permits.js'), import('./cli/commands/run-lifecycle.js')]);
+    const verbose = (command.optsWithGlobals() as { verbose?: boolean }).verbose === true;
+    try {
+      await act(permits);
+    } catch (err) {
+      const fixable = err instanceof NoTokenError || err instanceof permits.PermitsFileError;
+      if (!fixable && !(err instanceof RunCommandError)) return failUnexpected(err, verbose);
+      process.stderr.write(err.message + '\n');
+      maybeStack(err, verbose);
+      process.exitCode = fixable ? 2 : 1;
+    }
+  };
+
+  permitsCommand
+    .command('pull')
+    .description('Write the permits that apply now to the file Cairn reads, an empty list when there are none. The permits expire: pull before each run, and do not commit the file')
+    .option('--out <file>', 'The file to write, over what it holds (default: plune/permits.json)', anId)
+    .option('--json', 'Print { "file", "permits": [...] }')
+    .action((options: { out?: string; json?: boolean }, command: Command) => permitsAction(command, ({ handlePermitsPull }) => handlePermitsPull(options)));
+
+  permitsCommand
+    .command('report')
+    .argument('<file>', 'permits-used.json of a Cairn run (runs/<id>/permits-used.json)')
+    .description('Tell Plune which permits a Cairn run used. Needs a token with the write scope; the same file sent again counts once. Exit 1 when a use is not on record: its permit was revoked, has expired or has no uses left')
+    .option('--json', 'Print { "file", "uses": [{ permit, at, method, url, outcome, usesLeft }] }')
+    .action((file: string, options: { json?: boolean }, command: Command) =>
+      permitsAction(command, async ({ handlePermitsReport }) => {
+        if (!(await handlePermitsReport(file, options))) process.exitCode = 1;
+      }),
+    );
+
   const planCommand = program
     .command('plan')
     .description('Test plans on the platform — what a plan collects, as something a runner can take');

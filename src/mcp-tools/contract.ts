@@ -11,10 +11,12 @@ import {
   dryRun,
   entity,
   id,
+  improvementInput,
   missionFields,
   plannedRequest,
   proposedCase,
   proposedEndpoint,
+  QUESTION_FIELDS,
   questionInput,
   strategyContent,
   strategyOutput,
@@ -274,11 +276,14 @@ export const PLUNE_TOOLS = [
     name: 'plune_question_ask',
     title: 'Ask a person',
     description:
-      'Ask a person what you do not know instead of guessing. When the request leaves the target or scope unclear (which product, which cases), call this first, before any write, rather than only asking in your reply: it needs no mission, waits in the review queue, and its answer is read with plune_question_list. A plain question takes up to three options; an access question asks for an API description, the code, staging or a HAR file.',
+      'Ask a person what you do not know instead of guessing. When the request leaves the target or scope unclear (which product, which cases), call this first, before any write, rather than only asking in your reply: it needs no mission, waits in the review queue, and its answer is read with plune_question_list. A plain question takes up to three options; an access question asks for an API description, the code, staging or a HAR file. A consent question asks an owner or a manager to allow one action that changes data on a stand, such as a test payment: ask it before the action, never after.',
     input: questionInput.superRefine((b, ctx) => {
-      if (b.template === 'plain' && b.access !== undefined) ctx.addIssue({ code: 'custom', message: 'access belongs to an access question' });
-      if (b.template === 'access' && b.options !== undefined) ctx.addIssue({ code: 'custom', message: 'options belong to a plain question' });
-      if (b.template === 'access' && b.access === undefined) ctx.addIssue({ code: 'custom', message: 'an access question names the access' });
+      const fieldsOf = (t: keyof typeof QUESTION_FIELDS) => [...QUESTION_FIELDS[t].needs, ...QUESTION_FIELDS[t].takes];
+      const mine = new Set(fieldsOf(b.template));
+      for (const field of new Set([...fieldsOf('plain'), ...fieldsOf('access'), ...fieldsOf('consent')]))
+        if (!mine.has(field) && b[field] !== undefined) ctx.addIssue({ code: 'custom', path: [field], message: `not a field of the ${b.template} template` });
+      for (const field of QUESTION_FIELDS[b.template].needs)
+        if (b[field] === undefined) ctx.addIssue({ code: 'custom', path: [field], message: `the ${b.template} template needs it` });
     }),
     output: writeOutput,
     write: true,
@@ -327,7 +332,7 @@ export const PLUNE_TOOLS = [
     name: 'plune_discover_tools',
     title: 'Find more tools',
     description:
-      'Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.',
+      'Look for a capability that is not in your tool list — editing cases (plune_cases_update), writing results into a run (plune_results_write), starting runs (plune_run_create), cataloguing API endpoints (plune_endpoint_propose), suggesting a better product (plune_improvement_propose), a raw API call (plune_api_request) — and switch the ones you need on for this session by name, in one call. A tool switched on can be called from the next step, and its description in this answer says what it needs. Writing results needs no read of the run first; editing a case replaces its title, tags and steps whole, so read the case before changing them.',
     input: z.strictObject({
       query: z.string().trim().min(1).max(200).optional().describe('Two or three words of the task, e.g. "write results": a tool is listed only when every word is in its name, title or description'),
       names: z.array(z.string().min(1)).min(1).max(MAX_VISIBLE_TOOLS).optional().describe('Tools to switch on'),
@@ -404,6 +409,17 @@ export const PLUNE_TOOLS = [
     write: true,
     visibility: 'discoverable',
     endpoints: ['POST /v1/review-items/endpoints'],
+  }),
+  define({
+    name: 'plune_improvement_propose',
+    title: 'Propose an improvement',
+    description:
+      'Suggest how the product could serve people better where it already works as intended, with what you saw in a run as evidence. It waits in the review queue until a person decides, is not a bug and never makes a run red. The same title and place again only marks the first one as seen again. A run takes a few of them, so propose what matters most.',
+    input: improvementInput,
+    output: writeOutput,
+    write: true,
+    visibility: 'discoverable',
+    endpoints: ['POST /v1/review-items/improvements'],
   }),
   define({
     name: 'plune_api_request',

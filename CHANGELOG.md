@@ -21,6 +21,13 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 - `plune run import --repair` says in the question whether the renamed test passed when Cairn ran it again.
 - `plune run import --repair` ends with the command that waits for the answers to its questions.
 - The MCP tool `plune_question_list` takes `answeredSince`, an ISO time: only questions answered or rejected after it. With a platform that does not know the filter the tool applies it to each page itself, so a page may hold fewer questions, or none, and still have a `nextCursor`.
+- **`plune permits pull` and `plune permits report`:** what a person allowed an agent to do, carried to Cairn and back. `pull` writes the permits that apply now to `plune/permits.json` (or `--out`), an empty list when there are none, in the shape Cairn checks. `report` sends the uses of Cairn's `permits-used.json`; the same file sent again counts once, and a permit that was revoked, has expired or has no uses left is named in words with exit `1`. Both take `--json`. They need a platform with permits; an older one is named as the reason.
+- The MCP tool `plune_question_ask` takes the template `consent`, which asks an owner or a manager to allow one action that changes data on a stand, and an `addressee` for any question: a label, and a member's id when it is for one person.
+- **The MCP tool `plune_improvement_propose`** suggests an improvement seen in a run for a person to decide on. A client that starts with the short list finds it with `plune_discover_tools`.
+
+### Changed
+
+- An MCP tool that calls a route the platform does not have says that the server is older than the tool, or the path is wrong, in place of `HTTP 404`.
 
 ### Security
 

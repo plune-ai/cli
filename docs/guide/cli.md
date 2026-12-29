@@ -447,6 +447,43 @@ Secrets in the text of a question are hidden the way they are in a test's code, 
 
 ---
 
+## `plune permits pull · report`
+
+A permit is a person's word that an agent may do one action that changes data: one host, the exact requests, a number
+of uses and a time. An agent asks for it over MCP (`plune_question_ask`, template `consent`), and an owner or a manager
+allows it in Plune. [Cairn](https://github.com/plune-ai/cairn) does not talk to Plune, so the CLI carries the permits to
+it as a file and the uses back. Cairn needs a version that reads `plune/permits.json`.
+
+```bash
+plune permits pull                                     # what is allowed now → plune/permits.json
+cairn explore --url https://shop.example.com --session shop   # Cairn lets out only the requests a permit names
+plune permits report runs/<id>/permits-used.json       # what was used → Plune
+```
+
+**Do not commit `plune/permits.json`.** The permits in it expire, and a person can revoke one at any time. Cairn counts
+the uses of a permit from the file for each run, so report the last run and pull again before the next one.
+
+`pull` replaces the file, a hand-written one too. When no permit applies it writes `{ "permits": [] }`, so nothing from
+before stays allowed. When it fails the file is not changed, the command says so, and the exit code is not `0`.
+
+`report` sends each use on its own and prints how many are on record. The same file can be sent again, whole or with
+uses added since, and from a copy: each use counts once. A use Plune refuses does not stop the others.
+
+| Flag | Meaning |
+| --- | --- |
+| `--out <file>` | `pull` only: the file to write. Default: `plune/permits.json` of the current folder. |
+| `--json` | One JSON document on stdout. `pull`: `{ "file", "permits": [...] }`. `report`: `{ "file", "uses": [{ "permit", "at", "method", "url", "outcome", "usesLeft" }] }`; `outcome` is `recorded`, `revoked`, `expired`, `used` (no uses left), `not-found`, `refused` or `unreadable` (Cairn could not read its own record of the use). |
+
+### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | `pull`: the file is written, empty list or not. `report`: every use is on record, or there was none. |
+| `1` | `report`: a use is not on record; the line says why. Both: the platform refused, could not be reached, or is too old to have permits. |
+| `2` | Yours to fix: not logged in, a mistyped flag, a file that is not Cairn's `permits-used.json`, a folder that cannot be written. |
+
+---
+
 ## `plune report`
 
 Re-renders the **most recent run** (from `.plune/last-run.json`) without re-running the evals — handy
