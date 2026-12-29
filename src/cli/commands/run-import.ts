@@ -19,6 +19,7 @@ import { loadToken } from '../credentials.js';
 import { gateExit } from '../gate.js';
 import { ciCommit, readEnv, IMPORT_TIMEOUT } from '../../reporter-core/env.js';
 import type { FrozenSummary, PendingResult, UnofferedWhy } from '../../reporter-core/types.js';
+import { healsOf, readReceipt } from './cairn-receipt.js';
 import { askFailureQuestions, failureQuestions, readRepairReport, repairMeta, type AskOutcome } from './cairn-repair.js';
 
 export interface ImportOptions extends RunCommandDeps {
@@ -43,6 +44,8 @@ export interface ImportOptions extends RunCommandDeps {
   terminateWaitMs?: number;
   /** `--repair`: Cairn's `repair.json` of this suite: its budget goes to `meta.repair`, its causes become questions. */
   repair?: string;
+  /** `--receipt`: Cairn's `receipt.json` or `report.json`: its counts go to `meta.receipt`, a report's model cost to `meta.usage`. */
+  receipt?: string;
 }
 
 /** The import ran out of time. Exit 1 like any platform that did not answer. */
@@ -160,6 +163,10 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
   const { format, results, missing, notes, ciUrl, ci, usage, failuresOnly } = readImportReport(options.file, options.format, options.minScores);
   // Read before anything is sent: a file that is not Cairn's repair report refuses the import, rather than asking wrong questions.
   const repair = options.repair === undefined ? undefined : readRepairReport(options.repair);
+  const receipt = options.receipt === undefined ? undefined : readReceipt(options.receipt);
+  const heals = repair === undefined || receipt === undefined ? undefined : healsOf(repair, receipt.statuses);
+  // What the report itself says of its cost stands.
+  const spent = usage ?? receipt?.usage;
   if (results.length === 0) {
     // A failures-only report of a green run is empty, and that is its answer, not a broken file.
     if (failuresOnly === true) {
@@ -213,7 +220,9 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
       // The commit and branch likewise, where the report names a commit; a report that names none —
       // JUnit's never does — takes this job's own, which is where the tests ran when import follows
       // them in one job.
-      meta: { runner: format, ...(ciUrl !== undefined ? { ciUrl } : {}), ...ciCommit(ci), ...(repair !== undefined ? { repair: repairMeta(repair) } : {}), ...(usage !== undefined ? { usage } : {}) },
+      meta: { runner: format, ...(ciUrl !== undefined ? { ciUrl } : {}), ...ciCommit(ci), ...(repair !== undefined ? { repair: repairMeta(repair) } : {}), ...(spent !== undefined ? { usage: spent } : {}),
+        ...(receipt !== undefined ? { receipt: { ...receipt.meta, ...(heals !== undefined ? { heals } : {}) } } : {}),
+      },
       log: write,
     },
     // The file is the complete list of what ran, so the platform can resolve every test in one
