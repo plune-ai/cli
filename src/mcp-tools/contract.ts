@@ -60,6 +60,8 @@ const listPage = {
 };
 
 const missionId = id('The mission id');
+/** Checked here and not in the schema a client reads: the pattern of `z.iso.datetime` is 300 characters in every tool list. */
+const isoTime = z.string().refine((v) => z.iso.datetime({ offset: true }).safeParse(v).success, 'an ISO time with a zone, e.g. 2026-01-10T10:00:00Z');
 const projectId = z.string().min(1).optional().describe('The project; the one the server was started with when left out');
 
 export const PLUNE_TOOLS = [
@@ -288,7 +290,7 @@ export const PLUNE_TOOLS = [
     title: 'Read questions and answers',
     description:
       'Check the questions asked to people and the answers they gave — all of them or one mission\'s, waiting or answered — so the work continues from what a person actually said.',
-    input: z.strictObject({ missionId: z.string().min(1).optional(), state: z.enum(REVIEW_STATES).optional(), ...listPage }),
+    input: z.strictObject({ missionId: z.string().min(1).optional(), state: z.enum(REVIEW_STATES).optional(), answeredSince: isoTime.optional().describe('Only questions answered or rejected after this ISO time'), ...listPage }),
     output: z.object({ questions: z.array(entity), nextCursor: z.string().nullable() }),
     write: false,
     visibility: 'core',

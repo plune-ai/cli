@@ -183,6 +183,29 @@ describe('mission tools', () => {
     expect((listed['questions'] as { id: string }[]).map((x) => x.id)).toEqual(['q1']);
   });
 
+  it('reads the answers after a moment, also from a platform that does not know the filter', async () => {
+    const q = (id: string, state: string, updatedAt: string) => ({ id, kind: 'question', state, updatedAt, question: { template: 'plain', text: 'Why?' } });
+    const { exec, seen } = executor(() => ({
+      status: 200,
+      body: {
+        items: [
+          q('answered', 'approved', '2026-01-10T10:00:01.000Z'),
+          q('rejected', 'rejected', '2026-01-10T11:00:00.000Z'),
+          q('at-that-moment', 'approved', '2026-01-10T10:00:00.000Z'),
+          q('waiting', 'pending', '2026-01-10T11:00:00.000Z'),
+        ],
+        nextCursor: 'more',
+      },
+    }));
+    const listed = await ok(exec, 'plune_question_list', { answeredSince: '2026-01-10T12:00:00+02:00' });
+    expect(seen[0]?.url.searchParams.get('answeredSince')).toBe('2026-01-10T12:00:00+02:00');
+    expect((listed['questions'] as { id: string }[]).map((x) => x.id)).toEqual(['answered', 'rejected']);
+    expect(listed['nextCursor']).toBe('more');
+    expect(await exec.execute('plune_question_list', { answeredSince: 'yesterday' })).toMatchObject({ ok: false, error: { code: 'invalid_input' } });
+    await ok(exec, 'plune_question_list', {});
+    expect(seen[1]?.url.searchParams.has('answeredSince')).toBe(false);
+  });
+
   it('proposes a strategy and requests a report', async () => {
     const { exec, seen } = executor(() => ({ status: 201, body: { id: 'r1', kind: 'strategy', state: 'pending' } }));
     const item = (text: string) => ({ text, assumption: true as const });

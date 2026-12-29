@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Added
+
+- The MCP tool `plune_question_list` takes `answeredSince`, an ISO time: only questions answered or rejected after it. With a platform that does not know the filter the tool applies it to each page itself, so a page may hold fewer questions, or none, and still have a `nextCursor`.
+
 ## [0.55.1] - 2026-12-26
 
 ### Fixed

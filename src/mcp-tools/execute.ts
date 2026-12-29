@@ -487,13 +487,18 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
       const query = withoutUndefined({
         kind: 'question',
         state: i['state'] as string | undefined,
+        answeredSince: i['answeredSince'] as string | undefined,
         limit: i['limit'] === undefined ? undefined : String(i['limit']),
         cursor: i['cursor'] as string | undefined,
       }) as Record<string, string>;
       const body = asRecord((await call({ method: 'GET', path: '/v1/review-items', query })).body);
       const missionId = i['missionId'];
+      const since = i['answeredSince'] === undefined ? undefined : Date.parse(str(i['answeredSince']));
+      // A platform older than the filter ignores the field and answers with every question, so the filter is applied here too.
+      const settledSince = (item: Record<string, unknown>): boolean =>
+        since === undefined || ((item['state'] === 'approved' || item['state'] === 'rejected') && Date.parse(str(item['updatedAt'])) > since);
       const questions = asArray(body['items']).filter(
-        (item) => missionId === undefined || asRecord(asRecord(item)['question'])['missionId'] === missionId,
+        (item) => (missionId === undefined || asRecord(asRecord(item)['question'])['missionId'] === missionId) && settledSince(asRecord(item)),
       );
       return { questions, nextCursor: cursorOf(body['nextCursor']) };
     },
