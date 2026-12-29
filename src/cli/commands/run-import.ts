@@ -90,7 +90,7 @@ export interface ImportResult {
   /** The exit code `--fail-on-failures` asks for; absent without the flag. */
   gate?: number;
   /** What `--repair` put in the review queue; absent without the flag. */
-  repair?: AskOutcome & { notAsked: string[] };
+  repair?: AskOutcome;
 }
 
 /**
@@ -279,9 +279,9 @@ export async function handleRunImport(options: ImportOptions): Promise<ImportRes
     offering: options.create === true,
   };
   if (repair !== undefined && session.runId !== null) {
-    const { questions, notAsked } = failureQuestions(repair, results, session.resultIds);
+    const { questions, notAsked } = failureQuestions(repair, results, session.resultIds, [token]);
     const asked = await askFailureQuestions(questions, { apiUrl, token, runId: session.runId, ...(options.fetchImpl !== undefined ? { fetchImpl: options.fetchImpl } : {}) });
-    result.repair = { ...asked, notAsked };
+    result.repair = { ...asked, notAsked: [...notAsked, ...asked.notAsked] };
   }
   for (const line of describe(result, apiUrl)) write(line);
   // A closed run takes nothing more, and "plune run report" would be refused the same way: a green step here

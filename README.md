@@ -654,11 +654,18 @@ plune run import playwright-report.json --repair runs/<id>/repair.json
 ```
 
 - Each red test with a known cause gets one **failure question** on its failed result, in the review queue:
-  the category is Cairn's cause (`app-bug`, `selector`, `timing`, `data`, `environment`, `dependency`), the text
-  is Cairn's diagnosis (500 characters at most). The answers it offers: **accept the fix** with the test's code
-  as the rename makes it (when Cairn proposed one and the spec file is on this machine), **quarantine** always,
-  and **file a bug** when the cause is the app. A test with the cause `unknown`, or with no failed result in the
-  report, is named in the summary and not asked about.
+  the category is Cairn's cause (`app-bug`, `selector`, `timing`, `data`, `environment`, `dependency`, and from
+  Cairn 0.19.0 `expectation`, `guard-blocked`, `incomplete`), the text is Cairn's diagnosis (500 characters at
+  most). The answers it offers: **accept the fix** with the test's code as the rename makes it (when Cairn proposed
+  one and the spec file is on this machine), **quarantine** always, and **file a bug** when the cause is the app.
+- A red test whose cause Cairn could not name (`unknown`) gets a question too, when the report has `evidence`
+  (Cairn 0.19.0): the text is the last step that passed, the step that failed, the first line of the error and what
+  the repair did, and the answers are **quarantine** and **file a bug**. One import asks at most five of these.
+- Not asked about, and named in the summary with the reason: an `unknown` cause without `evidence` or over the five,
+  a test with no failed result in the report, and a cause that the platform does not know yet (it is older
+  than the cause). None of these fails the import.
+- Tokens and keys in a question's text and in a bug's title are hidden the way they are in a test's code, before the
+  text is cut.
 - When Cairn found the suite down (at least half of it red, `suiteFailure`), the run gets **one** question, on the
   first red test's result, with the suite's cause and reason and **file a bug** as its one answer.
 - The run's `meta.repair` holds the budget: `{ "used": 1, "max": 1, "quarantined": 2 }` (`quarantined` only when

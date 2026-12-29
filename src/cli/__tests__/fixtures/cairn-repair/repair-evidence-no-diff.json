@@ -1,0 +1,73 @@
+{
+  "range": "HEAD~1",
+  "noDiff": "git diff HEAD~1..HEAD in /work/app: warning: Not a git repository. Use --no-index to compare two paths outside a working tree",
+  "verdicts": [],
+  "diffFile": "runs/<id>/repair.diff",
+  "applied": false,
+  "unmarked": [],
+  "notKept": [],
+  "renames": [],
+  "replayed": false,
+  "causes": [
+    {
+      "test": "places an order",
+      "by": "signal",
+      "cause": "guard-blocked",
+      "signal": "write guard",
+      "evidence": {
+        "lastPassedStep": "open the cart",
+        "failedStep": "pay",
+        "error": "Error: The write guard blocked POST http://localhost:4173/api/orders: validation sends no writes unless the run allows them (--allow-mutations).",
+        "tried": [
+          "not diagnosed: git diff HEAD~1..HEAD in /work/app: warning: Not a git repository. Use --no-index to compare two paths outside a working tree"
+        ]
+      }
+    },
+    {
+      "test": "shows the total",
+      "cause": "unknown",
+      "by": "none",
+      "evidence": {
+        "lastPassedStep": "open the cart",
+        "failedStep": "read the total › format the sum",
+        "error": "Error: expect(received).toBe(expected) // Object.is equality",
+        "tried": [
+          "not diagnosed: git diff HEAD~1..HEAD in /work/app: warning: Not a git repository. Use --no-index to compare two paths outside a working tree"
+        ]
+      }
+    },
+    {
+      "test": "applies a coupon",
+      "cause": "incomplete",
+      "by": "signal",
+      "signal": "stopped before its last step",
+      "evidence": {
+        "lastPassedStep": "open the cart",
+        "failedStep": "enter the coupon",
+        "error": "Error: coupon service gave no answer",
+        "tried": [
+          "not diagnosed: git diff HEAD~1..HEAD in /work/app: warning: Not a git repository. Use --no-index to compare two paths outside a working tree"
+        ]
+      }
+    },
+    {
+      "test": "waits for the courier",
+      "by": "signal",
+      "cause": "timing",
+      "signal": "timeout",
+      "evidence": {
+        "lastPassedStep": "open the order",
+        "failedStep": "wait for the courier",
+        "error": "Test timeout of 700ms exceeded.",
+        "tried": [
+          "not diagnosed: git diff HEAD~1..HEAD in /work/app: warning: Not a git repository. Use --no-index to compare two paths outside a working tree"
+        ]
+      }
+    }
+  ],
+  "quarantined": [],
+  "budget": {
+    "used": 0,
+    "max": 0
+  }
+}
