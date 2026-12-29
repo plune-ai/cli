@@ -20,7 +20,7 @@ mission with your own agent and the Plune MCP tools. The agent:
    (`plune_endpoint_propose`). It runs no command of another package without asking you first. Then it asks
    at most 5 more questions, only what the interview and the docs left open, through `plune_question_ask`
    when Plune is connected, otherwise in the chat; on a second mission it does not ask again what was
-   answered. On a mission whose [survey checklist](#the-survey-checklist) is on, it fills the checklist
+   answered. On a mission whose [interview checklist](#the-interview-checklist) is on, it fills the checklist
    instead and stops for you;
 2. **Design.** Writes a test strategy as a Markdown file in your repository
    (`docs/testing/test-strategy.md` by default), and proposes it to the mission with
@@ -71,9 +71,9 @@ as files in your repository only if you ask for it. The steps are in
 A local model works only as your own agent: run the skill in an agent that uses that model. The skill
 does not call Plune's AI.
 
-## The survey checklist
+## The interview checklist
 
-A mission can have a survey checklist: what must be known about the product before its testing is planned,
+A mission can have an interview checklist: what must be known about the product before its testing is planned,
 in six sections (`ui`, `api`, `data-and-roles`, `infrastructure`, `integrations` and `unseen`, for what
 cannot be seen from outside). It is off until a person turns it on in Plune. When it is on, the agent
 

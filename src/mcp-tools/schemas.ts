@@ -146,7 +146,7 @@ export const questionInput = z.strictObject({
   dry_run: dryRun,
 });
 
-// --- The survey checklist ---------------------------------------------------------------
+// --- The interview checklist ---------------------------------------------------------------
 
 export const CHECKLIST_SECTIONS = ['ui', 'api', 'data-and-roles', 'infrastructure', 'integrations', 'unseen'] as const;
 export const CHECKLIST_ROWS_MAX = 20;

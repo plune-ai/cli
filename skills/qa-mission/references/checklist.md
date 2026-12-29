@@ -1,6 +1,6 @@
-# The survey checklist of a mission
+# The interview checklist of a mission
 
-A survey checklist holds what must be known about the product before its testing is planned: rows by
+An interview checklist holds what must be known about the product before its testing is planned: rows by
 section, each one a question. You fill it; a person edits the rows, drops some, adds their own and
 sends them. Only then does each open row become a question to people. You cannot send, edit or drop a
 row, and you do not look for a way around that.

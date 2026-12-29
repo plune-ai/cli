@@ -339,7 +339,7 @@ describe('mission tools', () => {
   ];
   const NO_ROUTE = { status: 404, body: '404 Not Found' };
 
-  it('reads the survey checklist of a mission by the id of the mission, and proposes rows for it', async () => {
+  it('reads the interview checklist of a mission by the id of the mission, and proposes rows for it', async () => {
     const checklist = { missionId: 'm1', enabled: true, maxRows: 20, sections: [], rows: [{ id: 'row1', state: 'unknown' }] };
     const made = { rows: [{ id: 'row2', state: 'unknown' }], skipped: [{ index: 1, reason: 'dropped' }] };
     const { exec, seen } = executor((r) => (r.method === 'GET' ? { status: 200, body: checklist } : { status: 201, body: made }));
@@ -369,7 +369,7 @@ describe('mission tools', () => {
   });
 
   it.each([
-    [409, { error: 'the mission has no survey checklist: a person turns it on first', code: 'checklist_off' }, 'plune_question_ask'],
+    [409, { error: 'the mission has no interview checklist: a person turns it on first', code: 'checklist_off' }, 'plune_question_ask'],
     [409, { error: 'a checklist holds at most 20 rows, and there is room for 2: nothing was added', code: 'checklist_full', room: 2 }, 'the rows that matter most'],
     [409, { error: 'another row of this checklist asks the same', code: 'row_repeated' }, 'Do not propose it again'],
     [409, { error: 'the mission is done: reopen it (state active) before changing its checklist', code: 'mission_done' }, 'Ask the person'],

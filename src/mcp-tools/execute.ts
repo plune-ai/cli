@@ -191,7 +191,7 @@ function errorOf(err: unknown, tokenRejectedHint?: string): ToolError {
   throw err;
 }
 
-/** What to do about a refusal of the survey checklist, by the platform's code. */
+/** What to do about a refusal of the interview checklist, by the platform's code. */
 const CHECKLIST_NEXT: Readonly<Record<string, string>> = {
   checklist_off: 'Only a person turns it on, in Plune; until then ask what is open with plune_question_ask.',
   checklist_full: 'Send again only the rows that matter most, as many as there is room for, and name the rest to the person, who can drop rows.',
