@@ -125,7 +125,7 @@ export const PLUNE_TOOLS = [
     name: 'plune_review_list',
     title: 'Read the review queue',
     description:
-      'See what waits for a decision in the review queue — proposed cases, discovered tests, endpoints, strategies, reports — narrowed by state, kind and mission, newest first, one page at a time. The mission filter needs a platform that supports it; an older one returns the whole queue.' + measuredCost('plune_review_list'),
+      'See what waits for a decision in the review queue — proposed cases, discovered tests, endpoints, strategies, reports, improvements — narrowed by state, kind and mission, newest first, one page at a time. The mission filter needs a platform that supports it; an older one returns the whole queue.' + measuredCost('plune_review_list'),
     input: z.strictObject({
       state: z.enum(REVIEW_STATES).optional(),
       kinds: z.array(z.enum(REVIEW_KINDS)).min(1).optional().describe('Questions are read with the question tool'),
@@ -276,11 +276,12 @@ export const PLUNE_TOOLS = [
     name: 'plune_question_ask',
     title: 'Ask a person',
     description:
-      'Ask a person what you do not know instead of guessing. When the request leaves the target or scope unclear (which product, which cases), call this first, before any write, rather than only asking in your reply: it needs no mission, waits in the review queue, and its answer is read with plune_question_list. A plain question takes up to three options; an access question asks for an API description, the code, staging or a HAR file. A consent question asks an owner or a manager to allow one action that changes data on a stand, such as a test payment: ask it before the action, never after.',
+      'Ask a person what you do not know instead of guessing. When the request leaves the target or scope unclear (which product, which cases), call this first, before any write, rather than only asking in your reply: it needs no mission, waits in the review queue, and its answer is read with plune_question_list. A plain question takes up to three options; an access question asks for an API description, the code, staging or a HAR file. A consent question asks an owner or a manager to allow one action that changes data on a stand, such as a test payment: ask it before the action, never after. A requirement question proposes a new requirement or new words for one: this tool changes no requirement, a person decides, and Plune makes the change only when they accept.',
     input: questionInput.superRefine((b, ctx) => {
+      const templates = Object.keys(QUESTION_FIELDS) as (keyof typeof QUESTION_FIELDS)[];
       const fieldsOf = (t: keyof typeof QUESTION_FIELDS) => [...QUESTION_FIELDS[t].needs, ...QUESTION_FIELDS[t].takes];
       const mine = new Set(fieldsOf(b.template));
-      for (const field of new Set([...fieldsOf('plain'), ...fieldsOf('access'), ...fieldsOf('consent')]))
+      for (const field of new Set(templates.flatMap(fieldsOf)))
         if (!mine.has(field) && b[field] !== undefined) ctx.addIssue({ code: 'custom', path: [field], message: `not a field of the ${b.template} template` });
       for (const field of QUESTION_FIELDS[b.template].needs)
         if (b[field] === undefined) ctx.addIssue({ code: 'custom', path: [field], message: `the ${b.template} template needs it` });
@@ -294,7 +295,7 @@ export const PLUNE_TOOLS = [
     name: 'plune_question_list',
     title: 'Read questions and answers',
     description:
-      'Check the questions asked to people and the answers they gave — all of them or one mission\'s, waiting or answered — so the work continues from what a person actually said.',
+      'Check the questions asked to people and the answers they gave — all of them or one mission\'s, waiting or answered — so the work continues from what a person actually said. An answered question is approved even when the answer is no: read answer.decision, and answer.outcome for the requirement it changed. A page leaves out the words: when it shows textGiven or editedGiven, read the entry with plune_get.',
     input: z.strictObject({ missionId: z.string().min(1).optional(), state: z.enum(REVIEW_STATES).optional(), answeredSince: isoTime.optional().describe('Only questions answered or rejected after this ISO time'), ...listPage }),
     output: z.object({ questions: z.array(entity), nextCursor: z.string().nullable() }),
     write: false,

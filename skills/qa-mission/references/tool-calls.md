@@ -81,6 +81,27 @@ template `consent`, which takes `action`, `host`, `requests` (each one exact, `P
 `effect` in place of `text`. Name the test data in words, never a secret or a card number. Do the action
 only after an owner or a manager has allowed it.
 
+When what you see and a requirement disagree, or a rule has no requirement, propose the change with the
+template `requirement`. `proposal` is `create` (`title`, `text`, `type`), `update` (`requirementId`, an id or
+a key, and `text`, the whole new description) or `none` (the question alone):
+
+<!-- input: plune_question_ask -->
+```json
+{
+  "template": "requirement",
+  "text": "The checkout keeps a cart for 14 days, and the requirement says 7. Is 14 right?",
+  "proposal": {
+    "kind": "update",
+    "requirementId": "REQ-214",
+    "text": "A cart is kept for 14 days after the last change."
+  }
+}
+```
+
+Nothing changes until a person accepts it in Plune: until then the old requirement stands. Read
+`answer.decision` with `plune_question_list`: `accept` or `reject`. When it shows `editedGiven`, the person
+wrote their own words: read them with `plune_get`.
+
 ## The strategy
 
 `plune_strategy_propose`. Each list of items holds 1 to 25 items; risks hold 1 to 50. An item

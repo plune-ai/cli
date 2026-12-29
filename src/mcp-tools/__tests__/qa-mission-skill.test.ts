@@ -91,6 +91,7 @@ describe('the qa-mission skill', () => {
       'plune_case_propose',
       'plune_endpoint_propose',
       'plune_question_ask',
+      'plune_question_ask', // a change of a requirement
       'plune_source_add',
       'plune_strategy_propose',
     ]);

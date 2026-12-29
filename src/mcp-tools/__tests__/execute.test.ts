@@ -239,13 +239,96 @@ describe('mission tools', () => {
     expect(JSON.stringify(out)).not.toContain('older');
   });
 
+  const CHANGE = {
+    template: 'requirement',
+    text: 'The checkout keeps a cart for 14 days, and the requirement says 7. Is 14 right?',
+    proposal: { kind: 'update', requirementId: 'REQ-214', text: 'A cart is kept for 14 days after the last change.' },
+  };
+  const CREATE = { kind: 'create', title: 'An order has at most 50 items', text: 'An order over 50 items is refused.', type: 'user_story' };
+
+  it('proposes a change of a requirement as a question, in the body the platform takes, and writes nothing else', async () => {
+    const { exec, seen } = executor(() => ({ status: 201, body: { id: 'q1', state: 'pending' } }));
+    const asked = [
+      { ...CHANGE, missionId: 'm1', addressee: { label: 'product-owner' } },
+      { ...CHANGE, proposal: CREATE },
+      { ...CHANGE, proposal: { kind: 'none' } },
+      // 16 384 bytes, the most the platform takes, in two-byte letters.
+      { ...CHANGE, proposal: { ...CHANGE.proposal, text: 'є'.repeat(8_192) } },
+    ];
+    for (const input of asked) await ok(exec, 'plune_question_ask', input);
+    expect(seen.map((r) => [r.method, r.url.pathname])).toEqual(asked.map(() => ['POST', '/v1/review-items/questions']));
+    expect(seen.map((r) => r.body)).toEqual(asked);
+  });
+
   it.each([
-    [CONSENT, "validation failed — template: Invalid discriminator value. Expected 'plain' | 'access' | 'failure'"],
-    [{ template: 'plain', text: 'Why?', addressee: { label: 'tester' } }, 'validation failed — (root): Unrecognized key: "addressee"'],
-  ])('says it when the platform is older than the question (%#)', async (input, error) => {
+    ['no proposal', { proposal: undefined }, 'proposal'],
+    ['no text', { text: undefined }, 'text'],
+    ['options', { options: ['yes'] }, 'options'],
+    ['a kind outside the list', { proposal: { kind: 'delete', requirementId: 'REQ-214' } }, 'proposal.kind'],
+    ['an update of no requirement', { proposal: { kind: 'update', text: 'New words' } }, 'proposal.requirementId'],
+    ['an update with a title', { proposal: { ...CHANGE.proposal, title: 'New' } }, 'title'],
+    ['an update with blank words', { proposal: { ...CHANGE.proposal, text: ' \n' } }, 'proposal.text'],
+    ['words over 16 384 bytes', { proposal: { ...CHANGE.proposal, text: 'є'.repeat(8_193) } }, 'proposal.text'],
+    ['a new one without a type', { proposal: { ...CREATE, type: undefined } }, 'proposal.type'],
+    ['a new one with a title of 201 characters', { proposal: { ...CREATE, title: 'x'.repeat(201) } }, 'proposal.title'],
+    ['a new one with an id', { proposal: { ...CREATE, requirementId: 'REQ-1' } }, 'requirementId'],
+    ['words where nothing is proposed', { proposal: { kind: 'none', text: 'New words' } }, 'text'],
+  ])('refuses a requirement question with %s before any request, naming the field', async (_name, over, field) => {
+    const { exec, seen } = executor();
+    const out = await exec.execute('plune_question_ask', { ...CHANGE, ...over });
+    expect(out).toMatchObject({ ok: false, error: { code: 'invalid_input', message: expect.stringContaining(field) } });
+    expect(seen).toEqual([]);
+  });
+
+  it('refuses a proposal on another template', async () => {
+    const { exec, seen } = executor();
+    const out = await exec.execute('plune_question_ask', { template: 'plain', text: 'Why?', proposal: CHANGE.proposal });
+    expect(out).toMatchObject({ ok: false, error: { message: expect.stringContaining('proposal: not a field of the plain template') } });
+    expect(seen).toEqual([]);
+  });
+
+  it.each([
+    [404, { error: "requirement 'REQ-214' not found" }, 'kind create'],
+    [409, { error: 'requirement REQ-214 is archived: restore it before asking to change it', code: 'requirement_archived' }, 'Ask a person to restore it'],
+    [409, { error: 'requirement REQ-214 says this already', code: 'nothing_to_change' }, 'Do not ask again'],
+  ])('a refused change says why and what to do next (%i %j)', async (status, body, next) => {
+    const { exec } = executor(() => ({ status, body }));
+    const out = await exec.execute('plune_question_ask', CHANGE);
+    expect(out).toMatchObject({ ok: false, error: { status, message: expect.stringContaining(body.error), details: body } });
+    expect(out).toMatchObject({ ok: false, error: { message: expect.stringContaining(next) } });
+    expect(JSON.stringify(out)).not.toContain('older');
+  });
+
+  it.each([
+    [CONSENT, "validation failed — template: Invalid discriminator value. Expected 'plain' | 'access' | 'failure'", 'older than the consent question'],
+    [CHANGE, 'validation failed — template: Invalid input', 'older than the requirement question'],
+    [{ template: 'plain', text: 'Why?', addressee: { label: 'tester' } }, 'validation failed — (root): Unrecognized key: "addressee"', 'older than the addressee'],
+  ])('says it when the platform is older than the question (%#)', async (input, error, older) => {
     const { exec } = executor(() => ({ status: 400, body: { error } }));
     const out = await exec.execute('plune_question_ask', input);
-    expect(out).toMatchObject({ ok: false, error: { status: 400, message: expect.stringContaining('This Plune is older') } });
+    expect(out).toMatchObject({ ok: false, error: { status: 400, message: expect.stringContaining(`This Plune is ${older}`) } });
+  });
+
+  it('an unknown mission is not taken for an unknown requirement', async () => {
+    const { exec } = executor(() => ({ status: 404, body: { error: 'mission not found' } }));
+    const out = await exec.execute('plune_question_ask', { ...CHANGE, missionId: 'm9' });
+    expect(out).toMatchObject({ ok: false, error: { status: 404, message: expect.stringMatching(/mission not found$/) } });
+  });
+
+  it('reads what a person decided on a proposed change, and the wording of their own from the entry', async () => {
+    const answered = (id: string, answer: Record<string, unknown>) => ({ id, kind: 'question', state: 'approved', question: { template: 'requirement', text: 'Is 14 right?', proposal: { kind: 'update', requirementId: 'r1', textGiven: true } }, answer: { by: 'u1', at: '2026-01-10T10:00:00.000Z', textGiven: false, ...answer } });
+    const items = [answered('q1', { decision: 'accept', editedGiven: true, outcome: { requirementId: 'r1' } }), answered('q2', { decision: 'reject' })];
+    const whole = { ...items[0], answer: { decision: 'accept', edited: { text: 'A cart is kept for 10 days.' }, outcome: { requirementId: 'r1' } } };
+    const { exec } = executor((r) => ({ status: 200, body: r.url.pathname === '/v1/review-items/q1' ? whole : { items, nextCursor: null } }));
+    expect((await ok(exec, 'plune_question_list', { state: 'approved' }))['questions']).toEqual(items);
+    expect((await ok(exec, 'plune_review_list', {}))['items']).toEqual(items);
+    expect((await ok(exec, 'plune_get', { kind: 'review-item', id: 'q1' }))['item']).toEqual(whole);
+  });
+
+  it('narrows the queue to the proposed improvements', async () => {
+    const { exec, seen } = executor(() => ({ status: 200, body: { items: [], nextCursor: null } }));
+    await ok(exec, 'plune_review_list', { kinds: ['improvement'] });
+    expect(seen[0]?.url.searchParams.get('kind')).toBe('improvement');
   });
 
   const IMPROVEMENT = {
