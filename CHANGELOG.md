@@ -11,6 +11,8 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+## [0.56.0] - 2026-12-29
+
 ### Added
 
 - **`plune questions list` and `plune questions wait`:** the questions agents asked people, in a terminal or a CI job. `list` shows the kind, the state, the first line and the link of each; `wait` ends when a person has answered or rejected every one (exit `0`) or the `--timeout` in minutes is over (exit `2`), and any error is exit `1`. Both take `--run`, `--mission`, `--state` and `--json`, and hide secrets in the text of a question. `wait` reads the list at most once in 30 seconds. An answer is given in Plune only.
@@ -21,12 +23,13 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 - `plune run import --repair` says in the question whether the renamed test passed when Cairn ran it again.
 - `plune run import --repair` ends with the command that waits for the answers to its questions.
 - The MCP tool `plune_question_list` takes `answeredSince`, an ISO time: only questions answered or rejected after it. With a platform that does not know the filter the tool applies it to each page itself, so a page may hold fewer questions, or none, and still have a `nextCursor`.
-- **`plune permits pull` and `plune permits report`:** what a person allowed an agent to do, carried to Cairn and back. `pull` writes the permits that apply now to `plune/permits.json` (or `--out`), an empty list when there are none, in the shape Cairn checks. `report` sends the uses of Cairn's `permits-used.json`, or of the `permits-used` folder beside it when the validation was stopped before it wrote the file; the same file sent again counts once, and a permit that was revoked, has expired or has no uses left is named in words with exit `1`. Both take `--json`. They need a platform with permits; an older one is named as the reason.
+- **`plune permits pull` and `plune permits report`:** what a person allowed an agent to do, carried to Cairn and back. `pull` writes the permits that apply now to `plune/permits.json` (or `--out`) for Cairn 0.20.0 or newer, an empty list when there are none, in the shape Cairn checks. `report` sends the uses of Cairn's `permits-used.json`, or of the `permits-used` folder beside it when the validation was stopped before it wrote the file; the same file sent again counts once, and a permit that was revoked, has expired or has no uses left is named in words with exit `1`. Both take `--json`. They need a platform with permits; an older one is named as the reason.
 - The MCP tool `plune_question_ask` takes the template `consent`, which asks an owner or a manager to allow one action that changes data on a stand, and an `addressee` for any question: a label, and a member's id when it is for one person.
 - The MCP tool `plune_question_ask` takes the template `requirement`, which proposes a new requirement or new words for one: a person decides, and Plune makes the change only when they accept. `plune_review_list` can show only the proposed improvements.
 - **The MCP tool `plune_checklist_propose`** adds rows to the interview checklist of a mission, each open or with the source or the memory rule that answers it. It asks nobody: a person edits, drops and sends the rows. `plune_get` reads the checklist (`kind` `mission-checklist`). A client that starts with the short list finds the tool with `plune_discover_tools`. Needs a platform with checklists; an older one is named as the reason.
 - **The `qa-mission` skill fills the interview checklist of a mission** when a person has turned it on: sources, memory rules and earlier answers first, people last. It says how much it knows, stops until a person sends the rows, and after the answers updates the plan and names what stayed an assumption. With no checklist it asks separate questions, as before.
 - **The MCP tool `plune_improvement_propose`** suggests an improvement seen in a run for a person to decide on. A client that starts with the short list finds it with `plune_discover_tools`.
+- **`@plune-ai/mcp-server` 0.7.0 carries the MCP changes above and below:** `plune_checklist_propose`, `plune_improvement_propose`, the templates `consent` and `requirement`, `addressee`, `answeredSince`, and the words for a route the platform does not have.
 
 ### Changed
 

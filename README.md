@@ -663,7 +663,7 @@ plune run import playwright-report.json --repair runs/<id>/repair.json
 - The fix carries the hash of the code it was written against (`baseHash`), so Plune refuses it when the case's code
   has changed since. After `--apply-repair` the spec already holds the fix and the code before it is not on this
   machine, so no hash is sent.
-- When Cairn ran the renamed test again (`--apply-repair`, Cairn 0.19.0), the text ends with the result:
+- When Cairn ran the renamed test again (`--apply-repair`, Cairn 0.20.0), the text ends with the result:
   `Ran again after the rename: passed`.
 - A red test whose cause Cairn could not name (`unknown`) gets a question too, when the report has `evidence`
   (Cairn 0.19.0): the text is the last step that passed, the step that failed, the first line of the error and what
@@ -689,7 +689,7 @@ A test is found by its own title, as Cairn names it; two tests with the same tit
 not asked about. A file that is not Cairn's `repair.json` (no `causes`, no `budget`) refuses the import with exit
 1 before anything is sent. A question the platform refuses is a line in the summary and never fails the import.
 
-In CI, after the step that runs your suite with Playwright's JSON reporter (Cairn releases after 0.19.0 need Node.js 26.13 or newer):
+In CI, after the step that runs your suite with Playwright's JSON reporter (Cairn 0.20.0 and newer need Node.js 26.13):
 
 ```yaml
 - name: Repair the red tests against the diff
@@ -718,7 +718,7 @@ plune run import playwright-report.json --receipt runs/<id>/receipt.json
   stays absent. **No test name and no error is sent**, and no other key of the file.
 - With `--repair` too, `heals.proposed` is the number of tests with a proposed rename. `heals.confirmed` is how many of
   them passed when run again; it is sent only when `repair.json` and `receipt.json` both show the result of the second
-  run for every one of them (`--apply-repair`, Cairn 0.19.0), so not with a `report.json`, which has no list of tests.
+  run for every one of them (`--apply-repair`, Cairn 0.20.0), so not with a `report.json`, which has no list of tests.
 - The model cost in the file, when it has one, goes to `meta.usage` as `tokens` and `costUsd`. When Cairn does not know the price
   of a model there is no `costUsd`, and a run with no counted tokens sends no usage. The usage an
   [e2e report](#an-e2e-report-report-1) states is not replaced.
