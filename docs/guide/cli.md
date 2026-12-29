@@ -463,16 +463,27 @@ plune permits report runs/<id>/permits-used.json       # what was used → Plune
 **Do not commit `plune/permits.json`.** The permits in it expire, and a person can revoke one at any time. Cairn counts
 the uses of a permit from the file for each run, so report the last run and pull again before the next one.
 
+**A freshly pulled file needs a new run folder.** The `uses` in it are what is left after the uses you reported. In a run
+folder that took uses before (`cairn automate --run <id>` again), Cairn subtracts those once more: it refuses with
+`has no uses left` and `taken by an earlier run in this run folder`, though Plune still shows uses. Nothing is sent that
+was not allowed; start a new run.
+
 `pull` replaces the file, a hand-written one too. When no permit applies it writes `{ "permits": [] }`, so nothing from
-before stays allowed. When it fails the file is not changed, the command says so, and the exit code is not `0`.
+before stays allowed. When it fails for any reason (no token, the platform, the disk) the file is not changed, the command
+says so if there is one, and the exit code is not `0`.
 
 `report` sends each use on its own and prints how many are on record. The same file can be sent again, whole or with
 uses added since, and from a copy: each use counts once. A use Plune refuses does not stop the others.
 
+Cairn writes `permits-used.json` when a validation ends. One that was stopped leaves none, but each use it took is in the
+`permits-used` folder beside it. Run the same `report` command: with the file missing it reads that folder, and says that the
+validation did not end. If Cairn still runs, report again when it has ended. Do this before the next `pull`, or the uses that
+were not reported are given out again. When CI keeps the run folder, keep `permits-used` too.
+
 | Flag | Meaning |
 | --- | --- |
 | `--out <file>` | `pull` only: the file to write. Default: `plune/permits.json` of the current folder. |
-| `--json` | One JSON document on stdout. `pull`: `{ "file", "permits": [...] }`. `report`: `{ "file", "uses": [{ "permit", "at", "method", "url", "outcome", "usesLeft" }] }`; `outcome` is `recorded`, `revoked`, `expired`, `used` (no uses left), `not-found`, `refused` or `unreadable` (Cairn could not read its own record of the use). |
+| `--json` | One JSON document on stdout. `pull`: `{ "file", "permits": [...] }`. `report`: `{ "file", "complete", "uses": [{ "permit", "at", "method", "url", "outcome", "usesLeft" }] }`; `outcome` is `recorded`, `revoked`, `expired`, `used` (no uses left), `not-found`, `refused` or `unreadable` (the record of the use could not be read). `complete` is `false` when the validation did not end; `file` is then the folder the uses were read from. |
 
 ### Exit codes
 

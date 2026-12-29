@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -177,7 +177,21 @@ describe('plune permits pull', () => {
     vi.stubEnv('HOME', dir);
     vi.stubEnv('USERPROFILE', dir);
     expect(await run('pull', '--out', file('permits.json'))).toBe(2);
+    expect(stderr).not.toContain('was not changed'); // there is no file
+    writeFileSync(file('permits.json'), 'old');
+    expect(await run('pull', '--out', file('permits.json'))).toBe(2);
+    expect(stderr).toMatch(/Not logged in.*permits\.json was not changed: do not use it for a run/s);
+    expect(readFileSync(file('permits.json'), 'utf8')).toBe('old');
     expect(requests).toEqual([]);
+  });
+
+  it('CLI · permits pull · the file cannot be written → exit 2, that what is there was not changed, and nothing left beside it', async () => {
+    const out = file('permits.json');
+    mkdirSync(join(out, 'kept'), { recursive: true }); // a folder of that name: no user's rights let a file replace it
+    expect(await run('pull', '--out', out)).toBe('exit 2');
+    expect(stderr).toContain(`${out} was not changed: do not use it for a run`);
+    expect(readdirSync(dir)).toEqual(['permits.json']);
+    expect(stdout).toBe('');
   });
 
   it('CLI · permits pull · --help says that the file lives for a time and is not for git', () => {
@@ -207,11 +221,11 @@ describe('plune permits report', () => {
     expect(permits[0]!.uses).toBe(1);
   });
 
-  it('CLI · permits report · a file that names the run and the step of a use → sent as they are; a name the platform does not take → the key of the use itself', async () => {
+  it('CLI · permits report · a file that names the run and the step of a use → sent as they are; a run name the platform does not take → the moment of the use for the run, and its own step', async () => {
     permits = [permit('p-1', { uses: 5 })];
     const named = (runId: string, step: string) => ({ ...use('p-1'), runId, step });
     expect(await run('report', usedFile([named('2026-01-10-a', 'ab12-1'), named('2026-01-10-b', 'ab12-1'), named('my shop run', 'ab12-1')]))).toBe(0);
-    expect(requests.map((r) => [r.body!.run, r.body!.step])).toEqual([['2026-01-10-a', 'ab12-1'], ['2026-01-10-b', 'ab12-1'], [expect.stringMatching(/^cairn:/), expect.stringMatching(/^POST:/)]]);
+    expect(requests.map((r) => [r.body!.run, r.body!.step])).toEqual([['2026-01-10-a', 'ab12-1'], ['2026-01-10-b', 'ab12-1'], ['cairn:2026-01-10T10:00:00.123Z', 'ab12-1']]);
     expect(permits[0]!.uses).toBe(2);
   });
 
@@ -248,6 +262,7 @@ describe('plune permits report', () => {
     expect(await run('report', f, '--json')).toBe(1);
     expect(JSON.parse(stdout)).toEqual({
       file: f,
+      complete: true,
       uses: [
         { permit: 'p-1', at: use('p-1').at, method: 'POST', url: use('p-1').url, outcome: 'recorded', usesLeft: 1 },
         { permit: 'p-2', at: use('p-2').at, method: 'POST', url: use('p-2').url, outcome: 'revoked' },
@@ -278,6 +293,51 @@ describe('plune permits report', () => {
     writeFileSync(file('used.json'), text);
     expect(await run('report', file('used.json'))).toBe(2);
     expect(requests).toEqual([]);
+  });
+
+  describe('after a validation that was stopped: no permits-used.json, the uses in permits-used', () => {
+    const claim = (name: string, value: unknown) => {
+      mkdirSync(file('permits-used'), { recursive: true });
+      writeFileSync(join(file('permits-used'), name), typeof value === 'string' ? value : JSON.stringify(value));
+    };
+    const taken = (step: string, at?: string) => ({ ...use('p-1', at), runId: 'run-1', step });
+
+    it('CLI · permits report · the uses are read from the folder, oldest first, and it says that the validation did not end', async () => {
+      claim('x-1.json', taken('second', '2026-01-10T10:00:09.000Z'));
+      claim('x-2.json', taken('first'));
+      expect(await run('report', file('permits-used.json'))).toBe(0);
+      expect(requests.map((r) => [r.body!.run, r.body!.step])).toEqual([['run-1', 'first'], ['run-1', 'second']]);
+      expect(stdout).toContain('2 of 2 uses');
+      expect(stdout).toMatch(/did not end.*report again/s);
+      // the list the next validation writes holds the same uses
+      expect(await run('report', usedFile([taken('first'), taken('second', '2026-01-10T10:00:09.000Z')]))).toBe(0);
+      expect(stdout).not.toContain('did not end');
+      expect(permits[0]!.uses).toBe(0);
+      expect(reported.size).toBe(2);
+    });
+
+    it('CLI · permits report · a use half written, and one that is not a use → named, exit 1, the others go', async () => {
+      claim('x-1.json', '{"permit":"p-');
+      claim('x-2.json', { permit: 'p-1' });
+      claim('x-3.json', taken('a'));
+      expect(await run('report', file('permits-used.json'))).toBe(1);
+      expect(stdout).toContain('1 of 3 uses');
+      expect(requests).toHaveLength(1);
+    });
+
+    it('CLI · permits report · --json → the folder the uses came from, and complete: false', async () => {
+      claim('x-1.json', taken('a'));
+      expect(await run('report', file('permits-used.json'), '--json')).toBe(0);
+      expect(JSON.parse(stdout)).toMatchObject({ file: file('permits-used'), complete: false, uses: [{ outcome: 'recorded' }] });
+    });
+
+    it('CLI · permits report · no folder either, or a mistyped name beside it → exit 2, and what to do', async () => {
+      expect(await run('report', file('permits-used.json'))).toBe(2);
+      expect(stderr).toMatch(/stopped.*permits-used folder/s);
+      claim('x-1.json', taken('a'));
+      expect(await run('report', file('used.json'))).toBe(2);
+      expect(requests).toEqual([]);
+    });
   });
 
   it('CLI · permits report · a file that is not there, and a folder → exit 2', async () => {

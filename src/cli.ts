@@ -1624,7 +1624,7 @@ export function createProgram(): Command {
     .command('report')
     .argument('<file>', 'permits-used.json of a Cairn run (runs/<id>/permits-used.json)')
     .description('Tell Plune which permits a Cairn run used. Needs a token with the write scope; the same file sent again counts once. Exit 1 when a use is not on record: its permit was revoked, has expired or has no uses left')
-    .option('--json', 'Print { "file", "uses": [{ permit, at, method, url, outcome, usesLeft }] }')
+    .option('--json', 'Print { "file", "complete", "uses": [{ permit, at, method, url, outcome, usesLeft }] }')
     .action((file: string, options: { json?: boolean }, command: Command) =>
       permitsAction(command, async ({ handlePermitsReport }) => {
         if (!(await handlePermitsReport(file, options))) process.exitCode = 1;
