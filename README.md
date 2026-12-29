@@ -945,18 +945,25 @@ too short or too long, 429 limits, 503 / 409 when the project's AI is not set up
 their `code` as the platform sent them. Both tools work in the server's `--project` unless the call
 names a `projectId`.
 
-`plune_question_ask` takes three templates. `plain` asks in words and `access` asks for something to work
+`plune_question_ask` takes four templates. `plain` asks in words and `access` asks for something to work
 with. `consent` asks an owner or a manager to allow **one action that changes data** on a stand: the
 action, one host, the exact requests (`POST /orders`), the test data in words, what it changes, how many
 times (1 to 20, 1 by default) and for how many hours (1 to 168, 24 by default). What a person allows is a
 permit; [`plune permits`](docs/guide/cli.md#plune-permits-pull--report) takes it to Cairn. Any question may
 name an `addressee`: `tester`, `developer` or `product-owner`, and the id of a member when it is for one person.
 
+`requirement` proposes **a change of a requirement** in `proposal`: `kind: create` with a `title`, a `text` and a
+`type` (`user_story`, `feature` or `epic`), `kind: update` with the `requirementId` (its id or its key, `REQ-214`)
+and the whole new `text`, or `kind: none` for a question answered in words. The tool changes no requirement: a
+person accepts, accepts with a wording of their own, or rejects, and Plune makes the change only when they accept.
+`plune_question_list` shows the `decision` and, in `outcome.requirementId`, the requirement made or changed; the
+person's own wording is `answer.edited` of the entry, read with `plune_get`.
+
 `plune_improvement_propose` suggests a better product where nothing is broken: what is seen now, what to do
 instead, the evidence, the place and the run it was seen in. It waits in the review queue for a person, and
 the platform takes at most five new ones from tokens for one run.
 
-Both need a platform that knows them; an older one is named as the reason of the refusal.
+All of these need a platform that knows them; an older one is named as the reason of the refusal.
 
 Claude Code:
 

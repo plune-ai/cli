@@ -189,6 +189,18 @@ function errorOf(err: unknown, tokenRejectedHint?: string): ToolError {
   throw err;
 }
 
+/** What to do about a question the platform refused, where its own words do not say it. */
+function afterRefusedQuestion(err: PluneApiError, template: string): string | undefined {
+  // A platform from before a template or `addressee` refuses it as it refuses a typo.
+  if (err.status === 400 && /template: Invalid/.test(err.message)) return `This Plune is older than the ${template} question: ask a plain question instead.`;
+  if (err.status === 400 && /Unrecognized key.*addressee/.test(err.message)) return 'This Plune is older than the addressee: ask without it.';
+  // Not a mission that is not there, which is a 404 too.
+  if (err.status === 404 && err.message.startsWith("requirement '")) return 'Check the id or the key; for a requirement the project does not have, propose it with kind create.';
+  if (err.code === 'requirement_archived') return 'Ask a person to restore it, or propose a new one with kind create.';
+  if (err.code === 'nothing_to_change') return 'Do not ask again: the requirement has this text, so work from it.';
+  return undefined;
+}
+
 const zodMessage = (error: z.ZodError) =>
   error.issues.map((i) => `${i.path.join('.') || '(input)'}: ${i.message}`).join('; ');
 
@@ -486,10 +498,10 @@ export function createPluneToolExecutor(opts: PluneToolExecutorOptions): PluneTo
       try {
         return await write({ method: 'POST', path: '/v1/review-items/questions', body: withoutUndefined(body) }, dry_run as boolean | undefined);
       } catch (err) {
-        // A platform from before `consent` and `addressee` refuses them as it refuses a typo.
-        if (!(err instanceof PluneApiError) || err.status !== 400 || !/template: Invalid|Unrecognized key.*addressee/.test(err.message)) throw err;
+        const next = err instanceof PluneApiError ? afterRefusedQuestion(err, str(body['template'])) : undefined;
+        if (next === undefined) throw err;
         const { message, ...rest } = errorOf(err);
-        return { ok: false, error: { ...rest, message: `${message}. This Plune is older than the consent question and the addressee: ask a plain question without them.` } };
+        return { ok: false, error: { ...rest, message: `${message}. ${next}` } };
       }
     },
 

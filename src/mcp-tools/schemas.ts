@@ -84,19 +84,32 @@ export const ACCESS_KINDS = ['openapi', 'repo', 'staging', 'har'] as const;
 const questionText = z.string().trim().min(1).max(2_000);
 export const ADDRESSEE_LABELS = ['tester', 'developer', 'product-owner'] as const;
 const consentWords = z.string().trim().min(1).max(500);
+export const REQUIREMENT_TYPES = ['user_story', 'feature', 'epic'] as const;
+const REQUIREMENT_TEXT_MAX_BYTES = 16_384;
+const requirementText = z
+  .string()
+  .refine((t) => t.trim() !== '', { message: 'the text says something' })
+  .refine((t) => Buffer.byteLength(t) <= REQUIREMENT_TEXT_MAX_BYTES, { message: `must be at most ${REQUIREMENT_TEXT_MAX_BYTES} bytes` })
+  .describe('The whole description it gets, not a part of it');
+const requirementProposal = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('create'), title: z.string().trim().min(1).max(200), text: requirementText, type: z.enum(REQUIREMENT_TYPES) }),
+  z.strictObject({ kind: z.literal('update'), requirementId: z.string().min(1).describe('Its id or key, e.g. REQ-214'), text: requirementText }),
+  z.strictObject({ kind: z.literal('none') }),
+]);
 
 /** The fields of one template: what it cannot be asked without, and what it may add. A field of another template is refused by name. */
 export const QUESTION_FIELDS = {
   plain: { needs: ['text'], takes: ['options'] },
   access: { needs: ['text', 'access'], takes: [] },
   consent: { needs: ['action', 'host', 'requests', 'data', 'effect'], takes: ['uses', 'expiresInHours'] },
+  requirement: { needs: ['text', 'proposal'], takes: [] },
 } as const;
 
 export const questionInput = z.strictObject({
   template: z
-    .enum(['plain', 'access', 'consent'])
-    .describe('plain: a question with up to three options; access: ask for an API description, the code, a staging host or a HAR file; consent: ask to allow one action that changes data on a stand'),
-  text: questionText.optional().describe('plain and access: the question'),
+    .enum(['plain', 'access', 'consent', 'requirement'])
+    .describe('plain: a question with up to three options; access: ask for an API description, the code, a staging host or a HAR file; consent: ask to allow one action that changes data on a stand; requirement: propose a change of a requirement'),
+  text: questionText.optional().describe('The question; not for consent'),
   missionId: z.string().min(1).optional(),
   addressee: z
     .strictObject({ label: z.enum(ADDRESSEE_LABELS), userId: z.string().min(1).optional().describe('A member of the project; left out, the one its settings name for the label') })
@@ -129,6 +142,7 @@ export const questionInput = z.strictObject({
   effect: consentWords.optional().describe('consent: what changes on the server'),
   uses: z.number().int().min(1).max(20).optional().describe('consent: how many times; 1 when left out'),
   expiresInHours: z.number().int().min(1).max(168).optional().describe('consent: for how long from the answer; 24 when left out'),
+  proposal: requirementProposal.optional().describe('requirement: a new one, new words for one there is, or none, answered in words'),
   dry_run: dryRun,
 });
 
@@ -325,7 +339,7 @@ export const proposedEndpoint = z.strictObject({
 
 export const REVIEW_STATES = ['pending', 'changes_requested', 'approved', 'rejected'] as const;
 /** Every kind of the queue except `question`, which has a tool of its own. */
-export const REVIEW_KINDS = ['result', 'proposal', 'discovered', 'endpoint', 'strategy', 'report', 'memory_rule'] as const;
+export const REVIEW_KINDS = ['result', 'proposal', 'discovered', 'endpoint', 'strategy', 'report', 'memory_rule', 'improvement'] as const;
 export const REJECTION_CATEGORIES = ['duplicate', 'incorrect', 'out-of-scope', 'low-value', 'not-testable', 'other'] as const;
 
 // --- Outputs --------------------------------------------------------------------------------------
