@@ -174,7 +174,7 @@ function readUses(file: string): { uses: Use[]; from: string; complete: boolean 
     const uses = isList ? usesTaken(from) : undefined;
     if (uses !== undefined) return { uses, from, complete: false };
     throw new PermitsFileError(
-      `Could not read ${file} (${code}). Give the ${USED_FILE} of a Cairn run.${isList ? ` A validation that was stopped leaves no such file: its uses are in the ${USES_DIR} folder of the run, so keep that folder beside the path you give.` : ''}`,
+      `Could not read ${file} (${code}). Give the ${USED_FILE} of a Cairn run.${isList ? ` A run with no permit for its address writes no such file, and there is nothing to report. A validation that was stopped leaves none either: its uses are in the ${USES_DIR} folder of the run, so keep that folder beside the path you give.` : ''}`,
     );
   }
   let body: unknown;

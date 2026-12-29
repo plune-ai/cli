@@ -36,7 +36,7 @@ export interface CairnReceipt {
 const objectOf = (v: unknown): Record<string, unknown> => (typeof v === 'object' && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 
 /**
- * The model cost of a `report.json`. `totalCostUsd` is null when a model has no known price: then there is no `costUsd`,
+ * The model cost in a `report.json`, or in a `receipt.json` of a Cairn newer than 0.19.0. `totalCostUsd` is null when a model has no known price: then there is no `costUsd`,
  * never 0. No tokens means no model call, or a provider that did not count them: nothing is known, and nothing is sent.
  */
 function usageOf(cost: Record<string, unknown>): E2eUsage | undefined {
