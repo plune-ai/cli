@@ -82,7 +82,8 @@ beforeEach(async () => {
     requests.push({ method: init?.method ?? 'GET', url });
     if (broken !== undefined) return broken();
     if (/^\/v1\/(runs|missions)\//.test(url.pathname)) {
-      return url.pathname.endsWith('-empty') ? json({ id: 'there' }) : json({ error: 'not found' }, 404);
+      // As the platform does: an imported run has no body of its own, so `/v1/runs/:id` is a 404; `/summary` answers for every run.
+      return /^\/v1\/(runs\/[^/]*-empty\/summary|missions\/[^/]*-empty)$/.test(url.pathname) ? json({ id: 'there' }) : json({ error: 'not found' }, 404);
     }
     const q = url.searchParams;
     if (q.get('cursor') === null) looks.push((Date.now() - START) / 1000);
@@ -194,7 +195,7 @@ describe('plune questions wait', () => {
     expect(stdout).toBe('Nothing is waiting: 2 answered, 0 rejected.\n');
   });
 
-  it('CLI · questions wait · a run that is there and asked nothing → 0 at once, and it is said', async () => {
+  it('CLI · questions wait · an imported run that is there and asked nothing → 0 at once, and it is said', async () => {
     expect(await run('wait', '--run', 'r-empty')).toEqual({ code: 0, seconds: 0 });
     expect(stdout).toBe('No questions match: there is nothing to wait for.\n');
   });

@@ -11,6 +11,10 @@ tag (see 0.2.2), so the tag is the authority for what shipped, not the committed
 
 ## [Unreleased]
 
+### Fixed
+
+- `plune questions wait --run <id>` ends with exit `0` for an imported run that has no questions. It said the run was not found and ended with exit `1`, so a CI job with nothing to ask about failed.
+
 ## [0.56.0] - 2026-12-29
 
 ### Added

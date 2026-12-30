@@ -80,11 +80,14 @@ async function readQuestions({ client, apiUrl, token }: ReturnType<typeof connec
   }
 }
 
-/** Nothing asked, or a mistyped id? The list is empty for both, so the run and the mission are looked up. */
+/**
+ * Nothing asked, or a mistyped id? The list is empty for both, so the run and the mission are looked up.
+ * A run by its `/summary`: `/v1/runs/:id` is the body of a `plune sync` run and a 404 for an imported one.
+ */
 async function checkSelection({ client, apiUrl }: ReturnType<typeof connect>, { run, mission }: QuestionsFilter): Promise<void> {
-  for (const [what, path, id] of [['run', 'runs', run], ['mission', 'missions', mission]] as const) {
+  for (const [what, path, id] of [['run', '/v1/runs/:id/summary', run], ['mission', '/v1/missions/:id', mission]] as const) {
     if (id === undefined) continue;
-    const out = await client.get<unknown>(`/v1/${path}/${encodeURIComponent(id)}`);
+    const out = await client.get<unknown>(path.replace(':id', () => encodeURIComponent(id)));
     if (!out.ok) throw refused(`Could not find ${what} ${safeLine(id)}`, out, apiUrl);
   }
 }
