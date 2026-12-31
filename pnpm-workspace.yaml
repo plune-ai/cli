@@ -48,3 +48,18 @@ overrides:
   # serialize-javascript below 7.0.3 (high), via @wdio/mocha-framework > mocha 10, which asks for ^6. 7.0.0's only
   # breaking change is Node 20 or later. mocha 12, which packages/mocha already tests with, asks for ^7.
   'serialize-javascript@<7.0.3': ^7.1.4
+  # GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf (domutils below 4.1.0), GHSA-wp8c-jm64-5g84 (parse5 below 8.1.1), all high,
+  # and css-what below 8.1.0. All come only through cheerio, dev-only, from the WebdriverIO adapter's test tooling.
+  # cheerio 1.2.0, the newest, needs the old majors: under domutils 4 its first selector throws "adapter.isTag is not a
+  # function". So cheerio is left out ('-'). WebdriverIO imports it only inside getHTML(), when that call looks into
+  # shadow roots, and no test here calls it. Drop this once a cheerio release asks for the fixed versions, or when a
+  # test needs getHTML().
+  'webdriverio>cheerio': '-'
+  # Dev-only, through mocha 12.0.3 (the newest mocha), which asks for glob ^13 and minimatch ^10; minimatch 10 also comes
+  # through WebdriverIO > archiver > readdir-glob 3. Mocha uses only what glob 15 and minimatch 11 kept: hasMagic, globSync,
+  # the patterns of a Glob, and minimatch(). Drop each one once mocha and archiver ask for a fixed version themselves.
+  # GHSA-w4g8-mp59-hhc3, GHSA-ph72-6qx5-m2gq, GHSA-qxr8-q827-836c (ignore patterns): glob below 15.0.14.
+  # Also through @wdio/config 10.2.0; 10.3.0 asks for glob 15 itself.
+  'glob@<15.0.14': ^15.0.20
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, GHSA-p9q2-3w37-w9wr (CPU exhaustion, escape()): minimatch below 11.0.25.
+  'minimatch@<11.0.25': ^11.0.31
