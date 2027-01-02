@@ -22,7 +22,7 @@ That road needs no package in your project.
 
 ```bash
 npm install --save-dev @plune-ai/cypress
-npx plune login          # from @plune-ai/cli — saves your API token; in CI set PLUNE_TOKEN instead
+npx @plune-ai/cli login  # saves your API token; in CI set PLUNE_TOKEN instead
 ```
 
 The package has **no runtime dependencies**. It asks only for the `cypress` you already have (13 or
