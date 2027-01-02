@@ -23,7 +23,7 @@ That road needs no package in your project.
 
 ```bash
 npm install --save-dev @plune-ai/webdriverio
-npx plune login          # from @plune-ai/cli — saves your API token; in CI set PLUNE_TOKEN instead
+npx @plune-ai/cli login  # saves your API token; in CI set PLUNE_TOKEN instead
 ```
 
 The package has **no runtime dependencies** of its own. It asks only for `@wdio/reporter` (9 or later;

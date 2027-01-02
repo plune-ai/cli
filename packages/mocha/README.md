@@ -23,7 +23,7 @@ run one machine, and a step after the run is fine. That road needs no package in
 
 ```bash
 npm install --save-dev @plune-ai/mocha
-npx plune login          # from @plune-ai/cli — saves your API token; in CI set PLUNE_TOKEN instead
+npx @plune-ai/cli login  # saves your API token; in CI set PLUNE_TOKEN instead
 ```
 
 The package has **no runtime dependencies** of its own. It asks only for `mocha` (10 or later; tested with

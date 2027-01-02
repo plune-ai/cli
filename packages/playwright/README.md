@@ -9,7 +9,7 @@ without touching a single test.
 
 ```bash
 npm install --save-dev @plune-ai/playwright
-npx plune login          # from @plune-ai/cli — saves your API token
+npx @plune-ai/cli login  # saves your API token
 ```
 
 The package has **no runtime dependencies**. It asks only for the `@playwright/test` you already
